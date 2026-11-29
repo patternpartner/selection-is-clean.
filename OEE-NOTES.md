@@ -32908,3 +32908,5 @@ read. An epoch that opens an input keeps the old junking. Off is byte-identical 
 - Not measured yet: the shuffle control in a field (registered next), past 20 minutes, a phone.
 - **Shuffle control in a field, written before it runs** (`out-keepreg-shuffle/`, one pair): under 0.2 of its twin, selected; 0.5 or
   more, the entry says much of the gain comes without selection. The default does not move on this pair.
+- **Shuffle control result: SELECTED.** Shuffled, the field found **0.040** of its twin (92,696 against 2,305,316; size 17+ 0.008) on
+  1.68x the ticks with 0.68x the creatures. With #466 (0.037) and #472 (0.027), every ship of this run has passed it.
