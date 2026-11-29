@@ -32966,3 +32966,35 @@ The next measurement is upstream of the output: for a creature's program, how of
 universe has not seen, and what the step was (a read built on, an input, a NAND of two held words).
 (The hook counts about 300 fewer payments in 3.6 million than `tEv.paid`: one payment path does not call it. It does not change the
 shares.)
+
+### #488 — WHAT A CONSTRUCTION IS BUILT FROM, AND HOW OFTEN IT IS NEW (a measurement; nothing changed)
+`lab/port/probe-provenance.js` (read-only; it wraps `taskOpN`/`taskBirth`/`taskMove`/`oEpoch`; seen equals `digest.js` on every seed:
+714,884 / 643,183 / 535,133 at 4,000 ticks, seeds 11-13). Each register carries a mask of where its word came from this epoch:
+INPUT 1, a neighbour's READ 2, the ground 4, carried over the epoch boundary 8; NAND ORs the masks, COPY copies. Every judged output
+is tallied by its mask, and by whether its function was new to the universe.
+- **Built only on built words** (neighbour, ground and carried, no input this epoch): 13-19% of outputs, **37-46% of what is new**,
+  0.29-0.34 new per output; neighbour-and-carried alone 0.34-0.41.
+- **Mixing in a fresh input and a neighbour's word**: 43-45% of outputs, 24-34% of what is new, **0.055-0.108 new per output**.
+- Input and ground: 16% of outputs, 5-6% of new, 0.03-0.05.
+So **a construction on words other creatures already built is 3-6x likelier to be new than one that mixes in an input**, and the
+input-mixing kind is about 60% of everything output. How often a program reaches for INPUT is set by the task-op draw in mutation (one
+of five task ops, uniformly, in a quarter of draws). That is #489's question. Inputs are also what opening needs (a function must
+depend on every input), so a cut must be read with `OPEN.n` beside it.
+
+### #489 — INPUT DRAWN LESS OFTEN IN TASK MUTATION (`TASK_INW` 20 -> 10): no, removed
+#488's lever. The draw picks one of five task ops uniformly; a knob weighted INPUT (20 = the old draw, byte-identical). Node screen,
+seeds 11-13, 4,000 ticks (`out-screen489/`): 10% 1.11 / 1.11 / 1.10x, 5% 1.20 / 0.72 / 1.85x, 35% 0.99 / 0.95 / 1.04x, opening level.
+Design pair at 10% 1.02 (size 17+ 1.20). The registered set (`PREREG-inw.md`) stopped at pair 5: 1.12, 1.19, 1.08, 0.97, 0.90
+(median 1.08, size 17+ 1.06, opening level). Removed.
+**What it says about #488:** the 3-6x gap in novelty per output between input-mixing and built-on-built constructions does not
+translate into a lever on the draw. A program's op mix is selected, so a draw rate is a mutation bias the world mostly corrects;
+halving INPUT's share in draws moved the field by about 8%, inside one pair's noise. Node's three-seed agreement (1.10-1.11)
+was again a size the field cannot resolve in eight pairs.
+
+### #490 — MORE WORD REGISTERS (`TASK_NREG` 4 -> 8, 16): no direction, removed
+A capacity in the family that has won (#397 memory, #484 registers kept): each creature holds 8 or 16 words instead of 4 (operands
+are 0-11, masked). Node screen, seeds 11-13, 4,000 ticks (`out-screen490/`, base runs are `out-screen489/`'s, same engine):
+8 registers 0.95 / 0.93 / 1.27x, 16 registers 0.37 / 0.78 / 1.15x (seed 11 opened one input fewer). Refused copies roughly double
+(more held words are output as they were read). No direction; not taken to a field. Removed; the engine is `b164aa94`'s.
+**Not every capacity is one the world can use**: with programs of about 16 instructions a creature already reaches only a few
+registers, and spreading operands over more of them thins the data flow between instructions.
