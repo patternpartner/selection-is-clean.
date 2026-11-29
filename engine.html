@@ -10812,7 +10812,7 @@ const tIc=TASKS_ON?new Uint8Array(CAP):null, tPE=TASKS_ON?new Int32Array(CAP).fi
 // median 1.93x distinct functions at 20 minutes, size 17+ 1.55x. #474 SHIPPED (PREREG-pays4.md): 4, against 2: 8 of 8 ahead, median 1.46x,
 // size 17+ 1.28x. #475 SHIPPED (PREREG-pays8.md): 8, against 4: 8 of 8 ahead, median 1.16x, size 17+ 1.22x. #473: no limit (255)
 // doubled the count against 2 and halved size 17+ (not shipped). TASK_PAYS=4, 2 or 1 restores. tPN counts them.
-const TASK_PAYS=Math.max(1,__tk('__TASK_PAYS',8)|0), tPN=TASKS_ON?new Uint8Array(CAP):null;
+const TASK_PAYS=Math.max(1,__tk('__TASK_PAYS',32)|0)   /* #485 SHIPPED (PREREG-pays32.md): 32 after #484, against 8: 8 of 8, median 1.85x, size 17+ 1.96x; 8 restores */, tPN=TASKS_ON?new Uint8Array(CAP):null;
 const tRd=TASKS_ON?new Uint32Array(CAP*4):null, tRdE=TASKS_ON?new Int32Array(CAP*4).fill(-1):null, tRdI=TASKS_ON?new Uint8Array(CAP):null;
 const tCap=TASKS_ON?new Float64Array(TASK_NF):null, tRes=TASKS_ON?new Float64Array(TASK_NF):null;
 const tE=TASKS_ON?new Float64Array(TASK_NF):null, tN=TASKS_ON?new Uint32Array(TASK_NF):null;   // income and payments per function, cumulative
@@ -10969,6 +10969,7 @@ let oLogK=TASK_OPEN?new Uint32Array(1<<14):null, oLogZ=TASK_OPEN?new Uint8Array(
 // - PAY IS INDEXED to the world's own mean grade: a pool's cap is scaled by TASK_ZREF over the running mean grade of what is paid
 //   (never above 1), so a deeper function than the world's average still pays more, and income a head does not grow with the grade.
 const TASK_ZREF=__tk('__TASK_ZREF',12); let oZE=0;
+const TASK_KEEPREG=TASK_OPEN&&(__tk('__TASK_KEEPREG',1)|0)!==0;   // #484 SHIPPED (PREREG-keepreg.md): 8 of 8 field pairs, median 2.17x, size 17+ 3.08x; TASK_KEEPREG=0 restores. See oKeepRegs
 // #454 (tested, removed; lab/port/PREREG-market.md): AN INTERNAL MARKET in place of the grade. Every pool a flat seed (#439's), and a
 // paid creature gave half its payment to the pools of the functions its word was built on, in place of the drain. Node, 12,000 ticks,
 // seeds 11-13: no input opened, 6,156 / 1,967 / 3,677 functions (flat alone 31,595 / 18,618 / 12,638; graded 92,935 / 162,996 / 74,397),
@@ -10999,10 +11000,27 @@ function oSlot(key,m){ let h=Math.imul(key,2654435761)>>>15;
       const z=m===5?taskSz5(key):Math.max(1,Math.min(255,oSz(0,m,false))); tKey[h]=key; TASK_SZ[h]=z; oM[h]=m; oC[h]=oDeps(m); tCap[h]=TASK_CAP*z*(oZE>TASK_ZREF?TASK_ZREF/oZE:1); tRes[h]=tCap[h]; tSlots[tSlotN++]=h; return h; } } return -1; }
 function oHash(arr,off,neg){ let h=2166136261; for(let x=0;x<oWD;x++){ const v=neg?~arr[off+x]:arr[off+x]; h=Math.imul(h^v,16777619); h^=h>>>13; } return h>>>0; }
 function oEpoch(){   // at an epoch boundary: perhaps open an input, then draw the rows, and last epoch's input bits become junk
-  if(tick-oWin.at>=(TASK_OPENW<<(tNin-5))){ if(tNin<TASK_NMAX&&oWin.paid>=TASK_OPENMIN&&oWin.top>=TASK_OPENP*oWin.paid){ const w=oWD; tNin++; oWD=w<<1; oOpenAt.push(tick);
+  let _opened=false;
+  if(tick-oWin.at>=(TASK_OPENW<<(tNin-5))){ if(tNin<TASK_NMAX&&oWin.paid>=TASK_OPENMIN&&oWin.top>=TASK_OPENP*oWin.paid){ const w=oWD; tNin++; oWD=w<<1; oOpenAt.push(tick); _opened=true;
       if(oWD>OWM)oWiden(oWD); else for(let q=0;q<CAP*4;q++){ const b=q*OWM; for(let x=0;x<w;x++){ oW[b+w+x]=oW[b+x]; oJ[b+w+x]=oJ[b+x]; oD[b+w+x]=oD[b+x]; } } }   // a word does not depend on the new input
     oWin.paid=0; oWin.top=0; oWin.at=tick; }
+  if(TASK_KEEPREG&&!_opened){ oKeepRegs(); return; }
   oDrawInputs(); for(let q=0;q<CAP*4;q++){ const b=q*OWM; for(let x=0;x<oWD;x++){ oJ[b+x]=(oJ[b+x]|oD[b+x])>>>0; oD[b+x]=0; } } }
+// #484: TASK_KEEPREG=1 - A CREATURE'S WORKING MEMORY SURVIVES THE EPOCH. Each epoch the truth table's rows are reshuffled and every register
+// bit that depended on the old rows became junk, so 35-36% of all judged outputs were dirty (seeds 12-13, 4,000 ticks): the largest loss
+// in the computing world. In the open world a word is a WHOLE truth table and the reshuffle only permutes its rows, so a register can be
+// carried into the new row order bit for bit, as the ground already is on read: the same function, nothing junked. Bit q of a word sat on
+// input row oRow[q]; it moves to the position the new draw gives that row. Junk already in a word moves with it and stays junk. An epoch
+// that opens an input keeps the old junking (the word width changes). Default 1 since #484's set; 0 is the old rule, byte-identical.
+let __oPrevRow=null, __oPerm=null, __oTmp=null;
+function oKeepRegs(){ const R=32*oWD; if(!__oPrevRow||__oPrevRow.length<R){ __oPrevRow=new Uint16Array(32*OWM); __oPerm=new Uint16Array(32*OWM); __oInv=new Uint16Array(32*OWM); __oTmp=new Uint32Array(3*OWM); }
+  for(let q=0;q<R;q++)__oPrevRow[q]=oRow[q]; oDrawInputs(); for(let p=0;p<R;p++)__oInv[oRow[p]]=p; for(let q=0;q<R;q++)__oPerm[q]=__oInv[__oPrevRow[q]];
+  const WD=oWD;
+  for(let r=0;r<CAP*4;r++){ const b=r*OWM; let nz=0; for(let x=0;x<WD;x++)nz|=oW[b+x]|oJ[b+x]; if(nz===0){ for(let x=0;x<WD;x++)oD[b+x]=0; continue; }
+    for(let x=0;x<2*WD;x++)__oTmp[x]=0;
+    for(let q=0;q<R;q++){ const w=q>>>5, m=1<<(q&31), P=__oPerm[q], pw=P>>>5, pm=1<<(P&31); if(oW[b+w]&m)__oTmp[pw]|=pm; if(oJ[b+w]&m)__oTmp[WD+pw]|=pm; }
+    for(let x=0;x<WD;x++){ oW[b+x]=__oTmp[x]>>>0; oJ[b+x]=__oTmp[WD+x]>>>0; oD[b+x]=0; } } }
+let __oInv=null;
 // #451 design knob: TASK_GLOW=1 (open world; default 0, byte-identical, draws nothing) - CREATURES CARRY LIGHT. Every creature already
 // publishes a word each epoch; with the knob that word also SHINES on everything within one interaction radius, and a READ whose
 // src has bit 3 set LOOKS AT THE LIGHT where the creature stands instead of hearing one neighbour: the interference (XOR, bit for
