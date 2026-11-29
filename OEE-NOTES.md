@@ -32910,3 +32910,10 @@ read. An epoch that opens an input keeps the old junking. Off is byte-identical 
   more, the entry says much of the gain comes without selection. The default does not move on this pair.
 - **Shuffle control result: SELECTED.** Shuffled, the field found **0.040** of its twin (92,696 against 2,305,316; size 17+ 0.008) on
   1.68x the ticks with 0.68x the creatures. With #466 (0.037) and #472 (0.027), every ship of this run has passed it.
+
+### #485 — THE PAYMENT LIMIT AND THE EPOCH AFTER #484: a node screen, and a design pair gated on depth
+#484 changed what a creature can produce each epoch, so the limits set before it may sit elsewhere. Node, seeds 11-13, 4,000 ticks,
+against the new default (`out-screen2/`, `screen2-batch.sh`): `TASK_PAYS` 16 1.38 / 0.98 / 2.09; **32 1.76 / 1.57 / 2.16**; epoch 25
+1.28 / 1.08 / 1.95; epoch 100 0.69 / 0.62 / 0.78. But the running mean grade of payments falls at 32 (18.9 / 17.2 / 16.3 against 25.0 /
+25.8 / 18.5) and fewer inputs open (6 / 6 / 6 against 7 / 7 / 6): #473's and #475's trade again, count bought with depth. **A design
+pair at 32 payments gates a set on BOTH: count at least 1.2x AND size 17+ at least 1.0** (`out-pays32-design/`).
