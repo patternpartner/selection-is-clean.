@@ -33055,3 +33055,11 @@ read for each universe, starting over when a universe re-boots or its record is 
 itself against one full read: a fresh field's four minutes, 2,281,614 records checked, 0 missed. Digest unchanged (`4fe346ea`).
 **And a correction to #494's commit:** the `popMs` column first went on the wrong `slots.push`, then a `//` comment on the right one
 cut off the rest of that line, so `field-rate.js` on `main` did not parse between those two commits. Fixed here.
+
+### #496 — WHY #493'S TICKS FELL: about half is the world's own wider words
+`field-phase.js` on a copy of #493's profile at 132 minutes (3 minutes warm, 2 timed; `out-phase491/phase-long.json`) against the
+fresh field of #491: **64.4 ms a loop against 55.9; 6,798 ticks in 120 s against 7,893 (0.86)**. The solo VM's share rose from 24.8%
+to 34.5%, about 1.6x the milliseconds a tick: universes at seven and eight inputs carry words 4-8x as wide, and every task op works
+word by word. `processGrid` 20%, `applyEntropy` 14%. #493's ticks per leg fell 28%; this accounts for about half, and the rest is most
+likely the rig's full-record reads (#495 removed them). Per tick the field found as much at 130 minutes as at 25 (#493), so **the
+cost of opening is paid in ticks, not in what a tick finds**. Not measured: per-universe cost against inputs held.
