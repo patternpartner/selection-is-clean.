@@ -11,3 +11,6 @@ decides only whether the set runs: it runs unless the design pair's F ratio is b
 - **SHIP** if the median F ratio at 20 minutes is above 1.00 AND at least 7 of 8 ahead AND the median size-17+ ratio at least 0.90
   AND the median ratio of universes at six inputs or more at least 0.80: `TASK_NOREP` defaults to 1. **Otherwise** 0 stays and the
   knob is removed. Analysis: `analyse-norep.js`.
+
+## Design pair (seen, does not count)
+F 1.083 (4,122,965 against 3,805,750), size 17+ 1.056, universes at six inputs+ 24 against 20, ticks 1.02x. Above 0.90: the set runs.
