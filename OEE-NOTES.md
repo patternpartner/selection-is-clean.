@@ -32998,3 +32998,16 @@ are 0-11, masked). Node screen, seeds 11-13, 4,000 ticks (`out-screen490/`, base
 (more held words are output as they were read). No direction; not taken to a field. Removed; the engine is `b164aa94`'s.
 **Not every capacity is one the world can use**: with programs of about 16 instructions a creature already reaches only a few
 registers, and spreading operands over more of them thins the data flow between instructions.
+
+### #491 — WHERE A FIELD'S TICK GOES NOW, and a second pass of the task instructions: no (7-12x worse), removed
+`lab/port/field-phase.js`, today's field (27 universes, 5 minutes warm, 2 timed; `out-phase491/`): 55.9 ms a loop; solo VM 24.8%,
+`applyEntropy` 18.3%, `processGrid` 18.2%, `updateParticles` 5.2%, `taskTick` 3.2%, 28% outside the named phases. Workers 91-92%
+busy.
+**A second pass over a program's task instructions** (`TASK_PASSES` 2: after the solo run, the INPUT/NAND/COPY/READ/OUTPUT
+instructions again in order, no jumps, same registers; movement, costs and births once). Seed 11 by 2,000 ticks: 29,283 functions
+against 351,276 (0.08x); seed 12 also far behind. `probe-repeats.js`, seed 11, 1,000 ticks: **new 1.6% of payments against 16%, on
+about as many payments** (981,832 against 903,804); own repeats 42% against 33%. The extra outputs are re-makes of known functions
+and they take the payments. Removed without a field: the direction is not in doubt.
+**What it says:** in this world a creature that can re-make what it was paid for outcompetes one that searches, once re-making is
+cheap. #487 declined to ban own repeats because they fund births; #491 is the first measurement that repeats can crowd novelty out,
+and it predicts the ban might help. That is #492.
