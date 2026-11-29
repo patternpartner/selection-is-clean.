@@ -32910,3 +32910,32 @@ read. An epoch that opens an input keeps the old junking. Off is byte-identical 
   more, the entry says much of the gain comes without selection. The default does not move on this pair.
 - **Shuffle control result: SELECTED.** Shuffled, the field found **0.040** of its twin (92,696 against 2,305,316; size 17+ 0.008) on
   1.68x the ticks with 0.68x the creatures. With #466 (0.037) and #472 (0.027), every ship of this run has passed it.
+
+### #485 — THE PAYMENT LIMIT AND THE EPOCH AFTER #484: a node screen, and a design pair gated on depth
+#484 changed what a creature can produce each epoch, so the limits set before it may sit elsewhere. Node, seeds 11-13, 4,000 ticks,
+against the new default (`out-screen2/`, `screen2-batch.sh`): `TASK_PAYS` 16 1.38 / 0.98 / 2.09; **32 1.76 / 1.57 / 2.16**; epoch 25
+1.28 / 1.08 / 1.95; epoch 100 0.69 / 0.62 / 0.78. But the running mean grade of payments falls at 32 (18.9 / 17.2 / 16.3 against 25.0 /
+25.8 / 18.5) and fewer inputs open (6 / 6 / 6 against 7 / 7 / 6): #473's and #475's trade again, count bought with depth. **A design
+pair at 32 payments gates a set on BOTH: count at least 1.2x AND size 17+ at least 1.0** (`out-pays32-design/`).
+- **Design pair: both gates pass.** F 1.82x (3,567,380 against 1,964,808), size 17+ 1.78x in absolute number (142,681 against
+  80,062), opening level (23 / 23 universes at six inputs+), ticks 1.10x. The node mean grade fell, but the field holds far more deep
+  functions in all. Registered set `PREREG-pays32.md`.
+- **Set result (`out-pays32-set/`, `analyse-pays32.js`):**
+
+| Pair | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Eight payments (shipped) | 1,965,534 | 2,145,279 | 2,508,287 | 2,446,637 | 2,270,843 | 2,318,781 | 2,301,486 | 2,170,457 |
+| 32 payments | 4,229,165 | 3,895,030 | 4,106,561 | 4,085,972 | 4,472,815 | 4,269,652 | 4,278,250 | 4,336,907 |
+| Ratio at 20 min | 2.15 | 1.82 | 1.64 | 1.67 | 1.97 | 1.84 | 1.86 | 2.00 |
+| Size 17+ ratio | 2.26 | 1.83 | 1.57 | 1.59 | 1.95 | 2.12 | 1.97 | 2.18 |
+| Universes at six inputs+, 8 / 32 | 23 / 24 | 24 / 22 | 27 / 23 | 26 / 24 | 25 / 24 | 24 / 25 | 25 / 25 | 26 / 27 |
+
+- **SHIPPED: 8 of 8 ahead (p 0.0039), median 1.85x, size 17+ 1.96x, opening level, ticks 1.03-1.16x.** `TASK_PAYS` is 32; 8 restores
+  `47504b8f`. New default `4fe346ea`; without TASKS untouched (`19a9b957`). substrate 264/0 at 40, 900, default and `FOUND=0`;
+  slot-test 15/0, pop-test 11/11, open-save-test 6/6, each read before it was written here.
+- **Why the curve moved:** before #484 a dose past eight bought count with depth (#473 halved size 17+; #475 slowed opening). With
+  working memory kept, a creature holds clean intermediates across epochs, so its extra payments are for real constructions, and
+  the node signal that looked like #473's trade (mean grade of payments down) was a mean over a much larger number of payments: the
+  field's absolute count of deep functions doubled. **A mean is not a count; read the count.**
+- The field this session started from (cap 10, one payment, registers junked) found about 0.2 million distinct functions by 20
+  minutes in a pair; the shipped field now finds about 4.3 million. Chained, not one measurement.
