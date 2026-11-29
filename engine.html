@@ -10969,7 +10969,7 @@ let oLogK=TASK_OPEN?new Uint32Array(1<<14):null, oLogZ=TASK_OPEN?new Uint8Array(
 // - PAY IS INDEXED to the world's own mean grade: a pool's cap is scaled by TASK_ZREF over the running mean grade of what is paid
 //   (never above 1), so a deeper function than the world's average still pays more, and income a head does not grow with the grade.
 const TASK_ZREF=__tk('__TASK_ZREF',12); let oZE=0;
-const TASK_KEEPREG=TASK_OPEN&&(__tk('__TASK_KEEPREG',0)|0)!==0;   // #484: see oKeepRegs
+const TASK_KEEPREG=TASK_OPEN&&(__tk('__TASK_KEEPREG',1)|0)!==0;   // #484 SHIPPED (PREREG-keepreg.md): 8 of 8 field pairs, median 2.17x, size 17+ 3.08x; TASK_KEEPREG=0 restores. See oKeepRegs
 // #454 (tested, removed; lab/port/PREREG-market.md): AN INTERNAL MARKET in place of the grade. Every pool a flat seed (#439's), and a
 // paid creature gave half its payment to the pools of the functions its word was built on, in place of the drain. Node, 12,000 ticks,
 // seeds 11-13: no input opened, 6,156 / 1,967 / 3,677 functions (flat alone 31,595 / 18,618 / 12,638; graded 92,935 / 162,996 / 74,397),
@@ -11011,7 +11011,7 @@ function oEpoch(){   // at an epoch boundary: perhaps open an input, then draw t
 // in the computing world. In the open world a word is a WHOLE truth table and the reshuffle only permutes its rows, so a register can be
 // carried into the new row order bit for bit, as the ground already is on read: the same function, nothing junked. Bit q of a word sat on
 // input row oRow[q]; it moves to the position the new draw gives that row. Junk already in a word moves with it and stays junk. An epoch
-// that opens an input keeps the old junking (the word width changes). Default 0: the old rule, byte-identical.
+// that opens an input keeps the old junking (the word width changes). Default 1 since #484's set; 0 is the old rule, byte-identical.
 let __oPrevRow=null, __oPerm=null, __oTmp=null;
 function oKeepRegs(){ const R=32*oWD; if(!__oPrevRow||__oPrevRow.length<R){ __oPrevRow=new Uint16Array(32*OWM); __oPerm=new Uint16Array(32*OWM); __oInv=new Uint16Array(32*OWM); __oTmp=new Uint32Array(3*OWM); }
   for(let q=0;q<R;q++)__oPrevRow[q]=oRow[q]; oDrawInputs(); for(let p=0;p<R;p++)__oInv[oRow[p]]=p; for(let q=0;q<R;q++)__oPerm[q]=__oInv[__oPrevRow[q]];
