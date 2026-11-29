@@ -33046,3 +33046,12 @@ Now 4 seconds covers only opening IndexedDB (a blocked or broken database, which
 record has 120 seconds. Each universe reports how long its boot read took (`popMs`, slot column 9 in an open field's sample).
 The next reload (on the fix) restored 27 of 27, including eight records of 2.4-3.5 million functions; that boot read smaller records
 for the other 19, so it is weak evidence. The diagnosis is inferred from which frames were lost, not timed.
+
+### #495 — THE FIELD RIG READS ONLY WHAT IS NEW (instrument; the world is byte-identical)
+#493's samples grew from 1 s to 21 s and the page crashed twice past a union of 42 million: every sample asked every universe for
+its whole record, serialized on the worker that ticks it. Now `oExport(from)` returns records from index `from` (0 is the old
+output), the worker passes it through, and `field-rate.js` (`INCR`, default 1; `INCR=0` is the old full read) keeps how far it has
+read for each universe, starting over when a universe re-boots or its record is shorter than what was read. The last sample checks
+itself against one full read: a fresh field's four minutes, 2,281,614 records checked, 0 missed. Digest unchanged (`4fe346ea`).
+**And a correction to #494's commit:** the `popMs` column first went on the wrong `slots.push`, then a `//` comment on the right one
+cut off the rest of that line, so `field-rate.js` on `main` did not parse between those two commits. Fixed here.
