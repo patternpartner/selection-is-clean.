@@ -11,3 +11,6 @@ opened (7 / 7 / 6 against 6 / 5 / 5). Shuffle control: 0.011 and 0.027 of its tw
 - **SHIP** if the median F ratio at 20 minutes is above 1.00 AND at least 7 of 8 ahead AND the median size-17+ ratio at least 0.90:
   `TASK_KEEPREG` defaults to 1. Universes at six inputs or more are reported beside the count (#475's lesson). **Otherwise** removed.
 - Analysis: `analyse-keepreg.js`.
+
+## Result
+SHIP: 8 of 8 ahead, median 2.166, size-17+ median 3.083; more universes at six inputs in 8 of 8. `TASK_KEEPREG` defaults to 1.

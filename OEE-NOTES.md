@@ -32887,3 +32887,24 @@ of its rows, so a register can be carried into the new order bit for bit (`oKeep
 read. An epoch that opens an input keeps the old junking. Off is byte-identical (`1b574e9a`).
 **Node (seen seeds, design):** dirty 35-36% -> 1-4% (refused copies rise to 56-59%); functions 2.16x / 4.02x / 2.87x (seeds 11-13,
 4,000 ticks); more inputs opened on 3 of 3; shuffle control 0.011 and 0.027 of its twin: selected. Registered set `PREREG-keepreg.md`.
+- **Set result (`out-keepreg-set/`, `analyse-keepreg.js`):**
+
+| Pair | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Shipped | 1,140,619 | 838,297 | 1,096,562 | 950,073 | 1,041,316 | 1,056,107 | 1,168,168 | 1,215,711 |
+| Working memory kept | 2,428,043 | 2,083,784 | 2,103,347 | 2,383,096 | 2,294,510 | 2,396,391 | 2,125,440 | 2,305,567 |
+| Ratio at 20 min | 2.13 | 2.49 | 1.92 | 2.51 | 2.20 | 2.27 | 1.82 | 1.90 |
+| Size 17+ ratio | 3.45 | 4.52 | 2.69 | 3.70 | 3.18 | 2.98 | 2.39 | 2.64 |
+| Universes at six inputs+, shipped / kept | 15 / 26 | 12 / 25 | 12 / 22 | 13 / 27 | 10 / 26 | 16 / 26 | 11 / 24 | 13 / 23 |
+| Ticks | 0.98 | 0.87 | 0.85 | 0.96 | 0.98 | 0.99 | 0.92 | 0.93 |
+
+- **SHIPPED: 8 of 8 ahead (p 0.0039), median 2.17x, size 17+ 3.08x, and more universes opening inputs in 8 of 8, on 0.85-0.99x
+  the ticks.** The largest single gain this project's record holds, from a rule that was right for sampled words and wrong for
+  whole truth tables. `TASK_KEEPREG` is 1; 0 restores the world before (`1b574e9a`). New default `47504b8f` (seed 11, `MIND=20`,
+  2,000 ticks); without TASKS untouched (`19a9b957`). substrate 264/0 at 40, 900, default and `FOUND=0`; slot-test 15/0, pop-test
+  11/11, open-save-test 6/6 (each read before it was written here). It also undoes #475's opening delay.
+- **Where it came from:** asking where a creature's outputs GO, not which knob to turn. Dirty words were a third of everything judged
+  and no entry had counted them.
+- Not measured yet: the shuffle control in a field (registered next), past 20 minutes, a phone.
+- **Shuffle control in a field, written before it runs** (`out-keepreg-shuffle/`, one pair): under 0.2 of its twin, selected; 0.5 or
+  more, the entry says much of the gain comes without selection. The default does not move on this pair.
