@@ -1,0 +1,13 @@
+# #492 — no payment twice in an epoch for one function (`TASK_NOREP` 0 -> 1): the registered set (written before the design pair)
+
+**Why:** #491: a second pass of the task instructions let creatures re-make what they were paid for, and the new share of payments
+fell from 16% to 1.6% on as many payments (0.08x by 2,000 ticks). #487: a third of all payments are a creature's own repeats, half of
+them within about a thousand payments. Node screen (seen, seeds 11-13, 4,000 ticks): 1.08 / 1.18 / 1.25x, opening level (6 inputs on
+all). Seed 11 at 1,000 ticks: own repeats 33% -> 19% of payments. One design pair (`out-norep-design/`, seen, does not count)
+decides only whether the set runs: it runs unless the design pair's F ratio is below 0.90.
+
+- **Arms:** the engine against `__tk('__TASK_NOREP',1)`. 8 pairs, 20 minutes, each alone, one per launch (`norep-set.sh`); a pair
+  cut short is void and rerun. Stops when SHIP is unreachable.
+- **SHIP** if the median F ratio at 20 minutes is above 1.00 AND at least 7 of 8 ahead AND the median size-17+ ratio at least 0.90
+  AND the median ratio of universes at six inputs or more at least 0.80: `TASK_NOREP` defaults to 1. **Otherwise** 0 stays and the
+  knob is removed. Analysis: `analyse-norep.js`.
