@@ -2532,3 +2532,26 @@ RUN: `python3 video/drawn_song/painting.py out/tree/seed3` (~25 min: synthesisin
 recording is library/inputs/the-tree-heard/runs.tgz); `--reveal-png` stops after the whole-song picture. The master is 53 MB
 at 1080x1920; the share copy is 720x1280 at 1.15 Mbps (25.5 MB). Backed up: library/finals/the-painting-you-heard{,-share}.mp4,
 .wav, and -still.png (the painting).
+
+### Sand (`video/sand/sand.py`, `out/sand/sand-master.mp4`, 2:07, 1080x1920, $0 of Modal)
+THE USER: "Continue into another realm. A musical bonanza". The realm: CYMATICS. A vibrating plate shakes sand off everywhere
+except the lines that stay still, so a note draws its own figure (a Chladni figure). So a SAND ORCHESTRA, from ONE SCORE that
+makes both the sound and the picture.
+THE MUSIC (mine, the biggest I have written; I cannot hear it): A minor, 112 bpm, 56 bars. Intro (the arpeggio alone), verse
+(bass, pad, kick and hats; the lead from bar 12), build (snare roll 4/8/16/16 a bar over F-G-E-E), chorus (F-G-Am-C: four-on-
+the-floor, snare on 2 and 4, sixteenth hats, syncopated bass, offbeat chord stabs, the hook), breakdown (drums out, the lead
+an octave down, then the kick returning), last chorus, outro. Synthesis: Karplus-Strong plucks (lfilter comb), sine+saw bass
+through tanh, detuned saws through a low-pass for pad and stabs, a 2:1 FM lead with a decaying index and late vibrato, a
+falling-sine kick, band-passed noise snare, high-passed noise hats; the kick ducks bass, chords and arp; a decaying-noise room;
+soft tanh on the master. Checked the only ways I can: -12.7 LUFS, -0.6 dBFS, 12 LU between its quiet and loud sections, and a
+spectrogram of the whole track showing the sections where they were written.
+THE PICTURE: five plates (lead large; arpeggio, chords, bass, drums small), 60,000 and 22,000 simulated grains. A note sets its
+plate in a square-plate Chladni mode, cos(n pi x)cos(m pi y) -/+ cos(m pi x)cos(n pi y), chosen by its pitch among modes sorted by
+n^2+m^2 (higher notes, finer figures; the parity of the note picks - or +); chords are their modes added; each grain is kicked
+in proportion to how much the plate moves where it lies (5 sub-steps a frame), so sand leaves what moves and gathers on the
+still lines. The drums' plate cycles four kick modes and three snare modes (one fixed mode drew the same diagonal all song:
+caught on the first test). The lead plate stays untouched sand until the lead's first note at bar 12. Card: "Every pattern is a
+note. / The sand only rests where the plate is still. / I wrote the music. / I have never heard it."
+ENCODING: sand is almost pure detail; crf 17 made 885 MB. Master at 8 Mbps (122 MB); share copy 720x1280 at 1.6 Mbps with
+-tune grain and a 0.6 px blur (26 MB), the figures intact. RUN: `python3 video/sand/sand.py` (~20 min: every worker re-runs the
+sand from the start); `--audio-only`; `--frames 20,62` for a contact sheet. Backed up: library/finals/sand-{master,share}.mp4, sand.wav.
