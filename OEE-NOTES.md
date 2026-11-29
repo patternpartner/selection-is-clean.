@@ -32990,3 +32990,11 @@ Design pair at 10% 1.02 (size 17+ 1.20). The registered set (`PREREG-inw.md`) st
 translate into a lever on the draw. A program's op mix is selected, so a draw rate is a mutation bias the world mostly corrects;
 halving INPUT's share in draws moved the field by about 8%, inside one pair's noise. Node's three-seed agreement (1.10-1.11)
 was again a size the field cannot resolve in eight pairs.
+
+### #490 — MORE WORD REGISTERS (`TASK_NREG` 4 -> 8, 16): no direction, removed
+A capacity in the family that has won (#397 memory, #484 registers kept): each creature holds 8 or 16 words instead of 4 (operands
+are 0-11, masked). Node screen, seeds 11-13, 4,000 ticks (`out-screen490/`, base runs are `out-screen489/`'s, same engine):
+8 registers 0.95 / 0.93 / 1.27x, 16 registers 0.37 / 0.78 / 1.15x (seed 11 opened one input fewer). Refused copies roughly double
+(more held words are output as they were read). No direction; not taken to a field. Removed; the engine is `b164aa94`'s.
+**Not every capacity is one the world can use**: with programs of about 16 instructions a creature already reaches only a few
+registers, and spreading operands over more of them thins the data flow between instructions.
