@@ -33022,3 +33022,27 @@ Design pair 1.08. The registered set (`PREREG-norep.md`) stopped at pair 7 with 
 eight pairs resolve about 1.3x). Two ways forward, not taken here: a 16-pair design for effects of 5-10%, or stop screening for small
 levers. **#491 was 12x and #492 is 1.05x: an effect's size the wrong way does not predict its size the right way.** Removing what
 crowds novelty out was worth little; letting it crowd in was catastrophic.
+
+### #493 — TODAY'S WORLD OVER 132 MINUTES, one field alone: the rate per tick never falls, and what is new gets deeper
+`PREREG-long493.md` (decisions written before leg 1 finished). One field alone, chained legs (`long-field.sh`). Per 25 minutes:
+10.75, 10.44, 8.39, 7.80 million new distinct functions, then about 8.5 and 7.6 (16-minute partial legs, scaled). **Per tick:
+105, 118, 116, 106, 116, 111**: the fall per leg is ticks (102k to 72-74k a leg). Mean formula size of what is new: 21.6, 25.1, 27.3,
+30.2, then 33.9; the share at size 17+ went 0.72 -> 0.84-0.89. 47.1 million by about 132 minutes. For scale: #404's field alone
+found 1.46 million in 150 minutes; #477's (today's world before #484) 12.9 million in 140 in a pair.
+Rule: RATE HOLDS (the last legs are about 0.75 of the second, not under half), so nothing is aimed at the long horizon next.
+**Caveats that travel with it:** one field; the grade past five inputs is an upper bound (#405, #445); the last two legs are 16-minute
+partials ended by the page crashing (twice, at a union of 42-47 million); 19 of 27 universes restarted from founders at 100 minutes
+(#494) and were reopening inputs through leg 4. **The tick slowdown is not explained.** Candidates: the rig (a sample's read took
+1 s in leg 1 and 21 s by leg 3; every read serializes each universe's whole record on the worker that ticks it), and wider words
+as universes open seven and eight inputs. `field-rate.js`'s union is now an open-addressed uint32 table (a JS Set stops at 2^24
+entries, which this field passed in leg 2), and a chain's tables go in a binary side file.
+
+### #494 — A RELOAD AFTER A LONG RUN LOST MOST OF THE FIELD (fixed)
+At #493's fourth reload (100 minutes), 19 of 27 universes booted with nothing: no population, no lifetime record, no ground, five
+inputs. `u0`-`u7`, the first frames to load, were restored. Nothing was refused (no `lost` reason), so no snapshot reached those
+19 at all. `universe.html` raced the record's READ AND UNZIP against 4 seconds (#368), and by 100 minutes each record was megabytes,
+with 27 read at once. **This is the user's field too**: a tab reopened after a long run would have restarted most of its universes.
+Now 4 seconds covers only opening IndexedDB (a blocked or broken database, which is what the limit was for); once it is open, a
+record has 120 seconds. Each universe reports how long its boot read took (`popMs`, slot column 9 in an open field's sample).
+The next reload (on the fix) restored 27 of 27, including eight records of 2.4-3.5 million functions; that boot read smaller records
+for the other 19, so it is weak evidence. The diagnosis is inferred from which frames were lost, not timed.
