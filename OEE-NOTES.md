@@ -32948,3 +32948,21 @@ now mostly working.
 a third at every higher dose and opens one input fewer. No direction up, one seed down: 32 stays and the dose search ends.
 **What is left to find is not at the output.** With two-thirds of outputs paid, the next limit is upstream: how often a creature's
 construction is new at all, and how deep it can reach.
+
+### #487 — WHAT THE PAYMENTS THAT ARE NOT NEW ARE (a measurement; nothing changed)
+`lab/port/probe-repeats.js` (read-only; seen equals `digest.js` on every seed). Today's world, seeds 11-13, 4,000 ticks:
+
+| Seed | New to the universe | Repeat of the creature's own earlier find | Known, made by others |
+|---|---|---|---|
+| 11 | 19.7% | 35.6% | 44.7% |
+| 12 | 18.2% | 35.0% | 46.8% |
+| 13 | 14.8% | 31.9% | 53.4% |
+
+About half of all repeats re-pay a function paid within the last thousand payments (about a tick), 39-45% within 100,000, 6-8%
+older. **A third of all income is creatures re-making their own finds.** It does not crowd novelty out: #486 found more payment slots
+buy nothing (the limit does not bind), so banning own-repeats would only cut the income that pays for births (#458, #473 warn which
+way that goes). Not built. **The limit is now the search itself**: 15-20% of payments, and a smaller share of all outputs, are new.
+The next measurement is upstream of the output: for a creature's program, how often a construction step produces a function the
+universe has not seen, and what the step was (a read built on, an input, a NAND of two held words).
+(The hook counts about 300 fewer payments in 3.6 million than `tEv.paid`: one payment path does not call it. It does not change the
+shares.)
