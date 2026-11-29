@@ -339,6 +339,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   minutes, size 17+ 3.08x, more universes opening in 8 of 8, on fewer ticks. `TASK_KEEPREG=0` restores (`1b574e9a`); default
   `47504b8f`. Shuffle control in a field: 0.040 (selected). **Found by asking where a creature's outputs go** (paid, refused, dirty,
   trivial), not which knob to turn.
+  **`#485`: 32 PAYMENTS AN EPOCH, SHIPPED after `#484`** (against 8: 8 of 8, median 1.85x, size 17+ 1.96x, opening level). With
+  working memory kept the dose curve moved: the trade `#473` saw is gone. Node's falling mean grade of payments was a mean over more
+  payments; the field's COUNT of deep functions doubled. **A mean is not a count.** A field now finds about 4.3 million distinct
+  functions by 20 minutes in a pair, against about 0.2 million at this run's start (chained).
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

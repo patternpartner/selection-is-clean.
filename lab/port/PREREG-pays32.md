@@ -8,3 +8,6 @@
   short is void and rerun. Stops when SHIP is unreachable.
 - **SHIP** if the median F ratio at 20 minutes is above 1.00 AND at least 7 of 8 ahead AND the median size-17+ ratio at least 0.90:
   `TASK_PAYS` defaults to 32. Universes at six inputs+ reported beside it. **Otherwise** 8 stays. Analysis: `analyse-pays32.js`.
+
+## Result
+SHIP: 8 of 8 ahead, median 1.850, size-17+ median 1.961, opening level. `TASK_PAYS` defaults to 32.
