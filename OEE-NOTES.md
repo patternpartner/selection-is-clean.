@@ -33011,3 +33011,14 @@ and they take the payments. Removed without a field: the direction is not in dou
 **What it says:** in this world a creature that can re-make what it was paid for outcompetes one that searches, once re-making is
 cheap. #487 declined to ban own repeats because they fund births; #491 is the first measurement that repeats can crowd novelty out,
 and it predicts the ban might help. That is #492.
+
+### #492 — NO PAYMENT TWICE IN AN EPOCH FOR ONE FUNCTION (`TASK_NOREP`): about 5%, unresolvable, removed
+#491's prediction. A creature already paid this epoch for a function is refused when it outputs it again (no payment, no slot, no
+ground). Node screen, seeds 11-13, 4,000 ticks: 1.08 / 1.18 / 1.25x, opening level; own repeats fell from 33% to 19% of payments.
+Design pair 1.08. The registered set (`PREREG-norep.md`) stopped at pair 7 with two behind: 1.02, 0.97, 1.07, 1.18, 1.04, 1.09,
+0.93 (median 1.04, size 17+ 1.07, opening level). Removed.
+**#489 and #492 are the same result twice**: three node seeds agree, the design pair agrees, and the field set's median lands at
+1.04-1.08 with two pairs behind. Both are probably real and about 5%, and this design cannot ship anything that small (#482 said so:
+eight pairs resolve about 1.3x). Two ways forward, not taken here: a 16-pair design for effects of 5-10%, or stop screening for small
+levers. **#491 was 12x and #492 is 1.05x: an effect's size the wrong way does not predict its size the right way.** Removing what
+crowds novelty out was worth little; letting it crowd in was catastrophic.

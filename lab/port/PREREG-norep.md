@@ -14,3 +14,7 @@ decides only whether the set runs: it runs unless the design pair's F ratio is b
 
 ## Design pair (seen, does not count)
 F 1.083 (4,122,965 against 3,805,750), size 17+ 1.056, universes at six inputs+ 24 against 20, ticks 1.02x. Above 0.90: the set runs.
+
+## Result
+STOPPED after pair 7: two pairs behind (0.970, 0.928), so 7 of 8 is unreachable. Pairs 1.017, 0.970, 1.073, 1.181, 1.042, 1.094,
+0.928; median 1.042, size 17+ median 1.069, six-input ratio median 1.040. **REMOVED**: `TASK_NOREP` gone, the engine is `b164aa94`'s.
