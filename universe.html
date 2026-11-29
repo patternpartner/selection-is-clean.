@@ -369,7 +369,7 @@
     gcForTest:   function(){ return ask('gc', null); },
     censusForTest: function(){ return ask('census', null); },
     // #383: test-only - this universe's lifetime paid-for bitmap and the economy switches, for a field-throughput rig
-    seenForTest: function(){ return ask('seen', null).then(function(r){ if (r && TOURNEY) r.tour = tourStat(); if (r) r.popMs = popMs; return r; }); },   // #494: and how long the boot read took   // #424: and the tournament's counts
+    seenForTest: function(from){ return ask('seen', from ? { from: from | 0 } : null).then(function(r){ if (r && TOURNEY) r.tour = tourStat(); if (r) r.popMs = popMs; return r; }); },   // #494: and how long the boot read took   // #424: and the tournament's counts
     phaseForTest: function(){ return ask('phase', null); },
     livenessForTest: function(){ return ask('liveness', null); },   // #435: this universe's liveness counters since boot   // #396: where this universe's time goes (installs timers on first call)
     // #158: test-only. Lets collective-test.js drive the evolved-silence case directly.
