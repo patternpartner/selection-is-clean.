@@ -32917,3 +32917,6 @@ against the new default (`out-screen2/`, `screen2-batch.sh`): `TASK_PAYS` 16 1.3
 1.28 / 1.08 / 1.95; epoch 100 0.69 / 0.62 / 0.78. But the running mean grade of payments falls at 32 (18.9 / 17.2 / 16.3 against 25.0 /
 25.8 / 18.5) and fewer inputs open (6 / 6 / 6 against 7 / 7 / 6): #473's and #475's trade again, count bought with depth. **A design
 pair at 32 payments gates a set on BOTH: count at least 1.2x AND size 17+ at least 1.0** (`out-pays32-design/`).
+- **Design pair: both gates pass.** F 1.82x (3,567,380 against 1,964,808), size 17+ 1.78x in absolute number (142,681 against
+  80,062), opening level (23 / 23 universes at six inputs+), ticks 1.10x. The node mean grade fell, but the field holds far more deep
+  functions in all. Registered set `PREREG-pays32.md`.
