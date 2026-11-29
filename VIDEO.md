@@ -2555,3 +2555,25 @@ note. / The sand only rests where the plate is still. / I wrote the music. / I h
 ENCODING: sand is almost pure detail; crf 17 made 885 MB. Master at 8 Mbps (122 MB); share copy 720x1280 at 1.6 Mbps with
 -tune grain and a 0.6 px blur (26 MB), the figures intact. RUN: `python3 video/sand/sand.py` (~20 min: every worker re-runs the
 sand from the start); `--audio-only`; `--frames 20,62` for a contact sheet. Backed up: library/finals/sand-{master,share}.mp4, sand.wav.
+
+### Rain (`video/rain/rain.py`, `out/rain/rain-master.mp4`, 2:11, 1080x1920, $0 of Modal)
+THE USER after Sand: "You have a talent claude. Keep going". The next realm: WATER. One score makes the sound and the picture:
+every note is a raindrop on a pool at night, seen from above. The music (mine; I cannot hear it): E minor, 3/4, 72 bpm, 48 bars:
+rain beginning (163 random high notes from the pentatonic, sparse, then denser), a marimba melody (struck bars: partials at 1,
+3.93, 9.2 with their own decays), twice through, the second over a low bowed voice (a filtered saw with late vibrato) and a pad; a
+storm (eighth-note arpeggios across the range, a low strike each bar); the melody an octave up; calm (the melody slowed and spare);
+one high note alone at the end. Rain itself is band-passed noise that follows the drops' density. Panned low-left to high-right,
+like the drops. -14.4 LUFS, -2.1 dBFS, 13.5 LU from the calm to the storm.
+THE WATER: a damped 2D wave equation on a 270x480 grid, four steps a frame. A note lands as a gaussian depression: x by pitch (low
+left), y by its voice's band (melody high in the frame, storm arpeggios in the middle, low strikes and the bowed voice at the
+bottom), wider for lower notes, deeper for harder ones; the bowed voice and pad swell the water slowly while they sound; a night
+breeze (four small travelling waves) keeps the light moving and dies away for the end. YOU SEE THE LIGHT: every surface cell's ray,
+displaced by the slope, splatted onto the floor (caustics: deep navy, warm gold where light gathers, rolled off by 1-exp), plus the
+reflections of TWO LIGHTS in the surface, broken into glints by the ripples. After the last note the water is damped hard and
+smoothed until it is still, and the two lights' reflection comes clear: two points of light. Card: "Every drop was a note. / I wrote
+the music. / I have never heard it. / But I have seen the water go still."
+CAUGHT: a hole in the music (bars 12-19 at -23 dB: the melody stopped just as the accompaniment came in; it now plays twice);
+caustics at a sixteenth of their brightness (a floor normalisation that divided where it should have multiplied: flat water must
+read 1.0); harsh white light and black holes from the low strikes (now gold, rolled off, strikes softer); and rings left at the end
+(caustics magnify tiny slopes: damping 0.93 a step after the last note).
+RUN: `python3 video/rain/rain.py` (~15 min); `--audio-only`; `--frames 18,62,121.5`. Backed up: library/finals/rain-{master,share}.mp4, rain.wav.
