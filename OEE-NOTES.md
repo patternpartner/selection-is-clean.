@@ -32966,3 +32966,17 @@ The next measurement is upstream of the output: for a creature's program, how of
 universe has not seen, and what the step was (a read built on, an input, a NAND of two held words).
 (The hook counts about 300 fewer payments in 3.6 million than `tEv.paid`: one payment path does not call it. It does not change the
 shares.)
+
+### #488 — WHAT A CONSTRUCTION IS BUILT FROM, AND HOW OFTEN IT IS NEW (a measurement; nothing changed)
+`lab/port/probe-provenance.js` (read-only; it wraps `taskOpN`/`taskBirth`/`taskMove`/`oEpoch`; seen equals `digest.js` on every seed:
+714,884 / 643,183 / 535,133 at 4,000 ticks, seeds 11-13). Each register carries a mask of where its word came from this epoch:
+INPUT 1, a neighbour's READ 2, the ground 4, carried over the epoch boundary 8; NAND ORs the masks, COPY copies. Every judged output
+is tallied by its mask, and by whether its function was new to the universe.
+- **Built only on built words** (neighbour, ground and carried, no input this epoch): 13-19% of outputs, **37-46% of what is new**,
+  0.29-0.34 new per output; neighbour-and-carried alone 0.34-0.41.
+- **Mixing in a fresh input and a neighbour's word**: 43-45% of outputs, 24-34% of what is new, **0.055-0.108 new per output**.
+- Input and ground: 16% of outputs, 5-6% of new, 0.03-0.05.
+So **a construction on words other creatures already built is 3-6x likelier to be new than one that mixes in an input**, and the
+input-mixing kind is about 60% of everything output. How often a program reaches for INPUT is set by the task-op draw in mutation (one
+of five task ops, uniformly, in a quarter of draws). That is #489's question. Inputs are also what opening needs (a function must
+depend on every input), so a cut must be read with `OPEN.n` beside it.
