@@ -2477,3 +2477,31 @@ smearing a bar between them (30 ms fixed it). -12.5 LUFS, -1.0 dBFS. I cannot ju
 that it is in key by construction, not clipped and at a normal level.
 RUN: `python3 video/drawn_song/compose.py` (~1.5 min); `--frames 2,43` writes a contact sheet; `--audio-only` the wav.
 Backed up: library/finals/i-drew-this-song.{mp4,wav}.
+
+### The Tree, Heard (`video/universe_voices.js` records, `video/drawn_song/tree.py` composes, `out/tree/the-tree-heard.mp4`, 81.5 s, $0 of Modal)
+THE USER on I Drew This Song: "Its like art and music mixed into one. Love this direction. Keep pushing". So: the same film
+(nothing on screen but the spectrogram of its own soundtrack, written down from a playhead as it plays), but the music is
+the REAL UNIVERSE's, not mine. `universe_voices.js` steps engine.html#cleanart in a browser (TASKS on), seeded, 3 ticks a
+record, and logs per living lineage its member count and the mean of its members' tend[0], tend[1]; every new lineage
+with its parent (createLineage wrapped, no draws); and every function computed for the first time, read off the engine's
+lifetime record (oLogK/oLogZ/oLogM: key, grade, inputs). 3,000 records = 9,000 ticks, ~8-10 min a seed, three at once.
+THE MAPPING (mine, and the card says so: "I chose the scale. The universe wrote the rest."): the 12 largest lineages are
+pure tones (with hysteresis so a lineage keeps its voice); PITCH is where a lineage's mean tend[0] falls among all lineages
+over the whole run (count-weighted), snapped to D minor pentatonic over three octaves from D3, changing note only when it
+moves clearly (0.85 of a step) and gliding 0.8 s; LOUDNESS is the square root of its share of the living. A new lineage
+starts at its PARENT's pitch and glides to its own, so a speciation draws a fork; lineages minted from a cluster have NO
+parent in the engine (parent 0) and start at the nearest sounding voice instead - an approximation, said here. STARS: two
+of each frame's first-computed functions AT RANDOM (not the deepest: the deepest two saturated the top pitch), a 90 ms
+ping pitched by depth (grade 5-65 over 1.3-8 kHz); the cloud's spread is the real spread of depth. A LOW BELL (D2 with
+inharmonic partials) when the world first computes a function of a new input count: it draws a bright gate.
+SEED 3 (chosen of 3 for its story; nothing forced): a root of founders fanning out of one point, lineages branching,
+crossing and ending; the world opens a SIXTH input at tick 1,000 and a SEVENTH at tick 5,002 (two bells, film 8.3 s and
+41.7 s); 856,018 new functions in 9,000 ticks; their median depth per 7.5 s of film 12, 16, 18, 19, 20, 25, 34, 35, 37, 38,
+and the star cloud widens to the right with it. THE OTHER SEEDS: seed 5 opened once (tick 5,002) and climbed to about 18;
+seed 7 opened once (tick 1,000) and held at 16 from 3,000 ticks on. One seed's film; the climb is not every world's.
+Card: "Every line was a lineage of the universe. / Every fork, one splitting off. / Every star, a function no creature had
+computed before. / I chose the scale. / The universe wrote the rest." Sound -14.9 LUFS, -1.0 dBFS (+4.5 dB and a limiter
+on the bells' peaks; a uniform gain, so the picture is unchanged).
+RUN: `SEED=3 RECORDS=3000 OUT=out/tree/seed3 node video/universe_voices.js`; `python3 video/drawn_song/tree.py out/tree/seed3`
+(~10 min: the plan walks up to 1,248 living lineages a record). Backed up: library/finals/the-tree-heard.mp4 and
+the-tree-heard-seed3.wav; library/inputs/the-tree-heard/runs.tgz (all three recordings).
