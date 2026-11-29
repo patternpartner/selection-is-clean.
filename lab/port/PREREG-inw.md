@@ -11,3 +11,6 @@ it runs unless the design pair's F ratio is below 0.90.
 - **SHIP** if the median F ratio at 20 minutes is above 1.00 AND at least 7 of 8 ahead AND the median size-17+ ratio at least 0.90
   AND the median ratio of universes at six inputs or more at least 0.80 (inputs are what opening needs; #475 shipped a delay no
   guard read): `TASK_INW` defaults to 10. **Otherwise** 20 stays and the knob is removed. Analysis: `analyse-inw.js`.
+
+## Design pair (seen, does not count)
+F 1.021 (4,043,209 against 3,954,548), size 17+ 1.204, universes at six inputs+ 22 against 26, ticks 1.07x. Above 0.90: the set runs.
