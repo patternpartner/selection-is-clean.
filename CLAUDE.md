@@ -333,6 +333,11 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   base fields of one engine read 1.58M and 1.25M); a finer ground (`#481`/`#482`, `GROUND_RES`) leaned deeper (size 17+ ahead in
   8 of 11 pairs, median 1.16) with count level, and neither its count rule nor its depth rule could ship it. **Eight pairs resolve
   about 1.3x; a 15% effect needs another design** (more pairs, or a quieter measure).
+  **`#484`: A CREATURE'S WORKING MEMORY SURVIVES THE EPOCH, SHIPPED (`TASK_KEEPREG` 1).** A third of everything judged was DIRTY:
+  each epoch the rows are reshuffled and every register junked (#339's clean rule, right for sampled words). In the open world a word
+  is a whole truth table, so registers are carried through the permutation (`oKeepRegs`). 8 of 8 field pairs, median 2.17x at 20
+  minutes, size 17+ 3.08x, more universes opening in 8 of 8, on fewer ticks. `TASK_KEEPREG=0` restores (`1b574e9a`); default
+  `47504b8f`. **Found by asking where a creature's outputs go** (paid, refused, dirty, trivial), not which knob to turn.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
