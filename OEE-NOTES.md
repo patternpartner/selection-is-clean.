@@ -32877,3 +32877,13 @@ on the third: a hint, not a direction. No field set; the knob is removed (engine
 have each been tried in today's world and none moves it by the 1.3x eight field pairs can resolve. The finer ground is the one real
 lean (depth ahead in 8 of 11, median 1.16). The next gain this project can see needs either a capacity of a new kind (as #397, #438,
 #466 and #472 were) or a 16-pair instrument for the 15% effects that remain.
+
+### #484 — A CREATURE'S WORKING MEMORY SURVIVES THE EPOCH (`TASK_KEEPREG`): the largest loss in the computing world, measured
+**Where a creature's judged outputs went** (today's world, seeds 12-13, 4,000 ticks): paid 18-23%, refused copies 23-28%, **dirty
+35-36%**, trivial 18-19%. Dirty words carry unknown bits, and the unknown bits are deliberate: each epoch `oDrawInputs` reshuffles the
+truth table's rows and `oEpoch` junks every register bit that depended on the old rows (`oJ |= oD`, #339's clean rule, written when a
+word was a SAMPLE of a function on drawn inputs). In the open world a word is a whole truth table and the reshuffle is a permutation
+of its rows, so a register can be carried into the new order bit for bit (`oKeepRegs`), the same function, as the ground already is on
+read. An epoch that opens an input keeps the old junking. Off is byte-identical (`1b574e9a`).
+**Node (seen seeds, design):** dirty 35-36% -> 1-4% (refused copies rise to 56-59%); functions 2.16x / 4.02x / 2.87x (seeds 11-13,
+4,000 ticks); more inputs opened on 3 of 3; shuffle control 0.011 and 0.027 of its twin: selected. Registered set `PREREG-keepreg.md`.
