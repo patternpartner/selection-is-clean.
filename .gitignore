@@ -103,3 +103,5 @@ lab/port/out-screen492/
 lab/port/out-screen492.log
 lab/port/out-norep-design/
 lab/port/out-norep-set/
+lab/port/out-long/*.chain.json.bin
+lab/port/out-long/lf493.*

@@ -57,10 +57,19 @@ const spans = () => { const h = {}; for (const m of newM) h[m] = (h[m] || 0) + 1
 const depth = () => { const a = newSz.slice().sort((x, y) => x - y); newSz = []; if (!a.length) return { n: 0 };
   return { n: a.length, mean: +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(2), p50: a[a.length >> 1], p90: a[Math.min(a.length - 1, Math.floor(a.length * 0.9))], max: a[a.length - 1],
     ge13: a.filter(z => z >= 13).length, ge17: a.filter(z => z >= 17).length }; };
-const union = new Uint8Array(NF), union5 = new Set();   // #392: five-input worlds report canonical truth tables
+// #493: the union of an open field can pass V8's Set limit (2^24 entries) inside an hour, so it is an open-addressed table of uint32
+// keys (0 kept apart), growing at 60% load: 4-8 bytes an entry against a Set's ~40. Same has/add/size/iteration as the Set it replaces.
+class U32Set { constructor(b) { this.t = new Uint32Array(1 << b); this.m = (1 << b) - 1; this.size = 0; this.z = false; }
+  _slot(k) { let h = Math.imul(k ^ (k >>> 16), 0x45d9f3b) >>> 0; h = (h ^ (h >>> 16)) & this.m; const t = this.t; while (t[h] !== 0 && t[h] !== k) h = (h + 1) & this.m; return h; }
+  has(k) { k >>>= 0; return k === 0 ? this.z : this.t[this._slot(k)] === k; }
+  add(k) { k >>>= 0; if (k === 0) { if (!this.z) { this.z = true; this.size++; } return this; } const h = this._slot(k); if (this.t[h] === k) return this;
+    this.t[h] = k; this.size++; if (this.size > this.t.length * 0.6) this._grow(); return this; }
+  _grow() { const o = this.t; this.t = new Uint32Array(o.length * 2); this.m = this.t.length - 1; for (let q = 0; q < o.length; q++) if (o[q] !== 0) this.t[this._slot(o[q])] = o[q]; }
+  *[Symbol.iterator]() { if (this.z) yield 0; const t = this.t; for (let q = 0; q < t.length; q++) if (t[q] !== 0) yield t[q]; } }
+const union = new Uint8Array(NF), union5 = new U32Set(22);   // #392: five-input worlds report canonical truth tables
 let F = 0;
 if (CHAIN && fs.existsSync(CHAIN)) { const c = JSON.parse(fs.readFileSync(CHAIN, 'utf8')); T_OFF = c.elapsed | 0; LEG = (c.legs | 0) + 1;
-  const b = Buffer.from(c.tables, 'base64'); for (let j = 0; j + 3 < b.length; j += 4) union5.add(b.readUInt32LE(j)); F = union5.size; }
+  const b = c.bin ? fs.readFileSync(CHAIN + '.bin') : Buffer.from(c.tables, 'base64'); for (let j = 0; j + 3 < b.length; j += 4) union5.add(b.readUInt32LE(j)); F = union5.size; }   // #493: tables in a binary side file
 const perSlot = {};   // slot -> {max n-boot, last ticks}
 const emit = o => { const s = JSON.stringify(o); if (OUT) fs.appendFileSync(OUT, s + '\n'); else console.log(s); };
 
@@ -156,6 +165,6 @@ const readField = (page, ms) => page.evaluate(async ms => {
   }
   if (errs.length) emit({ pageErrors: errs.slice(0, 5) });
   if (CHAIN) { const u = new Uint32Array(union5.size); let q = 0; for (const Fk of union5) u[q++] = Fk;
-    fs.writeFileSync(CHAIN, JSON.stringify({ elapsed: T_OFF + SECS, legs: LEG, n: u.length, tables: Buffer.from(u.buffer).toString('base64') })); }
+    fs.writeFileSync(CHAIN + '.bin', Buffer.from(u.buffer)); fs.writeFileSync(CHAIN, JSON.stringify({ elapsed: T_OFF + SECS, legs: LEG, n: u.length, bin: 1 })); }
   if (browser) await browser.close(); else await ctx.close(); server.close();
 })().catch(e => { emit({ fatal: String(e && e.stack || e) }); process.exit(1); });
