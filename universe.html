@@ -224,7 +224,8 @@
   // universes at once, so at #493's fourth reload (100 minutes) 19 of 27 universes ran out of time and booted from founders, their
   // lifetime records and ground gone; the first eight frames to load were restored. Now 4 s covers only OPENING the database (a
   // blocked or broken IndexedDB is what the limit is for); once it is open, a record has POP_READ_MS to be read and unzipped.
-  popFirst.then(function(rec){
+  var popT0 = Date.now(), popMs = null;   // #494: the boot read's time, for rigs (-1: it ran out of time or found nothing)
+  popFirst.then(function(rec){ popMs = rec ? Date.now() - popT0 : -1;
     // #426: A HARD KILL (a tab the phone killed, a crashed browser) can keep one store's latest write and lose the other's: #425's
     // container restart left 0 and 2 of 31 universes restorable, where a graceful close leaves 30-31. localStorage and IndexedDB are
     // flushed independently, so ordering the writes (#418) cannot make them land together. The record carries its own genome, so when
@@ -368,7 +369,7 @@
     gcForTest:   function(){ return ask('gc', null); },
     censusForTest: function(){ return ask('census', null); },
     // #383: test-only - this universe's lifetime paid-for bitmap and the economy switches, for a field-throughput rig
-    seenForTest: function(){ return ask('seen', null).then(function(r){ if (r && TOURNEY) r.tour = tourStat(); return r; }); },   // #424: and the tournament's counts
+    seenForTest: function(){ return ask('seen', null).then(function(r){ if (r && TOURNEY) r.tour = tourStat(); if (r) r.popMs = popMs; return r; }); },   // #494: and how long the boot read took   // #424: and the tournament's counts
     phaseForTest: function(){ return ask('phase', null); },
     livenessForTest: function(){ return ask('liveness', null); },   // #435: this universe's liveness counters since boot   // #396: where this universe's time goes (installs timers on first call)
     // #158: test-only. Lets collective-test.js drive the evolved-silence case directly.

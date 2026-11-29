@@ -148,7 +148,7 @@ const readField = (page, ms) => page.evaluate(async ms => {
         for (let j = 0; j + 3 < b.length; j += 4) { const Fk = b.readUInt32LE(j), zz = oz ? oz[j >> 2] : sz5(Fk); if (!union5.has(Fk)) { union5.add(Fk); F++; newSz.push(zz); if (om) newM.push(om[j >> 2]); } if (AK && !AK.set.has(Fk)) { AK.set.add(Fk); AK.sz.push(zz); } } slots.push([s, r.totalTicks | 0, r.alive | 0, r.n | 0, r.boot | 0, r.bootT === undefined ? null : r.bootT, r.pop && r.pop.restored !== undefined ? r.pop.restored : null, r.swb ? Object.values(r.swb).join('') : null, r.arm ? Object.keys(r.arm).join('+') : null]); continue; }   // #392: canonical truth tables; #424: [7] this universe's switches, in MECH_DECLARED order
       for (let j = 0; j < b.length; j++) { const x = b[j]; if (!x) continue;
         for (let k = 0; k < 8; k++) if ((x >> k) & 1) { const T = j * 8 + k; if (!union[T]) { union[T] = 1; F++; } } }
-      slots.push([s, r.totalTicks | 0, r.alive | 0, r.n | 0, r.boot | 0, r.bootT === undefined ? null : r.bootT, r.pop && r.pop.restored !== undefined ? r.pop.restored : null]);
+      slots.push([s, r.totalTicks | 0, r.alive | 0, r.n | 0, r.boot | 0, r.bootT === undefined ? null : r.bootT, r.pop && r.pop.restored !== undefined ? r.pop.restored : null, r.popMs === undefined ? null : r.popMs]);   // #494: [7] ms the boot read took (-1 timed out)
     }
     for (const s in perSlot) S += perSlot[s].found;
     const arms = {}; for (const key in tally) { const a = armSets[key], z = a.sz.slice().sort((x, y) => x - y); a.sz = [];
