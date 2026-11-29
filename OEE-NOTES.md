@@ -32939,3 +32939,12 @@ pair at 32 payments gates a set on BOTH: count at least 1.2x AND size 17+ at lea
   field's absolute count of deep functions doubled. **A mean is not a count; read the count.**
 - The field this session started from (cap 10, one payment, registers junked) found about 0.2 million distinct functions by 20
   minutes in a pair; the shipped field now finds about 4.3 million. Chained, not one measurement.
+
+### #486 — WHERE OUTPUTS GO NOW, and the dose past 32: none, 32 stays
+**Judged outputs in today's world** (seeds 11-13, 4,000 ticks, `out-screen3/`): **paid 65-69%**, refused copies 17-18%, dirty 1%,
+trivial 12-16%. At this run's start (#484's measurement) paid was 18-23% and dirty 35-36%. The output side of the computing world is
+now mostly working.
+**The dose past 32** against 32: 64 payments 1.06 / 0.29 / 1.10, 128 0.79 / 0.36 / 1.16, 255 0.97 / 0.38 / 1.08; seed 12 falls to about
+a third at every higher dose and opens one input fewer. No direction up, one seed down: 32 stays and the dose search ends.
+**What is left to find is not at the output.** With two-thirds of outputs paid, the next limit is upstream: how often a creature's
+construction is new at all, and how deep it can reach.
