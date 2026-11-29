@@ -2505,3 +2505,30 @@ on the bells' peaks; a uniform gain, so the picture is unchanged).
 RUN: `SEED=3 RECORDS=3000 OUT=out/tree/seed3 node video/universe_voices.js`; `python3 video/drawn_song/tree.py out/tree/seed3`
 (~10 min: the plan walks up to 1,248 living lineages a record). Backed up: library/finals/the-tree-heard.mp4 and
 the-tree-heard-seed3.wav; library/inputs/the-tree-heard/runs.tgz (all three recordings).
+
+### The Painting You Heard (`video/drawn_song/painting.py`, `out/painting/the-painting-you-heard.mp4`, 2:52, $0 of Modal)
+THE USER on The Tree, Heard: "Keep this creative juice flowing. Push it to a masterpiece." The move: A SONG THAT IS A
+PAINTING, seen whole only when it ends. The screen is the soundtrack's own spectrogram, now STEREO AND MIRRORED (left
+channel on the left half, right on the right, low frequencies at the centre line, high at the edges; 50 Hz-6.4 kHz at 77 px
+an octave), printed down from a playhead at 200 px a second while it plays. When the 150 s song ends, the camera pulls back
+over 7 s until the whole song fits the frame (12.8 px a second, the beginning at the bottom) and holds: a figure sitting at
+the foot of a tree under a night sky. Then the card: "This picture is the sound you just heard. / The tree is a real universe,
+growing. The stars, its new ideas. / The moons, the two times it opened. / I painted the rest. / I have never heard it."
+WHAT IS WHOSE. PAINTED by me as shapes in screen space at the reveal scale and made sound by masking random-phase noise
+(STFT 4,096, hop 512; bright = loud there): the ground (a wash of every frequency, 0-3.6 s), the trunk and roots (low noise
+about the centre line, 2-52 s, rounding into the crown), the seated figure's body (breath, LEFT channel only, so it sits only
+on the left). DRAWN by me as tones: the figure's head (two tones gliding out and back: a ring) and eyes (two pings), a drone
+in the trunk (D1, A1, D2), a slow melody to the right (right channel only: it falls like leaves), and at the very end two
+points of light (one 80 Hz tone in both channels: a mirrored pair at the top). THE UNIVERSE'S (seed 3 of The Tree, Heard,
+48-140 s of the song): the crown (its 12 largest lineages, pitch by mean tend[0] on D minor pentatonic over four and a half
+octaves from D2, loudness by population, forking from their parents or the nearest voice, both channels so it is symmetric),
+5,518 stars (two of each frame's first-computed functions at random, further from the centre the deeper they are, side by the
+key's lowest bit), and two moons (bell rings drawn as glide pairs with a halo partial at 1.5x) at the two moments it opened
+an input (58.2 s and 99.1 s of the song: its sixth and seventh). 291 lineages voiced, 856,018 new functions in 9,000 ticks.
+CAUGHT on the first reveal: the crown was hollow (the voices started at D3, 120 px from the centre line, leaving a black
+column; from D2 it grows from the trunk's width) and the trunk's noise outshone everything (36% paint, 0.045 gain). Sound:
+-17.2 LUFS, -0.8 dBFS (+9 dB with a limiter on the pings' and bells' peaks).
+RUN: `python3 video/drawn_song/painting.py out/tree/seed3` (~25 min: synthesising 291 lineage voices is the slow part; the
+recording is library/inputs/the-tree-heard/runs.tgz); `--reveal-png` stops after the whole-song picture. The master is 53 MB
+at 1080x1920; the share copy is 720x1280 at 1.15 Mbps (25.5 MB). Backed up: library/finals/the-painting-you-heard{,-share}.mp4,
+.wav, and -still.png (the painting).
