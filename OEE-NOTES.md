@@ -32980,3 +32980,13 @@ So **a construction on words other creatures already built is 3-6x likelier to b
 input-mixing kind is about 60% of everything output. How often a program reaches for INPUT is set by the task-op draw in mutation (one
 of five task ops, uniformly, in a quarter of draws). That is #489's question. Inputs are also what opening needs (a function must
 depend on every input), so a cut must be read with `OPEN.n` beside it.
+
+### #489 — INPUT DRAWN LESS OFTEN IN TASK MUTATION (`TASK_INW` 20 -> 10): no, removed
+#488's lever. The draw picks one of five task ops uniformly; a knob weighted INPUT (20 = the old draw, byte-identical). Node screen,
+seeds 11-13, 4,000 ticks (`out-screen489/`): 10% 1.11 / 1.11 / 1.10x, 5% 1.20 / 0.72 / 1.85x, 35% 0.99 / 0.95 / 1.04x, opening level.
+Design pair at 10% 1.02 (size 17+ 1.20). The registered set (`PREREG-inw.md`) stopped at pair 5: 1.12, 1.19, 1.08, 0.97, 0.90
+(median 1.08, size 17+ 1.06, opening level). Removed.
+**What it says about #488:** the 3-6x gap in novelty per output between input-mixing and built-on-built constructions does not
+translate into a lever on the draw. A program's op mix is selected, so a draw rate is a mutation bias the world mostly corrects;
+halving INPUT's share in draws moved the field by about 8%, inside one pair's noise. Node's three-seed agreement (1.10-1.11)
+was again a size the field cannot resolve in eight pairs.

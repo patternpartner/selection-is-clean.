@@ -1,0 +1,12 @@
+pair 1: shipped 3647454 (t 1200) switch 4096550 (t 1200) ratio 1.123 | size17+ 164438 vs 183855 ratio 1.118
+pair 2: shipped 3469650 (t 1200) switch 4134035 (t 1200) ratio 1.191 | size17+ 171036 vs 181880 ratio 1.063
+pair 3: shipped 3666731 (t 1200) switch 3960623 (t 1200) ratio 1.080 | size17+ 165413 vs 175850 ratio 1.063
+pair 4: shipped 4008038 (t 1200) switch 3876344 (t 1200) ratio 0.967 | size17+ 186827 vs 176181 ratio 0.943
+pair 5: shipped 3946744 (t 1200) switch 3542322 (t 1200) ratio 0.898 | size17+ 180065 vs 161164 ratio 0.895
+pairs 5, ahead 3, median ratio 1.080, median size17+ ratio 1.063
+median six-input ratio 1.043
+pair 1: universes at 6+ inputs shipped 23 inw10 26; ticks 1.00
+pair 2: universes at 6+ inputs shipped 23 inw10 22; ticks 1.13
+pair 3: universes at 6+ inputs shipped 23 inw10 27; ticks 1.05
+pair 4: universes at 6+ inputs shipped 25 inw10 23; ticks 0.96
+pair 5: universes at 6+ inputs shipped 23 inw10 24; ticks 0.98
