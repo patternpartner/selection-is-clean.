@@ -2577,3 +2577,20 @@ caustics at a sixteenth of their brightness (a floor normalisation that divided 
 read 1.0); harsh white light and black holes from the low strikes (now gold, rolled off, strikes softer); and rings left at the end
 (caustics magnify tiny slopes: damping 0.93 a step after the last note).
 RUN: `python3 video/rain/rain.py` (~15 min); `--audio-only`; `--frames 18,62,121.5`. Backed up: library/finals/rain-{master,share}.mp4, rain.wav.
+
+### Rain Instrument (`video/rain/live/`, a live page: https://claude.ai/artifact/DQbkAHhSGPrjGRgsQTqwTc, $0)
+THE USER after Rain: "Keep pushing beyond what anyone expects". Beyond a film: an INSTRUMENT. The same piece, live in a phone's
+browser, playing itself on a night pool, and every touch adds a drop: it lands where you touch, sounds a note pitched by where it
+lands (x on E minor pentatonic E3-E6; the top of the pool the melody's bars, the middle quick notes, the bottom deep strikes an
+octave down), and is placed on the piece's next sixteenth, so anything played is in key and in time. Dragging plays a run, a
+sixteenth apart. "Score playing / resting" lets you play alone over a soft rain; "Still the water" damps the pool for three
+seconds. When the piece ends the water stills and the two lights come clear; four seconds later it begins again.
+THE PORT: the score is Rain's own 325 notes (exported from `video/rain/rain.py`'s NOTES to `score.json`, inlined by replacing
+`__SCORE__` in `template.html` to make `rain-instrument.html`). Sound in Web Audio: struck bars as three sine partials with their
+own decays (strikes: 1, 2.76, 5.4), the bowed voice a low-passed saw with vibrato, the pad three detuned saws, the rain a looped
+band-passed noise following the score's density, a 3 s generated reverb, a gentle compressor; a 25 ms look-ahead scheduler.
+Water: the same damped wave equation on a 150-wide grid at two steps a frame; caustics by four rays a cell, each shared
+bilinearly over the floor (nearest-pixel splatting cross-hatched), K 24 (the film's 52 over-focused this coarser grid into a white
+web); the breeze computed once a frame. Headless check: no errors, 45-57 fps at 400x860. NOT CHECKED: a real phone, real ears.
+To rebuild: `python3 -c "t=open('video/rain/live/template.html').read(); s=open('video/rain/live/score.json').read();
+open('video/rain/live/rain-instrument.html','w').write(t.replace('__SCORE__',s))"`, then publish that file to the URL above.
