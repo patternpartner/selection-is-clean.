@@ -2598,3 +2598,24 @@ bilinearly over the floor (nearest-pixel splatting cross-hatched), K 24 (the fil
 web); the breeze computed once a frame. Headless check: no errors, 45-57 fps at 400x860. NOT CHECKED: a real phone, real ears.
 To rebuild: `python3 -c "t=open('video/rain/live/template.html').read(); s=open('video/rain/live/score.json').read();
 open('video/rain/live/rain-instrument.html','w').write(t.replace('__SCORE__',s))"`, then publish that file to the URL above.
+
+### A Universe, Singing (`video/live-universe/`, a live page: https://claude.ai/artifact/A3Z68dLW6j6ZiZJLB9Yuec, $0)
+THE USER after Rain Instrument: "Keep going". The Tree, Heard made LIVE: open the page, press begin, and a NEW universe of the
+artwork is born in the browser (the real engine.html, in the field's own worker, `#cleanart`, nothing saved, so every visit is a
+new world) and sings as it evolves. Top: the universe drawn by its own renderer. Middle: ticks, alive, lineages, functions never
+computed before (the lifetime record's length). Bottom: the sound's own spectrogram, live (two AnalyserNodes, left channel
+mirrored on the left half, right on the right, 50 Hz at the centre line to 8 kHz at the edges, newest row at the top).
+THE SOUND (Web Audio, from the world every 150 ms): the 10 largest lineages are sine voices (kept while at least 0.6 of the
+tenth's size), pitch by the RANK of their mean tend[0] among the lineages heard lately (a 3,000-sample count-weighted reservoir:
+the film used the whole run, which a live world does not have yet) on D minor pentatonic from D2 over 23 notes, with hysteresis
+(0.85 of a step) and a 0.8 s glide; loudness the square root of their share; a new lineage starts on its parent's note (parent from
+createLineage, or the nearest voice); two random first-computed functions each 150 ms are pings pitched by grade; a bell (D2,
+inharmonic partials) when the inputs held rise. A gentle compressor and a 2.6 s generated room.
+THE PLUMBING: `build.py` writes `dist/` (not committed: it holds a copy of engine.html): the page; `sim.worker.js` = the repo's
+worker plus a VOICES string appended to the engine's BRIDGE (createLineage wrapped; per call each living lineage's count and mean
+tend[0], new lineages with parents, up to 300 of the newest lifetime-record entries and how many there were, tNin) and one
+'voices' message; `engine.txt` = engine.html unchanged, fetched by the worker. Published with `files` beside the page.
+CHECKED: locally over http, headless, 25 s: no errors; 475 ticks, 1,544 alive, 169 lineages, 84,855 never-before functions;
+15-16 voices; the spectrogram drawing. NOT CHECKED: the published page inside claude.ai's frame (worker and fetch from published
+files are documented to work), a phone, ears. Rebuild: `python3 video/live-universe/build.py`, then publish dist/index.html with
+files {sim.worker.js, engine.txt} to the URL above.
