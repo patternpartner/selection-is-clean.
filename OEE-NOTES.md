@@ -33063,3 +33063,12 @@ to 34.5%, about 1.6x the milliseconds a tick: universes at seven and eight input
 word by word. `processGrid` 20%, `applyEntropy` 14%. #493's ticks per leg fell 28%; this accounts for about half, and the rest is most
 likely the rig's full-record reads (#495 removed them). Per tick the field found as much at 130 minutes as at 25 (#493), so **the
 cost of opening is paid in ticks, not in what a tick finds**. Not measured: per-universe cost against inputs held.
+
+### #497 — two speed checks, neither kept
+- **Saving is not what slows a long field.** `oSave` builds the record's strings a character at a time (1.4 s for a 3-million
+  function record, against 0.14 s in 8,192-byte chunks), but a save comes every two minutes: under 1 ms a tick on average, and the
+  loop's unnamed share did not grow between a fresh field (15.9 ms) and #493's at 132 minutes (13.9 ms). Not changed.
+- **An early exit in `applyEntropy`'s trait distance** (stop summing once past both thresholds; byte-identical, digest `5783e363`)
+  was SLOWER in node (46.9 and 49.6 s against 44.4 and 43.0 for 1,500 ticks): most neighbours are near, so the test costs more
+  than it saves. Reverted. Node's self-time profile of today's world: `applyEntropy` 19.7%, `render` 10.2%, solo VM 7.6%,
+  `processGrid` 6.7%, `vmStep` 5.2%, `taskOpN` 5.0%, `taskNeighbour` 4.4%.
