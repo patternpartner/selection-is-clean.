@@ -148,6 +148,16 @@ const BRIDGE =
     // #421: the rest of loop's direct calls, so 'other' is no longer 44% of the tick. A name the engine lacks is skipped.
     'try{WR("executeSoloVM",function(){return executeSoloVM;},function(w){executeSoloVM=w;});}catch(_e){}' +
     'try{WR("taskTick",function(){return taskTick;},function(w){taskTick=w;});}catch(_e){}' +
+    // #498: inside the solo VM, the open world's task functions (nested: their time is also in executeSoloVM's; oSz is recursive, so
+    // its callers oSlot and groundNew are timed instead)
+    'try{WR("taskOpN",function(){return taskOpN;},function(w){taskOpN=w;});}catch(_e){}' +
+    'try{WR("oCanon",function(){return oCanon;},function(w){oCanon=w;});}catch(_e){}' +
+    'try{WR("oHash",function(){return oHash;},function(w){oHash=w;});}catch(_e){}' +
+    'try{WR("oKey",function(){return oKey;},function(w){oKey=w;});}catch(_e){}' +
+    'try{WR("oSlot",function(){return oSlot;},function(w){oSlot=w;});}catch(_e){}' +
+    'try{WR("groundNew",function(){return groundNew;},function(w){groundNew=w;});}catch(_e){}' +
+    'try{WR("taskNeighbour",function(){return taskNeighbour;},function(w){taskNeighbour=w;});}catch(_e){}' +
+    'try{WR("oKeepRegs",function(){return oKeepRegs;},function(w){oKeepRegs=w;});}catch(_e){}' +
     'try{WR("detectClusters",function(){return detectClusters;},function(w){detectClusters=w;});}catch(_e){}' +
     'try{WR("updateField",function(){return updateField;},function(w){updateField=w;});}catch(_e){}' +
     'try{WR("updateChannels",function(){return updateChannels;},function(w){updateChannels=w;});}catch(_e){}' +
