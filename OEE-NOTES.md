@@ -33072,3 +33072,10 @@ cost of opening is paid in ticks, not in what a tick finds**. Not measured: per-
   was SLOWER in node (46.9 and 49.6 s against 44.4 and 43.0 for 1,500 ticks): most neighbours are near, so the test costs more
   than it saves. Reverted. Node's self-time profile of today's world: `applyEntropy` 19.7%, `render` 10.2%, solo VM 7.6%,
   `processGrid` 6.7%, `vmStep` 5.2%, `taskOpN` 5.0%, `taskNeighbour` 4.4%.
+
+### #498 — WHERE A LONG FIELD'S EXTRA TICK COST SITS: spread out, no single function
+`field-phase.js` with the open world's task functions timed (nested inside the solo VM; each timed call adds a `performance.now()`
+pair, so loops read about 13 ms slower than #491's), on a copy of #493's 132-minute field and on a fresh field: loop 79.9 against 68.6
+ms. The solo VM 37.6 against 26.4 ms: `taskOpN` 21.4 against 15.6 (of which `oCanon` 2.4/1.1, `oHash` 2.0/1.5, `oSlot` 1.4/0.6,
+`groundNew` 0.4/0.1, `taskNeighbour` 3.5/3.7), and the VM outside the task ops 16.2 against 10.8. No hot spot to make cheaper: the
+cost of a long field is diffuse (wider words in every op, and the VM's other work grew as much as the task ops did).
