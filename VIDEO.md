@@ -2619,3 +2619,24 @@ CHECKED: locally over http, headless, 25 s: no errors; 475 ticks, 1,544 alive, 1
 15-16 voices; the spectrogram drawing. NOT CHECKED: the published page inside claude.ai's frame (worker and fetch from published
 files are documented to work), a phone, ears. Rebuild: `python3 video/live-universe/build.py`, then publish dist/index.html with
 files {sim.worker.js, engine.txt} to the URL above.
+
+### Harmony, Drawn (`video/scope/scope.py`, `out/scope/harmony-drawn.mp4`, 1:55, 1080x1920, $0 of Modal)
+THE USER: "Keep going". The next realm: THE WAVEFORM. On an oscilloscope in XY mode the left channel moves the beam across and the
+right moves it up, so a sound draws; and two pure tones, one in each ear, trace a Lissajous figure whose shape IS their interval.
+The piece (mine; I cannot hear it): a dot (silence), then A2 in both ears 90 degrees apart (a circle: unison); the right a little
+sharp (1.003: the circle rolls flat and open); octave (a figure of eight), fifth (2:3, a pretzel), fourth, major third, minor third,
+major sixth (finer knots); a tune of 16 just-intonation intervals over A2, one a second, gliding 0.12 s; the tritone (32:45, a tangle
+that never closes) resolving to the fifth; the series' FIGURE traced 55 times a second (strokes: outline closed along the bottom, two
+eye circles; the beam jumps between strokes in one sample), so its outline is the buzzing A1 you hear; two points of light: the left
+a 110 Hz square wave (the beam jumps between two points), the right held still (DC, silent: only a scope sees it). From the octave on
+the right is 0.2 Hz sharp, so each figure turns through all its forms. Card: "Every shape was the sound itself. / Two notes in two
+ears draw the interval between them. / Put this sound into an oscilloscope and it draws the same pictures. / I have never heard it."
+THE PICTURE is a phosphor screen driven by the actual samples: 6x linear interpolation within continuous stretches (none across a
+jump), points binned on a 1000x1000 face, a 1.1 px beam width, persistence 0.45 a frame, a core (1-exp), a capped glow and a log
+bloom where the beam sits. Captions give the real ratio (the tune was first written an octave up, which would have made every
+ratio compound and every caption wrong; it now sits in the same octave).
+CAUGHT: traces nearly invisible (energy divided by 18 too much); the octave drawn as an arch (where the phase landed after the glide:
+the 0.2 Hz roll fixes all of them); a stray diagonal across the figure (its retrace); two points of light that rendered as nothing (a
+beam with no width lights two pixels); and the sound at -4 LUFS, +1 dBFS (pure tones at full scale; the film is -13 dB, -17 LUFS, and
+the picture, drawn from the raw samples, is unchanged). Backed up: library/finals/harmony-drawn{,-share}.mp4 and
+harmony-drawn-for-oscilloscope.wav (full scale, 16-bit, for a real XY scope).
