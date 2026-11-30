@@ -1,5 +1,9 @@
 # AI video, music and film — separate from the artwork
 
+**Sessions that work on the ENGINE: do not commit this file unless you edited it.** Twice (`#484`, `#488`) an engine commit
+carried a stale copy of VIDEO.md and deleted the newest video entries (The Tree, Heard; The Painting You Heard; Sand; Rain).
+If a merge conflicts here and your side added nothing, take the other side.
+
 Moved here from `CLAUDE.md` on 2026-09-28 at the user's request, so that `CLAUDE.md` is about the artwork alone.
 Nothing below is part of the universe and no rig reads it. The text is as the video sessions wrote it.
 

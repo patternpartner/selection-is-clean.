@@ -32966,3 +32966,100 @@ The next measurement is upstream of the output: for a creature's program, how of
 universe has not seen, and what the step was (a read built on, an input, a NAND of two held words).
 (The hook counts about 300 fewer payments in 3.6 million than `tEv.paid`: one payment path does not call it. It does not change the
 shares.)
+
+### #488 — WHAT A CONSTRUCTION IS BUILT FROM, AND HOW OFTEN IT IS NEW (a measurement; nothing changed)
+`lab/port/probe-provenance.js` (read-only; it wraps `taskOpN`/`taskBirth`/`taskMove`/`oEpoch`; seen equals `digest.js` on every seed:
+714,884 / 643,183 / 535,133 at 4,000 ticks, seeds 11-13). Each register carries a mask of where its word came from this epoch:
+INPUT 1, a neighbour's READ 2, the ground 4, carried over the epoch boundary 8; NAND ORs the masks, COPY copies. Every judged output
+is tallied by its mask, and by whether its function was new to the universe.
+- **Built only on built words** (neighbour, ground and carried, no input this epoch): 13-19% of outputs, **37-46% of what is new**,
+  0.29-0.34 new per output; neighbour-and-carried alone 0.34-0.41.
+- **Mixing in a fresh input and a neighbour's word**: 43-45% of outputs, 24-34% of what is new, **0.055-0.108 new per output**.
+- Input and ground: 16% of outputs, 5-6% of new, 0.03-0.05.
+So **a construction on words other creatures already built is 3-6x likelier to be new than one that mixes in an input**, and the
+input-mixing kind is about 60% of everything output. How often a program reaches for INPUT is set by the task-op draw in mutation (one
+of five task ops, uniformly, in a quarter of draws). That is #489's question. Inputs are also what opening needs (a function must
+depend on every input), so a cut must be read with `OPEN.n` beside it.
+
+### #489 — INPUT DRAWN LESS OFTEN IN TASK MUTATION (`TASK_INW` 20 -> 10): no, removed
+#488's lever. The draw picks one of five task ops uniformly; a knob weighted INPUT (20 = the old draw, byte-identical). Node screen,
+seeds 11-13, 4,000 ticks (`out-screen489/`): 10% 1.11 / 1.11 / 1.10x, 5% 1.20 / 0.72 / 1.85x, 35% 0.99 / 0.95 / 1.04x, opening level.
+Design pair at 10% 1.02 (size 17+ 1.20). The registered set (`PREREG-inw.md`) stopped at pair 5: 1.12, 1.19, 1.08, 0.97, 0.90
+(median 1.08, size 17+ 1.06, opening level). Removed.
+**What it says about #488:** the 3-6x gap in novelty per output between input-mixing and built-on-built constructions does not
+translate into a lever on the draw. A program's op mix is selected, so a draw rate is a mutation bias the world mostly corrects;
+halving INPUT's share in draws moved the field by about 8%, inside one pair's noise. Node's three-seed agreement (1.10-1.11)
+was again a size the field cannot resolve in eight pairs.
+
+### #490 — MORE WORD REGISTERS (`TASK_NREG` 4 -> 8, 16): no direction, removed
+A capacity in the family that has won (#397 memory, #484 registers kept): each creature holds 8 or 16 words instead of 4 (operands
+are 0-11, masked). Node screen, seeds 11-13, 4,000 ticks (`out-screen490/`, base runs are `out-screen489/`'s, same engine):
+8 registers 0.95 / 0.93 / 1.27x, 16 registers 0.37 / 0.78 / 1.15x (seed 11 opened one input fewer). Refused copies roughly double
+(more held words are output as they were read). No direction; not taken to a field. Removed; the engine is `b164aa94`'s.
+**Not every capacity is one the world can use**: with programs of about 16 instructions a creature already reaches only a few
+registers, and spreading operands over more of them thins the data flow between instructions.
+
+### #491 — WHERE A FIELD'S TICK GOES NOW, and a second pass of the task instructions: no (7-12x worse), removed
+`lab/port/field-phase.js`, today's field (27 universes, 5 minutes warm, 2 timed; `out-phase491/`): 55.9 ms a loop; solo VM 24.8%,
+`applyEntropy` 18.3%, `processGrid` 18.2%, `updateParticles` 5.2%, `taskTick` 3.2%, 28% outside the named phases. Workers 91-92%
+busy.
+**A second pass over a program's task instructions** (`TASK_PASSES` 2: after the solo run, the INPUT/NAND/COPY/READ/OUTPUT
+instructions again in order, no jumps, same registers; movement, costs and births once). Seed 11 by 2,000 ticks: 29,283 functions
+against 351,276 (0.08x); seed 12 also far behind. `probe-repeats.js`, seed 11, 1,000 ticks: **new 1.6% of payments against 16%, on
+about as many payments** (981,832 against 903,804); own repeats 42% against 33%. The extra outputs are re-makes of known functions
+and they take the payments. Removed without a field: the direction is not in doubt.
+**What it says:** in this world a creature that can re-make what it was paid for outcompetes one that searches, once re-making is
+cheap. #487 declined to ban own repeats because they fund births; #491 is the first measurement that repeats can crowd novelty out,
+and it predicts the ban might help. That is #492.
+
+### #492 — NO PAYMENT TWICE IN AN EPOCH FOR ONE FUNCTION (`TASK_NOREP`): about 5%, unresolvable, removed
+#491's prediction. A creature already paid this epoch for a function is refused when it outputs it again (no payment, no slot, no
+ground). Node screen, seeds 11-13, 4,000 ticks: 1.08 / 1.18 / 1.25x, opening level; own repeats fell from 33% to 19% of payments.
+Design pair 1.08. The registered set (`PREREG-norep.md`) stopped at pair 7 with two behind: 1.02, 0.97, 1.07, 1.18, 1.04, 1.09,
+0.93 (median 1.04, size 17+ 1.07, opening level). Removed.
+**#489 and #492 are the same result twice**: three node seeds agree, the design pair agrees, and the field set's median lands at
+1.04-1.08 with two pairs behind. Both are probably real and about 5%, and this design cannot ship anything that small (#482 said so:
+eight pairs resolve about 1.3x). Two ways forward, not taken here: a 16-pair design for effects of 5-10%, or stop screening for small
+levers. **#491 was 12x and #492 is 1.05x: an effect's size the wrong way does not predict its size the right way.** Removing what
+crowds novelty out was worth little; letting it crowd in was catastrophic.
+
+### #493 — TODAY'S WORLD OVER 132 MINUTES, one field alone: the rate per tick never falls, and what is new gets deeper
+`PREREG-long493.md` (decisions written before leg 1 finished). One field alone, chained legs (`long-field.sh`). Per 25 minutes:
+10.75, 10.44, 8.39, 7.80 million new distinct functions, then about 8.5 and 7.6 (16-minute partial legs, scaled). **Per tick:
+105, 118, 116, 106, 116, 111**: the fall per leg is ticks (102k to 72-74k a leg). Mean formula size of what is new: 21.6, 25.1, 27.3,
+30.2, then 33.9; the share at size 17+ went 0.72 -> 0.84-0.89. 47.1 million by about 132 minutes. For scale: #404's field alone
+found 1.46 million in 150 minutes; #477's (today's world before #484) 12.9 million in 140 in a pair.
+Rule: RATE HOLDS (the last legs are about 0.75 of the second, not under half), so nothing is aimed at the long horizon next.
+**Caveats that travel with it:** one field; the grade past five inputs is an upper bound (#405, #445); the last two legs are 16-minute
+partials ended by the page crashing (twice, at a union of 42-47 million); 19 of 27 universes restarted from founders at 100 minutes
+(#494) and were reopening inputs through leg 4. **The tick slowdown is not explained.** Candidates: the rig (a sample's read took
+1 s in leg 1 and 21 s by leg 3; every read serializes each universe's whole record on the worker that ticks it), and wider words
+as universes open seven and eight inputs. `field-rate.js`'s union is now an open-addressed uint32 table (a JS Set stops at 2^24
+entries, which this field passed in leg 2), and a chain's tables go in a binary side file.
+
+### #494 — A RELOAD AFTER A LONG RUN LOST MOST OF THE FIELD (fixed)
+At #493's fourth reload (100 minutes), 19 of 27 universes booted with nothing: no population, no lifetime record, no ground, five
+inputs. `u0`-`u7`, the first frames to load, were restored. Nothing was refused (no `lost` reason), so no snapshot reached those
+19 at all. `universe.html` raced the record's READ AND UNZIP against 4 seconds (#368), and by 100 minutes each record was megabytes,
+with 27 read at once. **This is the user's field too**: a tab reopened after a long run would have restarted most of its universes.
+Now 4 seconds covers only opening IndexedDB (a blocked or broken database, which is what the limit was for); once it is open, a
+record has 120 seconds. Each universe reports how long its boot read took (`popMs`, slot column 9 in an open field's sample).
+The next reload (on the fix) restored 27 of 27, including eight records of 2.4-3.5 million functions; that boot read smaller records
+for the other 19, so it is weak evidence. The diagnosis is inferred from which frames were lost, not timed.
+
+### #495 — THE FIELD RIG READS ONLY WHAT IS NEW (instrument; the world is byte-identical)
+#493's samples grew from 1 s to 21 s and the page crashed twice past a union of 42 million: every sample asked every universe for
+its whole record, serialized on the worker that ticks it. Now `oExport(from)` returns records from index `from` (0 is the old
+output), the worker passes it through, and `field-rate.js` (`INCR`, default 1; `INCR=0` is the old full read) keeps how far it has
+read for each universe, starting over when a universe re-boots or its record is shorter than what was read. The last sample checks
+itself against one full read: a fresh field's four minutes, 2,281,614 records checked, 0 missed. Digest unchanged (`4fe346ea`).
+**And a correction to #494's commit:** the `popMs` column first went on the wrong `slots.push`, then a `//` comment on the right one
+cut off the rest of that line, so `field-rate.js` on `main` did not parse between those two commits. Fixed here.
+
+### #496 — WHY #493'S TICKS FELL: about half is the world's own wider words
+`field-phase.js` on a copy of #493's profile at 132 minutes (3 minutes warm, 2 timed; `out-phase491/phase-long.json`) against the
+fresh field of #491: **64.4 ms a loop against 55.9; 6,798 ticks in 120 s against 7,893 (0.86)**. The solo VM's share rose from 24.8%
+to 34.5%, about 1.6x the milliseconds a tick: universes at seven and eight inputs carry words 4-8x as wide, and every task op works
+word by word. `processGrid` 20%, `applyEntropy` 14%. #493's ticks per leg fell 28%; this accounts for about half, and the rest is most
+likely the rig's full-record reads (#495 removed them). Per tick the field found as much at 130 minutes as at 25 (#493), so **the
+cost of opening is paid in ticks, not in what a tick finds**. Not measured: per-universe cost against inputs held.

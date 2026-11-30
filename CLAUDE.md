@@ -343,6 +343,19 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   working memory kept the dose curve moved: the trade `#473` saw is gone. Node's falling mean grade of payments was a mean over more
   payments; the field's COUNT of deep functions doubled. **A mean is not a count.** A field now finds about 4.3 million distinct
   functions by 20 minutes in a pair, against about 0.2 million at this run's start (chained).
+  **`#493`: TODAY'S WORLD OVER 132 MINUTES (one field alone): 47.1 million, and the rate PER TICK never fell** (105-118 new functions
+  a tick in every leg). Per 25 minutes 10.75, 10.44, 8.39, 7.80 million, then about 8: the fall is ticks (102k to 72-74k a leg),
+  not yet explained. The mean formula size of what is new rose 21.6 -> 33.9. `field-rate.js`'s union is a uint32 table now (a JS
+  Set stops at 2^24, passed in leg 2); its full-record read each minute grew from 1 s to 21 s a sample and the page crashed twice
+  at a union of 42-47 million, so **a run past two hours needs an incremental read first**.
+  **`#494`: A RELOAD AFTER A LONG RUN RESTARTED MOST OF THE FIELD, fixed.** At 100 minutes 19 of 27 universes came back from founders
+  (no population, record or ground): `universe.html` raced the record's read AND unzip against 4 s, and the records were megabytes.
+  The limit now covers opening IndexedDB only; a record then has 120 s. `popMs` (slot column 9) says how long a boot read took.
+  **`#489`-`#492`, nothing shipped:** INPUT drawn less often (#488 found input-mixing constructions 3-6x less often new) stopped at 5
+  pairs (median 1.08); 8 or 16 registers no direction in node; a second pass of the task instructions was 0.08x (re-makes took the
+  payments: new 1.6% of payments against 16%); no own repeat payment in an epoch stopped at 7 pairs (median 1.04). **#489 and #492
+  are the same result**: node 3 of 3, design pair ahead, set median 1.04-1.08 with two behind. Effects near 5% are not shippable
+  with eight pairs; do not start a set for one without a design that resolves it.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
