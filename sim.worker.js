@@ -449,6 +449,8 @@ Universe.prototype.boot = async function (d) {
   this.started = true;
   // #414: where this universe's population snapshot lives (IndexedDB 'selection_pop', store 'pop'), so the worker writes it itself
   this.pkey = (typeof d.pkey === 'string' && d.pkey && typeof indexedDB !== 'undefined' && typeof CompressionStream !== 'undefined') ? d.pkey : null;
+  this.recBin = this.pkey !== null; this.recOut = null;   // #502: the engine hands its record over as typed arrays (oSave)
+  this.popRec = (d.popRec && d.popRec.k) ? d.popRec : null;   // #502: the record stored beside the boot snapshot, read by oLoad
   this.popDelay = Math.max(0, Math.min(60000, d.poptest | 0)); this.popSeq = 0; this.popNext = null; this.popBusy = false;
   this.popEnc = Math.max(0, Math.min(5000, d.popenc | 0));   // #418: a rig's slowed encode (pophold-test ENC): a busy wait inside the snapshot hook
   this.canvas = d.canvas;
@@ -500,7 +502,8 @@ Universe.prototype.genomeFlush = function () { if (this.gHeld === null || this.g
   if (this.halted) return v; try { this.post({ type: 'persist', key: 'selection_genome', value: v }); } catch (_) {} return v; };   // #426: and returns it
 Universe.prototype.popSave = function (s, g) {   // #426: g is the genome this snapshot was taken beside
   const seq = ++this.popSeq; this.post({ type: 'pop', pending: seq });
-  this.popNext = { s, seq, g: (typeof g === 'string') ? g : null }; if (!this.popBusy) this.popDrain();
+  const rec = this.recOut; this.recOut = null;   // #502: set by oSave during the encode that produced s
+  this.popNext = { s, seq, g: (typeof g === 'string') ? g : null, rec }; if (!this.popBusy) this.popDrain();
 };
 Universe.prototype.popDrain = async function () {
   while (this.popNext && !this.halted) {
@@ -509,7 +512,7 @@ Universe.prototype.popDrain = async function () {
       if (this.popDelay) await new Promise(r => setTimeout(r, this.popDelay));   // a rig's slowed write (pophold-test)
       const blob = await new Response(new Blob([job.s]).stream().pipeThrough(new CompressionStream('gzip'))).blob();
       const db = await popDb();
-      await new Promise((res, rej) => { try { const tx = db.transaction('pop', 'readwrite'); tx.objectStore('pop').put(job.g ? { g: job.g, b: blob } : blob, this.pkey);   /* #426: one record, one write: a hard kill keeps both or neither */ tx.oncomplete = res; tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); } catch (e) { rej(e); } });
+      await new Promise((res, rej) => { try { const tx = db.transaction('pop', 'readwrite'); tx.objectStore('pop').put(job.rec ? { g: job.g, b: blob, rk: job.rec.k, rz: job.rec.z, rm: job.rec.m } : (job.g ? { g: job.g, b: blob } : blob), this.pkey);   /* #426: one record, one write: a hard kill keeps both or neither */ tx.oncomplete = res; tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); } catch (e) { rej(e); } });
       if (!this.halted) this.post({ type: 'pop', landed: job.seq });
     } catch (e) {
       if (!this.halted) this.post({ type: 'pop', value: job.s, seq: job.seq });   // the old path: the shell stores it

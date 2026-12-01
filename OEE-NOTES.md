@@ -33117,3 +33117,16 @@ universe per read) let a mature field catch up over a few samples: on a copy of 
 union 17.8 -> 56.0 million over five minutes), 27 of 27 restored; a fresh field's end check 2,506,334 checked, 0 missed. Digest
 unchanged. **A third time, a `//` note mid-line cut off the code after it** (the end check's `let missed = 0, checked = 0`), caught
 by the next run's error. The registered continuation reads two clean legs and one leg lost to the rig; leg 9 runs again.
+
+### #502 — A FIELD STORES ITS RECORD AS TYPED ARRAYS, not base64 in the snapshot (the world unchanged)
+#501's leg 9 (92.9 million at its end) ran clean but the renderer's median kept rising with the record: 4.6, 4.9, 6.3 GB over legs
+7-9 (peaks 6.3, 6.4, 8.2), so a night would run out. Every save serialized each universe's whole record as base64 inside the JSON
+snapshot (77% of a mature snapshot, #500), then gzipped strings that do not compress. Now, in a worker that stores its own snapshot,
+`oSave` leaves the record out of the JSON (`world.open.bin` = its length) and hands `__inst.recOut` (copies of the three arrays) to the
+worker, which stores them in the same IndexedDB record (`{g, b, rk, rz, rm}`, one write, #426's pairing intact). At boot the shell
+passes them to the worker (`popRec`) and `oLoad` rebuilds the record from them. A save from before still loads from its strings. Under
+node nothing changes: the snapshot is sha1-identical and the digest unchanged (`4fe346ea`). Checked: a 300-second field's records are
+stored as `Uint32Array`s of exactly `bin` entries; reloaded, 25 of 27 universes restored population and record (the other two had run
+296 ticks, under the 300 a save needs); `pop-test` 11/11 (functions carry across the reload); `hardkill-test` 27 of 27.
+If the worker cannot store and falls back to the shell, that snapshot's record is lost on reload (the universe re-counts what it
+finds); the shell path is only taken when IndexedDB fails in the worker.
