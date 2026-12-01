@@ -33202,3 +33202,9 @@ where the bar matters); `open-save-test` 6/6, `substrate-test` 264/0.
 lower bar from a field's start is better over hours (opening earlier costs ticks earlier); #475/#476 say 20 minutes cannot see when a
 field opens, so only a long pair can. The depleted universes are the other half of the story and are untouched: a collapsed universe
 that never regrows is a third of a field's slots finding a tenth as much.
+
+### #508 — THE ADAPTIVE REFUGE IN A MATURE FIELD: no (0.977), stays off
+`PREREG-mature-refuge.md`. Three restarts with `REPL_REFUGE=2` on #507's engine against #507's three: 12.58 / 12.75 / 13.63 million
+against 13.12 / 13.54 / 13.24. Mean 0.977x; the depleted universes did not regrow (their total 4.0-5.7 thousand against 4.5-5.1).
+So in a mature field the depleted universes are not held down by an ongoing outbreak that a cap on predation lifts. What holds them
+is not yet measured: their own counters (births refused, prey events, stores) beside a healthy universe's are the next look.
