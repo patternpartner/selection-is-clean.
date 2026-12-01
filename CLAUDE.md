@@ -364,6 +364,14 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   use `/* */` there, and compare outputs, not digests alone (a save does not touch the digest).
   **`#499`: restarting copies of one saved mature field is NOT a quieter design** (two runs of one engine differ by 1.25x).
   First-payment opening there: no (below both base runs), removed.
+  **`#504`: ONE FIELD THROUGH A NIGHT, the claim's longest measurement: 272 million distinct functions in about eight hours, and the
+  rate per tick NEVER FELL** (97-136 new a tick in the first 2.4 hours, 160-202 from 2.8 hours to the end; per leg 10-15 million,
+  fewer ticks as universes opened to ten and eleven inputs). One field, desktop-class box; depth past six inputs is an upper bound.
+  It took `#494`, `#500`-`#503` to get there: the field had stopped at 100 minutes, 132 minutes and six hours on memory and reload
+  faults, each fixed byte-identically in the world. **`#503`: `TASK_SEENMAX` (4 million) bounds each universe's lifetime set in two
+  generations**; without it a field held 20-40 bytes for every function ever found and could not reload past ~208 million.
+  **`#503`: the grade's one-byte ceiling (255) is reached by the deepest new functions after about three hours**: past it depth pays
+  no more. Not changed; the next long-horizon question about the world.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
