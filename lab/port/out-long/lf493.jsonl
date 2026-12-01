@@ -186,3 +186,18 @@
 {"t":600,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
 {"t":660,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
 {"fatal":"page.waitForTimeout: Target page, context or browser has been closed\n    at /home/user/selection-is-clean./lab/port/field-rate.js:177:72"}
+{"t":60,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
+{"t":120,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
+{"t":180,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
+{"t":240,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
+{"t":300,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
+{"t":360,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
+{"t":420,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
+{"t":480,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
+{"t":540,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
+{"t":600,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
+{"t":660,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
+{"t":720,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
+{"t":780,"sampleErr":"page.evaluate: Execution context was destroyed, most likely because of a navigation."}
+{"t":840,"sampleErr":"page.evaluate: Target crashed "}
+{"fatal":"page.waitForTimeout: Page crashed\n    at /home/user/selection-is-clean./lab/port/field-rate.js:177:72"}

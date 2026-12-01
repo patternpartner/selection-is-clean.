@@ -82,17 +82,20 @@ const emit = o => { const s = JSON.stringify(o); if (OUT) fs.appendFileSync(OUT,
 // #495: INCR (default 1) reads each universe's record from where the last read ended (got[slot]); a re-boot (bootT changes) or a
 // record shorter than what was read starts it over. The union ignores repeats, so a read from too early costs time and nothing else.
 const INCR = (process.env.INCR || '1') !== '0', got = {}, gotBoot = {};
-const readField = (page, ms, from) => page.evaluate(async ([ms, from]) => {
+// #501: and at most RCAP records per universe per read (1,000,000). A mature field's whole record at 68 million functions is over 540
+// million characters of base64, past V8's string limit, and every sample failed as 'Execution context was destroyed'.
+const RCAP = INCR ? +(process.env.RCAP || 1000000) : 0;
+const readField = (page, ms, from, cap) => page.evaluate(async ([ms, from, cap]) => {
   const slotOf = el => { const m = (el.getAttribute('src') || '').match(/[?&]slot=([^&#]*)/); return m ? m[1] : '?'; };
   const one = async el => { const s = slotOf(el);
     try { const a = el.contentWindow && el.contentWindow.__field; if (!a || !a.seenForTest) return [s, null];
-      const r = await Promise.race([a.seenForTest(from[s] || 0), new Promise(z => setTimeout(() => z(null), ms))]);
+      const r = await Promise.race([a.seenForTest(from[s] || 0, cap || 0), new Promise(z => setTimeout(() => z(null), ms))]);
       return [s, r]; } catch (e) { return [s, { err: String(e && e.message) }]; } };
   const els = [];
   for (const c of document.querySelectorAll('.cell')) if (c.firstChild && c.firstChild.contentWindow) els.push(c.firstChild);
   for (const d of document.querySelectorAll('#below .deep, #below .grown')) els.push(d);
   return Promise.all(els.map(one));
-}, [ms, from]);
+}, [ms, from, cap || 0]);
 
 (async () => {
   await new Promise(r => server.listen(PORT, '127.0.0.1', r));
@@ -133,7 +136,7 @@ const readField = (page, ms, from) => page.evaluate(async ([ms, from]) => {
     if (JANK && final && J0) J0.idb = await page.evaluate(() => new Promise(res => { try { const r = indexedDB.open('selection_pop', 1);
       r.onsuccess = () => { try { const q = r.result.transaction('pop', 'readonly').objectStore('pop').getAll(); q.onsuccess = () => { const z = q.result.map(v0 => { const v = (v0 && v0.b) ? v0.b : v0; return v && v.size !== undefined ? v.size : (typeof v === 'string' ? v.length : 0); }); /* #426: a record may be {g, b} */ res({ n: z.length, total: z.reduce((x, y) => x + y, 0), max: z.reduce((x, y) => Math.max(x, y), 0) }); }; q.onerror = () => res(null); } catch (e) { res(null); } };
       r.onerror = () => res(null); } catch (e) { res(null); } }));
-    const rows = await readField(page, final ? 120000 : 60000, INCR ? got : {});
+    const rows = await readField(page, final ? 120000 : 60000, INCR ? got : {}, RCAP);
     let S = 0, K = 0, A = 0, U = 0, sw = null, off = 0, bad = 0, n5 = 0, M = 0, MA = 0;
     const SWB = {}, TOUR = { adopt: 0, decide: 0, U: 0 }; let SWBN = 0;   // #424: how many universes run each switch, and the tournament's counts
     const slots = [], tally = {}, lost = []; let learnN = 0;
@@ -151,7 +154,8 @@ const readField = (page, ms, from) => page.evaluate(async ([ms, from]) => {
         const T = tally[key] || (tally[key] = { U: 0, K: 0, A: 0, ground: {} }); T.U++; T.K += r.totalTicks | 0; T.A += r.alive | 0; T.ground[r.ground] = (T.ground[r.ground] || 0) + 1; if (r.chk) { const c = JSON.stringify(r.chk); T.chk = T.chk || {}; T.chk[c] = (T.chk[c] || 0) + 1; } }
       if (r.pop && r.pop.restored === 0 && r.pop.why) lost.push(s + ':' + r.pop.why);
       if (INCR && r.open && r.open.total !== undefined) { const bt = r.bootT === undefined ? null : r.bootT;
-        if (gotBoot[s] === undefined) { gotBoot[s] = bt; got[s] = r.open.total; } else if (gotBoot[s] !== bt || r.open.total < (got[s] | 0)) { got[s] = 0; gotBoot[s] = bt; } else got[s] = r.open.total; }
+        const upto = r.open.to !== undefined ? r.open.to : r.open.total;
+        if (gotBoot[s] === undefined) { gotBoot[s] = bt; got[s] = upto; } else if (gotBoot[s] !== bt || r.open.total < (got[s] | 0)) { got[s] = 0; gotBoot[s] = bt; } else got[s] = upto; }
       const b = Buffer.from(r.b64, 'base64');
       if (r.in5) { const oz = r.open ? Buffer.from(r.open.z, 'base64') : null, om = r.open ? Buffer.from(r.open.m, 'base64') : null; if (r.open) openN[r.open.n] = (openN[r.open.n] || 0) + 1;
         for (let j = 0; j + 3 < b.length; j += 4) { const Fk = b.readUInt32LE(j), zz = oz ? oz[j >> 2] : sz5(Fk); if (!union5.has(Fk)) { union5.add(Fk); F++; newSz.push(zz); if (om) newM.push(om[j >> 2]); } if (AK && !AK.set.has(Fk)) { AK.set.add(Fk); AK.sz.push(zz); } } slots.push([s, r.totalTicks | 0, r.alive | 0, r.n | 0, r.boot | 0, r.bootT === undefined ? null : r.bootT, r.pop && r.pop.restored !== undefined ? r.pop.restored : null, r.swb ? Object.values(r.swb).join('') : null, r.arm ? Object.keys(r.arm).join('+') : null, r.popMs === undefined ? null : r.popMs /* #494: [9] ms the boot read took, -1 none */]); continue; }   // #392: canonical truth tables; #424: [7] this universe's switches, in MECH_DECLARED order
@@ -166,7 +170,7 @@ const readField = (page, ms, from) => page.evaluate(async ([ms, from]) => {
     emit({ t: T_OFF + at, leg: LEG, J: J0, read: Math.round((Date.now() - t0) / 1000) - at, F, D: depth(), OPEN, learn: learnN, arms: Object.keys(arms).length ? arms : undefined, SWB: SWBN ? SWB : undefined, SWBN: SWBN || undefined, TOUR: TOUR.U ? TOUR : undefined, lost: lost.length ? lost : undefined, S, K, A, U, n5, M, MA, off, bad, sw, slots, errs: errs.length, final: !!final });
     // #495: the last sample checks the incremental reads against one full read: a function in the first got[s] records of a universe
     // that the union lacks was missed (records past got[s] were made after the incremental read and are not counted). Should be 0.
-    if (INCR && final) { const full = await readField(page, 120000, {}); let missed = 0, checked = 0;
+    if (INCR && final) { const full = await readField(page, 120000, {}, RCAP); /* #501: the first RCAP records of each universe */ let missed = 0, checked = 0;
       for (const [s, r] of full) { if (!r || !r.b64 || !r.in5) continue; const b = Buffer.from(r.b64, 'base64'), lim = Math.min(b.length >> 2, got[s] | 0);
         for (let j = 0; j < lim; j++) { checked++; if (!union5.has(b.readUInt32LE(j * 4))) missed++; } }
       emit({ t: T_OFF + at, leg: LEG, incrCheck: { checked, missed } }); }

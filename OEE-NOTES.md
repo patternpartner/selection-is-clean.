@@ -33104,3 +33104,16 @@ new functions, B1 (`TASK_OPENFIRST=1`) 7.55, A2 10.41. No extra universe opened 
 restart does not buy a quieter comparison than a fresh pair (#466's A/A pair read 0.84). Opening is not the lever for a mature field
 on this evidence; the 17 universes at six inputs stayed at six whichever rule counted.
 Also learned: a mature field's boot reads its records in 3.4-4.3 s each, 22 of 27 over #494's old 4 s limit (`popMs`, run `a1`).
+
+### #501 — A RIG READ PAST V8'S STRING LIMIT, and two more legs of the long field
+#493's field continued after #500 (`PREREG-long493.md`, continuation): **leg 7 and leg 8 ran clean** (1,300 s each, no crash), the
+union rising 47.1 -> 57.4 -> 68.3 million (10.3 and 10.9 million new per leg, more than any leg since the first), renderer median
+4.6 and 4.9 GB, peaks 6.3-6.4 GB. **Leg 9 failed on every sample with "Execution context was destroyed"** (twice: once cut short by
+a container restart, once to a page crash at 14 minutes with the renderer at 7-10 GB). Not the field: a plain page on the same saved
+state made no navigation and no error in four minutes; `field-rate.js` on it failed at every sample. **Cause: a leg's first read asks
+every universe for its whole record, and at 68 million functions that is over 540 million characters of base64, past V8's string
+limit** (legs 7 and 8 began at 47 and 57 million and fitted). Now `oExport(from, cap)` and the rig's `RCAP` (1,000,000 records per
+universe per read) let a mature field catch up over a few samples: on a copy of the 143-minute field every sample succeeded (the
+union 17.8 -> 56.0 million over five minutes), 27 of 27 restored; a fresh field's end check 2,506,334 checked, 0 missed. Digest
+unchanged. **A third time, a `//` note mid-line cut off the code after it** (the end check's `let missed = 0, checked = 0`), caught
+by the next run's error. The registered continuation reads two clean legs and one leg lost to the rig; leg 9 runs again.
