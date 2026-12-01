@@ -33168,3 +33168,37 @@ run (it does not touch the union, which de-duplicates); a phone is not measured 
 **Fixed on the way, all byte-identical in the world:** #494 reload race, #495 incremental rig reads, #500 rope strings at save, #501
 rig reads under V8's string limit, #502 the record as typed arrays, #503 a bound on what a universe remembers. Without them this field
 stopped at 100 minutes (reload), 132 minutes (page crash) and six hours (reload crash).
+
+### #505 — THE GRADE'S CEILING IN A MATURE FIELD: level, removed
+`PREREG-zmax.md`. Four restarts of #504's field at about eight hours, alone, 1,300 s each: the shipped ceiling (255) found 12.29 and
+12.51 million new functions, `TASK_ZMAX=65535` 12.03 and 12.25. Level (B within the A/A gap of 1.018), and the mean size of what was
+new no deeper under the raised ceiling (126.5 / 123.5 against 128.4 / 127.1). Removed; the ceiling stays. The ceiling binds the pay of
+the deepest tenth of new functions, and paying them more for 22 minutes changes nothing measurable. Not measured: a raised ceiling from
+the start of a field (the long-pair design the rule reserved for a positive result).
+**This restart design was quiet this time (A/A 1.018 against #499's 1.25)**: one field state, so its noise is draw-to-draw, and
+#499's runs had come right after a reload format change. Two readings of one design's noise do not yet say which is typical.
+
+### #506 — #489'S LEVER IN A MATURE FIELD: nothing (1.003), removed; and the restart design's noise from eight runs
+`PREREG-mature-inw.md`. INPUT drawn at 10% instead of 20% of task draws, three restarts of #504's eight-hour field against #505's
+three shipped runs: B 12.85 / 11.83 / 12.39 million against A 12.29 / 12.51 / 12.16. Mean ratio 1.003. Removed. #489's 20-minute
+median of 1.08 is not a lever at the horizon the claim is about.
+**The restart design, from eight runs of one saved state** (#505 and #506): 11.83 to 12.85 million new functions per 1,300 s, mean
+12.29, standard deviation about 0.30 (2.4%). So three runs against three resolve about 4%, ten times finer than eight fresh field
+pairs (#482: about 1.3x), at the horizon that matters, for changes whose effect does not depend on how a field grew up. It cannot
+test a change to what a field becomes early (opening, the ground's first hours); for that only long pairs serve. #499's 1.25x gap
+came from one pair of runs on the engine before #500-#503 and looks like the outlier.
+
+### #507 — STUCK UNIVERSES, AND A LOWER OPENING BAR: SHIPPED (`TASK_OPENP` 30, was 50)
+**What a universe holds largely decides what it finds, late in a field.** Per-universe rows (`field-rate.js` slot columns 10-11, run
+`za4` on #504's field at eight hours): new functions a tick per universe at six inputs 50, eight 255, nine 382, ten 463, on similar
+ticks. Nine of 27 universes held six inputs all night. Six of those nine are depleted (416-906 creatures, against about 1,650 in
+every opened universe but one): the collapses of #379 that never reopened. The other three are full, and still find 19-237 a tick.
+Their opening share (`za5`) is 0.23-0.45, under the 0.5 bar #438 set; universes stalled at eight to ten inputs sit at 0.24-0.48 too.
+**The test (`PREREG-openp.md`, the restart design):** the bar at 30%, three runs against the five shipped: 13.12 / 13.54 / 13.24
+million against 12.29 / 12.51 / 12.16 / 13.34 / 11.97; mean 1.068x; six-input universes fell from 9 to 3, 1 and 4 within 22
+minutes. **SHIPPED.** `TASK_OPENP=50` restores. The node digest at 2,000 ticks is unchanged (no node world there reaches a window
+where the bar matters); `open-save-test` 6/6, `substrate-test` 264/0.
+**What this is and is not:** a causal test that opening the stuck universes pays in a mature field, now. It does not show that the
+lower bar from a field's start is better over hours (opening earlier costs ticks earlier); #475/#476 say 20 minutes cannot see when a
+field opens, so only a long pair can. The depleted universes are the other half of the story and are untouched: a collapsed universe
+that never regrows is a third of a field's slots finding a tenth as much.
