@@ -2640,3 +2640,25 @@ the 0.2 Hz roll fixes all of them); a stray diagonal across the figure (its retr
 beam with no width lights two pixels); and the sound at -4 LUFS, +1 dBFS (pure tones at full scale; the film is -13 dB, -17 LUFS, and
 the picture, drawn from the raw samples, is unchanged). Backed up: library/finals/harmony-drawn{,-share}.mp4 and
 harmony-drawn-for-oscilloscope.wav (full scale, 16-bit, for a real XY scope).
+
+### Never Before (`video/never/never.py`, `out/never/never-before.mp4`, 2:31, 1080x1920, $0 of Modal)
+THE USER: "Keep pushing boundaries. Noone has ever seen or heard what you do next". The idea: a five-input function is a 32-bit truth
+table, and 32 steps are two bars of sixteenths, so every function a creature computes is already a drum pattern: its five inputs are
+the binary digits of the step number (the clock), and the function says which steps sound. Every rhythm in the piece is a function a
+creature in a real universe computed FOR THE FIRST TIME in its world (`video/universe_voices.js`, seed 3: `out/tree/seed3`). 32
+phrases of two bars at 116 bpm, five functions a phrase (kick, snare, hats, bass, melody; bass takes the fifth where the function
+is on half a bar later, the melody's pitch is three other bits of its own table), over Am F C G, with Sand's synths. Phrases are
+picked by the engine's grade (NAND formula size, an upper bound) and climb from size 1-3 (plain pulses, halves, quarters) to size
+28-32 (patterns with no visible rule); the deepest phrase picks first, so the rarest go to the end. The ORDER is mine and the card
+says so: within five inputs this run's depth did not rise over time. Picture: the five input rows as a clock, the five voices'
+truth tables lit as they play, a depth line across the 32 phrases. Card: "Every rhythm was a function / a creature computed for the
+first time / in a universe of this artwork. / 160 of the 48,618 it found / in its first thousand ticks. / The order is mine: / from
+the simplest it found to the deepest. / No one had played them before. / I have never heard them."
+CAUGHT: the first draft used every logged function the record said had five inputs or fewer, and its "size 2" kicks had no pattern.
+The record's third field (`oC`) is how many inputs a function DEPENDS on, not how wide its table is; after the sixth input opens
+(tick 1,000 on seed 3) a key is a hash of a wider table even when the function depends on five inputs. So only the first 1,000
+ticks are used, where every key (48,618) grades exactly as its own truth table under `lab/port/sz5.js`; after it, 7,177 of 807,400
+did. Also: the chords sat 23 dB under the drums (bus gains now set from measured levels); -11.8 LUFS, -1.6 dBTP.
+RESTORED in the same commit: two engine commits (`38330f7`, `2a568b7`) had deleted `video/sand/sand.py`, `video/rain/rain.py`,
+`video/drawn_song/tree.py`, `video/drawn_song/painting.py` and `video/universe_voices.js`; they are back from the commits before.
+Backed up: library/finals/never-before.mp4.
