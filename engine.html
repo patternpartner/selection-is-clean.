@@ -10851,7 +10851,21 @@ const TASK_TRIV5=[0xFFFF0000,0xFF00FF00,0xF0F0F0F0,0xCCCCCCCC,0xAAAAAAAA];   // 
 // for 1,000 ticks has regrown to within 2e-9 of its cap (TASK_RATE 0.02), so dropping it and starting it full when next paid changes
 // nothing the economy can feel. 85% is above every decision world's fill (65%), so the twenty ruled worlds would run unchanged.
 let tSet5=(TASK_IN===5)?new Uint32Array(1<<16):null, tSet5N=0;
-function seen5Add(F){ if(tSet5N*2>=tSet5.length){ const o=tSet5; tSet5=new Uint32Array(o.length*2); tSet5N=0; for(let q=0;q<o.length;q++) if(o[q])seen5Add(o[q]); }
+// #503: TASK_SEENMAX (4,000,000; 0 = unbounded, the world before). The lifetime set is two generations: when the current one holds
+// SEENMAX/2 functions it becomes the old one, the one before is dropped, and the record keeps only the entries since that drop. A function
+// in either generation is known; a known one found again in the old generation moves into the current one. Without a bound a field held
+// 20-40 bytes for every function it ever found and stopped being able to reload at about 208 million (#501, six hours). Nothing changes
+// until a universe has found SEENMAX/2 functions: no node run and no 20-minute field gets there; the busiest field universes do in about
+// an hour. Past it a function last met more than a generation ago can count as new again (a re-find in a space of 2^256 and up is rare).
+const TASK_SEENMAX=Math.max(0,__tk('__TASK_SEENMAX',4000000)|0); let tSet5Old=null, oLogCut=0;
+function seen5Rotate(){ tSet5Old=tSet5; tSet5=new Uint32Array(1<<16); tSet5N=0;
+  if(oLogCut>0&&oLogK){ const n=oLogN-oLogCut; oLogK.copyWithin(0,oLogCut,oLogN); oLogZ.copyWithin(0,oLogCut,oLogN); oLogM.copyWithin(0,oLogCut,oLogN); oLogN=n; }
+  oLogCut=oLogN; }
+function seen5Add(F){ if(tSet5Old!==null&&seen5HasIn(tSet5Old,F)){ if(!seen5HasIn(tSet5,F))seen5Put(F); return false; }
+  if(TASK_SEENMAX>0&&tSet5N>=(TASK_SEENMAX>>1)&&!seen5HasIn(tSet5,F))seen5Rotate();
+  return seen5Put(F); }
+function seen5HasIn(T,F){ const M=T.length-1; let h=(Math.imul(F,2654435761)>>>0)&M; while(true){ const k=T[h]; if(k===F)return true; if(k===0)return false; h=(h+1)&M; } }
+function seen5Put(F){ if(tSet5N*2>=tSet5.length){ const o=tSet5; tSet5=new Uint32Array(o.length*2); tSet5N=0; for(let q=0;q<o.length;q++) if(o[q])seen5Put(o[q]); }
   const M=tSet5.length-1; let h=(Math.imul(F,2654435761)>>>0)&M; while(true){ const k=tSet5[h]; if(k===F)return false; if(k===0){ tSet5[h]=F; tSet5N++; return true; } h=(h+1)&M; } }
 const tLastPaid=(TASK_IN===5)?new Int32Array(TASK_NF):null;
 function taskRebuild5(){ const keep=[]; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tick-tLastPaid[T]<1000)keep.push(T); }
@@ -11075,7 +11089,7 @@ function taskGlow(i,kD,D,e,WD){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.f
 // a word new to the universe, published after its creature's payment this epoch, is written into the ground of its cell, not paid
 // and not counted. #457: 5-13 such words for each recorded one; one design pair 1.06x, deeper at every mark.
 const TASK_GNEW=TASK_OPEN&&(__tk('__TASK_GNEW',0)|0)!==0;
-function seen5Has(F){ const M=tSet5.length-1; let h=(Math.imul(F,2654435761)>>>0)&M; while(true){ const k=tSet5[h]; if(k===F)return true; if(k===0)return false; h=(h+1)&M; } }
+function seen5Has(F){ return seen5HasIn(tSet5,F)||(tSet5Old!==null&&seen5HasIn(tSet5Old,F)); }   // #503: either generation
 function groundNew(i,key,m,WD,e){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=m===5?taskSz5(key):Math.max(1,Math.min(255,oSz(0,m,false))); for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gNew=(tEv.gNew|0)+1; }
 function oBirth(i){ if(oGl!==null)oGl.fill(0,i*4,i*4+4); const b=i*4*OWM; oW.fill(0,b,b+4*OWM); oJ.fill(0,b,b+4*OWM); oD.fill(0,b,b+4*OWM); }
 function oMove(w,r){ if(oGl!==null)for(let q=0;q<4;q++)oGl[w*4+q]=oGl[r*4+q]; const a=w*4*OWM, b=r*4*OWM; for(let x=0;x<4*OWM;x++){ oW[a+x]=oW[b+x]; oJ[a+x]=oJ[b+x]; oD[a+x]=oD[b+x]; } const c=w*OWM, d=r*OWM; for(let x=0;x<OWM;x++){ oL[c+x]=oL[d+x]; oLJ[c+x]=oLJ[d+x]; oLD[c+x]=oLD[d+x]; } }
@@ -11117,8 +11131,13 @@ function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o
 // (tens of bytes each) until btoa flattened it: a 3.5-million-function record became ~18 million nodes, at every universe's save, and a
 // mature field's renderer rose by 1-3 GB at each save cycle (#500). The output is the same string.
 function bytesStr(u){ const p=[]; for(let q=0;q<u.length;q+=8192)p.push(String.fromCharCode.apply(null,u.subarray(q,Math.min(u.length,q+8192)))); return p.join(''); }
-function oSave(world){ const s=u=>btoa(bytesStr(u));
-  world.open={ze:oZE, w:[oWin.paid,oWin.top,tick-oWin.at], n:tNin, at:oOpenAt.slice(), g:s(new Uint8Array(oG.buffer)), k:s(new Uint8Array(oLogK.buffer,0,oLogN*4)), z:s(oLogZ.subarray(0,oLogN)), m:s(oLogM.subarray(0,oLogN))}; }
+// #502: in a worker that stores its own snapshot (__inst.recBin), the record does not go into the JSON as base64: the snapshot carries
+// its length (bin) and the worker stores copies of the three arrays beside it, as typed arrays. Under node, and anywhere else, the
+// strings as before (the snapshot is byte-identical there).
+function oSave(world){ const s=u=>btoa(bytesStr(u)), bin=(typeof __inst!=='undefined'&&__inst&&__inst.recBin===true);
+  world.open={ze:oZE, w:[oWin.paid,oWin.top,tick-oWin.at], n:tNin, at:oOpenAt.slice(), g:s(new Uint8Array(oG.buffer))};
+  if(bin){ world.open.bin=oLogN; __inst.recOut={k:oLogK.slice(0,oLogN), z:oLogZ.slice(0,oLogN), m:oLogM.slice(0,oLogN)}; }
+  else { world.open.k=s(new Uint8Array(oLogK.buffer,0,oLogN*4)); world.open.z=s(oLogZ.subarray(0,oLogN)); world.open.m=s(oLogM.subarray(0,oLogN)); } }
 function oLoad(O){ try{ if(!O||typeof O!=='object')return; const n=O.n|0; if(n<5||n>TASK_NMAX)return; const ld=(str,u)=>{ const b=atob(str); if(b.length!==u.length)return false; for(let q=0;q<u.length;q++)u[q]=b.charCodeAt(q); return true; };
     tNin=n; oWD=1<<(n-5); oWiden(oWD); if(Number.isFinite(+O.ze))oZE=+O.ze; if(Array.isArray(O.w)){ oWin.paid=O.w[0]|0; oWin.top=O.w[1]|0; oWin.at=tick-(O.w[2]|0); } if(Array.isArray(O.at)){ oOpenAt.length=0; for(const t of O.at)oOpenAt.push(t|0); }
     const gb=(typeof O.g==='string')?atob(O.g):'', gw=gb.length/(FIELD_W*FIELD_H*4);   // a ground saved at any width at least this one: its tables are repeated, so the first OWM words are the table
@@ -11128,11 +11147,13 @@ function oLoad(O){ try{ if(!O||typeof O!=='object')return; const n=O.n|0; if(n<5
     if(typeof O.k==='string'&&typeof O.z==='string'&&typeof O.m==='string'){ const bk=atob(O.k), bz=atob(O.z), bm=atob(O.m), L=bz.length; if(bk.length===L*4&&bm.length===L){ oLogN=0;
         for(let q=0;q<L;q++){ const k=(bk.charCodeAt(q*4)|(bk.charCodeAt(q*4+1)<<8)|(bk.charCodeAt(q*4+2)<<16)|(bk.charCodeAt(q*4+3)<<24))>>>0; oLog(k,bz.charCodeAt(q),bm.charCodeAt(q)); if(seen5Add(k))tSeenN++; }
         tSeenBoot=tSeenN; } }   // #442: the lifetime set is rebuilt from the record (a save from before #442 also carries seen5, read above; the two agree)
+    else if(O.bin!==undefined&&typeof __inst!=='undefined'&&__inst&&__inst.popRec){ const R=__inst.popRec, L=O.bin|0; __inst.popRec=null;   // #502: the record as typed arrays
+      if(R.k&&R.z&&R.m&&R.k.length===L&&R.z.length===L&&R.m.length===L){ oLogN=0; for(let q=0;q<L;q++){ const k=R.k[q]>>>0; oLog(k,R.z[q],R.m[q]); if(seen5Add(k))tSeenN++; } tSeenBoot=tSeenN; } }
   }catch(_){} }
 // what a rig reads: the lifetime record as bytes, in order of first payment
-function oExport(from){ const f0=Math.max(0,Math.min(oLogN,from|0));   // #495: from = the first record wanted (a rig reading only what is new); 0 is the whole record, as before
+function oExport(from,cap){ const f0=Math.max(0,Math.min(oLogN,from|0)), t0=(cap|0)>0?Math.min(oLogN,f0+(cap|0)):oLogN;   /* #501: cap = at most that many records (0: all) */   // #495: from = the first record wanted (a rig reading only what is new); 0 is the whole record, as before
   const s=u=>{ const p=[]; for(let q=0;q<u.length;q+=8192)p.push(String.fromCharCode.apply(null,u.subarray(q,Math.min(u.length,q+8192)))); return p.join(''); };
-  const hist=new Array(TASK_NMAX+1).fill(0); for(let q=0;q<oLogN;q++)hist[oLogM[q]]++; return {n:tNin, at:oOpenAt.slice(), k:s(new Uint8Array(oLogK.buffer,f0*4,(oLogN-f0)*4)), z:s(oLogZ.subarray(f0,oLogN)), m:s(oLogM.subarray(f0,oLogN)), from:f0, total:oLogN, hist, win:[oWin.paid,oWin.top], ze:+oZE.toFixed(2)}; }
+  const hist=new Array(TASK_NMAX+1).fill(0); for(let q=0;q<oLogN;q++)hist[oLogM[q]]++; return {n:tNin, at:oOpenAt.slice(), k:s(new Uint8Array(oLogK.buffer,f0*4,(t0-f0)*4)), z:s(oLogZ.subarray(f0,t0)), m:s(oLogM.subarray(f0,t0)), from:f0, to:t0, total:oLogN, hist, win:[oWin.paid,oWin.top], ze:+oZE.toFixed(2)}; }
 function taskStats(){ let tot=0; for(let T=0;T<TASK_NF;T++)tot+=tE[T]; let H=0, ms=0; const full=[];
   for(let T=0;T<TASK_NF;T++){ const x=tE[T]; if(x>0){ const q=x/tot; H-=q*Math.log(q); ms+=q*TASK_SZ[T]; if(x>=tot*0.001)full.push([T,+x.toFixed(4)]); } }
   return {income:+tot.toFixed(4), expH:+Math.exp(H).toFixed(2), meanSz:+ms.toFixed(3), full, ev:Object.assign({},tEv)}; }
