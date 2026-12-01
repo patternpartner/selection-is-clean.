@@ -17,3 +17,9 @@ number of new functions whose recorded grade is 255 (the record holds min(255, g
   is recorded.
 - Otherwise: inconclusive at this design; the knob is removed, the ceiling stays, and it is recorded as not resolved by a restart
   design.
+
+## Result
+A1 12,288,993 new on 66,718 ticks; B1 12,034,139 on 66,167; A2 12,509,363 on 63,638; B2 12,254,731 on 62,918. The A/A gap is 1.018
+(far quieter than #499's 1.25). B1 is below both A; B2 is below A1 by 0.3%, inside the gap. **INCONCLUSIVE by the rule: the knob is
+removed and the ceiling stays.** Mean formula size of what was new: A 128.4 / 127.1, B 126.5 / 123.5: raising the ceiling did not make
+what is new deeper in 22 minutes. Universes holding each input count were the same in all four runs.

@@ -33168,3 +33168,12 @@ run (it does not touch the union, which de-duplicates); a phone is not measured 
 **Fixed on the way, all byte-identical in the world:** #494 reload race, #495 incremental rig reads, #500 rope strings at save, #501
 rig reads under V8's string limit, #502 the record as typed arrays, #503 a bound on what a universe remembers. Without them this field
 stopped at 100 minutes (reload), 132 minutes (page crash) and six hours (reload crash).
+
+### #505 — THE GRADE'S CEILING IN A MATURE FIELD: level, removed
+`PREREG-zmax.md`. Four restarts of #504's field at about eight hours, alone, 1,300 s each: the shipped ceiling (255) found 12.29 and
+12.51 million new functions, `TASK_ZMAX=65535` 12.03 and 12.25. Level (B within the A/A gap of 1.018), and the mean size of what was
+new no deeper under the raised ceiling (126.5 / 123.5 against 128.4 / 127.1). Removed; the ceiling stays. The ceiling binds the pay of
+the deepest tenth of new functions, and paying them more for 22 minutes changes nothing measurable. Not measured: a raised ceiling from
+the start of a field (the long-pair design the rule reserved for a positive result).
+**This restart design was quiet this time (A/A 1.018 against #499's 1.25)**: one field state, so its noise is draw-to-draw, and
+#499's runs had come right after a reload format change. Two readings of one design's noise do not yet say which is typical.
