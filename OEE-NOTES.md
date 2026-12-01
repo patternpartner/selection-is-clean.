@@ -33151,3 +33151,20 @@ against 351,276**: under a small bound a good share of functions are re-found so
 At 4 million the busiest field universes reach it after about an hour, and past it the per-universe count (`tSeenN`, the status
 line) includes re-finds older than a generation; the field rig's union does not (it de-duplicates). Shipped without a field test:
 no 20-minute field can see it, and past six hours the alternative is the crash above.
+
+### #504 — ONE FIELD THROUGH A NIGHT: 272 million distinct functions in about eight hours, and the rate per tick never fell
+`lf493.jsonl` (one field alone, today's world, chained legs; `PREREG-long493.md`). Completed legs sum to 28,100 s (7.8 hours); with
+the boots lost to crashes and container restarts the field has run over eight. Per chain-leg (25 then 21.7 minutes), new distinct
+functions and per tick: **97-136 a tick through the first 2.4 hours, 160-202 from 2.8 hours to the end**; per leg 7.6-14.8 million,
+10.3-11.0 in the last six (fewer ticks as universes opened to ten and eleven inputs; #496, and #503's A/B showed the engine itself
+costs no more). Chain-legs 5 and 7 include catch-up after failed boots and are not clean per leg. **Union 272,299,128.** Inputs held
+at the end: 9 universes at six, 1 at seven, 6 at eight, 6 at nine, 4 at ten, 1 at eleven. The mean formula size of what is new rose
+from 24 to 120-143, with the 90th percentile at the grade's 255 ceiling from about three hours (#503).
+**By the registered rule, RATE HOLDS at the night horizon.** Memory on #503's engine was flat (renderer p10 4.4-4.6 GB, median 4.6-4.8,
+peaks 6.0-6.3 over six legs) where #502's had climbed to crash at 208 million.
+**Caveats that travel with it:** one field, on a 15 GB desktop-class box; the grade past five inputs is an upper bound and loosens with
+each input, so depth figures past six inputs are not comparable with early ones; the per-universe forgetting of #503 began during the
+run (it does not touch the union, which de-duplicates); a phone is not measured and would not hold 4-6 GB.
+**Fixed on the way, all byte-identical in the world:** #494 reload race, #495 incremental rig reads, #500 rope strings at save, #501
+rig reads under V8's string limit, #502 the record as typed arrays, #503 a bound on what a universe remembers. Without them this field
+stopped at 100 minutes (reload), 132 minutes (page crash) and six hours (reload crash).
