@@ -29,3 +29,9 @@ Three things went wrong, recorded: the 100-minute reload restored only 8 of 27 u
 the page crashed about 16 minutes in, at a union of 42-47 million, twice (the rig's full-record read each minute is the suspect);
 and the first of those wrote no chain, so the second re-ran from the 100-minute union (its new-function count is recomputed above
 from the cumulative union, not from its own `D`).
+
+## Continuation after #500 (written before leg 7)
+The same field continues from 132 minutes in chained legs of 1,300 s on #500's engine, memory logged (`memwatch.sh`, `lf493-legN.mem`).
+- A page crash within three legs: the record's place in every save is what limits a long field, and the next work is persistence that
+  writes the record incrementally (the world unchanged).
+- Three legs without a crash and with a stable memory floor: a night-long field is viable, and it is the next measurement.
