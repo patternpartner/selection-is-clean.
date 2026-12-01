@@ -2662,3 +2662,28 @@ did. Also: the chords sat 23 dB under the drums (bus gains now set from measured
 RESTORED in the same commit: two engine commits (`38330f7`, `2a568b7`) had deleted `video/sand/sand.py`, `video/rain/rain.py`,
 `video/drawn_song/tree.py`, `video/drawn_song/painting.py` and `video/universe_voices.js`; they are back from the commits before.
 Backed up: library/finals/never-before.mp4.
+
+### Invented Instruments (`video/invented/invented.py`, `out/invented/invented-instruments.mp4`, 2:52, 1080x1920, $0 of Modal)
+THE USER on Never Before: "cool idea but sounds like random noise. be braver. Be unique." They were right, and the reason is
+structural: a deep function's truth table is close to random, so five of them at once as rhythms IS noise. So the universe stops
+being the composer and becomes the INSTRUMENT MAKER. A 32-bit truth table read as 32 samples (+1 true, -1 false) is one cycle of a
+waveform, so a timbre: band-limited to its 16 harmonics with the table's own DFT amplitudes and phases (the sound's cycle is the
+drawn shape). Every note in the piece gets the next instrument: a Klangfarbenmelodie of 814 timbres, and the last chord (D minor
+across four octaves, swelling over 3.5 s) is all 814 of them at once. Instruments: functions a creature computed for the first time
+in seed 3's first 1,000 ticks (exact truth tables, see Never Before), keeping only the 16,647 of 48,618 whose fundamental is at least
+0.6 of their strongest harmonic (the rest sound up an octave or a twelfth and blur the pitch), then one in every twenty in the order
+found, so the piece walks the universe's first thousand ticks (tick 4 to 973). Mine: the tune and harmony (D minor, 76 bpm: Dm Bb F C
+/ Dm Bb Gm A and a B section; pad, melody, bass, eighth then sixteenth arpeggios, a counter-line, a thinning, a coda), the envelopes
+(harmonics decay faster the higher they are, as on a plucked string) and a gentle low-pass per voice. Measured, not claimed: depth
+does NOT change brightness (the spectral centroid is near harmonic 8 of 16 at every size), so there is no "simple to complex" arc
+and none is claimed. Picture: each instrument's cycle wrapped around a circle (the melody's large at the centre, ringed by its 32
+bits as dots; arpeggios bloom outward on a golden-angle spiral; the bass a ring that swells and fades; the pads faint outer rings);
+the caption gives each melody instrument's tick, size and table; the last chord draws every cycle at once.
+Card: "Every note was played on a different instrument. / Each instrument is one cycle of a sound: / a truth table a creature
+computed / for the first time, in a universe of this artwork, / one in every twenty, in the order it found them. / The tune, the
+harmony and the filters are mine. / The last chord was all 814 of them at once. / I have never heard it."
+CAUGHT: bass, arpeggios and pads were silent DC thumps on the first render (a scalar vibrato made `cumsum` return one element, so
+the phase was constant); found by checking each note's spectral peak against its written pitch (now 401/448 arpeggio, 112/131
+lead, 60/72 bass peak at the fundamental; the rest peak at a harmonic of the right pitch). The first pass also took all 814
+instruments from ticks 4-49 (in order, but not a walk through anything). -14.6 LUFS, -1.4 dBTP. Share copy 720p, 27 MB.
+Backed up: library/finals/invented-instruments{,-share}.mp4.
