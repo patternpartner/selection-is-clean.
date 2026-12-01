@@ -356,6 +356,14 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   payments: new 1.6% of payments against 16%); no own repeat payment in an epoch stopped at 7 pairs (median 1.04). **#489 and #492
   are the same result**: node 3 of 3, design pair ahead, set median 1.04-1.08 with two behind. Effects near 5% are not shippable
   with eight pairs; do not start a set for one without a design that resolves it.
+  **`#500`: A MATURE FIELD'S PAGE SWELLED BY 1-3 GB AT EVERY SAVE, fixed (byte-identical).** `oSave` built the lifetime record's
+  strings a character at a time, and V8 keeps that as a rope (one node per character): ~500 MB per large record, at every universe's
+  save, all 27 at once. Chunked, the renderer of #493's field at 132 minutes peaks at 5.5 GB instead of 7.8 and its floor stops
+  creeping; the snapshot is sha1-identical. The record is 77% of a mature snapshot and grows forever: **a night-long field is still
+  unmeasured.** Twice now (#494, #500) a `//` note dropped into the middle of a long engine line has cut off the code after it:
+  use `/* */` there, and compare outputs, not digests alone (a save does not touch the digest).
+  **`#499`: restarting copies of one saved mature field is NOT a quieter design** (two runs of one engine differ by 1.25x).
+  First-payment opening there: no (below both base runs), removed.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
