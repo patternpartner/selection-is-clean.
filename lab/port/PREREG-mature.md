@@ -17,3 +17,9 @@ sample, and universes at seven inputs or more at the end. The two A runs are the
 The first two A runs did not complete: `a1` crashed its page four minutes in, and `a1b` (memory logged) was stopped by the job limit
 at 16 minutes. Both ran the engine before #500. A1 is `a1c`: #500's engine (byte-identical world), 1,300 s, complete. All later runs
 are 1,300 s on #500's engine. B is that engine with `TASK_OPENFIRST` defaulting to 1.
+
+## Result
+A1 (`a1c`) 8,307,564 new functions on 70,544 ticks; B1 7,550,179 on 68,919; A2 10,405,151 on 80,844. Universes at seven inputs or
+more: 5 at the start, 5 / 5 / 6 at the end. **B1 is below both A runs, so "both B above both A" cannot hold: the knob is removed**
+and B2 was not run. **The design's A/A gap is 1.25x** (A2 against A1, same engine, same saved state): a mature restart is no quieter
+than a fresh pair of fields.

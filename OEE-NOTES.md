@@ -33096,3 +33096,11 @@ slip as #494's. The snapshot comparison caught it (the record was missing). Use 
 Also fixed in the rig: a chain is written in slot order (sorted by hash), and loading it into a smaller table took over ten minutes
 for 37 million keys (it is what delayed every one of #493's legs); the table is now sized to the chain first: 1 second.
 #493's crashes at 42-47 million are now best explained by this (saves of ever-larger records, all at once), not yet shown.
+
+### #499 — FIRST-PAYMENT OPENING IN A MATURE FIELD: no, removed; and the mature-restart design is as noisy as fresh pairs
+`PREREG-mature.md`. Every run restarts a copy of #493's field at 132 minutes, alone, for 1,300 s (`mature-run.sh`). A1 8.31 million
+new functions, B1 (`TASK_OPENFIRST=1`) 7.55, A2 10.41. No extra universe opened a seventh input under B (5 -> 5, against 5 -> 5 and
+5 -> 6). B1 below both A runs: removed without B2. **Two runs of one engine from one saved state differ by 1.25x**, so a mature
+restart does not buy a quieter comparison than a fresh pair (#466's A/A pair read 0.84). Opening is not the lever for a mature field
+on this evidence; the 17 universes at six inputs stayed at six whichever rule counted.
+Also learned: a mature field's boot reads its records in 3.4-4.3 s each, 22 of 27 over #494's old 4 s limit (`popMs`, run `a1`).
