@@ -356,6 +356,22 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   payments: new 1.6% of payments against 16%); no own repeat payment in an epoch stopped at 7 pairs (median 1.04). **#489 and #492
   are the same result**: node 3 of 3, design pair ahead, set median 1.04-1.08 with two behind. Effects near 5% are not shippable
   with eight pairs; do not start a set for one without a design that resolves it.
+  **`#500`: A MATURE FIELD'S PAGE SWELLED BY 1-3 GB AT EVERY SAVE, fixed (byte-identical).** `oSave` built the lifetime record's
+  strings a character at a time, and V8 keeps that as a rope (one node per character): ~500 MB per large record, at every universe's
+  save, all 27 at once. Chunked, the renderer of #493's field at 132 minutes peaks at 5.5 GB instead of 7.8 and its floor stops
+  creeping; the snapshot is sha1-identical. The record is 77% of a mature snapshot and grows forever: **a night-long field is still
+  unmeasured.** Twice now (#494, #500) a `//` note dropped into the middle of a long engine line has cut off the code after it:
+  use `/* */` there, and compare outputs, not digests alone (a save does not touch the digest).
+  **`#499`: restarting copies of one saved mature field is NOT a quieter design** (two runs of one engine differ by 1.25x).
+  First-payment opening there: no (below both base runs), removed.
+  **`#504`: ONE FIELD THROUGH A NIGHT, the claim's longest measurement: 272 million distinct functions in about eight hours, and the
+  rate per tick NEVER FELL** (97-136 new a tick in the first 2.4 hours, 160-202 from 2.8 hours to the end; per leg 10-15 million,
+  fewer ticks as universes opened to ten and eleven inputs). One field, desktop-class box; depth past six inputs is an upper bound.
+  It took `#494`, `#500`-`#503` to get there: the field had stopped at 100 minutes, 132 minutes and six hours on memory and reload
+  faults, each fixed byte-identically in the world. **`#503`: `TASK_SEENMAX` (4 million) bounds each universe's lifetime set in two
+  generations**; without it a field held 20-40 bytes for every function ever found and could not reload past ~208 million.
+  **`#503`: the grade's one-byte ceiling (255) is reached by the deepest new functions after about three hours**: past it depth pays
+  no more. Not changed; the next long-horizon question about the world.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
@@ -444,6 +460,11 @@ that cannot happen again. Pre-register it with the numbers filled in.
 
 **Always update `main`.** Work on whatever feature branch the session designates, but do not leave
 it there — fast-forward `main` and push it as part of finishing the work. Do not wait to be asked.
+
+**Before you push, check you are not deleting the video work.** Engine sessions have deleted `VIDEO.md` entries and files under
+`video/` four times (`#484`, `#488`, `#497`-`#500`), by committing a stale checkout on top of a newer `main`. Run
+`git diff --stat origin/main HEAD -- VIDEO.md video/ .gitignore`: if it shows deletions you did not make, restore those paths from
+`origin/main` before you push.
 
 ```
 git checkout main && git merge --ff-only <branch> && git push -u origin main

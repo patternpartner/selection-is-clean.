@@ -118,18 +118,18 @@ const BRIDGE =
   // #435: every liveness counter this universe has kept since its boot, read and copied, drawing nothing (field-liveness.js)
   '__inst.api.liveness=function(){try{var o={};if(typeof __liveness!=="undefined")for(var k in __liveness)o[k]=__liveness[k]|0;return {tick:tick,totalTicks:genome.totalTicks|0,c:o};}catch(e){return {err:String(e&&e.message)};}};' +
   '__inst.api.mindMode=function(m){try{return (typeof mindSetMode==="function")?mindSetMode(m):null;}catch(e){return null;}};' +   // #448
-  '__inst.api.seen=function(from){try{if(typeof TASKS_ON==="undefined"||!TASKS_ON||!tSeen)return {off:true,tick:tick};' +
+  '__inst.api.seen=function(from,cap){try{if(typeof TASKS_ON==="undefined"||!TASKS_ON||!tSeen)return {off:true,tick:tick};' +
     'var al=0;for(var i=0;i<N;i++)if(palive[i])al++;var b="",in5=(typeof TASK_IN!=="undefined"&&TASK_IN===5);' +
     // #392: at five inputs a slot means nothing outside its universe, so the canonical truth tables of seen functions go instead (4 bytes each)
     // #438: an open world (TASK_OPEN) sends its record in order of first payment, with each function's grade and span beside it
-    'var ox=(in5&&typeof TASK_OPEN!=="undefined"&&TASK_OPEN)?oExport(from|0):null;' +   // #495: only the records from index from
+    'var ox=(in5&&typeof TASK_OPEN!=="undefined"&&TASK_OPEN)?oExport(from|0,cap|0):null;' +   // #495: only the records from index from
     '' +
     'if(ox){b=ox.k;}else if(in5){var pa=[];for(var n=0;n<tSet5.length;n++){var Fk=tSet5[n];if(Fk)pa.push(String.fromCharCode(Fk&255,(Fk>>>8)&255,(Fk>>>16)&255,(Fk>>>24)&255));}b=pa.join("");}else ' +
     'for(var T=0;T<TASK_NF;T+=8){var x=0;for(var k=0;k<8;k++)if(tSeen[T+k])x|=1<<k;b+=String.fromCharCode(x);}' +
     'var chk={ground:(typeof TASK_GROUND!=="undefined")?+TASK_GROUND:null,cosmos:(typeof cosmosOn==="function")?+cosmosOn():null,motif:(typeof motifSelOn==="function")?+motifSelOn():null,' +
       'found:(typeof foundOn==="function")?+foundOn():null,prey:(typeof REPL_PREY!=="undefined")?+REPL_PREY:null,troph:(typeof TASK_TROPH!=="undefined")?TASK_TROPH:null,' +
       'mind:(typeof __mindLatch!=="undefined")?(__mindLatch===null?-1:(__mindLatch?1:0)):null,vari:(typeof TASK_VAR!=="undefined")?TASK_VAR:null};' +
-    'return {open:ox?{n:ox.n,at:ox.at,z:btoa(ox.z),m:btoa(ox.m),win:ox.win,from:ox.from,total:ox.total}:null,in5:in5,arm:__inst.knobs||null,chk:chk,swb:(typeof switchboardOn==="function"&&switchboardOn())?mechState().values:null,ground:chk.ground,mig:(netStats.accepted|0),migA:(typeof __liveness!=="undefined"?(__liveness["network.migrantAccepted"]|0):-1),tick:tick,totalTicks:genome.totalTicks|0,bootT:__inst.bootT,pop:(typeof __popBoot!=="undefined")?__popBoot:null,alive:al,n:tSeenN,boot:tSeenBoot,b64:btoa(b),' +
+    'return {open:ox?{n:ox.n,at:ox.at,z:btoa(ox.z),m:btoa(ox.m),win:ox.win,from:ox.from,to:ox.to,total:ox.total}:null,in5:in5,arm:__inst.knobs||null,chk:chk,swb:(typeof switchboardOn==="function"&&switchboardOn())?mechState().values:null,ground:chk.ground,mig:(netStats.accepted|0),migA:(typeof __liveness!=="undefined"?(__liveness["network.migrantAccepted"]|0):-1),tick:tick,totalTicks:genome.totalTicks|0,bootT:__inst.bootT,pop:(typeof __popBoot!=="undefined")?__popBoot:null,alive:al,n:tSeenN,boot:tSeenBoot,b64:btoa(b),' +
       'sw:{glow:(typeof TASK_GLOW!=="undefined")?+TASK_GLOW:null,dilate:(typeof TIME_LOAD!=="undefined")?TIME_LOAD:null,storeDeath:(typeof STORE_DEATH!=="undefined")?+STORE_DEATH:null,crowdK:(typeof REPL_CROWD_K!=="undefined")?REPL_CROWD_K:null,' +
         'provBirth:(typeof provBirthOn==="function")?+provBirthOn():null,aim:(typeof aimOn==="function")?+aimOn():null,' +
         // #431: which mind this universe runs (learn, frozen, uniform; null before its first birth or with none), read from the object, never by calling the latch
@@ -148,6 +148,16 @@ const BRIDGE =
     // #421: the rest of loop's direct calls, so 'other' is no longer 44% of the tick. A name the engine lacks is skipped.
     'try{WR("executeSoloVM",function(){return executeSoloVM;},function(w){executeSoloVM=w;});}catch(_e){}' +
     'try{WR("taskTick",function(){return taskTick;},function(w){taskTick=w;});}catch(_e){}' +
+    // #498: inside the solo VM, the open world's task functions (nested: their time is also in executeSoloVM's; oSz is recursive, so
+    // its callers oSlot and groundNew are timed instead)
+    'try{WR("taskOpN",function(){return taskOpN;},function(w){taskOpN=w;});}catch(_e){}' +
+    'try{WR("oCanon",function(){return oCanon;},function(w){oCanon=w;});}catch(_e){}' +
+    'try{WR("oHash",function(){return oHash;},function(w){oHash=w;});}catch(_e){}' +
+    'try{WR("oKey",function(){return oKey;},function(w){oKey=w;});}catch(_e){}' +
+    'try{WR("oSlot",function(){return oSlot;},function(w){oSlot=w;});}catch(_e){}' +
+    'try{WR("groundNew",function(){return groundNew;},function(w){groundNew=w;});}catch(_e){}' +
+    'try{WR("taskNeighbour",function(){return taskNeighbour;},function(w){taskNeighbour=w;});}catch(_e){}' +
+    'try{WR("oKeepRegs",function(){return oKeepRegs;},function(w){oKeepRegs=w;});}catch(_e){}' +
     'try{WR("detectClusters",function(){return detectClusters;},function(w){detectClusters=w;});}catch(_e){}' +
     'try{WR("updateField",function(){return updateField;},function(w){updateField=w;});}catch(_e){}' +
     'try{WR("updateChannels",function(){return updateChannels;},function(w){updateChannels=w;});}catch(_e){}' +
@@ -439,6 +449,8 @@ Universe.prototype.boot = async function (d) {
   this.started = true;
   // #414: where this universe's population snapshot lives (IndexedDB 'selection_pop', store 'pop'), so the worker writes it itself
   this.pkey = (typeof d.pkey === 'string' && d.pkey && typeof indexedDB !== 'undefined' && typeof CompressionStream !== 'undefined') ? d.pkey : null;
+  this.recBin = this.pkey !== null; this.recOut = null;   // #502: the engine hands its record over as typed arrays (oSave)
+  this.popRec = (d.popRec && d.popRec.k) ? d.popRec : null;   // #502: the record stored beside the boot snapshot, read by oLoad
   this.popDelay = Math.max(0, Math.min(60000, d.poptest | 0)); this.popSeq = 0; this.popNext = null; this.popBusy = false;
   this.popEnc = Math.max(0, Math.min(5000, d.popenc | 0));   // #418: a rig's slowed encode (pophold-test ENC): a busy wait inside the snapshot hook
   this.canvas = d.canvas;
@@ -490,7 +502,8 @@ Universe.prototype.genomeFlush = function () { if (this.gHeld === null || this.g
   if (this.halted) return v; try { this.post({ type: 'persist', key: 'selection_genome', value: v }); } catch (_) {} return v; };   // #426: and returns it
 Universe.prototype.popSave = function (s, g) {   // #426: g is the genome this snapshot was taken beside
   const seq = ++this.popSeq; this.post({ type: 'pop', pending: seq });
-  this.popNext = { s, seq, g: (typeof g === 'string') ? g : null }; if (!this.popBusy) this.popDrain();
+  const rec = this.recOut; this.recOut = null;   // #502: set by oSave during the encode that produced s
+  this.popNext = { s, seq, g: (typeof g === 'string') ? g : null, rec }; if (!this.popBusy) this.popDrain();
 };
 Universe.prototype.popDrain = async function () {
   while (this.popNext && !this.halted) {
@@ -499,7 +512,7 @@ Universe.prototype.popDrain = async function () {
       if (this.popDelay) await new Promise(r => setTimeout(r, this.popDelay));   // a rig's slowed write (pophold-test)
       const blob = await new Response(new Blob([job.s]).stream().pipeThrough(new CompressionStream('gzip'))).blob();
       const db = await popDb();
-      await new Promise((res, rej) => { try { const tx = db.transaction('pop', 'readwrite'); tx.objectStore('pop').put(job.g ? { g: job.g, b: blob } : blob, this.pkey);   /* #426: one record, one write: a hard kill keeps both or neither */ tx.oncomplete = res; tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); } catch (e) { rej(e); } });
+      await new Promise((res, rej) => { try { const tx = db.transaction('pop', 'readwrite'); tx.objectStore('pop').put(job.rec ? { g: job.g, b: blob, rk: job.rec.k, rz: job.rec.z, rm: job.rec.m } : (job.g ? { g: job.g, b: blob } : blob), this.pkey);   /* #426: one record, one write: a hard kill keeps both or neither */ tx.oncomplete = res; tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); } catch (e) { rej(e); } });
       if (!this.halted) this.post({ type: 'pop', landed: job.seq });
     } catch (e) {
       if (!this.halted) this.post({ type: 'pop', value: job.s, seq: job.seq });   // the old path: the shell stores it
@@ -649,7 +662,7 @@ Universe.prototype.handle = function (d) {
     return;
   }
   if (d.type === 'seen') {
-    let r = null; try { r = api() && api().seen ? api().seen(d.from | 0) : null; } catch (e) { r = { err:String(e&&e.message) }; }
+    let r = null; try { r = api() && api().seen ? api().seen(d.from | 0, d.cap | 0) : null; } catch (e) { r = { err:String(e&&e.message) }; }
     this.post({ type: 'seen-result', rid: d.rid, seen: r });
     return;
   }

@@ -191,8 +191,8 @@
       catch(e){ res(null); } }); })
       .then(function(v){ if (!v) return null;
         // #426: a record is {g, b} (the genome and the gzipped snapshot it was taken beside, one write) or, from before, the snapshot alone
-        var paired = (typeof v === 'object' && !(typeof Blob !== 'undefined' && v instanceof Blob) && typeof v.g === 'string');
-        return popUnzip(paired ? v.b : v).then(function(t){ return t ? { text:t, g: paired ? v.g : null } : null; }); })
+        var paired = (typeof v === 'object' && !(typeof Blob !== 'undefined' && v instanceof Blob) && v.b !== undefined);   // #502: a record may carry rk/rz/rm and no genome
+        return popUnzip(paired ? v.b : v).then(function(t){ return t ? { text:t, g: (paired && typeof v.g === 'string') ? v.g : null, rec: (paired && v.rk) ? { k:v.rk, z:v.rz, m:v.rm } : null } : null; }); })
       .catch(function(){ return null; });
   }
   function popDel(){ try { popDB().then(function(db){ try { db.transaction('pop', 'readwrite').objectStore('pop').delete(PKEY); } catch(e){} }).catch(function(){}); } catch(e){} }
@@ -238,6 +238,7 @@
       genome: gBoot,
       mind: (storedMind && storedMind.length>10) ? storedMind : null,
       pop: (typeof pop === 'string' && pop.length > 10) ? pop : null,   // #368
+      popRec: (rec && rec.rec) ? rec.rec : null,   /* #502: the record's typed arrays */
       pkey: PKEY, poptest: POPTEST, popenc: POPENC,   // #414: the worker stores the snapshot itself, under this key
       hash: tourHash(), src:'engine.html'
     }, [off]);
@@ -369,7 +370,7 @@
     gcForTest:   function(){ return ask('gc', null); },
     censusForTest: function(){ return ask('census', null); },
     // #383: test-only - this universe's lifetime paid-for bitmap and the economy switches, for a field-throughput rig
-    seenForTest: function(from){ return ask('seen', from ? { from: from | 0 } : null).then(function(r){ if (r && TOURNEY) r.tour = tourStat(); if (r) r.popMs = popMs; return r; }); },   // #494: and how long the boot read took   // #424: and the tournament's counts
+    seenForTest: function(from, cap){ return ask('seen', (from || cap) ? { from: from | 0, cap: cap | 0 } : null).then(function(r){ if (r && TOURNEY) r.tour = tourStat(); if (r) r.popMs = popMs; return r; }); },   // #494: and how long the boot read took   // #424: and the tournament's counts
     phaseForTest: function(){ return ask('phase', null); },
     livenessForTest: function(){ return ask('liveness', null); },   // #435: this universe's liveness counters since boot   // #396: where this universe's time goes (installs timers on first call)
     // #158: test-only. Lets collective-test.js drive the evolved-silence case directly.
