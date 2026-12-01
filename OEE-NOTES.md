@@ -33079,3 +33079,20 @@ pair, so loops read about 13 ms slower than #491's), on a copy of #493's 132-min
 ms. The solo VM 37.6 against 26.4 ms: `taskOpN` 21.4 against 15.6 (of which `oCanon` 2.4/1.1, `oHash` 2.0/1.5, `oSlot` 1.4/0.6,
 `groundNew` 0.4/0.1, `taskNeighbour` 3.5/3.7), and the VM outside the task ops 16.2 against 10.8. No hot spot to make cheaper: the
 cost of a long field is diffuse (wider words in every op, and the VM's other work grew as much as the task ops did).
+
+### #500 — A MATURE FIELD'S PAGE SWELLED BY GIGABYTES AT EVERY SAVE (fixed, byte-identical)
+#499's first mature-field restart crashed its page four minutes in, with the rig's reads at 1-2 s, so #495's read was not the cause
+of #493's crashes. A second restart with chrome's memory logged every 5 s (`memwatch.sh`, `out-mature/a1b.mem`) ran 16 minutes
+without crashing: the renderer holding the 27 universes' workers sat at 4-6 GB and climbed by 1-3 GB over a minute, about every two
+minutes (the save clock), to peaks of 7.1 and 7.8 GB, with the floor creeping from 4.1 to 5.5 GB.
+**The saved record is most of a mature snapshot**: `u7`'s text is 42.5 MB, of which the record is 32.7 MB (keys 21.8, grades and
+spans 5.5 each, base64); it barely gzips (24 MB), since keys are hashes. **And `oSave` built those strings a character at a time
+(`b+=String.fromCharCode(...)`)**, which V8 keeps as a rope of one node per character until `btoa` flattens it: for 3.5 million keys
+that measured 515 MB of extra memory and 1.7 s in node, against 86 MB and 0.12 s built from 8,192-byte chunks. Every universe does
+it at every save, and all 27 save nearly together because they booted together. Now chunked (`bytesStr`); the snapshot is the same
+string (sha1-identical on seed 11 at 400 ticks, 4,915,282 bytes), the world digest unchanged (`4fe346ea`), `pop-test` 11/11.
+**My first version of the fix commented out `oSave(world)`**: a `//` note went in the middle of a line that carried on, the same
+slip as #494's. The snapshot comparison caught it (the record was missing). Use `/* */` inside a long engine line.
+Also fixed in the rig: a chain is written in slot order (sorted by hash), and loading it into a smaller table took over ten minutes
+for 37 million keys (it is what delayed every one of #493's legs); the table is now sized to the chain first: 1 second.
+#493's crashes at 42-47 million are now best explained by this (saves of ever-larger records, all at once), not yet shown.

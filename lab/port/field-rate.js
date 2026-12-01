@@ -66,10 +66,14 @@ class U32Set { constructor(b) { this.t = new Uint32Array(1 << b); this.m = (1 <<
     this.t[h] = k; this.size++; if (this.size > this.t.length * 0.6) this._grow(); return this; }
   _grow() { const o = this.t; this.t = new Uint32Array(o.length * 2); this.m = this.t.length - 1; for (let q = 0; q < o.length; q++) if (o[q] !== 0) this.t[this._slot(o[q])] = o[q]; }
   *[Symbol.iterator]() { if (this.z) yield 0; const t = this.t; for (let q = 0; q < t.length; q++) if (t[q] !== 0) yield t[q]; } }
-const union = new Uint8Array(NF), union5 = new U32Set(22);   // #392: five-input worlds report canonical truth tables
+const union = new Uint8Array(NF); let union5 = new U32Set(22);   // #392: five-input worlds report canonical truth tables
 let F = 0;
 if (CHAIN && fs.existsSync(CHAIN)) { const c = JSON.parse(fs.readFileSync(CHAIN, 'utf8')); T_OFF = c.elapsed | 0; LEG = (c.legs | 0) + 1;
-  const b = c.bin ? fs.readFileSync(CHAIN + '.bin') : Buffer.from(c.tables, 'base64'); for (let j = 0; j + 3 < b.length; j += 4) union5.add(b.readUInt32LE(j)); F = union5.size; }   // #493: tables in a binary side file
+  const b = c.bin ? fs.readFileSync(CHAIN + '.bin') : Buffer.from(c.tables, 'base64');
+  // #500: a chain is written in the table's slot order, i.e. sorted by hash, and inserting that into a SMALLER table piles it into a few
+  // long probe runs (37 million keys took over ten minutes). Sized to hold it all from the start, each key lands in its own slot.
+  union5 = new U32Set(Math.max(22, Math.ceil(Math.log2((b.length / 4 + 1) / 0.55))));
+  for (let j = 0; j + 3 < b.length; j += 4) union5.add(b.readUInt32LE(j)); F = union5.size; }   // #493: tables in a binary side file
 const perSlot = {};   // slot -> {max n-boot, last ticks}
 const emit = o => { const s = JSON.stringify(o); if (OUT) fs.appendFileSync(OUT, s + '\n'); else console.log(s); };
 
