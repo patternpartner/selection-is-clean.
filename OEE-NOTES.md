@@ -33063,3 +33063,44 @@ to 34.5%, about 1.6x the milliseconds a tick: universes at seven and eight input
 word by word. `processGrid` 20%, `applyEntropy` 14%. #493's ticks per leg fell 28%; this accounts for about half, and the rest is most
 likely the rig's full-record reads (#495 removed them). Per tick the field found as much at 130 minutes as at 25 (#493), so **the
 cost of opening is paid in ticks, not in what a tick finds**. Not measured: per-universe cost against inputs held.
+
+### #497 — two speed checks, neither kept
+- **Saving is not what slows a long field.** `oSave` builds the record's strings a character at a time (1.4 s for a 3-million
+  function record, against 0.14 s in 8,192-byte chunks), but a save comes every two minutes: under 1 ms a tick on average, and the
+  loop's unnamed share did not grow between a fresh field (15.9 ms) and #493's at 132 minutes (13.9 ms). Not changed.
+- **An early exit in `applyEntropy`'s trait distance** (stop summing once past both thresholds; byte-identical, digest `5783e363`)
+  was SLOWER in node (46.9 and 49.6 s against 44.4 and 43.0 for 1,500 ticks): most neighbours are near, so the test costs more
+  than it saves. Reverted. Node's self-time profile of today's world: `applyEntropy` 19.7%, `render` 10.2%, solo VM 7.6%,
+  `processGrid` 6.7%, `vmStep` 5.2%, `taskOpN` 5.0%, `taskNeighbour` 4.4%.
+
+### #498 — WHERE A LONG FIELD'S EXTRA TICK COST SITS: spread out, no single function
+`field-phase.js` with the open world's task functions timed (nested inside the solo VM; each timed call adds a `performance.now()`
+pair, so loops read about 13 ms slower than #491's), on a copy of #493's 132-minute field and on a fresh field: loop 79.9 against 68.6
+ms. The solo VM 37.6 against 26.4 ms: `taskOpN` 21.4 against 15.6 (of which `oCanon` 2.4/1.1, `oHash` 2.0/1.5, `oSlot` 1.4/0.6,
+`groundNew` 0.4/0.1, `taskNeighbour` 3.5/3.7), and the VM outside the task ops 16.2 against 10.8. No hot spot to make cheaper: the
+cost of a long field is diffuse (wider words in every op, and the VM's other work grew as much as the task ops did).
+
+### #500 — A MATURE FIELD'S PAGE SWELLED BY GIGABYTES AT EVERY SAVE (fixed, byte-identical)
+#499's first mature-field restart crashed its page four minutes in, with the rig's reads at 1-2 s, so #495's read was not the cause
+of #493's crashes. A second restart with chrome's memory logged every 5 s (`memwatch.sh`, `out-mature/a1b.mem`) ran 16 minutes
+without crashing: the renderer holding the 27 universes' workers sat at 4-6 GB and climbed by 1-3 GB over a minute, about every two
+minutes (the save clock), to peaks of 7.1 and 7.8 GB, with the floor creeping from 4.1 to 5.5 GB.
+**The saved record is most of a mature snapshot**: `u7`'s text is 42.5 MB, of which the record is 32.7 MB (keys 21.8, grades and
+spans 5.5 each, base64); it barely gzips (24 MB), since keys are hashes. **And `oSave` built those strings a character at a time
+(`b+=String.fromCharCode(...)`)**, which V8 keeps as a rope of one node per character until `btoa` flattens it: for 3.5 million keys
+that measured 515 MB of extra memory and 1.7 s in node, against 86 MB and 0.12 s built from 8,192-byte chunks. Every universe does
+it at every save, and all 27 save nearly together because they booted together. Now chunked (`bytesStr`); the snapshot is the same
+string (sha1-identical on seed 11 at 400 ticks, 4,915,282 bytes), the world digest unchanged (`4fe346ea`), `pop-test` 11/11.
+**My first version of the fix commented out `oSave(world)`**: a `//` note went in the middle of a line that carried on, the same
+slip as #494's. The snapshot comparison caught it (the record was missing). Use `/* */` inside a long engine line.
+Also fixed in the rig: a chain is written in slot order (sorted by hash), and loading it into a smaller table took over ten minutes
+for 37 million keys (it is what delayed every one of #493's legs); the table is now sized to the chain first: 1 second.
+#493's crashes at 42-47 million are now best explained by this (saves of ever-larger records, all at once), not yet shown.
+
+### #499 — FIRST-PAYMENT OPENING IN A MATURE FIELD: no, removed; and the mature-restart design is as noisy as fresh pairs
+`PREREG-mature.md`. Every run restarts a copy of #493's field at 132 minutes, alone, for 1,300 s (`mature-run.sh`). A1 8.31 million
+new functions, B1 (`TASK_OPENFIRST=1`) 7.55, A2 10.41. No extra universe opened a seventh input under B (5 -> 5, against 5 -> 5 and
+5 -> 6). B1 below both A runs: removed without B2. **Two runs of one engine from one saved state differ by 1.25x**, so a mature
+restart does not buy a quieter comparison than a fresh pair (#466's A/A pair read 0.84). Opening is not the lever for a mature field
+on this evidence; the 17 universes at six inputs stayed at six whichever rule counted.
+Also learned: a mature field's boot reads its records in 3.4-4.3 s each, 22 of 27 over #494's old 4 s limit (`popMs`, run `a1`).
