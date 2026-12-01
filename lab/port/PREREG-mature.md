@@ -12,3 +12,8 @@ sample, and universes at seven inputs or more at the end. The two A runs are the
 - Both B above both A by more than the A/A gap, with more universes opening: a registered set of this design (or of fresh long pairs)
   is written next, with the decision made there.
 - Otherwise: the knob is removed and opening is not the lever for a mature field (recorded as a design null, one saved field).
+
+## Amendment (before B1 ran)
+The first two A runs did not complete: `a1` crashed its page four minutes in, and `a1b` (memory logged) was stopped by the job limit
+at 16 minutes. Both ran the engine before #500. A1 is `a1c`: #500's engine (byte-identical world), 1,300 s, complete. All later runs
+are 1,300 s on #500's engine. B is that engine with `TASK_OPENFIRST` defaulting to 1.
