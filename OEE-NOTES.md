@@ -33130,3 +33130,24 @@ stored as `Uint32Array`s of exactly `bin` entries; reloaded, 25 of 27 universes 
 296 ticks, under the 300 a save needs); `pop-test` 11/11 (functions carry across the reload); `hardkill-test` 27 of 27.
 If the worker cannot store and falls back to the shell, that snapshot's record is lost on reload (the universe re-counts what it
 finds); the shell path is only taken when IndexedDB fails in the worker.
+
+### #503 — THE NIGHT, AS FAR AS THIS MACHINE GOES, and a bound on what a universe remembers
+**#493's field continued to about six hours** (`lf493.jsonl`, legs 10-17 on #502's engine): per 1,300-second leg 15.7, 14.3, 14.7,
+14.6, 14.8, 14.1, 12.8 and 14.4 million new distinct functions: **the rate did not fall; legs 10-17 found more per leg than the first
+two hours did** (8-11 million), about 190 new functions a tick against 105-118. Universes kept opening: at 5.6 hours 11 at six
+inputs, 6 at eight, 7 at nine, 2 at ten. The union reached **208.4 million**. The mean formula size of what was new rose to 90-130,
+and its 90th percentile reached **255, the grade's ceiling** (`TASK_SZ` is one byte): past it a deeper function pays no more. That
+is a cap on depth inside the world, reached at about three to four hours, recorded here and not yet changed.
+**Then the field stopped being able to reload.** Legs 18 and 19 crashed their page within one and three minutes of boot, the
+renderer at 9.7-10.7 GB, while the running legs before had held 6-10 GB. Each universe kept every function it ever found twice in
+memory (the record and the lifetime set), 20-40 bytes each, for ever, and a boot rebuilds both. **A night is not reachable on that
+design**, whatever the rate does.
+**`TASK_SEENMAX` (4,000,000): the lifetime set in two generations** (`seen5Rotate`). At SEENMAX/2 the current set becomes the old one,
+the one before is dropped, and the record keeps only what came after that drop; a function in either is known, and a known one found
+in the old generation moves to the current one. Byte-identical until a universe has found 2 million functions (digest `4fe346ea` at
+the default and at 0; node snapshot sha1-identical; `substrate-test` 264/0, `pop-test` 11/11). Checked at a tiny bound (100,000,
+seed 11, 2,000 ticks): the record stays under 70,000, every entry in it is known, and **the world counts 404,981 functions as new
+against 351,276**: under a small bound a good share of functions are re-found soon after they are dropped, so the bound must be large.
+At 4 million the busiest field universes reach it after about an hour, and past it the per-universe count (`tSeenN`, the status
+line) includes re-finds older than a generation; the field rig's union does not (it de-duplicates). Shipped without a field test:
+no 20-minute field can see it, and past six hours the alternative is the crash above.
