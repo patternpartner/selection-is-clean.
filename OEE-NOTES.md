@@ -33202,3 +33202,19 @@ where the bar matters); `open-save-test` 6/6, `substrate-test` 264/0.
 lower bar from a field's start is better over hours (opening earlier costs ticks earlier); #475/#476 say 20 minutes cannot see when a
 field opens, so only a long pair can. The depleted universes are the other half of the story and are untouched: a collapsed universe
 that never regrows is a third of a field's slots finding a tenth as much.
+
+### #508 — THE ADAPTIVE REFUGE IN A MATURE FIELD: no (0.977), stays off
+`PREREG-mature-refuge.md`. Three restarts with `REPL_REFUGE=2` on #507's engine against #507's three: 12.58 / 12.75 / 13.63 million
+against 13.12 / 13.54 / 13.24. Mean 0.977x; the depleted universes did not regrow (their total 4.0-5.7 thousand against 4.5-5.1).
+So in a mature field the depleted universes are not held down by an ongoing outbreak that a cap on predation lifts. What holds them
+is not yet measured: their own counters (births refused, prey events, stores) beside a healthy universe's are the next look.
+
+### #509 — WHAT A DEPLETED UNIVERSE LOOKS LIKE FROM INSIDE (a measurement)
+`field-liveness.js` now keeps each universe's counters (`perSlot`); five minutes of #504's field at eight hours
+(`out-mature/liveness-mature.json`), the five depleted universes against seven healthy ones, per universe: **prey events 906 against
+396,933**, scavenging 15,259 against 102,913, births 903 against 2,655 (about the same per creature, at a third of the population),
+births refused 167 against 191. So a depleted universe is not held down by predators (#508's refuge had nothing to cap): it has almost
+no predation at all, finds little (six inputs, #507), and runs a small economy at a low level. Healthy universes run a large
+predatory one. Whether predation itself feeds a universe (stores moving from prey to predator, and births from both) or merely comes
+with a large population is not separated here. #507's lower bar opens these universes; whether that regrows them is a question for
+longer than 22 minutes.
