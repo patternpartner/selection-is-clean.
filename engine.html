@@ -10959,7 +10959,11 @@ function taskDrawOp(){ return Math.random()<TASK_DRAWP?TASK_OP0+((Math.random()*
 // looser with every input. TASK_NMAX (12) is what the machine affords (a 4,096-bit word), not a rule of the world. The word arrays
 // are sized to the inputs a universe HOLDS (OWM words a word) and are rebuilt wider when one opens, so a young universe pays nothing.
 const TASK_OPEN=TASKS_ON&&TASK_IN===5&&(__tk('__TASK_OPEN',0)|0)!==0, TASK_NMAX=TASK_OPEN?Math.max(5,Math.min(12,__tk('__TASK_NMAX',12)|0)):5;
-const TASK_OPENP=__tk('__TASK_OPENP',50)/100, TASK_OPENW=__tk('__TASK_OPENW',1000)|0, TASK_OPENMIN=200;
+// #507 SHIPPED (PREREG-openp.md): the opening bar is 30% (was 50%). In #504's eight-hour field nine of 27 universes held six inputs all
+// night with opening shares of 0.23-0.45, and found 50 new functions a tick against 255-463 at eight to ten inputs. Restarted with the
+// bar at 30%, the field found 1.068x (13.30 against 12.45 million per 1,300 s, three runs against five; six-input universes 9 -> 1-4).
+// TASK_OPENP=50 restores the world before.
+const TASK_OPENP=__tk('__TASK_OPENP',30)/100, TASK_OPENW=__tk('__TASK_OPENW',1000)|0, TASK_OPENMIN=200;
 let tNin=TASK_OPEN?Math.max(5,Math.min(TASK_NMAX,__tk('__TASK_N0',5)|0)):5, oWD=1<<(tNin-5), OWM=oWD;
 let oW=TASK_OPEN?new Uint32Array(CAP*4*OWM):null, oJ=TASK_OPEN?new Uint32Array(CAP*4*OWM):null, oD=TASK_OPEN?new Uint32Array(CAP*4*OWM):null;
 let oL=TASK_OPEN?new Uint32Array(CAP*OWM):null, oLJ=TASK_OPEN?new Uint32Array(CAP*OWM):null, oLD=TASK_OPEN?new Uint32Array(CAP*OWM):null;   // the published word

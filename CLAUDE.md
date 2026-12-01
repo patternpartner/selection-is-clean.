@@ -372,6 +372,12 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   generations**; without it a field held 20-40 bytes for every function ever found and could not reload past ~208 million.
   **`#503`: the grade's one-byte ceiling (255) is reached by the deepest new functions after about three hours**: past it depth pays
   no more. Not changed; the next long-horizon question about the world.
+  **`#505`-`#507`: THE MATURE-RESTART DESIGN (`mature-run.sh`: copies of #504's eight-hour field, alone, 1,300 s) resolves about
+  4% with three runs against three** (eight shipped runs: SD 2.4-4%), at the horizon the claim is about. The grade's ceiling raised:
+  level, removed. #489's INPUT weight: 1.003, removed. **`#507`: a lower opening bar SHIPPED (`TASK_OPENP` 30, was 50)**: late in a
+  field, universes at six inputs found 50 new functions a tick against 255-463 at eight to ten, nine of 27 never opened all night
+  (shares 0.23-0.45 under the 0.5 bar), and the bar at 30% gave 1.068x (six-input universes 9 -> 1-4). A third of those stuck
+  universes are collapses that never regrew; untouched. Not measured: the lower bar from a field's start over hours.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
