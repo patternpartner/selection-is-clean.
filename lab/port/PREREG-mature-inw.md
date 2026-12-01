@@ -9,3 +9,7 @@ The artwork's claim lives at hours, so a lever that helps a mature field matters
 already seen. **SHIP** if all three B runs are above the best A run (12,509,363) AND the mean of B is at least 1.05x the mean of A
 (12,320,065): `TASK_INW` defaults to 10. **REMOVED** if the mean of B is below the mean of A. **Otherwise** INCONCLUSIVE, removed.
 Universes per input count are reported beside it (inputs are what opening needs).
+
+## Result
+B1 12,852,734, B2 11,828,224, B3 12,389,647 (mean 12,356,868) against A 12,288,993 / 12,509,363 / 12,161,840 (mean 12,320,065):
+ratio 1.003, B2 below every A. **INCONCLUSIVE by the rule: removed.** Universes per input count the same in all runs.

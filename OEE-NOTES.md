@@ -33177,3 +33177,13 @@ the deepest tenth of new functions, and paying them more for 22 minutes changes 
 the start of a field (the long-pair design the rule reserved for a positive result).
 **This restart design was quiet this time (A/A 1.018 against #499's 1.25)**: one field state, so its noise is draw-to-draw, and
 #499's runs had come right after a reload format change. Two readings of one design's noise do not yet say which is typical.
+
+### #506 — #489'S LEVER IN A MATURE FIELD: nothing (1.003), removed; and the restart design's noise from eight runs
+`PREREG-mature-inw.md`. INPUT drawn at 10% instead of 20% of task draws, three restarts of #504's eight-hour field against #505's
+three shipped runs: B 12.85 / 11.83 / 12.39 million against A 12.29 / 12.51 / 12.16. Mean ratio 1.003. Removed. #489's 20-minute
+median of 1.08 is not a lever at the horizon the claim is about.
+**The restart design, from eight runs of one saved state** (#505 and #506): 11.83 to 12.85 million new functions per 1,300 s, mean
+12.29, standard deviation about 0.30 (2.4%). So three runs against three resolve about 4%, ten times finer than eight fresh field
+pairs (#482: about 1.3x), at the horizon that matters, for changes whose effect does not depend on how a field grew up. It cannot
+test a change to what a field becomes early (opening, the ground's first hours); for that only long pairs serve. #499's 1.25x gap
+came from one pair of runs on the engine before #500-#503 and looks like the outlier.
