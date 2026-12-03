@@ -10,7 +10,7 @@ require(path.join(ROOT, 'harness-env.js')).applyKnobs(globalThis); require(path.
 const code = fs.readFileSync(path.join(ROOT, 'engine.html'), 'utf8').match(/<script>([\s\S]*)<\/script>/)[1];
 const Module = require('module'); const m = new Module('/tmp/act-sim.js'); m.filename = '/tmp/act-sim.js'; m.paths = Module._nodeModulePaths('/tmp');
 m._compile(code + `
-;(function(ticks){ const W = 1000, ESTAB = +(process.env.ESTAB || 50), RECENT = +(process.env.RECENT || 2);
+;(function(ticks){ const T0 = Date.now(), W = 1000, ESTAB = +(process.env.ESTAB || 50), RECENT = +(process.env.RECENT || 2);
   const born = new Map();   // key -> birth window
   let win = 0, cur = new Map();   // payments per key in the current window
   const winPay = [], estab = new Map();   // cohort -> set of established keys
@@ -19,7 +19,9 @@ m._compile(code + `
   const close = () => { let tot = 0, rec = 0, oldTop = 0;
     for (const [k, n] of cur) { tot += n; const b = born.get(k); if (win - b < RECENT) rec += n;
       if (n >= ESTAB && b < win) { let s = estab.get(b); if (!s) estab.set(b, s = new Set()); s.add(k); } }
-    recentShare[win] = tot ? rec / tot : 0; winPay[win] = tot; cur = new Map(); win++; };
+    recentShare[win] = tot ? rec / tot : 0; winPay[win] = tot;
+    process.stderr.write(JSON.stringify({ w: win, secs: Math.round((Date.now() - T0) / 1000), seen: tSeenN, inputs: TASK_OPEN ? tNin : 5, born: cohortSize[win] | 0, pays: tot, shareRecent: +recentShare[win].toFixed(3) }) + String.fromCharCode(10));   // #511: progress, so a cut run leaves its windows
+    cur = new Map(); win++; };
   for (let t = 1; t <= ticks; t++) { globalThis.__detMs += 5; try { loop(); } catch (e) {} if (t % W === 0) close(); }
   const rows = []; for (let w = 0; w < win; w++) rows.push({ w, born: cohortSize[w] | 0, establishedLater: estab.get(w) ? estab.get(w).size : 0, paymentsInWindow: winPay[w], shareRecent: +recentShare[w].toFixed(3) });
   console.log(JSON.stringify({ seed: process.env.SEED, seen: tSeenN, inputs: TASK_OPEN ? tNin : 5, openedAt: TASK_OPEN ? oOpenAt.slice() : [], ESTAB, RECENT, rows }));
