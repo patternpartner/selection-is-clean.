@@ -36,7 +36,8 @@ const readField = (page, ms) => page.evaluate(async ms => {
   for (const [, L] of rows) { U++; ages.push(L.totalTicks | 0); for (const k in L.c) { sum[k] = (sum[k] || 0) + L.c[k]; if (L.c[k] > 0) inU[k] = (inU[k] || 0) + 1; } }
   ages.sort((a, b) => a - b);
   const names = Object.keys(sum).sort(), never = names.filter(k => !sum[k]);
-  const out = { secs: SECS, profile: !!PROFILE, U, ages: { min: ages[0], median: ages[ages.length >> 1], max: ages[ages.length - 1] }, declared: names.length, never, sum, inU };
+  const out = { secs: SECS, profile: !!PROFILE, U, ages: { min: ages[0], median: ages[ages.length >> 1], max: ages[ages.length - 1] }, declared: names.length, never, sum, inU,
+    perSlot: Object.fromEntries(rows.map(([s, L]) => [s, L.c])) };   // #509: each universe's counters, to compare one universe with another
   if (OUT) fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
   console.log('universes read ' + U + '; universe age (totalTicks) min ' + out.ages.min + ', median ' + out.ages.median + ', max ' + out.ages.max + '; counters ' + names.length + '; never in any universe ' + never.length);
   console.log('NEVER: ' + never.join(' '));
