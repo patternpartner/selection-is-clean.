@@ -33218,3 +33218,43 @@ no predation at all, finds little (six inputs, #507), and runs a small economy a
 predatory one. Whether predation itself feeds a universe (stores moving from prey to predator, and births from both) or merely comes
 with a large population is not separated here. #507's lower bar opens these universes; whether that regrows them is a question for
 longer than 22 minutes.
+
+### #510 — NOVELTY OR INNOVATION? New functions keep taking the usage, but the ones that become ESTABLISHED arrive only when an input opens
+The user asked what stops this from being open-ended evolution. My answer: the space is mine and closed (Boolean functions of the
+inputs), the value is mine (the grade), the one open dimension is a counter I wrote, no new kinds or levels appear, and a novelty
+count cannot tell innovation from churn. The last is measurable, so measured: `lab/port/probe-activity.js` (read-only; seen equals the
+digest's), seeds 11-13, 8,000 ticks, cohorts of 1,000 ticks, "established" = paid at least 50 times in some later window.
+- **Turnover is high and selected.** In every window 30-78% of all payments go to functions born in the last two windows. With
+  payments shuffled (`TASK_SHUFFLE=1`, seed 11) usage freezes onto old functions (2% to newcomers by window 3) and new arrivals stop
+  (21 in window 6, 0 in window 7). Selection keeps the world's usage moving to what is new.
+- **But establishment comes in pulses at the openings.** All three worlds opened their 6th, 7th and 8th inputs at ticks 1,000, 3,000
+  and 7,000. Functions later used heavily, per cohort: born 0-1,000: 519-679; **1,000-2,000 (6th input just opened): 1,179-1,892**;
+  2,000-3,000: 31-55; **3,000-4,000 (7th just opened): 903-1,016**; 4,000-6,000: 1-4; 6,000-7,000: 29-41. Between openings, hundreds of
+  thousands of new functions arrive per window and almost none become established: novelty, churn. The functions that come to carry
+  usage arrive when the space widens.
+- **And the openings are a clock I wrote, slowing exponentially.** The window doubles with each input (1,000 x 2^(n-5) ticks), so the
+  gap between innovation pulses doubles too: 1,000, 2,000, 4,000, 8,000 ticks... At #504's night end the ten- and eleven-input
+  universes evaluate a window every 32,000-64,000 ticks, and `TASK_NMAX` stops it at 12. So at the level of what becomes established,
+  this world's open-endedness is paced by my rule and decays, even while the novelty count runs straight.
+**What this says about the claim:** "novelty keeps arriving" is true and selected; "innovation keeps arriving" is not shown and, on
+this evidence, depends on an external clock. The next work is to make widening come from the world's own innovations instead of a
+counter: an established function becoming something new to build with, or a universe's inputs coming from other universes' outputs.
+Caveats: node, three seeds sharing one opening schedule, one threshold (50); early cohorts have more later windows to qualify in, but
+the 2,000-3,000 cohort had five and established 30x fewer than the 3,000-4,000 cohort with four.
+
+### #511 — WHEN OPENING KEEPS GOING, ESTABLISHMENT KEEPS GOING (node screen of a constant opening window)
+`TASK_OPENWFIX=1`: the opening window stays 1,000 ticks instead of doubling with each input. Seeds 11-12, 8,000 ticks, run beside
+the shipped world (`out-activity/`). Seed 12 opened every 1,000 ticks to the ceiling of 12 inputs: 2.81 million against 2.03, and
+**functions established in every cohort (573, 218, 263, 167, 118, 77, 51) where the shipped world had gaps of 1-4**; the share of
+payments to recent arrivals held at 0.80 in every window (shipped: falling to 0.33 between openings). It cost 1.49x the time (wider
+words), so per CPU-second 0.93. Seed 11 opened three times and then STALLED at eight inputs (its all-input share fell under the bar)
+and from then on established nothing (0, 0, 0, 0): 1.87 million against 1.93. **So innovation in this world tracks the widening of its
+space, window for window, and a world that stops widening stops innovating however much novelty it still counts.** That is the
+measured core of "what stops OEE here": the world's capacity to make new building blocks is an input counter, gated by my rule and
+by a share bar, and capped at 12.
+**Mature-field test (`PREREG-mature-wfix.md`): 1.016x, inconclusive, removed.** Three restarts with the constant window found
+13.55 / 13.65 / 13.33 million against 13.12 / 13.54 / 13.24, on 15% fewer ticks (about 1.19x per tick), and five universes reached the
+12-input ceiling within 22 minutes. Opening faster buys finds per tick and pays for them in tick cost (every op runs over a word that
+doubles with each input), so in a field running in real time it nets out level, and the ceiling arrives. **The widening that drives
+this world's innovation costs exponentially in compute and is capped: that is the wall.** A world that innovates without widening its
+input space, or whose inventions act on the world rather than only being paid, is the next design question, not a knob.
