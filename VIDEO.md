@@ -2687,3 +2687,30 @@ the phase was constant); found by checking each note's spectral peak against its
 lead, 60/72 bass peak at the fundamental; the rest peak at a harmonic of the right pitch). The first pass also took all 814
 instruments from ticks 4-49 (in order, but not a walk through anything). -14.6 LUFS, -1.4 dBTP. Share copy 720p, 27 MB.
 Backed up: library/finals/invented-instruments{,-share}.mp4.
+
+### The Page (`video/score/score.py`, `out/score/the-page.mp4`, 2:52, 1080x1920, $0 of Modal)
+THE USER: "Great. Keep pushing". The next realm: NOTATION. A stave is nearly a spectrogram already (pitch up, time across), so this
+is a piece whose spectrogram IS its own sheet music, legible and playable. Every mark is sound: the stave lines are ten quiet pure
+tones at their own pitches (an empty grand stave, G2 B2 D3 F3 A3 / E4 G4 B4 D5 F5, is a G13 chord, the dominant of C, so the piece
+hangs over a chord that does not resolve); barlines are short bursts across both staves (a drum); stems short bursts across their
+span (ticks); beams glides; ledger lines short tones at their pitch; the clefs, the 4/4 and the opening whole rests are FreeSerif
+glyphs painted as sound (every row of the image a pure tone, its loudness the ink across time). Noteheads are PURE tones that
+WARBLE (the pitch swings +-0.65 of a step at 17 Hz, the swing's depth an ellipse across 0.26 s), because a plucked tone drew a comet
+and a smooth one a dash: the warble is what draws an oval. Pure, because any overtone would draw a ghost note an octave up. After
+the final double barline the stave (the hum) stops and a sustained C major chord rings out in blank paper: it resolves only when the
+music leaves the page. The tune is mine (C major, 72 bpm, a rest bar, A A' B A and a six-bar coda, left hand in quarter-note broken
+chords); spacing is proportional because x is time; two bars a system, five systems a page, four pages.
+THE PAGE is the real spectrogram of the final mix (room and limiter included; the page is computed after them): two constant-Q
+transforms on rows spaced as a grand stave (one row per tenth of a diatonic step, notes between steps interpolated in semitones),
+Gaussian windows of 14 and 70 cycles (capped at 0.12 s and 0.3 s), and at each point the LOWER of the two, each normalised (lines as
+thin as the long window, edges as sharp as the short); ink from -50 dB (paper) to -16 dB (black). It is revealed as it sounds,
+behind a red playhead; then the four pages side by side and the card: "Every mark on these pages is the sound you heard, / drawn by
+the sound itself: its spectrogram, / pitch upward, time across. / The stave lines are a hum. An empty grand stave / is a chord: G
+thirteen, the dominant of C. / The barlines are the drum, the stems the ticks. / It resolves only when the music leaves the page. /
+Play the pages on a piano and you play the tune. / I have never heard it."
+CAUGHT: one Hann transform drew stave lines a step thick and the clefs as smudges (fixed by the two-resolution minimum and wider
+clefs, 0.5 s, drawn with a 7 px stroke); plucked noteheads drew comets (the warble); eighth-note broken chords in the left hand
+greyed out the bass staff, where windows are longest (quarters now); a room of 0.12 smeared every notehead once the page was
+measured from the final mix (0.05, 0.12 s decay); the film was cut short (audio shorter than the picture). -14.7 LUFS, -0.9 dBTP.
+NOT CHECKED: whether the warble sounds like notes or like birds (I cannot hear it); a pianist reading the page. Backed up:
+library/finals/the-page.{mp4,wav}.
