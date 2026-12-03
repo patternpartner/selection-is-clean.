@@ -378,6 +378,13 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   field, universes at six inputs found 50 new functions a tick against 255-463 at eight to ten, nine of 27 never opened all night
   (shares 0.23-0.45 under the 0.5 bar), and the bar at 30% gave 1.068x (six-input universes 9 -> 1-4). A third of those stuck
   universes are collapses that never regrew; untouched. Not measured: the lower bar from a field's start over hours.
+  **`#510`-`#511`: NOVELTY IS NOT INNOVATION HERE, and the wall is the input space.** `lab/port/probe-activity.js`: 30-78% of all
+  payments go to functions born in the last two thousand ticks (selected: frozen under `TASK_SHUFFLE`), but functions that become
+  ESTABLISHED (50+ payments in a later window) arrive almost only right after an input opens (900-1,900 per cohort against 1-55
+  between openings). A constant opening window kept establishment going while a world kept opening (node) and in a mature field gave
+  1.016x (as much on 15% fewer ticks, each tick dearer; five universes hit the 12-input ceiling). The world's innovation is paced by
+  widening, and widening costs exponentially and is capped. The user asked what stops OEE: this, plus a closed space and a fixed value
+  that are both mine. The next step is a design, not a knob: inventions that act on the world, or innovation without widening.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

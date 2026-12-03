@@ -33252,3 +33252,9 @@ and from then on established nothing (0, 0, 0, 0): 1.87 million against 1.93. **
 space, window for window, and a world that stops widening stops innovating however much novelty it still counts.** That is the
 measured core of "what stops OEE here": the world's capacity to make new building blocks is an input counter, gated by my rule and
 by a share bar, and capped at 12.
+**Mature-field test (`PREREG-mature-wfix.md`): 1.016x, inconclusive, removed.** Three restarts with the constant window found
+13.55 / 13.65 / 13.33 million against 13.12 / 13.54 / 13.24, on 15% fewer ticks (about 1.19x per tick), and five universes reached the
+12-input ceiling within 22 minutes. Opening faster buys finds per tick and pays for them in tick cost (every op runs over a word that
+doubles with each input), so in a field running in real time it nets out level, and the ceiling arrives. **The widening that drives
+this world's innovation costs exponentially in compute and is capped: that is the wall.** A world that innovates without widening its
+input space, or whose inventions act on the world rather than only being paid, is the next design question, not a knob.
