@@ -33241,3 +33241,14 @@ this evidence, depends on an external clock. The next work is to make widening c
 counter: an established function becoming something new to build with, or a universe's inputs coming from other universes' outputs.
 Caveats: node, three seeds sharing one opening schedule, one threshold (50); early cohorts have more later windows to qualify in, but
 the 2,000-3,000 cohort had five and established 30x fewer than the 3,000-4,000 cohort with four.
+
+### #511 — WHEN OPENING KEEPS GOING, ESTABLISHMENT KEEPS GOING (node screen of a constant opening window)
+`TASK_OPENWFIX=1`: the opening window stays 1,000 ticks instead of doubling with each input. Seeds 11-12, 8,000 ticks, run beside
+the shipped world (`out-activity/`). Seed 12 opened every 1,000 ticks to the ceiling of 12 inputs: 2.81 million against 2.03, and
+**functions established in every cohort (573, 218, 263, 167, 118, 77, 51) where the shipped world had gaps of 1-4**; the share of
+payments to recent arrivals held at 0.80 in every window (shipped: falling to 0.33 between openings). It cost 1.49x the time (wider
+words), so per CPU-second 0.93. Seed 11 opened three times and then STALLED at eight inputs (its all-input share fell under the bar)
+and from then on established nothing (0, 0, 0, 0): 1.87 million against 1.93. **So innovation in this world tracks the widening of its
+space, window for window, and a world that stops widening stops innovating however much novelty it still counts.** That is the
+measured core of "what stops OEE here": the world's capacity to make new building blocks is an input counter, gated by my rule and
+by a share bar, and capped at 12.
