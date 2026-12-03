@@ -22,5 +22,5 @@ m._compile(code + `
     recentShare[win] = tot ? rec / tot : 0; winPay[win] = tot; cur = new Map(); win++; };
   for (let t = 1; t <= ticks; t++) { globalThis.__detMs += 5; try { loop(); } catch (e) {} if (t % W === 0) close(); }
   const rows = []; for (let w = 0; w < win; w++) rows.push({ w, born: cohortSize[w] | 0, establishedLater: estab.get(w) ? estab.get(w).size : 0, paymentsInWindow: winPay[w], shareRecent: +recentShare[w].toFixed(3) });
-  console.log(JSON.stringify({ seed: process.env.SEED, seen: tSeenN, ESTAB, RECENT, rows }));
+  console.log(JSON.stringify({ seed: process.env.SEED, seen: tSeenN, inputs: TASK_OPEN ? tNin : 5, openedAt: TASK_OPEN ? oOpenAt.slice() : [], ESTAB, RECENT, rows }));
 })(parseInt(process.env.TICKS || '8000', 10));`, '/tmp/act-sim.js');
