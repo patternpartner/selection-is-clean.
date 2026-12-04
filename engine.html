@@ -11019,7 +11019,10 @@ const TASK_GAME_K=TASK_OPEN?Math.max(0,__tk('__TASK_GAME',0))/1000:0, TASK_GAME=
 // published word over the four history inputs, and keeps it for life; the game plays that table. #513/#513b played the creature's
 // CURRENT word, which changes many times a life as it computes for pay, so the game had no stable trait to select (always-cooperate
 // and always-defect coexisted, memory never grew). Founders cooperate always.
-const TASK_GAMEH=(__tk('__TASK_GAMEH',0)|0)!==0, gStrat=new Uint16Array(CAP).fill(0xFFFF);
+// #513d: TASK_GAMEH=2 - the child inherits its PARENT'S STRATEGY, and only in TASK_GAMEM per thousand births (50) takes a new one read
+// off the parent's last published word. #513c's mode 1 read every child's strategy off the parent's word, so nothing was inherited past
+// one generation and a strategy could not be selected.
+const TASK_GAMEHM=__tk('__TASK_GAMEH',0)|0, TASK_GAMEH=TASK_GAMEHM!==0, TASK_GAMEM=Math.max(0,__tk('__TASK_GAMEM',50))/1000, gStrat=new Uint16Array(CAP).fill(0xFFFF);
 function gameStratOf(p){ if(tLastE[p]<0||!oRowInv)return 0xFFFF; let s=0; for(let h=0;h<16;h++){ const k=((h&1)<<4)|(((h>>1)&1)<<3)|(((h>>2)&1)<<2)|(((h>>3)&1)<<1), q=oRowInv[k]; if((oL[p*OWM+(q>>>5)]>>>(q&31))&1)s|=1<<h; } return s; }
 const TASK_GAMER=Math.max(1,__tk('__TASK_GAMER',1)|0), TASK_GAMEN=Math.max(0,__tk('__TASK_GAMEN',0))/1000;
 function gameMoveH(i,h){ if(TASK_GAMEH){ let m=(gStrat[i]>>h)&1; if(TASK_GAMEN>0&&Math.random()<TASK_GAMEN)m^=1; return m; } if(tLastE[i]<0)return 1; const k=((h&1)<<4)|(((h>>1)&1)<<3)|(((h>>2)&1)<<2)|(((h>>3)&1)<<1), q=oRowInv[k]; let m=(oL[i*OWM+(q>>>5)]>>>(q&31))&1;
@@ -26429,7 +26432,7 @@ function executeSoloVM(){
     if(REPL_COST){ pE[i]-=REPL_INSTR_C*nInst; if(pE[i]<0){ pE[i]=0; pAdq[i]=0; } }   // #283: the run is paid for
     if(REPL_ON&&vmActions[4]>REPL_T&&pE[i]>=birthPrice()&&(!TASK_ACT||taskGate(i))){   // #273: the program asked, the store pays (in addParticle's gate); #512: and its function agrees
       const _nt=new Float32Array(DIMS); for(let _d=0;_d<DIMS;_d++)_nt[_d]=tend[i*DIMS+_d];
-      const _ci=addParticle(px[i]+(Math.random()-0.5)*12,py[i]+(Math.random()-0.5)*12,_nt,true,i,-1); if(_ci>=0){ if(TASK_GAME&&TASK_GAMEH)gStrat[_ci]=gameStratOf(i); /* #513c */ birthsThisTick++; fired('repl.birth'); if(REPL_SEX)replSexBirth(_ci,i); } }
+      const _ci=addParticle(px[i]+(Math.random()-0.5)*12,py[i]+(Math.random()-0.5)*12,_nt,true,i,-1); if(_ci>=0){ if(TASK_GAME&&TASK_GAMEH)gStrat[_ci]=(TASK_GAMEHM===2&&Math.random()>=TASK_GAMEM)?gStrat[i]:gameStratOf(i); /* #513c-d */ birthsThisTick++; fired('repl.birth'); if(REPL_SEX)replSexBirth(_ci,i); } }
     applyUserEffects(i,-1,soloInfluence); // #132: authored verbs, solo path. j=-1, so CONSERVED mode
                                           // has no partner to trade with and falls back to LOCAL —
                                           // the same honesty op227/op231 already use in solo context.
