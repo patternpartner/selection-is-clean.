@@ -26,7 +26,6 @@ lab/mindrun/heavy/
 lab/inlife/out-*/
 # temporary smoke.sh slices (the suite outlasts the 30-minute job limit; see #315)
 .smoke-slice*.sh
-node_modules/
 lab/out-others/
 lab/out-strict/
 lab/out-strict2/
@@ -110,3 +109,4 @@ lab/port/out-mature/
 lab/port/out-long/lf493-leg*.mem
 lab/port/out-activity/
 lab/port/out-game/
+video/live-universe/dist/
