@@ -489,6 +489,9 @@ of `main` (`git commit-tree <tip>^{tree} -p origin/main`, push it to `main`, mer
 **FIRST `git fetch origin && git merge origin/main` into that branch** (taking `main`'s side for `video/`, `VIDEO.md`, `.gitignore`),
 so the tip's tree holds everyone's work; without it the commit-tree deletes whatever `main` gained from other branches. Merging `main`
 INTO the branch does not carry the chain files onto `main`.
+**Then refuse to push a commit-tree that deletes anything** you did not mean to delete: `git diff --diff-filter=D --name-only
+origin/main <new-commit>` must be empty (or list only your own deliberate removals). Five such updates (#484, #488-#490, #497-#500,
+#505-#507, #510-#511) deleted 1-14 video files each before this check; the video session restored every one.
 
 ## Before you push
 
