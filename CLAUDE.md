@@ -385,6 +385,12 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   1.016x (as much on 15% fewer ticks, each tick dearer; five universes hit the 12-input ceiling). The world's innovation is paced by
   widening, and widening costs exponentially and is capped. The user asked what stops OEE: this, plus a closed space and a fixed value
   that are both mine. The next step is a design, not a knob: inventions that act on the world, or innovation without widening.
+  **`#512`-`#513`: functions that act (nothing shipped, knobs off).** A birth gate read off a creature's word (`TASK_ACT`) is selected
+  toward "mostly yes" and costs novelty: a choice whose best answer does not depend on others is a constraint, not a niche. A repeated
+  prisoner's dilemma whose strategies are the creatures' functions (`TASK_GAME`, `TASK_GAMER`, `TASK_GAMEN`, `TASK_GAMEH=2`) shows the
+  start of an arms race ONLY once the strategy is heritable (two designs failed by playing the creature's current word, then a word read
+  fresh at every birth): cooperation falls, conditional strategies appear, memory rises on every seed. But 8,000 ticks is about 20
+  generations here and novelty falls to 0.06-0.37x. Too slow at this engine's generation time to show what it is for.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

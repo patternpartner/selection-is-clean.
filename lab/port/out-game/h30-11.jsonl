@@ -1,0 +1,8 @@
+{"t":1000,"alive":1759,"seen":53813,"inputs":6,"coop":0.7,"strategies":218,"topShare":0.234,"top":"ffff:412 3333:133 5555:106","topKept":0,"memory":1.66,"errs":0}
+{"t":2000,"alive":1713,"seen":99292,"inputs":6,"coop":0.705,"strategies":124,"topShare":0.414,"top":"ffff:710 3333:144 ff:139","topKept":7,"memory":0.92,"errs":0}
+{"t":3000,"alive":1700,"seen":121974,"inputs":6,"coop":0.68,"strategies":123,"topShare":0.391,"top":"ffff:664 0:180 ff:111","topKept":9,"memory":0.87,"errs":0}
+{"t":4000,"alive":1647,"seen":151200,"inputs":6,"coop":0.661,"strategies":147,"topShare":0.42,"top":"ffff:691 0:202 3333:79","topKept":10,"memory":0.85,"errs":0}
+{"t":5000,"alive":1637,"seen":185274,"inputs":6,"coop":0.653,"strategies":154,"topShare":0.391,"top":"ffff:640 0:240 3333:72","topKept":9,"memory":0.84,"errs":0}
+{"t":6000,"alive":1740,"seen":219347,"inputs":6,"coop":0.636,"strategies":163,"topShare":0.363,"top":"ffff:631 0:244 3333:117","topKept":8,"memory":0.89,"errs":0}
+{"t":7000,"alive":1716,"seen":257610,"inputs":6,"coop":0.634,"strategies":155,"topShare":0.358,"top":"ffff:614 0:260 5555:143","topKept":8,"memory":0.87,"errs":0}
+{"t":8000,"alive":1652,"seen":291019,"inputs":6,"coop":0.609,"strategies":147,"topShare":0.369,"top":"ffff:610 0:300 ff00:60","topKept":9,"memory":0.86,"errs":0}

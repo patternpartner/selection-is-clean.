@@ -33272,3 +33272,26 @@ fell** (seed 11: 626,202 against 1,367,892 at 6,000 ticks, 0.46x; seed 12 about 
 (frequency-dependent). The classic route is evolving strategies for a repeated game (Lindgren 1991): a strategy is a lookup table on
 the recent history, and memory length grew open-endedly. Here that maps directly: inputs are history bits, a function's truth table is a
 strategy, and opening an input is a longer memory. That is #513.
+
+### #513 — A REPEATED GAME WHOSE STRATEGIES ARE THE CREATURES' OWN FUNCTIONS (four designs; nothing shipped)
+The route #512 named: make a function's value depend on what the others do. `TASK_GAME=k` (k/1000 store per payoff unit; default 0,
+byte-identical): each tick every creature plays a prisoner's dilemma with its nearest neighbour in one direction; a strategy is a
+16-entry table over four history bits (its own and its partner's last two moves); payoffs 3/0/5/1 go to the store that pays births.
+`lab/port/probe-game.js` reports cooperation, distinct strategies, the leader's share, top-10 turnover and MEMORY (how many of the four
+history inputs the strategies use, Lindgren's measure of strategy complexity). Seeds 11-13, 8,000 ticks each (`out-game/`).
+- **#513 (one round, the creature's current word, changing partners)**: always-cooperate and always-defect coexist, memory 0.4-1.5 with
+  no growth, top-10 kept 7-10 of 10; novelty 0.04-0.08x at k=50, 0.36-0.7x at k=10.
+- **#513b (eight rounds per encounter with its own history, 2% noise)**: the same. My error: a "strategy" was the creature's CURRENT word,
+  which changes many times a life as it computes for pay, so the game had no stable trait to select.
+- **#513c (a strategy fixed at birth, read off the parent's word)**: the same again. My second error: every child's strategy was read off
+  the parent's word, so nothing was inherited past one generation.
+- **#513d (`TASK_GAMEH=2`: the child inherits its parent's strategy, and 5% of births take a new one from the parent's word)**: THE FIRST
+  DYNAMICS. From founders who all cooperate, cooperation falls 0.95 -> 0.79-0.82 over 8,000 ticks; distinct strategies 27-84; MEMORY RISES
+  on every run (0.30 -> 0.73, 0.30 -> 0.67, 0.32 -> 0.45 at k=10; 0.23 -> 0.55, 0.15 -> 0.38, 0.22 -> 0.56 at k=30); tit-for-tat-like
+  `cccc` establishes on seed 13. Novelty pays for it: 0.06-0.37x of the shipped world by 8,000 ticks (selection is split between
+  computing and playing).
+**What it says.** The game works only once the strategy is a heritable trait with variation, and then it shows the start of Lindgren's
+arms race (defectors invade, conditional strategies appear, memory climbs). But 8,000 ticks is about 20 generations here (a creature's
+generation is about 400 ticks), where Lindgren's dynamics took thousands; a night-long field gives a universe about a hundred. So in this
+engine the game is too slow to show what it is for, and it halves novelty or worse. Not shipped; the knobs stay off. What would make it
+pay: far more generations per hour (shorter lives, smaller programs), or a game whose payoff is a small part of births. Open.
