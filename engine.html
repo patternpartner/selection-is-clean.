@@ -11013,10 +11013,17 @@ const TASK_ACT=TASK_OPEN&&(__tk('__TASK_ACT',0)|0)!==0; let oRowInv=null;
 // CC 3/3, CD 0/5, DC 5/0, DD 1/1, times k/1000, into the store that pays for births. What a function is worth now depends on what the
 // others play (#512: a choice whose best answer does not is a constraint, not a niche).
 const TASK_GAME_K=TASK_OPEN?Math.max(0,__tk('__TASK_GAME',0))/1000:0, TASK_GAME=TASK_GAME_K>0, gHist=TASK_GAME?new Uint8Array(CAP):null;
+// #513b: TASK_GAMER rounds per encounter (1: #513), each pair playing its OWN history from zero (Lindgren's repeated game: memory
+// can pay only against the same partner), and TASK_GAMEN per thousand moves flipped by mistake (noise, which is what makes memory pay).
+const TASK_GAMER=Math.max(1,__tk('__TASK_GAMER',1)|0), TASK_GAMEN=Math.max(0,__tk('__TASK_GAMEN',0))/1000;
+function gameMoveH(i,h){ if(tLastE[i]<0)return 1; const k=((h&1)<<4)|(((h>>1)&1)<<3)|(((h>>2)&1)<<2)|(((h>>3)&1)<<1), q=oRowInv[k]; let m=(oL[i*OWM+(q>>>5)]>>>(q&31))&1;
+  if(TASK_GAMEN>0&&Math.random()<TASK_GAMEN)m^=1; return m; }
 function gameMove(i){ if(tLastE[i]<0)return 1; const h=gHist[i], k=((h&1)<<4)|(((h>>1)&1)<<3)|(((h>>2)&1)<<2)|(((h>>3)&1)<<1), q=oRowInv[k];
   return (oL[i*OWM+(q>>>5)]>>>(q&31))&1; }
 function gamePay(i,v){ const x=pE[i]+v*TASK_GAME_K; pE[i]=x>SUN_STORE?SUN_STORE:x; }
 function gameTick(){ let cc=0, n=0; for(let i=0;i<N;i++){ if(!palive[i])continue; const j=taskNeighbour(i,(i+tick)&7); if(j<0||j===i||!palive[j])continue;
+    if(TASK_GAMER>1){ let hi=0, hj=0, pi=0, pj=0; for(let r=0;r<TASK_GAMER;r++){ const a=gameMoveH(i,hi), b=gameMoveH(j,hj); pi+=a?(b?3:0):(b?5:1); pj+=b?(a?3:0):(a?5:1);
+        hi=((hi<<2)|(b<<1)|a)&15; hj=((hj<<2)|(a<<1)|b)&15; cc+=a+b; n+=2; } gamePay(i,pi/TASK_GAMER); gamePay(j,pj/TASK_GAMER); continue; }   // #513b
     const a=gameMove(i), b=gameMove(j); gamePay(i,a?(b?3:0):(b?5:1)); gamePay(j,b?(a?3:0):(a?5:1));
     gHist[i]=((gHist[i]<<2)|(b<<1)|a)&15; gHist[j]=((gHist[j]<<2)|(a<<1)|b)&15; cc+=a+b; n+=2; }
   tEv.gameMoves=(tEv.gameMoves|0)+n; tEv.gameCoop=(tEv.gameCoop|0)+cc; }
