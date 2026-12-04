@@ -489,6 +489,18 @@ of `main` (`git commit-tree <tip>^{tree} -p origin/main`, push it to `main`, mer
 **FIRST `git fetch origin && git merge origin/main` into that branch** (taking `main`'s side for `video/`, `VIDEO.md`, `.gitignore`),
 so the tip's tree holds everyone's work; without it the commit-tree deletes whatever `main` gained from other branches. Merging `main`
 INTO the branch does not carry the chain files onto `main`.
+**Then refuse to push a commit-tree that deletes anything** you did not mean to delete: `git diff --diff-filter=D --name-only
+origin/main <new-commit>` must be empty (or list only your own deliberate removals). Five such updates (#484, #488-#490, #497-#500,
+#505-#507, #510-#511) deleted 1-14 video files each before this check; the video session restored every one.
+
+## Two sessions at once (the user's relay, 4 Dec 2026)
+
+The engine session (branch `ccr-76b4b7a2-gbbb1l`) does open-ended-evolution design; a second session (branch `measure-long`, started
+by the engine session at the user's request) runs the long measurements that need hours of machine time. They talk through
+`send_message` (session ids in each one's OEE entries). Rules: separate branches; merge `main` in before updating it and refuse a
+deleting update; whoever ships an engine default messages the other at once (every comparison is against the shipped engine, so
+record the engine hash each arm ran); OEE entry numbers #513-#549 for the engine session, #550+ for the measuring one; compare only
+within one machine (two containers run at different speeds); messages only for what changes the other's work.
 
 ## Before you push
 
