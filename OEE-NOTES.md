@@ -33258,3 +33258,17 @@ by a share bar, and capped at 12.
 doubles with each input), so in a field running in real time it nets out level, and the ceiling arrives. **The widening that drives
 this world's innovation costs exponentially in compute and is capped: that is the wall.** A world that innovates without widening its
 input space, or whose inventions act on the world rather than only being paid, is the next design question, not a knob.
+
+### #512 — A FUNCTION THAT DECIDES SOMETHING: a birth gate (`TASK_ACT=1`), and why a one-bit choice is not a niche
+The user said to keep pushing toward OEE and to decide. #510-#511 put the wall at the input space; the mature-field test put the most
+that cheaper widening could buy at about 1.2x per tick, a speed and not a new kind of world. So this goes at the other two gaps: a
+function does nothing, and value is mine. With `TASK_ACT=1` a creature's last published word, read at its own sensor vector (rich,
+crowded, ground occupied, young, first half of the epoch), gates its birth attempt. Default 0, byte-identical (`4fe346ea`).
+`lab/port/probe-act.js`, seeds 11-13, 6,000 ticks (`out-act/`): **the gate is under selection** (the share of tries it lets through
+rose from 0.66-0.70 to 0.75 on every seed), births are unchanged (4.0-4.6 thousand a thousand ticks against 4.1-4.3), and **novelty
+fell** (seed 11: 626,202 against 1,367,892 at 6,000 ticks, 0.46x; seed 12 about 0.86x of #510's base). Selection pushes the gate toward
+"mostly yes", the simplest answer to a decision whose best answer does not depend on anyone else: a constraint, not a niche. Not shipped.
+**What it says:** for a function's value to come from the world and keep moving, the best answer must depend on what the OTHERS do
+(frequency-dependent). The classic route is evolving strategies for a repeated game (Lindgren 1991): a strategy is a lookup table on
+the recent history, and memory length grew open-endedly. Here that maps directly: inputs are history bits, a function's truth table is a
+strategy, and opening an input is a longer memory. That is #513.

@@ -11000,7 +11000,18 @@ const TASK_KEEPREG=TASK_OPEN&&(__tk('__TASK_KEEPREG',1)|0)!==0;   // #484 SHIPPE
 // field's functions on half the ticks, opened nothing in 25 minutes and was shallower by the table's ruler. The table pays better.
 const oWin={paid:0,top:0,at:0}, oOpenAt=[];   // the opening window; the tick each input opened at (a readout)
 function oLog(k,z,m){ if(oLogN>=oLogK.length){ const a=new Uint32Array(oLogN*2), b=new Uint8Array(oLogN*2), c=new Uint8Array(oLogN*2); a.set(oLogK); b.set(oLogZ); c.set(oLogM); oLogK=a; oLogZ=b; oLogM=c; } oLogK[oLogN]=k; oLogZ[oLogN]=z; oLogM[oLogN]=m; oLogN++; }
+// #512: TASK_ACT=1 - A CREATURE'S FUNCTION DECIDES SOMETHING IN ITS LIFE. Its last published word (oL), read at its own sensor vector, gates
+// its birth attempt: a 0 there and it does not try this tick. Until now a function did nothing but earn pay (#510-#511: the value is
+// fixed by the grade and the inventions do not act). Sensors are the first five inputs: 0 rich (store at least twice a birth's price),
+// 1 crowded (three or more in its field cell), 2 its cell's ground holds a function, 3 young (under 100 ticks), 4 the first half of the
+// epoch; inputs past the fifth read 0. A creature that has never published tries as before. Default 0: byte-identical.
+const TASK_ACT=TASK_OPEN&&(__tk('__TASK_ACT',0)|0)!==0; let oRowInv=null;
+function taskGate(i){ if(tLastE[i]<0)return true; const c=sunCell(i);
+  const s0=pE[i]>=2*birthPrice()?1:0, s1=sunCnt[c]>=3?1:0, s2=(tG!==null&&tG[c]!==0)?1:0, s3=page[i]<100?1:0, s4=(tick%TASK_EPOCH)<(TASK_EPOCH>>1)?1:0;
+  const k=(s0<<4)|(s1<<3)|(s2<<2)|(s3<<1)|s4, q=oRowInv[k]; const ok=((oL[i*OWM+(q>>>5)]>>>(q&31))&1)===1;
+  tEv.gateTry=(tEv.gateTry|0)+1; if(ok)tEv.gateOpen=(tEv.gateOpen|0)+1; return ok; }
 function oDrawInputs(){ const R=32*oWD; for(let q=0;q<R;q++)oRow[q]=q; for(let q=R-1;q>0;q--){ const j=(Math.random()*(q+1))|0, t=oRow[q]; oRow[q]=oRow[j]; oRow[j]=t; }
+  if(TASK_ACT){ if(!oRowInv||oRowInv.length<R)oRowInv=new Uint32Array(R); for(let q=0;q<R;q++)oRowInv[oRow[q]]=q; }   // #512
   for(let j=0;j<tNin;j++){ const bp=j<5?4-j:j, b=j*OWM; oIn.fill(0,b,b+oWD); for(let q=0;q<R;q++) if((oRow[q]>>bp)&1)oIn[b+(q>>>5)]|=1<<(q&31); } }
 // the canonical table of the word at arr[off..] into oF, and how many inputs it spans (5 at least)
 function oCanon(arr,off){ const R=32*oWD; oF.fill(0,0,oWD); for(let q=0;q<R;q++) if((arr[off+(q>>>5)]>>>(q&31))&1){ const k=oRow[q]; oF[k>>>5]|=1<<(k&31); }
@@ -26389,7 +26400,7 @@ function executeSoloVM(){
     if(DIMS>4){ tend[i*DIMS+4]+=vmActions[7]*soloInfluence*0.01; { const _v4=tend[i*DIMS+4]; tend[i*DIMS+4]=Number.isFinite(_v4)?Math.max(-1,Math.min(1,_v4)):0; } }
     mutPressureAccum+=vmActions[6]*soloInfluence*0.00005;
     if(REPL_COST){ pE[i]-=REPL_INSTR_C*nInst; if(pE[i]<0){ pE[i]=0; pAdq[i]=0; } }   // #283: the run is paid for
-    if(REPL_ON&&vmActions[4]>REPL_T&&pE[i]>=birthPrice()){   // #273: the program asked, the store pays (in addParticle's gate)
+    if(REPL_ON&&vmActions[4]>REPL_T&&pE[i]>=birthPrice()&&(!TASK_ACT||taskGate(i))){   // #273: the program asked, the store pays (in addParticle's gate); #512: and its function agrees
       const _nt=new Float32Array(DIMS); for(let _d=0;_d<DIMS;_d++)_nt[_d]=tend[i*DIMS+_d];
       const _ci=addParticle(px[i]+(Math.random()-0.5)*12,py[i]+(Math.random()-0.5)*12,_nt,true,i,-1); if(_ci>=0){ birthsThisTick++; fired('repl.birth'); if(REPL_SEX)replSexBirth(_ci,i); } }
     applyUserEffects(i,-1,soloInfluence); // #132: authored verbs, solo path. j=-1, so CONSERVED mode
