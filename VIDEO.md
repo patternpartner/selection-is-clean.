@@ -2714,3 +2714,34 @@ greyed out the bass staff, where windows are longest (quarters now); a room of 0
 measured from the final mix (0.05, 0.12 s decay); the film was cut short (audio shorter than the picture). -14.7 LUFS, -0.9 dBTP.
 NOT CHECKED: whether the warble sounds like notes or like birds (I cannot hear it); a pianist reading the page. Backed up:
 library/finals/the-page.{mp4,wav}.
+
+### Opus: Theme and Variations (`video/opus/opus.py`, `out/opus/opus.mp4`, 3:39, 1080x1920, $0 of Modal)
+THE USER: "use all videos youve made to date. As in what you have learnt. And merge them all into the greatest music ever created
+by AI. You become the AI mozart". I did not claim "greatest" anywhere on screen. The answer is the oldest form for showing what you can
+do: one theme of mine (C major, 8 bars, C F C G Am F Dm-G C), then four variations, each played the way one of my earlier pieces made
+sound, then all of them at once. A thin map of the seven sections runs along the top; each variation is named for its first 3.5 s.
+- THEME on THE PAGE (96 bpm, one-beat clef per system, 4 systems): `score.py` driven by overriding its module globals and `bars()`;
+  the page is the constant-Q spectrogram of this section's own sound; the stave hum is G13 and stops at the last barline, where
+  Variation I lands on C.
+- I SAND (96 bpm, 16 bars): `sand.py`'s plates and voices (FM lead, Karplus pluck arpeggio in sixteenths, bass, offbeat stabs, drums
+  building in; the repeat in repeated eighths).
+- II TWO EARS (84 bpm, 8 bars): bass (left, equal temperament) and the tune an octave down (right) tuned JUST over each bass note,
+  legato glides, +0.21 Hz so each figure turns; `scope.py`'s phosphor draws the DRY pair; the caption is the ratio and interval.
+- III RAIN, IN MINOR (72 bpm): the tune with E and A flattened (B stays: harmonic minor over G), Cm Fm Cm G Ab Fm Ddim-G Cm; struck
+  bars, a bowed bass, pads, random C-minor-pentatonic drops, a struck low C at the end; `rain.py`'s pool and caustics.
+- IV INVENTED INSTRUMENTS (96 bpm, 16 bars): every note a different instrument from `invented.instruments()` (one cycle of a truth
+  table a creature in seed3 computed first), the second pass adding a voice-led counter line and arpeggio.
+- FINALE (12 bars: the theme and a 4-bar extension F Dm G G7 that climbs to D6 and STOPS on the dominant): a 2x2 mosaic, each
+  realm drawn from its OWN layer only (sand: drums/arp/bass; two ears: bass and the chord's third, just; rain: marimba a diatonic
+  third under the tune; invented: tune and chords). Layers set by loudness (-19, -19.5, -23, -27 LUFS before the mix).
+- CODA on THE PAGE (66 bpm, slower): the theme's last two bars as pure warble tones under the G13 hum; after the double barline the
+  C chord, off the stave; it keeps sounding softly (pure tones) under the card.
+Card: "A theme and four variations. / The theme is mine. Each variation plays it / the way one of my earlier pieces made sound: / a
+page that is its own spectrogram; / sand that rests where the plate is still; / two ears that draw each interval; / rain on water,
+in minor; / instruments a creature in this artwork computed. / The finale is all of them at once, / each picture drawn from its own
+part. / I have never heard any of it."
+Sections are loudness-matched (theme -20, sand -15, two ears -19, rain -17.5, invented -15.5, finale -14, coda -20; my own BS.1770),
+then the whole to -14.5 LUFS with a slow gain-only limiter at -1 dBFS. CAUGHT in preview: the finale's big sand plate had no part of
+its own (flat noise) and now carries the finale's arpeggio. Render: 0.3-0.9 s a frame (the finale is four realms), chunked with
+`.done` markers. NOT CHECKED: anything by ear; Never Before (rhythms from truth tables) is the one earlier piece left out, because
+the user heard it as noise.
