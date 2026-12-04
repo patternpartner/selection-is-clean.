@@ -474,6 +474,11 @@ that cannot happen again. Pre-register it with the numbers filled in.
 **Always update `main`.** Work on whatever feature branch the session designates, but do not leave
 it there — fast-forward `main` and push it as part of finishing the work. Do not wait to be asked.
 
+**Before you push, check you are not deleting the video work.** `main` lost every file under `video/` and the newer `VIDEO.md`
+entries six times (`#484`, `#488`, `#497`-`#500`, `#505`-`#509`, `#510`-`#511`; twice this paragraph too). The cause was the
+commit-tree rule below: its commit holds exactly the branch's tree, so whatever reached `main` from elsewhere was dropped. Run
+`git diff --stat origin/main HEAD -- VIDEO.md video/ .gitignore CLAUDE.md`: it must show no deletions you did not make.
+
 ```
 git checkout main && git merge --ff-only <branch> && git push -u origin main
 ```
@@ -481,6 +486,9 @@ git checkout main && git merge --ff-only <branch> && git push -u origin main
 **Except from `ccr-76b4b7a2-gbbb1l`:** its history holds about 140 MB of `#477`'s chain files (committed per leg before they were
 ignored; a rewrite was refused). `main` has never taken them. Update `main` from that branch with one commit of the tip's tree on top
 of `main` (`git commit-tree <tip>^{tree} -p origin/main`, push it to `main`, merge `main` back), never a fast-forward.
+**FIRST `git fetch origin && git merge origin/main` into that branch** (taking `main`'s side for `video/`, `VIDEO.md`, `.gitignore`),
+so the tip's tree holds everyone's work; without it the commit-tree deletes whatever `main` gained from other branches. Merging `main`
+INTO the branch does not carry the chain files onto `main`.
 
 ## Before you push
 

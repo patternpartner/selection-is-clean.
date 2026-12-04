@@ -1,0 +1,278 @@
+<title>Rain Instrument</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* layout: one screen of night water; a quiet overlay to begin, two small controls at the foot */
+:root {
+  --night: #050a16;      /* the pool at night */
+  --ink: #e9dcc2;        /* lamplight on paper */
+  --dim: #8f8a7e;
+  --gold: #e6c27a;       /* the caustics' warm light */
+  --line: rgba(233, 220, 194, 0.22);
+  --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--night); color: var(--ink); font-family: var(--body); overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+#pool { position: fixed; inset: 0; width: 100%; height: 100%; display: block; image-rendering: auto; }
+#veil { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; text-align: center;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2rem;
+  background: radial-gradient(ellipse at 50% 40%, rgba(5, 10, 22, 0.35), rgba(5, 10, 22, 0.85)); transition: opacity 0.9s ease; }
+#veil.gone { opacity: 0; pointer-events: none; }
+h1 { font-family: var(--display); font-weight: 500; font-size: clamp(3.2rem, 14vw, 5.5rem); letter-spacing: 0.02em; margin: 0; line-height: 0.95; text-wrap: balance; }
+.lede { font-family: var(--display); font-style: italic; font-size: clamp(1.15rem, 4.6vw, 1.5rem); color: var(--ink); margin: 0; max-width: 26ch; line-height: 1.35; text-wrap: balance; }
+.small { font-size: 0.82rem; color: var(--dim); max-width: 34ch; line-height: 1.5; margin: 0; }
+button { font-family: var(--body); font-weight: 500; color: var(--night); background: var(--gold); border: 0; border-radius: 999px; padding: 0.85rem 1.7rem; font-size: 1rem; cursor: pointer; letter-spacing: 0.02em; }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: 0.6rem; padding-bottom: calc(0.8rem + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+#bar > * { pointer-events: auto; }
+#bar[hidden] { display: none; }
+#where { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.72rem; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.ctl { display: flex; gap: 0.4rem; flex: none; }
+.chip { white-space: nowrap; flex: none; background: rgba(5, 10, 22, 0.55); color: var(--ink); border: 1px solid var(--line); padding: 0.5rem 0.8rem; font-size: 0.76rem; border-radius: 999px; backdrop-filter: blur(4px); }
+.chip[aria-pressed="false"] { color: var(--dim); }
+@media (prefers-reduced-motion: reduce) { #veil { transition: none; } }
+</style>
+
+<canvas id="pool" aria-label="A pool at night. Touch the water to play a note."></canvas>
+<div id="veil">
+  <h1>Rain</h1>
+  <p class="lede">Every note is a drop on the water. Touch it, and yours are too.</p>
+  <button id="go" type="button">Begin, with sound</button>
+  <p class="small">Low notes to the left, high to the right. Touch near the top for the melody's bars, the middle for quick notes, the bottom for deep ones. Everything you play is tuned to the piece and lands on its beat.</p>
+</div>
+<div id="bar" hidden>
+  <span id="where">rain</span>
+  <div class="ctl">
+    <button class="chip" id="score" type="button" aria-pressed="true">Score playing</button>
+    <button class="chip" id="still" type="button">Still the water</button>
+  </div>
+</div>
+
+<script>
+const SCORE = __SCORE__;              // [t, dur, midi, vel, voice] voice: 0 rain 1 melody 2 arpeggio 3 strike 4 bowed 5 pad
+const LOOP = 128;                     // the piece runs 124 s; four of stillness, then it begins again
+const BEAT = 60 / 72, SIXTEENTH = BEAT / 4;
+const PENTA = [52, 55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79, 81, 83, 86, 88];   // E minor pentatonic, E3 to E6
+
+const cv = document.getElementById('pool'), g = cv.getContext('2d');
+let GW = 150, GH = 266, h, hp, floor, img, out;
+function size() {
+  const w = innerWidth, hh = innerHeight;
+  GW = 150; GH = Math.max(150, Math.round(150 * hh / w));
+  h = new Float32Array(GW * GH); hp = new Float32Array(GW * GH);
+  cv.width = GW * 2; cv.height = GH * 2;
+  floor = new Float32Array(cv.width * cv.height);
+  img = g.createImageData(cv.width, cv.height); out = img.data;
+}
+size(); addEventListener('resize', size);
+
+// ---------------------------------------------------------------- water
+function drop(x, y, rad, depth) {     // grid coordinates
+  const r2 = rad * rad, R = Math.ceil(rad * 2.5);
+  for (let j = Math.max(1, (y - R) | 0); j < Math.min(GH - 1, y + R); j++)
+    for (let i = Math.max(1, (x - R) | 0); i < Math.min(GW - 1, x + R); i++) {
+      const d = ((i - x) ** 2 + (j - y) ** 2) / r2;
+      if (d < 6) h[j * GW + i] -= depth * Math.exp(-d);
+    }
+}
+let damp = 0.995, nb = null;
+function step() {
+  if (!nb || nb.length !== GW * GH) nb = new Float32Array(GW * GH);
+  const n = nb;
+  for (let j = 1; j < GH - 1; j++) {
+    const o = j * GW;
+    for (let i = 1; i < GW - 1; i++) {
+      const k = o + i;
+      const lap = h[k - 1] + h[k + 1] + h[k - GW] + h[k + GW] - 4 * h[k];
+      n[k] = (2 * h[k] - hp[k] + 0.24 * lap) * damp;
+    }
+  }
+  const old = hp; hp = h; h = n; nb = old;
+}
+let wf = null;
+function windField(t) {                 // a night breeze, once a frame
+  if (!wf || wf.length !== GW * GH) wf = new Float32Array(GW * GH);
+  if (windA <= 0.0005) { wf.fill(0); return; }
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++)
+    wf[j * GW + i] = windA * (Math.sin(0.11 * i + 0.05 * j - 1.3 * t) + Math.sin(-0.07 * i + 0.12 * j - 1.1 * t + 1.7) + Math.sin(0.05 * i - 0.13 * j - 1.6 * t + 4.1));
+}
+let windA = 0.022;
+const LIGHTS = [[0.40, 0.30], [0.60, 0.30]];
+function render(t) {
+  const W2 = cv.width, H2 = cv.height;
+  floor.fill(0); windField(t);
+  const K = 24;                                   // tuned for this coarser grid: the film's 52 over-focused it
+  const gxA = new Float32Array(GW * GH), gyA = new Float32Array(GW * GH);
+  for (let j = 1; j < GH - 1; j++) for (let i = 1; i < GW - 1; i++) {
+    const k = j * GW + i;
+    const gx = (h[k + 1] - h[k - 1] + wf[k + 1] - wf[k - 1]) * 0.5;
+    const gy = (h[k + GW] - h[k - GW] + wf[k + GW] - wf[k - GW]) * 0.5;
+    gxA[k] = gx; gyA[k] = gy;
+    for (let s = 0; s < 4; s++) {                 // each cell's light, refracted onto the floor (four rays a cell, each shared bilinearly)
+      const fx = (i + (s & 1) * 0.5 + K * gx) * 2, fy = (j + (s >> 1) * 0.5 + K * gy) * 2;
+      const x0 = Math.floor(fx), y0 = Math.floor(fy), ax = fx - x0, ay = fy - y0;
+      if (x0 < 0 || y0 < 0 || x0 >= W2 - 1 || y0 >= H2 - 1) continue;
+      const q = y0 * W2 + x0;
+      floor[q] += (1 - ax) * (1 - ay); floor[q + 1] += ax * (1 - ay); floor[q + W2] += (1 - ax) * ay; floor[q + W2 + 1] += ax * ay;
+    }
+  }
+  for (let y = 0; y < H2; y++) for (let x = 0; x < W2; x++) {
+    const p = y * W2 + x;
+    // a small blur by neighbours, so the floor reads 1.0 where the water is flat
+    const L = (floor[p] * 4 + (x > 0 ? floor[p - 1] : 0) + (x < W2 - 1 ? floor[p + 1] : 0) + (y > 0 ? floor[p - W2] : 0) + (y < H2 - 1 ? floor[p + W2] : 0)) / 8;
+    const tile = ((x % 60) < 1 || (y % 60) < 1) ? 0.85 : 1;
+    const gl = 1 - Math.exp(-Math.max(0, L - 1) * 0.9);
+    let r = (3 + 8 * L) * tile + 230 * gl, gg = (8 + 18 * L) * tile + 194 * gl, b = Math.min(90, 20 + 34 * L) * tile + 120 * gl;
+    const k = ((y >> 1) * GW + (x >> 1));
+    for (const [lx, ly] of LIGHTS) {
+      const dx = (x / W2 - lx) + 3.0 * gxA[k], dy = (y / H2 - ly) * (H2 / W2) + 3.0 * gyA[k] * (H2 / W2);
+      const s = Math.exp(-(dx * dx + dy * dy) / 0.00018);
+      r += 255 * 1.4 * s; gg += 235 * 1.4 * s; b += 200 * 1.4 * s;
+    }
+    out[p * 4] = r; out[p * 4 + 1] = gg; out[p * 4 + 2] = b; out[p * 4 + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+}
+
+// ---------------------------------------------------------------- sound
+let ac = null, master, verb, rainGain, t0 = 0, scoreOn = true, nextIdx = 0, loopN = 0, pending = [];
+const mhz = m => 440 * Math.pow(2, (m - 69) / 12);
+function makeVerb() {
+  const len = ac.sampleRate * 3, b = ac.createBuffer(2, len, ac.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.9)); }
+  const v = ac.createConvolver(); v.buffer = b; return v;
+}
+function panFor(m) { const p = ac.createStereoPanner(); p.pan.value = Math.max(-0.8, Math.min(0.8, (m - 64) / 30)); return p; }
+function bar(m, t, vel, ratios = [1, 3.93, 9.2], decays = [1.4, 0.35, 0.12], gains = [1, 0.35, 0.12]) {
+  const f = mhz(m), p = panFor(m); p.connect(master); const s = Math.pow(440 / Math.max(f, 110), 0.3);
+  ratios.forEach((r, i) => {
+    if (f * r > 18000) return;
+    const o = ac.createOscillator(), e = ac.createGain();
+    o.frequency.value = f * r; o.connect(e); e.connect(p);
+    e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vel * gains[i] * 0.22, t + 0.002);
+    e.gain.setTargetAtTime(0, t + 0.002, decays[i] * s);
+    o.start(t); o.stop(t + decays[i] * s * 6 + 0.1);
+  });
+}
+function bowed(m, t, dur, vel) {
+  const f = mhz(m), o = ac.createOscillator(), lp = ac.createBiquadFilter(), e = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain(), p = panFor(m);
+  o.type = 'sawtooth'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = f * 4;
+  lfo.frequency.value = 5; lg.gain.value = f * 0.003; lfo.connect(lg); lg.connect(o.frequency);
+  o.connect(lp); lp.connect(e); e.connect(p); p.connect(master);
+  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vel * 0.11, t + 0.9); e.gain.setValueAtTime(vel * 0.11, t + dur); e.gain.linearRampToValueAtTime(0, t + dur + 1.5);
+  o.start(t); lfo.start(t); o.stop(t + dur + 1.6); lfo.stop(t + dur + 1.6);
+}
+function pad(m, t, dur, vel) {
+  const lp = ac.createBiquadFilter(), e = ac.createGain(), p = panFor(m); lp.type = 'lowpass'; lp.frequency.value = 1600;
+  lp.connect(e); e.connect(p); p.connect(master);
+  e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vel * 0.035, t + 1.5); e.gain.setValueAtTime(vel * 0.035, t + dur); e.gain.linearRampToValueAtTime(0, t + dur + 2);
+  [-0.08, 0, 0.08].forEach(dt => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mhz(m) * Math.pow(2, dt / 12); o.connect(lp); o.start(t); o.stop(t + dur + 2.1); });
+}
+function play(m, t, dur, vel, voice) {
+  if (voice === 0) bar(m, t, vel * 0.5);
+  else if (voice === 1) bar(m, t, vel);
+  else if (voice === 2) bar(m, t, vel * 0.7);
+  else if (voice === 3) bar(m, t, vel, [1, 2.76, 5.4], [3.0, 1.2, 0.5], [1, 0.5, 0.25]);
+  else if (voice === 4) bowed(m, t, dur, vel);
+  else pad(m, t, dur, vel);
+}
+function startAudio() {
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3; comp.connect(ac.destination);
+  master = ac.createGain(); master.gain.value = 0.9; master.connect(comp);
+  verb = makeVerb(); const wet = ac.createGain(); wet.gain.value = 0.38; master.connect(verb); verb.connect(wet); wet.connect(comp);
+  // the rain itself: band-passed noise, following how hard it is raining
+  const nb = ac.createBuffer(2, ac.sampleRate * 4, ac.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = nb.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const src = ac.createBufferSource(); src.buffer = nb; src.loop = true;
+  const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3000; bp.Q.value = 0.4;
+  rainGain = ac.createGain(); rainGain.gain.value = 0.0;
+  src.connect(bp); bp.connect(rainGain); rainGain.connect(comp); src.start();
+  t0 = ac.currentTime + 0.3;
+  setInterval(schedule, 25);
+}
+function rainDensity(st) {
+  const k = [[0, 0.1], [10, 0.4], [50, 0.4], [52.5, 1], [70, 1], [75, 0.5], [100, 0.3], [110, 0], [LOOP, 0]];
+  for (let i = 1; i < k.length; i++) if (st <= k[i][0]) { const [a, va] = k[i - 1], [b, vb] = k[i]; return va + (vb - va) * (st - a) / (b - a); }
+  return 0;
+}
+// where a note lands: x by pitch (low left), y by its voice's band (the score's own rule)
+function dropOf(m, voice) {
+  const x = 6 + (m - 28) / 72 * (GW - 12) + (Math.random() - 0.5) * 6;
+  const band = [[0.08, 0.92], [0.23, 0.42], [0.42, 0.69], [0.69, 0.88], [0.75, 0.92], [0.5, 0.62]][voice];
+  const y = (band[0] + Math.random() * (band[1] - band[0])) * GH;
+  const rad = (9 - (Math.max(28, Math.min(100, m)) - 28) / 72 * 6.8) * (voice >= 3 ? 1.6 : 1) * (GW / 270);
+  return [x, y, Math.max(1.2, rad)];
+}
+function schedule() {
+  const now = ac.currentTime, ahead = now + 0.15;
+  while (true) {
+    const n = SCORE[nextIdx]; const t = t0 + loopN * LOOP + n[0];
+    if (t > ahead) break;
+    if (scoreOn && t >= now - 0.05) {
+      play(n[2], t, n[1], n[3], n[4]);
+      if (n[4] !== 5) { const [x, y, rad] = dropOf(n[2], n[4]); pending.push([t, x, y, rad, n[3] * 1.6]); }
+    }
+    nextIdx++; if (nextIdx >= SCORE.length) { nextIdx = 0; loopN++; }
+  }
+  const st = (now - t0) % LOOP;
+  rainGain.gain.setTargetAtTime(scoreOn ? rainDensity(st) * 0.05 : 0.012, now, 0.5);
+}
+
+// ---------------------------------------------------------------- your hands
+let mine = 0, lastTap = 0;
+function touch(ev) {
+  if (!ac) return;
+  const r = cv.getBoundingClientRect();
+  const px = (ev.clientX - r.left) / r.width, py = (ev.clientY - r.top) / r.height;
+  const now = ac.currentTime;
+  if (ev.type === 'pointermove' && now - lastTap < SIXTEENTH * 0.9) return;
+  lastTap = now;
+  const voice = py < 0.42 ? 1 : py < 0.69 ? 2 : 3;
+  let m = PENTA[Math.max(0, Math.min(PENTA.length - 1, Math.round(px * (PENTA.length - 1))))];
+  if (voice === 3) m -= 12;
+  const since = now - t0, q = Math.ceil((since + 0.02) / SIXTEENTH) * SIXTEENTH, t = t0 + q;   // on the piece's next sixteenth
+  play(m, t, BEAT, voice === 1 ? 0.85 : 0.65, voice);
+  pending.push([t, px * GW, py * GH, (voice === 3 ? 7 : voice === 1 ? 3.5 : 2.5) * (GW / 150), voice === 3 ? 1.6 : 1.3]);
+  mine++;
+}
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); touch(e); });
+cv.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') touch(e); });
+
+// ---------------------------------------------------------------- the clock
+let stillUntil = 0;
+function frame() {
+  const now = ac ? ac.currentTime : performance.now() / 1000;
+  while (pending.length && pending[0][0] <= now) { const [, x, y, rad, d] = pending.shift(); drop(x, y, rad, d); }
+  pending.sort((a, b) => a[0] - b[0]);
+  const st = ac ? ((now - t0) % LOOP + LOOP) % LOOP : 0;
+  const ending = scoreOn && st > 120.2;                      // after the last note, the water stills
+  const quiet = now < stillUntil || ending;
+  damp = quiet ? 0.93 : 0.995;
+  windA += ((quiet ? 0 : (scoreOn ? 0.022 : 0.014)) - windA) * 0.03;
+  step(); step();
+  render(now);
+  if (ac) {
+    const barN = Math.floor(st / (3 * BEAT)) + 1;
+    document.getElementById('where').textContent = st > 120.2 ? 'still water' : (scoreOn ? 'bar ' + Math.min(48, barN) + ' of 48' : 'only your rain') + (mine ? ' · ' + mine + ' yours' : '');
+  }
+  requestAnimationFrame(frame);
+}
+// before sound: drops of the opening, silent, so the first frame is already water
+for (let i = 0; i < 5; i++) drop(Math.random() * GW, Math.random() * GH, 3, 1.2);
+requestAnimationFrame(frame);
+
+document.getElementById('go').addEventListener('click', () => {
+  try { startAudio(); } catch (e) { document.querySelector('.small').textContent = 'Sound could not start in this browser: ' + e.message; return; }
+  document.getElementById('veil').classList.add('gone');
+  document.getElementById('bar').hidden = false;
+});
+const sb = document.getElementById('score');
+sb.addEventListener('click', () => { scoreOn = !scoreOn; sb.setAttribute('aria-pressed', String(scoreOn)); sb.textContent = scoreOn ? 'Score playing' : 'Score resting'; });
+document.getElementById('still').addEventListener('click', () => { stillUntil = (ac ? ac.currentTime : 0) + 3; });
+</script>
