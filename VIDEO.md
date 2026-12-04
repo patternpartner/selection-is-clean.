@@ -2745,3 +2745,5 @@ then the whole to -14.5 LUFS with a slow gain-only limiter at -1 dBFS. CAUGHT in
 its own (flat noise) and now carries the finale's arpeggio. Render: 0.3-0.9 s a frame (the finale is four realms), chunked with
 `.done` markers. NOT CHECKED: anything by ear; Never Before (rhythms from truth tables) is the one earlier piece left out, because
 the user heard it as noise.
+Rendered: 6,579 frames, picture and sound both 219.3 s, -14.5 LUFS, -0.9 dBFS peak. Share copy 720p two-pass, 28 MB. Backed up:
+library/finals/opus{.mp4,-share.mp4,.wav}.
