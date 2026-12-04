@@ -113,3 +113,4 @@ video/live-universe/dist/
 lab/port/out-long/op*.chain.json
 lab/port/out-long/op*.mem
 lab/port/out-long/ln*.chain.json
+lab/port/out-long/op*.done
