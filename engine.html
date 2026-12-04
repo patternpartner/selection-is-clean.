@@ -10884,12 +10884,12 @@ function taskFn(v){ if(TASK_IN===5)return taskSlot5(taskTT5(v)); const I=tWin; l
 function taskTick(){   // once per tick, before the solo programs run: the epoch, then every pool regrows toward its cap
   const e=Math.floor(tick/TASK_EPOCH);
   if(e!==tEpoch){ tEpoch=e; if(TASK_IN===5&&tSlotN>=TASK_NF*0.85)taskRebuild5(); if(TASK_OPEN)oEpoch(); else { taskDrawInputs(); for(let q=0;q<CAP*4;q++){ tJ[q]=(tJ[q]|tDm[q])>>>0; tDm[q]=0; } } tK.fill(-1); }   // last epoch's input bits are junk now; read keys do not outlive it
-  if(TASK_IN===5){ for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); } return; }
+  if(TASK_IN===5){ for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); } if(TASK_GAME&&oRowInv)gameTick(); return; }   // #513
   for(let T=0;T<TASK_NF;T++)tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); }
 function taskBirth(i){ const o=i*4; tW.fill(0,o,o+4); tJ.fill(0,o,o+4); tDm.fill(0,o,o+4); tK.fill(-1,o*4,o*4+16); tLast[i]=0; tLastE[i]=-1; tLastJ[i]=0xFFFFFFFF; tLastDm[i]=0; tLastK[i]=-1;
-  tIc[i]=0; tPE[i]=-1; tRdE.fill(-1,o,o+4); tRdI[i]=0; tRE[i]=-1; if(TASK_OPEN)oBirth(i); }
+  tIc[i]=0; tPE[i]=-1; tRdE.fill(-1,o,o+4); tRdI[i]=0; tRE[i]=-1; if(TASK_OPEN)oBirth(i); if(TASK_GAME)gHist[i]=0; }
 function taskMove(w,r){ const a=w*4, b=r*4; for(let q=0;q<4;q++){ tW[a+q]=tW[b+q]; tJ[a+q]=tJ[b+q]; tDm[a+q]=tDm[b+q]; tRd[a+q]=tRd[b+q]; tRdE[a+q]=tRdE[b+q]; } for(let q=0;q<16;q++)tK[a*4+q]=tK[b*4+q];
-  tLast[w]=tLast[r]; tLastE[w]=tLastE[r]; tLastJ[w]=tLastJ[r]; tLastDm[w]=tLastDm[r]; tLastK[w]=tLastK[r]; tIc[w]=tIc[r]; tPE[w]=tPE[r]; tPN[w]=tPN[r]; tRdI[w]=tRdI[r]; tRx[w]=tRx[r]; tRy[w]=tRy[r]; tRE[w]=tRE[r]; tRT[w]=tRT[r]; if(TASK_OPEN)oMove(w,r); }
+  tLast[w]=tLast[r]; tLastE[w]=tLastE[r]; tLastJ[w]=tLastJ[r]; tLastDm[w]=tLastDm[r]; tLastK[w]=tLastK[r]; tIc[w]=tIc[r]; tPE[w]=tPE[r]; tPN[w]=tPN[r]; if(TASK_GAME)gHist[w]=gHist[r]; tRdI[w]=tRdI[r]; tRx[w]=tRx[r]; tRy[w]=tRy[r]; tRE[w]=tRE[r]; tRT[w]=tRT[r]; if(TASK_OPEN)oMove(w,r); }
 // the nearest living particle in sector s (of 8, world axes) within one interaction radius, from the cells sunStep listed this tick
 function taskNeighbour(i,s){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.floor(px[i]/fw),0,FIELD_W-1), cy=__cl(Math.floor(py[i]/fh),0,FIELD_H-1); let best=-1, bd=CELL*CELL;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){ const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=FIELD_W||y>=FIELD_H)continue;
@@ -11006,12 +11006,26 @@ function oLog(k,z,m){ if(oLogN>=oLogK.length){ const a=new Uint32Array(oLogN*2),
 // 1 crowded (three or more in its field cell), 2 its cell's ground holds a function, 3 young (under 100 ticks), 4 the first half of the
 // epoch; inputs past the fifth read 0. A creature that has never published tries as before. Default 0: byte-identical.
 const TASK_ACT=TASK_OPEN&&(__tk('__TASK_ACT',0)|0)!==0; let oRowInv=null;
+// #513: TASK_GAME=k - A REPEATED GAME WHOSE STRATEGIES ARE THE CREATURES' OWN FUNCTIONS (k/1000 store per payoff unit; 0 = off, the world
+// before). Each tick every creature meets its nearest neighbour in one direction (chosen by creature and tick, nothing drawn) and both
+// play a prisoner's dilemma: a move is the creature's last published word read at its history, inputs 0-3 = its own last move, its
+// last partner's last move, its move before, that partner's move before (inputs past the fourth read 0); 1 = cooperate. Payoffs
+// CC 3/3, CD 0/5, DC 5/0, DD 1/1, times k/1000, into the store that pays for births. What a function is worth now depends on what the
+// others play (#512: a choice whose best answer does not is a constraint, not a niche).
+const TASK_GAME_K=TASK_OPEN?Math.max(0,__tk('__TASK_GAME',0))/1000:0, TASK_GAME=TASK_GAME_K>0, gHist=TASK_GAME?new Uint8Array(CAP):null;
+function gameMove(i){ if(tLastE[i]<0)return 1; const h=gHist[i], k=((h&1)<<4)|(((h>>1)&1)<<3)|(((h>>2)&1)<<2)|(((h>>3)&1)<<1), q=oRowInv[k];
+  return (oL[i*OWM+(q>>>5)]>>>(q&31))&1; }
+function gamePay(i,v){ const x=pE[i]+v*TASK_GAME_K; pE[i]=x>SUN_STORE?SUN_STORE:x; }
+function gameTick(){ let cc=0, n=0; for(let i=0;i<N;i++){ if(!palive[i])continue; const j=taskNeighbour(i,(i+tick)&7); if(j<0||j===i||!palive[j])continue;
+    const a=gameMove(i), b=gameMove(j); gamePay(i,a?(b?3:0):(b?5:1)); gamePay(j,b?(a?3:0):(a?5:1));
+    gHist[i]=((gHist[i]<<2)|(b<<1)|a)&15; gHist[j]=((gHist[j]<<2)|(a<<1)|b)&15; cc+=a+b; n+=2; }
+  tEv.gameMoves=(tEv.gameMoves|0)+n; tEv.gameCoop=(tEv.gameCoop|0)+cc; }
 function taskGate(i){ if(tLastE[i]<0)return true; const c=sunCell(i);
   const s0=pE[i]>=2*birthPrice()?1:0, s1=sunCnt[c]>=3?1:0, s2=(tG!==null&&tG[c]!==0)?1:0, s3=page[i]<100?1:0, s4=(tick%TASK_EPOCH)<(TASK_EPOCH>>1)?1:0;
   const k=(s0<<4)|(s1<<3)|(s2<<2)|(s3<<1)|s4, q=oRowInv[k]; const ok=((oL[i*OWM+(q>>>5)]>>>(q&31))&1)===1;
   tEv.gateTry=(tEv.gateTry|0)+1; if(ok)tEv.gateOpen=(tEv.gateOpen|0)+1; return ok; }
 function oDrawInputs(){ const R=32*oWD; for(let q=0;q<R;q++)oRow[q]=q; for(let q=R-1;q>0;q--){ const j=(Math.random()*(q+1))|0, t=oRow[q]; oRow[q]=oRow[j]; oRow[j]=t; }
-  if(TASK_ACT){ if(!oRowInv||oRowInv.length<R)oRowInv=new Uint32Array(R); for(let q=0;q<R;q++)oRowInv[oRow[q]]=q; }   // #512
+  if(TASK_ACT||TASK_GAME){ if(!oRowInv||oRowInv.length<R)oRowInv=new Uint32Array(R); for(let q=0;q<R;q++)oRowInv[oRow[q]]=q; }   // #512, #513
   for(let j=0;j<tNin;j++){ const bp=j<5?4-j:j, b=j*OWM; oIn.fill(0,b,b+oWD); for(let q=0;q<R;q++) if((oRow[q]>>bp)&1)oIn[b+(q>>>5)]|=1<<(q&31); } }
 // the canonical table of the word at arr[off..] into oF, and how many inputs it spans (5 at least)
 function oCanon(arr,off){ const R=32*oWD; oF.fill(0,0,oWD); for(let q=0;q<R;q++) if((arr[off+(q>>>5)]>>>(q&31))&1){ const k=oRow[q]; oF[k>>>5]|=1<<(k&31); }
