@@ -2778,3 +2778,5 @@ CAUGHT in previews: the scope drew a dot (pickup gains all positive, so both ear
 sand never settled (it was shaken by every ripple; now mostly by the standing figures, twice as fast); bits overlapping the label.
 NOT CHECKED: by ear. Physics is a sketch: a real drop would ring every mode, not one note's; mode frequencies are tuned, not a
 real plate's.
+Rendered: 4,195 frames, 139.8 s, -14.5 LUFS, -0.3 dBFS peak after AAC. Share copy 720p two-pass, 26 MB. Backed up:
+library/finals/one-plate{.mp4,-share.mp4,.wav}.
