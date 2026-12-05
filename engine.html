@@ -10887,9 +10887,9 @@ function taskTick(){   // once per tick, before the solo programs run: the epoch
   if(TASK_IN===5){ for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); } if(TASK_GAME&&oRowInv)gameTick(); return; }   // #513
   for(let T=0;T<TASK_NF;T++)tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); }
 function taskBirth(i){ const o=i*4; tW.fill(0,o,o+4); tJ.fill(0,o,o+4); tDm.fill(0,o,o+4); tK.fill(-1,o*4,o*4+16); tLast[i]=0; tLastE[i]=-1; tLastJ[i]=0xFFFFFFFF; tLastDm[i]=0; tLastK[i]=-1;
-  tIc[i]=0; tPE[i]=-1; tRdE.fill(-1,o,o+4); tRdI[i]=0; tRE[i]=-1; if(TASK_OPEN)oBirth(i); if(TASK_GAME)gHist[i]=0; }
+  tIc[i]=0; tPE[i]=-1; tRdE.fill(-1,o,o+4); tRdI[i]=0; tRE[i]=-1; if(TASK_OPEN)oBirth(i); if(TASK_GAME){ gHist[i]=0; gStrat[i]=0xFFFF; } }
 function taskMove(w,r){ const a=w*4, b=r*4; for(let q=0;q<4;q++){ tW[a+q]=tW[b+q]; tJ[a+q]=tJ[b+q]; tDm[a+q]=tDm[b+q]; tRd[a+q]=tRd[b+q]; tRdE[a+q]=tRdE[b+q]; } for(let q=0;q<16;q++)tK[a*4+q]=tK[b*4+q];
-  tLast[w]=tLast[r]; tLastE[w]=tLastE[r]; tLastJ[w]=tLastJ[r]; tLastDm[w]=tLastDm[r]; tLastK[w]=tLastK[r]; tIc[w]=tIc[r]; tPE[w]=tPE[r]; tPN[w]=tPN[r]; if(TASK_GAME)gHist[w]=gHist[r]; tRdI[w]=tRdI[r]; tRx[w]=tRx[r]; tRy[w]=tRy[r]; tRE[w]=tRE[r]; tRT[w]=tRT[r]; if(TASK_OPEN)oMove(w,r); }
+  tLast[w]=tLast[r]; tLastE[w]=tLastE[r]; tLastJ[w]=tLastJ[r]; tLastDm[w]=tLastDm[r]; tLastK[w]=tLastK[r]; tIc[w]=tIc[r]; tPE[w]=tPE[r]; tPN[w]=tPN[r]; if(TASK_GAME){ gHist[w]=gHist[r]; gStrat[w]=gStrat[r]; } tRdI[w]=tRdI[r]; tRx[w]=tRx[r]; tRy[w]=tRy[r]; tRE[w]=tRE[r]; tRT[w]=tRT[r]; if(TASK_OPEN)oMove(w,r); }
 // the nearest living particle in sector s (of 8, world axes) within one interaction radius, from the cells sunStep listed this tick
 function taskNeighbour(i,s){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.floor(px[i]/fw),0,FIELD_W-1), cy=__cl(Math.floor(py[i]/fh),0,FIELD_H-1); let best=-1, bd=CELL*CELL;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){ const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=FIELD_W||y>=FIELD_H)continue;
@@ -11013,10 +11013,26 @@ const TASK_ACT=TASK_OPEN&&(__tk('__TASK_ACT',0)|0)!==0; let oRowInv=null;
 // CC 3/3, CD 0/5, DC 5/0, DD 1/1, times k/1000, into the store that pays for births. What a function is worth now depends on what the
 // others play (#512: a choice whose best answer does not is a constraint, not a niche).
 const TASK_GAME_K=TASK_OPEN?Math.max(0,__tk('__TASK_GAME',0))/1000:0, TASK_GAME=TASK_GAME_K>0, gHist=TASK_GAME?new Uint8Array(CAP):null;
+// #513b: TASK_GAMER rounds per encounter (1: #513), each pair playing its OWN history from zero (Lindgren's repeated game: memory
+// can pay only against the same partner), and TASK_GAMEN per thousand moves flipped by mistake (noise, which is what makes memory pay).
+// #513c: TASK_GAMEH=1 - THE STRATEGY IS HERITABLE. A creature is born with a strategy, the 16-entry table of its parent's last
+// published word over the four history inputs, and keeps it for life; the game plays that table. #513/#513b played the creature's
+// CURRENT word, which changes many times a life as it computes for pay, so the game had no stable trait to select (always-cooperate
+// and always-defect coexisted, memory never grew). Founders cooperate always.
+// #513d: TASK_GAMEH=2 - the child inherits its PARENT'S STRATEGY, and only in TASK_GAMEM per thousand births (50) takes a new one read
+// off the parent's last published word. #513c's mode 1 read every child's strategy off the parent's word, so nothing was inherited past
+// one generation and a strategy could not be selected.
+const TASK_GAMEHM=__tk('__TASK_GAMEH',0)|0, TASK_GAMEH=TASK_GAMEHM!==0, TASK_GAMEM=Math.max(0,__tk('__TASK_GAMEM',50))/1000, gStrat=new Uint16Array(CAP).fill(0xFFFF);
+function gameStratOf(p){ if(tLastE[p]<0||!oRowInv)return 0xFFFF; let s=0; for(let h=0;h<16;h++){ const k=((h&1)<<4)|(((h>>1)&1)<<3)|(((h>>2)&1)<<2)|(((h>>3)&1)<<1), q=oRowInv[k]; if((oL[p*OWM+(q>>>5)]>>>(q&31))&1)s|=1<<h; } return s; }
+const TASK_GAMER=Math.max(1,__tk('__TASK_GAMER',1)|0), TASK_GAMEN=Math.max(0,__tk('__TASK_GAMEN',0))/1000;
+function gameMoveH(i,h){ if(TASK_GAMEH){ let m=(gStrat[i]>>h)&1; if(TASK_GAMEN>0&&Math.random()<TASK_GAMEN)m^=1; return m; } if(tLastE[i]<0)return 1; const k=((h&1)<<4)|(((h>>1)&1)<<3)|(((h>>2)&1)<<2)|(((h>>3)&1)<<1), q=oRowInv[k]; let m=(oL[i*OWM+(q>>>5)]>>>(q&31))&1;
+  if(TASK_GAMEN>0&&Math.random()<TASK_GAMEN)m^=1; return m; }
 function gameMove(i){ if(tLastE[i]<0)return 1; const h=gHist[i], k=((h&1)<<4)|(((h>>1)&1)<<3)|(((h>>2)&1)<<2)|(((h>>3)&1)<<1), q=oRowInv[k];
   return (oL[i*OWM+(q>>>5)]>>>(q&31))&1; }
 function gamePay(i,v){ const x=pE[i]+v*TASK_GAME_K; pE[i]=x>SUN_STORE?SUN_STORE:x; }
 function gameTick(){ let cc=0, n=0; for(let i=0;i<N;i++){ if(!palive[i])continue; const j=taskNeighbour(i,(i+tick)&7); if(j<0||j===i||!palive[j])continue;
+    if(TASK_GAMER>1){ let hi=0, hj=0, pi=0, pj=0; for(let r=0;r<TASK_GAMER;r++){ const a=gameMoveH(i,hi), b=gameMoveH(j,hj); pi+=a?(b?3:0):(b?5:1); pj+=b?(a?3:0):(a?5:1);
+        hi=((hi<<2)|(b<<1)|a)&15; hj=((hj<<2)|(a<<1)|b)&15; cc+=a+b; n+=2; } gamePay(i,pi/TASK_GAMER); gamePay(j,pj/TASK_GAMER); continue; }   // #513b
     const a=gameMove(i), b=gameMove(j); gamePay(i,a?(b?3:0):(b?5:1)); gamePay(j,b?(a?3:0):(a?5:1));
     gHist[i]=((gHist[i]<<2)|(b<<1)|a)&15; gHist[j]=((gHist[j]<<2)|(a<<1)|b)&15; cc+=a+b; n+=2; }
   tEv.gameMoves=(tEv.gameMoves|0)+n; tEv.gameCoop=(tEv.gameCoop|0)+cc; }
@@ -26416,7 +26432,7 @@ function executeSoloVM(){
     if(REPL_COST){ pE[i]-=REPL_INSTR_C*nInst; if(pE[i]<0){ pE[i]=0; pAdq[i]=0; } }   // #283: the run is paid for
     if(REPL_ON&&vmActions[4]>REPL_T&&pE[i]>=birthPrice()&&(!TASK_ACT||taskGate(i))){   // #273: the program asked, the store pays (in addParticle's gate); #512: and its function agrees
       const _nt=new Float32Array(DIMS); for(let _d=0;_d<DIMS;_d++)_nt[_d]=tend[i*DIMS+_d];
-      const _ci=addParticle(px[i]+(Math.random()-0.5)*12,py[i]+(Math.random()-0.5)*12,_nt,true,i,-1); if(_ci>=0){ birthsThisTick++; fired('repl.birth'); if(REPL_SEX)replSexBirth(_ci,i); } }
+      const _ci=addParticle(px[i]+(Math.random()-0.5)*12,py[i]+(Math.random()-0.5)*12,_nt,true,i,-1); if(_ci>=0){ if(TASK_GAME&&TASK_GAMEH)gStrat[_ci]=(TASK_GAMEHM===2&&Math.random()>=TASK_GAMEM)?gStrat[i]:gameStratOf(i); /* #513c-d */ birthsThisTick++; fired('repl.birth'); if(REPL_SEX)replSexBirth(_ci,i); } }
     applyUserEffects(i,-1,soloInfluence); // #132: authored verbs, solo path. j=-1, so CONSERVED mode
                                           // has no partner to trade with and falls back to LOCAL —
                                           // the same honesty op227/op231 already use in solo context.
