@@ -133,7 +133,7 @@ def modes(m):
     """the Chladni mode of each harmonic of note m: higher partials, finer figures"""
     out = []
     for h in range(1, NH + 1):
-        k = int(np.clip((m - 38 + 12 * np.log2(h)) * 0.9, 0, len(SD.MODES) - 1))
+        k = int(np.clip((m - 38) * 0.55 + 12 * np.log2(h) * 0.9, 0, len(SD.MODES) - 1))
         out.append((SD.MODES[k], (m + h) % 2))
     return out
 
@@ -148,10 +148,11 @@ FC = {'mel': 2600, 'drop': 3800, 'arp': 3200, 'drive': 1200, 'stone': 500}
 
 
 def figure(m, a):
-    F = np.zeros((GR, GR), np.float32)
+    F = np.zeros((GR, GR), np.float32); hw_ = 1.0
     for (nm, sym), w in zip(modes(m), a):
         if w > 1e-3:
-            F += w * SD.Z(XX, YY, nm, sym).astype(np.float32)
+            F += w * SD.Z(XX, YY, nm, sym).astype(np.float32) * hw_
+        hw_ /= 1.6
     return F / (np.abs(F).max() + 1e-9)
 
 
@@ -181,8 +182,8 @@ def synth_note(ins, m, dur, kind, vel, rng):
         y = w * e * np.sin(hj * ph + ins['ph'][j])
         if kind == 'drive':
             y = y + 0.6 * w * e * np.sin(hj * ph * 1.0026 + rng.uniform(0, 6.28))
-        gl = 0.4 + 0.3 * float(SD.Z(np.array(PL[0]), np.array(PL[1]), nm, sym))
-        gr = 0.4 + 0.3 * float(SD.Z(np.array(PR[0]), np.array(PR[1]), nm, sym))
+        gl = 0.1 + 0.45 * float(SD.Z(np.array(PL[0]), np.array(PL[1]), nm, sym))
+        gr = 0.1 + 0.45 * float(SD.Z(np.array(PR[0]), np.array(PR[1]), nm, sym))
         L += gl * y; R += gr * y
     att = np.clip(t / 0.002, 0, 1)
     if kind == 'stone':
@@ -271,7 +272,7 @@ def env_at(t, nt):
 class World:
     def __init__(self):
         self.h = np.zeros((WG, WG)); self.hp = np.zeros((WG, WG))
-        r = np.random.default_rng(8); self.P = r.random((110000, 2)); self.r = r
+        r = np.random.default_rng(8); self.P = r.random((60000, 2)); self.r = r
         self.i = 0; self.f = 0
         notes = G['notes']; self.drops = []
         for q, nt in enumerate(notes):
@@ -311,7 +312,7 @@ class World:
                 # the sand: shaken where the plate moves, still on its nodal lines
                 ix = np.clip((self.P[:, 0] * GR).astype(int), 0, GR - 1); iy = np.clip((self.P[:, 1] * GR).astype(int), 0, GR - 1)
                 hw = np.abs(self.h[np.clip((self.P[:, 1] * WG).astype(int), 0, WG - 1), np.clip((self.P[:, 0] * WG).astype(int), 0, WG - 1)])
-                sig = (0.03 * self.A[iy, ix] + 0.02 * np.minimum(hw, 1)) * np.sqrt(dt * 30)
+                sig = (0.06 * self.A[iy, ix] + 0.008 * np.minimum(hw, 1)) * np.sqrt(dt * 30)
                 self.P += self.r.normal(0, 1, self.P.shape) * sig[:, None]
                 self.P[:] = np.abs(self.P); self.P[:] = 1 - np.abs(1 - self.P)
                 if s % 2 == 0:
@@ -346,7 +347,7 @@ class World:
         # the sand, pale, on top
         hg, _, _ = np.histogram2d(self.P[:, 1], self.P[:, 0], bins=PS // 2, range=[[0, 1], [0, 1]])
         dens = len(self.P) / (PS // 2) ** 2
-        a = np.clip(hg / (dens * 2.2), 0, 1) ** 0.8
+        a = np.clip(hg / (dens * 3.0), 0, 1) ** 1.1
         a = np.repeat(np.repeat(a, 2, 0), 2, 1)[..., None]
         img = img * (1 - 0.85 * a) + np.array([238, 226, 200]) * a
         return np.clip(img, 0, 255).astype(np.uint8), act
@@ -378,7 +379,7 @@ def frame(world, f):
     d.text((PX0, 46), 'One Plate', font=F['title'], fill=(236, 228, 210))
     d.text((PX0 + 270, 66), 'every note is a drop, a shape, a sound, two ears and a mark', font=F['sub'], fill=(130, 128, 122))
     # the two ears, drawn against each other (the dry pickups)
-    sc = SC.screen(G['dry'], f)
+    sc = SC.screen(G['scope'], f)
     S = SC.S; sc = Image.fromarray(sc).resize((2 * SC_R, 2 * SC_R), Image.BILINEAR)
     mask = Image.new('L', (2 * SC_R, 2 * SC_R), 0); ImageDraw.Draw(mask).ellipse((0, 0, 2 * SC_R - 1, 2 * SC_R - 1), fill=255)
     face = Image.new('RGB', (2 * SC_R, 2 * SC_R), (8, 16, 13))
@@ -390,7 +391,7 @@ def frame(world, f):
     notes = G['notes']
     cur = [q for q, e in act if notes[q][3] == 'mel']
     q = max(cur) if cur else (max(q for q, e in act) if act else None)
-    gx, gy = 700, SC_C[1] - 40
+    gx, gy = 700, SC_C[1] - 75
     if q is not None:
         ins = G['insts'][q]; nt = notes[q]
         wv = IV.wave_of(ins, 192); wv = wv / (np.abs(wv).max() + 1e-9)
@@ -445,7 +446,7 @@ def job(args):
     world = World(); SC.BUF = None
     world.step_to(f0 - 1)
     for f in range(max(0, f0 - 12), f0):
-        SC.screen(G['dry'], f)
+        SC.screen(G['scope'], f)
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', path], stdin=subprocess.PIPE) if path else None
     out = []
@@ -477,6 +478,10 @@ def main():
         return
     PG.P0, PG.P1 = -14.5, 19.5
     G['dry'] = np.load(f'{OUT}/dry.npy'); G['ink'] = np.load(f'{OUT}/ink.npy')
+    # the scope's gain knob, turned for you: the dry pickups over their slow-moving level (a display gain, nothing added)
+    env = maximum_filter1d(np.abs(G['dry']).max(1), int(0.05 * SR)); al = np.exp(-1 / (0.4 * SR))
+    env = signal.lfilter([1 - al], [1, -al], env) + 0.02
+    G['scope'] = np.clip(G['dry'] / env[:, None] * 0.55, -1, 1).astype(np.float32)
     setup_visuals(notes, insts)
     if a.frames:
         ims = []
