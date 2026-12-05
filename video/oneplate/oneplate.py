@@ -481,7 +481,7 @@ def main():
     # the scope's gain knob, turned for you: the dry pickups over their slow-moving level (a display gain, nothing added)
     env = maximum_filter1d(np.abs(G['dry']).max(1), int(0.05 * SR)); al = np.exp(-1 / (0.4 * SR))
     env = signal.lfilter([1 - al], [1, -al], env) + 0.02
-    G['scope'] = np.clip(G['dry'] / env[:, None] * 0.55, -1, 1).astype(np.float32)
+    G['scope'] = np.clip(G['dry'] / env[:, None] * 0.85, -1, 1).astype(np.float32)
     setup_visuals(notes, insts)
     if a.frames:
         ims = []

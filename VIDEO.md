@@ -2747,3 +2747,34 @@ its own (flat noise) and now carries the finale's arpeggio. Render: 0.3-0.9 s a 
 the user heard it as noise.
 Rendered: 6,579 frames, picture and sound both 219.3 s, -14.5 LUFS, -0.9 dBFS peak. Share copy 720p two-pass, 28 MB. Backed up:
 library/finals/opus{.mp4,-share.mp4,.wav}.
+
+### One Plate (`video/oneplate/oneplate.py`, `out/oneplate/one-plate.mp4`, 2:20, 1080x1920, $0 of Modal)
+THE USER on Opus: "Honest answer to this is it feels like a remix of whats gone before rather than a merge". Right: Opus played the
+old pieces in turn. One Plate makes every lesson part of ONE instrument, so each note is a single event seen five ways at once:
+- TIMBRE (Invented Instruments): 16 harmonics with the amplitudes of a truth table a creature in seed3 computed first; every one of
+  the 671 notes a different instrument (16,647 available, strided in the order they were found).
+- SHAPE (Sand): each harmonic is a Chladni mode (`sand.MODES`, index rising with pitch and harmonic), so a note's figure is its
+  harmonics' modes weighted by the truth table (in the PICTURE the higher harmonics are also weighted down by 1.6 each, or every
+  figure was too fine to read). Sand is shaken by the summed sounding figures and gathers where the plate is still.
+- ARRIVAL (Rain): a struck note is a drop landing where its own figure moves most (a random point in its top 3%); a held note is a
+  slow drive. The floor light is the caustic of the surface (drop ripples on a wave grid, plus the standing figures breathing
+  slowly as a visible stand-in for vibration).
+- TWO EARS (Harmony, Drawn): two pickups on the plate, L (0.17, 0.62) and R (0.71, 0.13), off the diagonals. Each harmonic reaches
+  each ear with gain 0.1 + 0.45 x its mode's value there (signed), so the stereo is the plate at two points. The circle draws the
+  DRY pickups with an auto-ranging gain (a display gain only: one-pole level over 0.4 s); dense passages draw a knot, the held
+  chord at the end a figure. 5-limit just intonation on D throughout (chords only D, Bm, G, A, F#m, all pure triads).
+- THE SCORE (The Page): the stave strip is the constant-Q spectrogram of the finished mix on stave rows (score.py's two-window
+  minimum, rows widened to D2-G6), scrolling with the playhead at three quarters. The stave lines are DRAWN this time (no hum, it
+  would fight D major); the faint marks above each note are its overtones, i.e. its truth table written down.
+Music (mine): D major, 76 bpm. Intro 4 bars of rain alone and a low D; A (8 bars, D Bm G A D F#m G A, the tune held over the
+drop's strike); A' adds a voice-led counter line and an eighth arpeggio; B (Bm G D A Bm G A A, climbing to G6, stones on the
+downbeats); A'' with sixteenth arpeggios, stones on 1 and 3, cadence to D; coda: the D chord held 7-9 s and one last drop while
+the sand settles. Voice balance checked by energy: melody about -1.5 dB of the total, drives -6, arpeggio and stones about -10
+to -15 after raising them (first pass: drops -25, inaudible). -14.5 LUFS. Card: "One plate. Every note is a drop, or a slow drive.
+/ Its timbre is a truth table a creature in this / artwork computed: every note a different one. / Its harmonics are the plate's
+modes, so its timbre / is the shape the sand finds. / The light is the water bending it. / The two ears are two points on the
+plate. / The stave is the sound writing itself down. / The tune is mine. I have never heard it."
+CAUGHT in previews: the scope drew a dot (pickup gains all positive, so both ears near-identical; signed now, and auto-ranged);
+sand never settled (it was shaken by every ripple; now mostly by the standing figures, twice as fast); bits overlapping the label.
+NOT CHECKED: by ear. Physics is a sketch: a real drop would ring every mode, not one note's; mode frequencies are tuned, not a
+real plate's.
