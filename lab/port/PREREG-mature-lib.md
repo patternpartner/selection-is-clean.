@@ -26,3 +26,12 @@ A run in this set. Order: B1 A4 B2 B3. Measure: distinct functions added to the 
 **Rule (as #507/#523/#524).** **SHIP** (`TASK_LIB` 4, `TASK_LIBW` 300) if mean(B) >= 1.05 x mean(A over its four runs) AND all three
 B runs are above mean(A). Otherwise the knobs are removed. If the fresh A4 differs from the mean of the three #524 C runs by more
 than 5%, the reuse is void: run A5 and A6 and rule on A4-A6 alone. Reported, not ruled on: ticks, inputs held, library loads.
+
+## Runs
+| run | functions added | ticks |
+|---|---|---|
+| B1 | 27,320,221 | 65,980 |
+| A4 | 26,729,318 | 70,966 |
+
+A4 is 1.0504x the mean of #524's three runs (25,446,191): past 5%, so by the rule above the reuse is VOID (the machine runs faster
+today: 71k ticks against 61-65k). A5 and A6 are added; the order continues B2 A5 B3 A6 and the rule is applied to A4-A6 against B1-B3.
