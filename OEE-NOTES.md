@@ -33313,3 +33313,9 @@ nine or ten, not an exponential**: most of a tick is not the words. So a fixed-w
 at most about a third in the widest universes; not worth its redesign now. The limit more likely to bind is the CEILING (`TASK_NMAX` 12):
 with #507's lower bar universes open faster, and #511's constant window put five at 12 within 22 minutes of a mature field. Asked the
 measuring session to report, in its repeat night on today's engine, how many universes reach 12 and when.
+**`TASK_NMAX` may now be set to 13 or 14** (the clamp was 12; default unchanged, byte-identical; a world started at 13 inputs runs,
+747,412 functions by 1,500 ticks, seed 11). **But the ceiling is not what stops a night-long field: the doubling window is.** At 12
+inputs a universe evaluates opening once every 1,000 x 2^7 = 128,000 ticks, about a day of a field universe's ticks, so a universe reaches
+12 rarely and the ceiling hardly ever binds. #511 removed the doubling in a mature field and found it roughly level (1.016x; width costs
+~1.4x per creature-tick, #515). So at the night horizon the input space is not a hard wall but a slow, costly slope: each opening buys
+an innovation pulse (#510) and makes every later tick a little dearer.

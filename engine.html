@@ -10958,7 +10958,7 @@ function taskDrawOp(){ return Math.random()<TASK_DRAWP?TASK_OP0+((Math.random()*
 // hash of its table. The grade past five inputs is the Shannon split on the top input down to the five-input grade: an UPPER bound,
 // looser with every input. TASK_NMAX (12) is what the machine affords (a 4,096-bit word), not a rule of the world. The word arrays
 // are sized to the inputs a universe HOLDS (OWM words a word) and are rebuilt wider when one opens, so a young universe pays nothing.
-const TASK_OPEN=TASKS_ON&&TASK_IN===5&&(__tk('__TASK_OPEN',0)|0)!==0, TASK_NMAX=TASK_OPEN?Math.max(5,Math.min(12,__tk('__TASK_NMAX',12)|0)):5;
+const TASK_OPEN=TASKS_ON&&TASK_IN===5&&(__tk('__TASK_OPEN',0)|0)!==0, TASK_NMAX=TASK_OPEN?Math.max(5,Math.min(14,__tk('__TASK_NMAX',12)|0)):5;   /* #515: settable to 13-14 (a universe's word arrays are ~15 MB at 12 inputs, ~58 MB at 14; oRow's 16-bit rows allow 16); default 12 */
 // #507 SHIPPED (PREREG-openp.md): the opening bar is 30% (was 50%). In #504's eight-hour field nine of 27 universes held six inputs all
 // night with opening shares of 0.23-0.45, and found 50 new functions a tick against 255-463 at eight to ten inputs. Restarted with the
 // bar at 30%, the field found 1.068x (13.30 against 12.45 million per 1,300 s, three runs against five; six-input universes 9 -> 1-4).
