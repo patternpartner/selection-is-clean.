@@ -33412,3 +33412,7 @@ founders find 219k, 223k, 222k functions at 12, 13 and 14 inputs on 18, 23 and 3
 deciding measurement is whether a field's rate HOLDS once every universe sits at 12 (asked of the measuring session's night field on
 the shipped engine). **#521: `TASK_ACT` (#512's birth gate) removed**: measured as a constraint, not a niche, off since; it read raw
 row positions, one of the knobs that kept the canonical store off. Byte-identical (five worlds, and a `TASK_GAME` world `dbcd945f`).
+**#522 (reverted)**: at the ceiling `oD` is never read again (only an opening, `TASK_KEEPREG=0` or a boot load reads it), so a universe
+at `TASK_NMAX` could skip writing it. Byte-identical (five worlds, and one capped at 9 that reaches its ceiling mid-run), but about 5%
+at 12 inputs in node, the size of #520: not worth branches in six paths. The speed work on the wide path stops here; a mature field
+now ticks about 1.7x as fast as this morning (field-phase on #516's field: 6,890 ticks in 150 s against 4,016; `out-phase/wide521.json`).
