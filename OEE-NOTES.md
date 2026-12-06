@@ -33369,3 +33369,20 @@ ground read** (through an inverse map `oRowI`, used only at the width it was dra
 the old loop). Byte-identical: digests equal at 12 inputs (`241a19e0`), 10 (`3932e8fc`), a world opening 11 -> 12 mid-run (`736f18d6`),
 and the default world (`80060195`). Node: 1.51x the ticks at 12 inputs, 1.2x at 10, the default unchanged. substrate-test 264/0 at 40,
 default and 900; open-save-test 6/6; pop-test 11/11. **In a mature field it does, almost one for one** (`PREREG-mature-canon.md`, four 1,300 s restarts of #516's wf2-wfix field, alone, interleaved): 15.65M and 15.52M new functions against 11.69M and 11.12M, **1.34x and 1.40x, on 1.34x and 1.39x the ticks**. Unlike #395b, where a node speed-up bought a field nothing, here the field's binding cost is the words. A fresh field (five to seven inputs) gains little; the gain grows as a field widens.
+
+### #551 — A SECOND FIELD THROUGH A NIGHT: 273.7 million in 7.9 hours, and the rate per tick rose, not fell
+Measuring session. `PREREG-night2.md` (registered before leg 1). One field alone, the engine pinned at `bcd1d16c5ab0` (OPENP 30, the
+doubling opening window: the engine before #516), 22 chained legs of 1,300 s (`lab/port/night-leg.sh`, `analyse-night.js`), 28,560 s of
+field time, 27 universes in every sample, no crash or failed boot.
+- **Union 273,656,326.** New per tick by block: 128 (leg 1), 186-191 (2-5), 227-259 (6-9), 266-290 (10-22). Legs 20-22 277 a tick
+  against 200 in legs 4-6: **RATE HOLDS** (1.39x; the bar was 0.5x). Per leg the count eases (14 million at best, 10.2 in the last)
+  only because ticks fall as universes widen (90k to 36k a leg).
+- **The night claim now rests on two fields** (#504 and this). Both find that novelty per tick does not fall through a night; this
+  one, clean on one engine with the lower bar from its start, ran higher per tick late (266-290 against #504's 160-202).
+- **The 12-input ceiling did not bind on this engine**: none reached 12; one reached 11 at 7.5 hours; at the end 22 of 27 at ten.
+  Widening was paced by the doubling window. Under #516's constant window (shipped during this run) the ceiling binds by 2.5 hours,
+  so the ceiling question belongs to today's engine, not to this night.
+- Memory flat (5.0-7.4 GB peaks per leg from leg 4). Two universes under 1,000 alive at the end.
+Caveats that travel with it: one more field (two in all), on a 15 GB box, not a phone; the grade past five inputs is an upper bound
+that loosens with each input, so the size series (25 -> 131) is not a clean depth series; a count across spaces of different size
+is partly mechanical (#438).

@@ -119,3 +119,5 @@ lab/port/out-long/ln*.chain.json
 lab/port/out-long/op*.done
 lab/port/out-long/tax/*.chain.json*
 lab/port/out-long/tax/*.done
+lab/port/out-long/ln*.mem
+lab/port/out-long/ln*.done
