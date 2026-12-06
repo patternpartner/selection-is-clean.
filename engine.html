@@ -10743,7 +10743,7 @@ const __tk=(n,d)=>{ const v=(typeof globalThis!=='undefined')?globalThis[n]:unde
 // Shannon split, sz4(lo)+sz4(hi)+4, an UPPER bound. Default 4: today's world, byte-identical.
 const TASK_IN=(TASKS_ON&&(__tk('__TASK_IN',4)|0)===5)?5:4;
 const TASK_EPOCH=Math.max(5,__tk('__TASK_EPOCHN',50)|0), TASK_F=0.2,   // #471: TASK_EPOCHN, the epoch in ticks (50, never varied before)
-  TASK_NFL=(TASK_IN===5)?Math.max(17,Math.min(20,__tk('__TASK_NFL',17)|0)):16, TASK_NF=1<<TASK_NFL, TASK_NFS=32-TASK_NFL,   /* #523: TASK_NFL, log2 of the payment table's slots (17, 131,072); the slot hash takes the top TASK_NFL bits */
+  TASK_NFL=(TASK_IN===5)?17:16, TASK_NF=1<<TASK_NFL, TASK_NFS=32-TASK_NFL,   /* #523: log2 of the payment table's slots; a 4x table was tested in a mature field and not shipped (1.030x, PREREG-mature-nfl.md) */
   TASK_OP0=CORE_OPCODES+MAX_BOUND_OPCODES-5;
 const TASK_CAP=__tk('__TASK_CAPM',400)/1000, TASK_RATE=__tk('__TASK_RATEM',20)/1000, TASK_TROPH=__tk('__TASK_TROPHP',50)/100;
 const TASK_SUN=__tk('__TASK_SUNP',25)/100, TASK_DRAWP=__tk('__TASK_DRAWP',25)/100;

@@ -33416,3 +33416,16 @@ row positions, one of the knobs that kept the canonical store off. Byte-identica
 at `TASK_NMAX` could skip writing it. Byte-identical (five worlds, and one capped at 9 that reaches its ceiling mid-run), but about 5%
 at 12 inputs in node, the size of #520: not worth branches in six paths. The speed work on the wide path stops here; a mature field
 now ticks about 1.7x as fast as this morning (field-phase on #516's field: 6,890 ticks in 150 s against 4,016; `out-phase/wide521.json`).
+
+### #523 — WHERE A WIDE WORLD'S OUTPUTS GO, and a bigger payment table: NOT SHIPPED (1.030x)
+**Instrument**: the worker's `seen()` now returns the output counters (`ev`: outs, paid, full, gNew, refused, trivial, dirty, slots) and
+`field-rate.js` writes them as slot column 12. **In a mature field** (#516's field restarted on today's engine): 51% of outputs paid,
+13% new but over the epoch's payment limit (to the ground, uncounted), 10% refused as a copy of a word read, 10% trivial, 0.7% dirty,
+and **6.7-8.7% refused because the payment table (131,072 slots) was 90% full mid-epoch** (it is pruned only at epoch boundaries).
+In node at 12 inputs 94% of those refused are functions the world had never paid. A 4x table (`PREREG-mature-nfl.md`, 3v3 mature
+restarts): no refusals, about 1.16x the functions per tick, but 0.88x the ticks (the per-tick pool refill runs over every live
+slot), **1.030x in all: not shipped**, knob removed. The loss is real and the remedy costs what it buys; a cheaper refill (closed form,
+a world change) is the named way to have both.
+**The ceiling, settled by the measuring session's night field (#552, engine 88818c6bcf48):** with 26 of 27 universes at 12 inputs from
+leg 5, field new functions per tick 354, 354, 340, 331, 340, 344, 343 (legs 5-11): it HOLDS at the ceiling. Raising `TASK_NMAX` is
+not the lever on this evidence.

@@ -17,3 +17,18 @@ with 19. Frozen copies. Measure: distinct functions added to the union (F_end - 
 
 **Rule (as #507's).** **SHIP** (default 19) if the mean of B is at least 1.05x the mean of A AND all three B runs are above the mean
 of A. Otherwise the default stays 17 and the knob is removed. Reported beside it, not ruled on: ticks, inputs held, the `full` share.
+
+## Result
+| run | functions added | ticks | refused (full) |
+|---|---|---|---|
+| A1 | 22,254,492 | 63,131 | 8.1% |
+| B1 | 22,801,647 | 56,205 | 0 |
+| B2 | 23,713,432 | 58,030 | 0 |
+| A2 | 23,462,868 | 66,793 | 8.7% |
+| A3 | 23,056,472 | 64,151 | 8.4% |
+| B3 | 24,353,571 | 61,005 | 0 |
+Mean B / mean A = 23,622,883 / 22,924,611 = **1.030x**; B1 is below A's mean. **NOT SHIPPED: the default stays 17 and the knob is
+removed** (the slot hash keeps its derived shift, byte-identical). Per tick B found about 1.16x, on 0.88x the ticks: the per-tick
+pool refill runs over every live slot, so a 4x table makes every tick dearer (node, 12 inputs: `taskTick` 8.3% of time at 19 against
+under 2% at 17). A byte-identical lazy refill does not pay (a pool's exact catch-up runs to ~1,750 steps and a prune must bring every
+kept pool up to date); a closed-form refill would change floating-point values: a world change and a new experiment, not run.
