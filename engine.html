@@ -10958,11 +10958,16 @@ function taskDrawOp(){ return Math.random()<TASK_DRAWP?TASK_OP0+((Math.random()*
 // hash of its table. The grade past five inputs is the Shannon split on the top input down to the five-input grade: an UPPER bound,
 // looser with every input. TASK_NMAX (12) is what the machine affords (a 4,096-bit word), not a rule of the world. The word arrays
 // are sized to the inputs a universe HOLDS (OWM words a word) and are rebuilt wider when one opens, so a young universe pays nothing.
-const TASK_OPEN=TASKS_ON&&TASK_IN===5&&(__tk('__TASK_OPEN',0)|0)!==0, TASK_NMAX=TASK_OPEN?Math.max(5,Math.min(12,__tk('__TASK_NMAX',12)|0)):5;
+const TASK_OPEN=TASKS_ON&&TASK_IN===5&&(__tk('__TASK_OPEN',0)|0)!==0, TASK_NMAX=TASK_OPEN?Math.max(5,Math.min(14,__tk('__TASK_NMAX',12)|0)):5;   /* #515: settable to 13-14 (a universe's word arrays are ~15 MB at 12 inputs, ~58 MB at 14; oRow's 16-bit rows allow 16); default 12 */
 // #507 SHIPPED (PREREG-openp.md): the opening bar is 30% (was 50%). In #504's eight-hour field nine of 27 universes held six inputs all
 // night with opening shares of 0.23-0.45, and found 50 new functions a tick against 255-463 at eight to ten inputs. Restarted with the
 // bar at 30%, the field found 1.068x (13.30 against 12.45 million per 1,300 s, three runs against five; six-input universes 9 -> 1-4).
 // TASK_OPENP=50 restores the world before.
+// #516 SHIPPED (PREREG-wfix-long.md): the opening window stays TASK_OPENW (1,000) ticks at every input count instead of doubling with
+// each. Two long pairs of fresh fields, 151 minutes each: 1.213x and 1.235x the distinct functions (last leg 1.19x, 1.17x) on about
+// 0.77x the ticks. #510: established functions arrive in pulses at each opening, and the doubling made those pulses exponentially rarer.
+// TASK_OPENWFIX=0 restores the doubling window.
+const TASK_OPENWFIX=(__tk('__TASK_OPENWFIX',1)|0)!==0;
 const TASK_OPENP=__tk('__TASK_OPENP',30)/100, TASK_OPENW=__tk('__TASK_OPENW',1000)|0, TASK_OPENMIN=200;
 let tNin=TASK_OPEN?Math.max(5,Math.min(TASK_NMAX,__tk('__TASK_N0',5)|0)):5, oWD=1<<(tNin-5), OWM=oWD;
 let oW=TASK_OPEN?new Uint32Array(CAP*4*OWM):null, oJ=TASK_OPEN?new Uint32Array(CAP*4*OWM):null, oD=TASK_OPEN?new Uint32Array(CAP*4*OWM):null;
@@ -11060,7 +11065,7 @@ function oSlot(key,m){ let h=Math.imul(key,2654435761)>>>15;
 function oHash(arr,off,neg){ let h=2166136261; for(let x=0;x<oWD;x++){ const v=neg?~arr[off+x]:arr[off+x]; h=Math.imul(h^v,16777619); h^=h>>>13; } return h>>>0; }
 function oEpoch(){   // at an epoch boundary: perhaps open an input, then draw the rows, and last epoch's input bits become junk
   let _opened=false;
-  if(tick-oWin.at>=(TASK_OPENW<<(tNin-5))){ if(tNin<TASK_NMAX&&oWin.paid>=TASK_OPENMIN&&oWin.top>=TASK_OPENP*oWin.paid){ const w=oWD; tNin++; oWD=w<<1; oOpenAt.push(tick); _opened=true;
+  if(tick-oWin.at>=(TASK_OPENWFIX?TASK_OPENW:(TASK_OPENW<<(tNin-5)))){   /* #516: TASK_OPENWFIX=1 keeps the window constant */ if(tNin<TASK_NMAX&&oWin.paid>=TASK_OPENMIN&&oWin.top>=TASK_OPENP*oWin.paid){ const w=oWD; tNin++; oWD=w<<1; oOpenAt.push(tick); _opened=true;
       if(oWD>OWM)oWiden(oWD); else for(let q=0;q<CAP*4;q++){ const b=q*OWM; for(let x=0;x<w;x++){ oW[b+w+x]=oW[b+x]; oJ[b+w+x]=oJ[b+x]; oD[b+w+x]=oD[b+x]; } } }   // a word does not depend on the new input
     oWin.paid=0; oWin.top=0; oWin.at=tick; }
   if(TASK_KEEPREG&&!_opened){ oKeepRegs(); return; }
