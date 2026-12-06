@@ -10973,12 +10973,12 @@ let tNin=TASK_OPEN?Math.max(5,Math.min(TASK_NMAX,__tk('__TASK_N0',5)|0)):5, oWD=
 let oW=TASK_OPEN?new Uint32Array(CAP*4*OWM):null, oJ=TASK_OPEN?new Uint32Array(CAP*4*OWM):null, oD=TASK_OPEN?new Uint32Array(CAP*4*OWM):null;
 let oL=TASK_OPEN?new Uint32Array(CAP*OWM):null, oLJ=TASK_OPEN?new Uint32Array(CAP*OWM):null, oLD=TASK_OPEN?new Uint32Array(CAP*OWM):null;   // the published word
 let oG=TASK_OPEN?new Uint32Array(FIELD_W*FIELD_H*OWM):null;   // the ground's tables, each repeated out to the widest word held
-let oIn=TASK_OPEN?new Uint32Array(TASK_NMAX*OWM):null, oRow=TASK_OPEN?new Uint16Array(32*OWM):null, oF=TASK_OPEN?new Uint32Array(OWM):null;
+let oIn=TASK_OPEN?new Uint32Array(TASK_NMAX*OWM):null, oRow=TASK_OPEN?new Uint16Array(32*OWM):null, oRowI=TASK_OPEN?new Uint16Array(32*OWM):null, oRowIW=0, oF=TASK_OPEN?new Uint32Array(OWM):null;
 // rebuild every word array at M words a word (M a power of two, at least OWM). A word is repeated into its new upper part: it does
 // not depend on inputs that were not there. The ground's tables are repeated the same way.
 function oWiden(M){ if(M<=OWM)return; const m0=OWM, wide=(a,n)=>{ const b=new Uint32Array(n*M); for(let q=0;q<n;q++) for(let x=0;x<M;x++)b[q*M+x]=a[q*m0+(x&(m0-1))]; return b; };
   oW=wide(oW,CAP*4); oJ=wide(oJ,CAP*4); oD=wide(oD,CAP*4); oL=wide(oL,CAP); oLJ=wide(oLJ,CAP); oLD=wide(oLD,CAP); oG=wide(oG,FIELD_W*FIELD_H);
-  oIn=new Uint32Array(TASK_NMAX*M); oRow=new Uint16Array(32*M); oF=new Uint32Array(M); OWM=M; if(TASK_GLOW===2)lightAlloc(); }
+  oIn=new Uint32Array(TASK_NMAX*M); oRow=new Uint16Array(32*M); oRowI=new Uint16Array(32*M); oRowIW=0; oF=new Uint32Array(M); OWM=M; if(TASK_GLOW===2)lightAlloc(); }
 const oC=TASK_OPEN?new Uint8Array(TASK_NF):null;   // per pool: how many inputs its function depends on
 const OMASK=[0x55555555,0x33333333,0x0F0F0F0F,0x00FF00FF,0x0000FFFF];
 // how many of its first m inputs the function in oF depends on
@@ -11046,10 +11046,11 @@ function taskGate(i){ if(tLastE[i]<0)return true; const c=sunCell(i);
   const k=(s0<<4)|(s1<<3)|(s2<<2)|(s3<<1)|s4, q=oRowInv[k]; const ok=((oL[i*OWM+(q>>>5)]>>>(q&31))&1)===1;
   tEv.gateTry=(tEv.gateTry|0)+1; if(ok)tEv.gateOpen=(tEv.gateOpen|0)+1; return ok; }
 function oDrawInputs(){ const R=32*oWD; for(let q=0;q<R;q++)oRow[q]=q; for(let q=R-1;q>0;q--){ const j=(Math.random()*(q+1))|0, t=oRow[q]; oRow[q]=oRow[j]; oRow[j]=t; }
+  for(let q=0;q<R;q++)oRowI[oRow[q]]=q; oRowIW=oWD;   /* #517: the inverse row map, for the ground read */
   if(TASK_ACT||TASK_GAME){ if(!oRowInv||oRowInv.length<R)oRowInv=new Uint32Array(R); for(let q=0;q<R;q++)oRowInv[oRow[q]]=q; }   // #512, #513
   for(let j=0;j<tNin;j++){ const bp=j<5?4-j:j, b=j*OWM; oIn.fill(0,b,b+oWD); for(let q=0;q<R;q++) if((oRow[q]>>bp)&1)oIn[b+(q>>>5)]|=1<<(q&31); } }
 // the canonical table of the word at arr[off..] into oF, and how many inputs it spans (5 at least)
-function oCanon(arr,off){ const R=32*oWD; oF.fill(0,0,oWD); for(let q=0;q<R;q++) if((arr[off+(q>>>5)]>>>(q&31))&1){ const k=oRow[q]; oF[k>>>5]|=1<<(k&31); }
+function oCanon(arr,off){ oF.fill(0,0,oWD); for(let x=0;x<oWD;x++){ let v=arr[off+x]|0; const b0=x<<5; while(v!==0){ const t=v&-v, k=oRow[b0+31-Math.clz32(t)]; oF[k>>>5]|=1<<(k&31); v^=t; } }   /* #517: visits only the set bits (lowest first); the same bits as testing all 32*oWD rows one by one, which was 28% of a 12-input universe's loop */
   let m=tNin, w=oWD; while(m>5){ const h=w>>1; let eq=true; for(let x=0;x<h;x++) if(oF[x]!==oF[x+h]){ eq=false; break; } if(!eq)break; m--; w=h; } return m; }
 function oKey(m){ if(m===5)return oF[0]>>>0; const w=1<<(m-5); let h=(2166136261^m)>>>0; for(let x=0;x<w;x++){ h=Math.imul(h^oF[x],16777619); h^=h>>>13; } h=Math.imul(h^(h>>>16),2246822519)>>>0;
   return (h===0||h===0xFFFFFFFF)?0x9E3779B9:h; }
@@ -11153,7 +11154,7 @@ function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o
   if(t===3&&TASK_GLOW&&(Math.abs(src|0)&8)){ tEv.reads++; if((TASK_GLOW===2?taskLight(i,kD,D,e,WD):taskGlow(i,kD,D,e,WD))>0){ const q=o+tRdI[i]; tRd[q]=oHash(oW,D,false); tRdE[q]=e; tRdI[i]=(tRdI[i]+1)&3; } return; }   // #451: look at the light
   if(t===3){ const a=taskNeighbour(i,Math.abs(src|0)&7), hit=a>=0&&tLastE[a]===e; tEv.reads++; if(oGl!==null)oGl[kD]=0;
     if(!hit&&tG!==null){ const c=sunCell(i), key=(tGE===null||tGE[c]===e)?tG[c]:0; if(key!==0){ const R=32*WD, g=c*OWM; tEv.gReads=(tEv.gReads|0)+1;
-        for(let x=0;x<WD;x++){ oW[D+x]=0; oJ[D+x]=0; oD[D+x]=0xFFFFFFFF; } for(let q=0;q<R;q++){ const k=oRow[q]; if((oG[g+(k>>>5)]>>>(k&31))&1)oW[D+(q>>>5)]|=1<<(q&31); }
+        for(let x=0;x<WD;x++){ oW[D+x]=0; oJ[D+x]=0; oD[D+x]=0xFFFFFFFF; } if(oRowIW===WD){ for(let x=0;x<WD;x++){ let v=oG[g+x]|0; const b0=x<<5; while(v!==0){ const t=v&-v, q=oRowI[b0+31-Math.clz32(t)]; oW[D+(q>>>5)]|=1<<(q&31); v^=t; } } } else for(let q=0;q<R;q++){ const k=oRow[q]; if((oG[g+(k>>>5)]>>>(k&31))&1)oW[D+(q>>>5)]|=1<<(q&31); }   /* #517: set bits only, through the inverse map; the same bits */
         const k=taskFind5(key); tK.fill(-1,kD*4,kD*4+4); if(k>=0)tK[kD*4]=k; const q=o+tRdI[i]; tRd[q]=oHash(oW,D,false); tRdE[q]=e; tRdI[i]=(tRdI[i]+1)&3; return; } }
     if(!hit)return;   // a miss leaves the word alone (#353; the founder package is the open world's)
     const b=a*OWM; let nz=0; for(let x=0;x<WD;x++){ oW[D+x]=oL[b+x]; nz|=oL[b+x]; } if(nz)tEv.readHits++;
