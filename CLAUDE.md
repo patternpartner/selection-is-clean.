@@ -398,6 +398,13 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   1.213x and 1.235x the distinct functions, last legs 1.19x and 1.17x, on about 0.77x the ticks; `TASK_OPENWFIX=0` restores. With #507's
   lower bar (confirmed from a fresh start by the measuring session's #550: 1.52x, 1.59x) a field now opens fast, and the 12-input
   CEILING binds by 2.5 hours (11-15 of 27 universes at 12). `TASK_NMAX` is settable to 13-14 (#515; ~58 MB of words per universe at 14).
+  **`#517`-`#523`: A MATURE FIELD FINDS ABOUT 1.9x ON THE SAME WORLD (byte-identical speed-ups at width).** At 12 inputs the words ARE
+  the tick: `oCanon` permuted 4,096 bits one at a time. Set-bit loops (#517, 1.34x/1.40x in mature restarts) and a CANONICAL STORE
+  (#518: registers kept in row order, so judging and ground reads are copies; 1.34x) carry to the field one for one, unlike #395b.
+  **A saved field opened on the wrong PORT boots from founders and reads plausibly**: `field-rate.js`/`field-phase.js` now refuse it.
+  The rig's per-minute read costs ~8% of a mature field's ticks. **The 12-input ceiling HOLDS the rate** (#552's night field: 26 of
+  27 at 12, field new/tick flat for six legs), so it is not the lever. 6.7-8.7% of a mature field's outputs are refused by a full
+  payment table (#523; `seen().ev`, field-rate column 12); a 4x table found 1.16x per tick but ticked 0.88x (the per-tick refill): 1.030x, not shipped.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
