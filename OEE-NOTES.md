@@ -33401,3 +33401,14 @@ The refusal hash is now taken over the canonical word, so a 32-bit hash collisio
 at 12 inputs in 36 s (51 s at #517, 86 s before). substrate-test 264/0 at 40, default and 900; open-save-test 6/6; pop-test 11/11.
 **Field (`PREREG-mature-canon.md`, one pair on #516's mature field, alone, 1,300 s): 22.0M against 16.5M new functions, 1.34x, on
 1.37x the ticks**; with #517 about 1.9x what the same field found this morning. A field speed claim at width, measured where width is.
+
+### #519-#521 — the grade's split by bit-compress; native copies (no); the birth gate removed
+**#519**: `taskSz5` (the five-input grade, called 128 times for one grade at 12 inputs) split a table into its two halves on each input
+a bit at a time; a mask and four shift-or steps give the same halves (0 mismatches in 10 million random splits; digests equal on five
+worlds). 8% at 12 inputs in node; no field check (under one pair's noise). **#520**: native typed-array copies for INPUT, COPY, READ
+and publishing bought 4% at 12 inputs and nothing at 8: reverted. What is left of a wide tick is word work proper, the VM, entropy and
+the pair loop, spread thin; the wide path's large costs are gone. **The ceiling again**: in node on today's engine, 400 ticks from
+founders find 219k, 223k, 222k functions at 12, 13 and 14 inputs on 18, 23 and 34 s, so a higher ceiling still predicts nothing. The
+deciding measurement is whether a field's rate HOLDS once every universe sits at 12 (asked of the measuring session's night field on
+the shipped engine). **#521: `TASK_ACT` (#512's birth gate) removed**: measured as a constraint, not a niche, off since; it read raw
+row positions, one of the knobs that kept the canonical store off. Byte-identical (five worlds, and a `TASK_GAME` world `dbcd945f`).
