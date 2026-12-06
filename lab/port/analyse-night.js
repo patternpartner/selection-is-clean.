@@ -16,3 +16,9 @@ if (process.env.BYIN) { const legs = {}; for (const r of R) (legs[r.leg] = legs[
     const A = {}; for (const s of a.slots) A[s[0]] = s; const g = {};
     for (const s of z.slots) { const p = A[s[0]]; if (!p || s[4] !== p[4]) continue; const k = s[10], e = g[k] || (g[k] = { u: 0, n: 0, k: 0 }); e.u++; e.n += s[3] - p[3]; e.k += s[1] - p[1]; }
     console.log('leg', l, Object.keys(g).sort((x, y) => x - y).map(k => k + 'in:' + g[k].u + 'u ' + (g[k].n / Math.max(1, g[k].k)).toFixed(0) + '/tick ' + (g[k].n / g[k].u / dt).toFixed(0) + '/s/u').join(' | ')); } }
+// #553: per leg, the share of outputs refused because the payment table was full (slot [12] = ev, counters since boot; differenced
+// within each leg per universe, skipping a universe that re-booted), beside new per tick.   EV=1 node lab/port/analyse-night.js ln3
+if (process.env.EV) { const legs = {}; for (const r of R) (legs[r.leg] = legs[r.leg] || []).push(r);
+  for (const l of Object.keys(legs).sort((a, b) => a - b)) { const a = legs[l][0], z = legs[l][legs[l].length - 1]; const A = {}; for (const s of a.slots) A[s[0]] = s;
+    let o = 0, f = 0, p = 0; for (const s of z.slots) { const q = A[s[0]]; if (!q || !s[12] || !q[12] || s[4] !== q[4]) continue; o += s[12].outs - q[12].outs; f += s[12].full - q[12].full; p += s[12].paid - q[12].paid; }
+    console.log('leg', l, 'outs', o, 'full', f, 'fullShare', (f / Math.max(1, o)).toFixed(4), 'paidShare', (p / Math.max(1, o)).toFixed(4)); } }
