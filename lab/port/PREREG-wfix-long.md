@@ -18,3 +18,16 @@ held. A count across spaces of different size is partly mechanical (wfix opens m
 - **REMOVED** if R < 1.0 in both pairs.
 - **Otherwise INCONCLUSIVE, the knob is removed** (the window stays doubling); a disagreement between the pairs is reported as one.
 - A pair where either field's reload restored under 25 universes, or that crashed for more than one leg, does not count and is replaced.
+
+## Pair wf1 (counts: every reload legs 2-7 restored 27 of 27 in both fields)
+| leg | base F | wfix F | cumulative R | leg R | leg ticks wfix/base |
+|---|---|---|---|---|---|
+| 1 | 4,766,376 | 4,855,031 | 1.02 | 1.02 | 0.95 |
+| 2 | 11,284,587 | 13,354,869 | 1.18 | 1.31 | 0.81 |
+| 3 | 18,647,263 | 22,075,981 | 1.18 | 1.18 | 0.88 |
+| 4 | 25,534,300 | 31,047,113 | 1.22 | 1.30 | 0.78 |
+| 5 | 31,875,670 | 39,208,109 | 1.23 | 1.29 | 0.57 |
+| 6 | 38,615,566 | 46,968,997 | 1.22 | 1.15 | 0.45 |
+| 7 | 44,219,966 | 53,620,680 | **1.213** | **1.19** | 0.30 |
+Inputs held at the end: base 1 at 7, 26 at 8; wfix 2 at 10, 14 at 11, 11 at 12 (the ceiling). Ticks in all 0.74x. Size 17+ of what is
+new over the run about level (278,589 against 274,255 at the end sample). wf1 clears R >= 1.15 and R7 >= 1.0; the rule needs wf2 too.
