@@ -2818,3 +2818,7 @@ the rim falls off and fresh sand is sprinkled at the same rate. BLAS threads in 
 NOT CHECKED: by ear, again. The plate is ideal (no stiffness dispersion past Kirchhoff, uniform damping law, no air loading); the
 pickups are velocity, not a microphone; the room is a 0.6 s noise tail. Where the tune moves every half second the sand cannot
 form a figure, and it is left restless rather than faked.
+CAUGHT at render: forked workers shared one `.npz` handle for the sand checkpoints ("Overlapped entries"); loaded into memory now.
+Rendered: 4,095 frames, 136.5 s, -14.5 LUFS (sand checkpointed every 150 frames with the draws reseeded there, so 300-frame chunks
+join exactly). The inverted theme's honeycomb (about 62 s) is the clearest figure. Share copy 720p two-pass, 26 MB. Backed up:
+library/finals/a-plate-has-no-fifth{.mp4,-share.mp4,.wav}.
