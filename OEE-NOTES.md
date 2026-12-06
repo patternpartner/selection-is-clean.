@@ -33295,3 +33295,12 @@ arms race (defectors invade, conditional strategies appear, memory climbs). But 
 generation is about 400 ticks), where Lindgren's dynamics took thousands; a night-long field gives a universe about a hundred. So in this
 engine the game is too slow to show what it is for, and it halves novelty or worse. Not shipped; the knobs stay off. What would make it
 pay: far more generations per hour (shorter lives, smaller programs), or a game whose payoff is a small part of births. Open.
+
+### #514 — PREDATION IN A MATURE FIELD: load-bearing by the rule (0.922x without it), but it is not what the depleted universes lack
+`PREREG-mature-prey.md`. Three restarts of #504's field with `REPL_PREY=0`: 14.01 / 11.79 / 10.97 million against #507's 13.12 / 13.54 /
+13.24 (0.922x; per tick about 0.93x). Healthy universes kept their population; the depleted five did not regrow with predation off or on.
+Predation stays (it was on). The depleted universes differ from the healthy ones in predation (906 prey events in five minutes against
+397 thousand, #509), but taking predation away from the healthy ones did not make them depleted, so the difference is a symptom of the
+small economy, not its cause. Two checks of what holds a depleted universe down, migration (#514's note: migrants arrive at the same rate)
+and predation, have both come back no; opening it (#507) is the one change that touched it, and the measuring session's fresh fields
+(#550) show depletion is rare before eight hours, so the next look is at a later horizon, not a sharper test now.
