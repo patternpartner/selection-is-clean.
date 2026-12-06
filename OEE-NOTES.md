@@ -33347,6 +33347,29 @@ memory logged), the default field (collective mind learning). Read with `lab/por
   legs 3 and 4 on a usage limit; both fields reloaded as at any leg boundary.
 **Ruling: CONFIRMED, `TASK_OPENP` 30 stays.** Not measured: past 151 minutes from a start, a phone.
 
+### #517 — THE CEILING, THE RIG'S TAX, AND A CHEAPER WIDE TICK (byte-identical; field check pre-registered)
+**The ceiling (`TASK_NMAX` 12) is not worth a long pair.** Read from #516's two wfix fields (per universe, within each 21-minute leg, so
+every universe shares the moment): universes at 10, 11 and 12 inputs find about the same per SECOND (leg 7: 268/262/251 and 204/247/240
+new functions a second), about 6% more per tick for each input and a little slower ticking. A higher ceiling predicts level, so it
+was not run. **Read rates inside a leg**: pooled over legs, the field's ageing (1.36 -> 0.55 ticks a second per universe) reads as a
+cost of width.
+**The rig's tax** (`lab/port/out-long/tax/`): the wf2-wfix field at 151 minutes, alone, 600 s, read every 60 s against read once:
+about 16,000 against 17,400 field ticks, so the per-minute read costs about 8% of a mature field's ticks (one run each). Alone the
+field ran 0.98 ticks a second per universe against 0.55 in its pair, the plain halving of four shared cores. So long-pair ratios
+are conservative by a few percent at most (the arm that finds more pays slightly more to be read), not distorted.
+**A SAVED FIELD OPENED ON THE WRONG PORT BOOTS FROM FOUNDERS AND READS LIKE THE SAVED FIELD.** My first tax test and first phase profile
+ran on port 8942 where the field was saved under 8962: every universe at five inputs, `popMs` -1, numbers that looked plausible. The
+phase profile said "cost does not track inputs"; on the right origin it says the opposite. `field-rate.js` and `field-phase.js` now
+refuse a `PROFILE` whose IndexedDB names another port.
+**Where a wide tick goes** (`out-phase/wide516.json`, the same field on its own origin): `taskOpN` 68% of a 12-input universe's loop,
+`oCanon` 28% of it, 55/73/102 microseconds a creature-tick at 10/11/12 inputs (1.37x per input). #515's "most of a tick is not the
+words" was read at six to ten inputs; at twelve the words ARE the tick. `oCanon` permuted a 4,096-bit word one bit at a time through the
+epoch's random row map (no structure to exploit: a Fisher-Yates shuffle of rows). **It now visits only the set bits, and so does the
+ground read** (through an inverse map `oRowI`, used only at the width it was drawn at, so an opening before the next draw falls back to
+the old loop). Byte-identical: digests equal at 12 inputs (`241a19e0`), 10 (`3932e8fc`), a world opening 11 -> 12 mid-run (`736f18d6`),
+and the default world (`80060195`). Node: 1.51x the ticks at 12 inputs, 1.2x at 10, the default unchanged. substrate-test 264/0 at 40,
+default and 900; open-save-test 6/6; pop-test 11/11. **In a mature field it does, almost one for one** (`PREREG-mature-canon.md`, four 1,300 s restarts of #516's wf2-wfix field, alone, interleaved): 15.65M and 15.52M new functions against 11.69M and 11.12M, **1.34x and 1.40x, on 1.34x and 1.39x the ticks**. Unlike #395b, where a node speed-up bought a field nothing, here the field's binding cost is the words. A fresh field (five to seven inputs) gains little; the gain grows as a field widens.
+
 ### #551 — A SECOND FIELD THROUGH A NIGHT: 273.7 million in 7.9 hours, and the rate per tick rose, not fell
 Measuring session. `PREREG-night2.md` (registered before leg 1). One field alone, the engine pinned at `bcd1d16c5ab0` (OPENP 30, the
 doubling opening window: the engine before #516), 22 chained legs of 1,300 s (`lab/port/night-leg.sh`, `analyse-night.js`), 28,560 s of
