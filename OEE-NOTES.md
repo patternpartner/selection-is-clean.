@@ -33429,3 +33429,11 @@ a world change) is the named way to have both.
 **The ceiling, settled by the measuring session's night field (#552, engine 88818c6bcf48):** with 26 of 27 universes at 12 inputs from
 leg 5, field new functions per tick 354, 354, 340, 331, 340, 344, 343 (legs 5-11): it HOLDS at the ceiling. Raising `TASK_NMAX` is
 not the lever on this evidence.
+
+### #524 — THE 4x PAYMENT TABLE WITH A LAZY REFILL: SHIPPED (1.115x in a mature field)
+#523's 4x table found 1.16x per tick and lost it to the per-tick refill of every live pool. `TASK_LAZYR` regrows a pool in closed form
+when it is touched (payment, the drain, a prune; `tResUp`), the same curve in exact arithmetic, so the loop is gone (node at 12 inputs:
+59.1 s at 19 lazy against 63.6 s eager and 58.5 s at 17). `PREREG-mature-lazy.md`, 3v3 mature restarts of #516's field, alone,
+1,300 s: **25.87M, 25.79M, 24.68M against 23.28M, 22.47M, 22.70M: 1.115x, all three above; SHIPPED** (`TASK_NFL` 19, `TASK_LAZYR` 1),
+on 0.98x the ticks, refusals 8% -> 0. `TASK_NFL=17 TASK_LAZYR=0` restores, byte-identical. It came from asking where a mature world's
+outputs go (#523's counters), the question that found #484. Price ~17 MB more a universe. Not measured: a fresh field, a phone.

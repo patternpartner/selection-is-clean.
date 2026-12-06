@@ -10743,7 +10743,7 @@ const __tk=(n,d)=>{ const v=(typeof globalThis!=='undefined')?globalThis[n]:unde
 // Shannon split, sz4(lo)+sz4(hi)+4, an UPPER bound. Default 4: today's world, byte-identical.
 const TASK_IN=(TASKS_ON&&(__tk('__TASK_IN',4)|0)===5)?5:4;
 const TASK_EPOCH=Math.max(5,__tk('__TASK_EPOCHN',50)|0), TASK_F=0.2,   // #471: TASK_EPOCHN, the epoch in ticks (50, never varied before)
-  TASK_NFL=(TASK_IN===5)?Math.max(17,Math.min(20,__tk('__TASK_NFL',17)|0)):16, TASK_NF=1<<TASK_NFL, TASK_NFS=32-TASK_NFL,   /* #523: log2 of the payment table's slots; a 4x table alone was not shipped (1.030x, PREREG-mature-nfl.md); #524 tests it with TASK_LAZYR */
+  TASK_NFL=(TASK_IN===5)?Math.max(17,Math.min(20,__tk('__TASK_NFL',19)|0)):16, TASK_NF=1<<TASK_NFL, TASK_NFS=32-TASK_NFL,   /* #524 SHIPPED with TASK_LAZYR: log2 of the payment table's slots, 19 (524,288; was 17). Alone it was 1.030x (#523); with the lazy refill 1.115x in a mature field (PREREG-mature-lazy.md). ~23 MB a universe */
   TASK_OP0=CORE_OPCODES+MAX_BOUND_OPCODES-5;
 const TASK_CAP=__tk('__TASK_CAPM',400)/1000, TASK_RATE=__tk('__TASK_RATEM',20)/1000, TASK_TROPH=__tk('__TASK_TROPHP',50)/100;
 const TASK_SUN=__tk('__TASK_SUNP',25)/100, TASK_DRAWP=__tk('__TASK_DRAWP',25)/100;
@@ -10818,8 +10818,8 @@ const tRd=TASKS_ON?new Uint32Array(CAP*4):null, tRdE=TASKS_ON?new Int32Array(CAP
 const tCap=TASKS_ON?new Float64Array(TASK_NF):null, tRes=TASKS_ON?new Float64Array(TASK_NF):null;
 // #524: TASK_LAZYR=1 - a pool regrows in closed form when it is touched (cap - (cap-res)*(1-rate)^ticks) instead of a step every tick
 // over every live slot, which is what made #523's 4x table tick 0.88x. The same curve in exact arithmetic; rounding differs, so it is
-// a world change. Default 0: the per-tick loop, byte-identical.
-const TASK_LAZYR=TASKS_ON&&(__tk('__TASK_LAZYR',0)|0)!==0, tResAt=TASK_LAZYR?new Int32Array(TASK_NF):null; let tRefillN=0;
+// a world change. #524 SHIPPED (default 1, with TASK_NFL 19): TASK_NFL=17 TASK_LAZYR=0 restores the world before, byte-identical.
+const TASK_LAZYR=TASKS_ON&&(__tk('__TASK_LAZYR',1)|0)!==0, tResAt=TASK_LAZYR?new Int32Array(TASK_NF):null; let tRefillN=0;
 function tResUp(T){ const d=tRefillN-tResAt[T]; if(d>0){ tRes[T]=tCap[T]-(tCap[T]-tRes[T])*Math.pow(1-TASK_RATE,d); tResAt[T]=tRefillN; } }
 const tE=TASKS_ON?new Float64Array(TASK_NF):null, tN=TASKS_ON?new Uint32Array(TASK_NF):null;   // income and payments per function, cumulative
 // #369: every function this UNIVERSE has ever been paid for, across reloads (tN is this session's only). Carried in the population

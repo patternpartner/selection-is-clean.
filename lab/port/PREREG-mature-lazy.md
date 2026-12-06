@@ -13,3 +13,16 @@ Measure: distinct functions added to the union.
 **Rule (as #507's and #523's).** **SHIP** both defaults if the mean of C is at least 1.05x the mean of A AND all three C runs are above
 the mean of A. Otherwise both knobs are removed. Reported, not ruled on: ticks, inputs held, refusals. Memory: +17 MB a universe
 (+460 MB a 27-universe field) is the price, said in the ship note if it ships.
+
+## Result
+| run | functions added | ticks | refused (full) |
+|---|---|---|---|
+| A1 | 23,284,054 | 65,671 | 8.2% |
+| C1 | 25,868,657 | 63,292 | 0 |
+| C2 | 25,788,086 | 65,198 | 0.1% |
+| A2 | 22,472,669 | 62,739 | 8.7% |
+| A3 | 22,699,256 | 63,775 | 8.1% |
+| C3 | 24,681,831 | 61,502 | 0 |
+Mean C / mean A = 25,446,191 / 22,818,660 = **1.115x**; all three C above A's mean. **SHIP: `TASK_NFL` 19 and `TASK_LAZYR` 1.**
+Ticks 0.98x (the lazy refill took back #523's 0.88x). `TASK_NFL=17 TASK_LAZYR=0` restores the world before (digests `241a19e0`,
+`80060195`). Price: the table is ~23 MB a universe (was ~6 MB). Not measured: a fresh field's start, a phone.
