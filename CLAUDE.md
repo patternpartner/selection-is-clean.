@@ -392,6 +392,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   start of an arms race ONLY once the strategy is heritable (two designs failed by playing the creature's current word, then a word read
   fresh at every birth): cooperation falls, conditional strategies appear, memory rises on every seed. But 8,000 ticks is about 20
   generations here and novelty falls to 0.06-0.37x. Too slow at this engine's generation time to show what it is for.
+  **`#516`: THE OPENING WINDOW NO LONGER DOUBLES, SHIPPED (`TASK_OPENWFIX` 1).** Two long pairs of fresh fields (151 minutes each):
+  1.213x and 1.235x the distinct functions, last legs 1.19x and 1.17x, on about 0.77x the ticks; `TASK_OPENWFIX=0` restores. With #507's
+  lower bar (confirmed from a fresh start by the measuring session's #550: 1.52x, 1.59x) a field now opens fast, and the 12-input
+  CEILING binds by 2.5 hours (11-15 of 27 universes at 12). `TASK_NMAX` is settable to 13-14 (#515; ~58 MB of words per universe at 14).
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

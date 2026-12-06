@@ -33313,6 +33313,20 @@ nine or ten, not an exponential**: most of a tick is not the words. So a fixed-w
 at most about a third in the widest universes; not worth its redesign now. The limit more likely to bind is the CEILING (`TASK_NMAX` 12):
 with #507's lower bar universes open faster, and #511's constant window put five at 12 within 22 minutes of a mature field. Asked the
 measuring session to report, in its repeat night on today's engine, how many universes reach 12 and when.
+**`TASK_NMAX` may now be set to 13 or 14** (the clamp was 12; default unchanged, byte-identical; a world started at 13 inputs runs,
+747,412 functions by 1,500 ticks, seed 11). **But the ceiling is not what stops a night-long field: the doubling window is.** At 12
+inputs a universe evaluates opening once every 1,000 x 2^7 = 128,000 ticks, about a day of a field universe's ticks, so a universe reaches
+12 rarely and the ceiling hardly ever binds. #511 removed the doubling in a mature field and found it roughly level (1.016x; width costs
+~1.4x per creature-tick, #515). So at the night horizon the input space is not a hard wall but a slow, costly slope: each opening buys
+an innovation pulse (#510) and makes every later tick a little dearer.
+
+### #516 — THE OPENING WINDOW NO LONGER DOUBLES: SHIPPED (`TASK_OPENWFIX` 1)
+#510 found established functions arrive in pulses at each opening, and the window (1,000 x 2^(inputs-5) ticks) made the pulses
+exponentially rarer; #511's 22-minute mature restart could not see a long-horizon effect (1.016x); #550 showed opening SOONER pays over
+hours (1.52x, 1.59x). Two long pairs of fresh fields (`PREREG-wfix-long.md`, #550's design, 151 minutes each, on this session's machine):
+**1.213x and 1.235x the distinct functions (last legs 1.19x and 1.17x), on 0.74x and 0.79x the ticks**. Every reload 27 of 27.
+`TASK_OPENWFIX=0` restores the doubling (byte-identical to the world before). **Now the ceiling binds**: 11 and 15 of 27 universes sat at
+12 inputs by 151 minutes. `TASK_NMAX` can be set to 13-14 (#515); whether a higher ceiling pays past 2.5 hours is the next long question.
 
 ### #550 — THE LOWER OPENING BAR FROM A FIELD'S START, over 151 minutes: CONFIRMED (two long pairs, 1.52x and 1.59x)
 Measuring session (branch `measure-long`, session_01BtH8YqbRoLcXmjNEMui4Bo). `PREREG-openp-long.md`, registered before leg 1.
