@@ -50,6 +50,10 @@ const { sz5 } = require('./sz5.js'); let newSz = []; const armSets = {};   // #4
 // reloads the field the last one left. A sample's t is then seconds since the FIRST leg began, and leg is which launch it came from.
 // What a leg loses: whatever each universe did after its last autosave (on the clock every 2 minutes, #384).
 const PORT = +(process.env.PORT || 0), PROFILE = process.env.PROFILE || '', CHAIN = process.env.CHAIN || '';
+// #517: a saved field lives under the ORIGIN it ran on (storage is per port). A PROFILE opened on another PORT boots every universe
+// from founders and reads like the saved field; #517's first rig-tax test and phase profile measured fresh fields that way. Refuse it.
+if (PROFILE) { try { const d = require('path').join(PROFILE, 'Default', 'IndexedDB'); const ports = require('fs').existsSync(d) ? require('fs').readdirSync(d).map(f => (f.match(/^http_127\.0\.0\.1_(\d+)\.indexeddb\.leveldb$/) || [])[1]).filter(Boolean).map(Number) : [];
+  if (ports.length && !ports.includes(PORT)) { console.error('PROFILE holds a field saved on port ' + ports.join(',') + ', not PORT=' + PORT + ': it would boot from founders'); process.exit(2); } } catch (e) {} }
 let T_OFF = 0, LEG = 1;
 // #438: an open world (TASK_OPEN) sends each function's grade and span itself; newM is the span (inputs reached) of what joined F
 let newM = [], openN = {};

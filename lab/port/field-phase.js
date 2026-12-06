@@ -10,6 +10,10 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const ENGINE = process.env.ENGINE ? path.resolve(process.env.ENGINE) : path.join(ROOT, 'engine.html');
 const WARM = +(process.env.WARM || 120), SECS = +(process.env.SECS || 120), HASH = process.env.HASH || '', OUT = process.env.OUT || '';
 const PROFILE = process.env.PROFILE || '', PORT = +(process.env.PORT || 0);
+// #517: a saved field lives under the ORIGIN it ran on (storage is per port). A PROFILE opened on another PORT boots every universe
+// from founders and reads like the saved field; #517's first rig-tax test and phase profile measured fresh fields that way. Refuse it.
+if (PROFILE) { try { const d = require('path').join(PROFILE, 'Default', 'IndexedDB'); const ports = require('fs').existsSync(d) ? require('fs').readdirSync(d).map(f => (f.match(/^http_127\.0\.0\.1_(\d+)\.indexeddb\.leveldb$/) || [])[1]).filter(Boolean).map(Number) : [];
+  if (ports.length && !ports.includes(PORT)) { console.error('PROFILE holds a field saved on port ' + ports.join(',') + ', not PORT=' + PORT + ': it would boot from founders'); process.exit(2); } } catch (e) {} }
 const TYPES = { '.html':'text/html', '.js':'text/javascript', '.json':'application/json' };
 const CHROME = process.env.CHROME_PATH || ['/opt/pw-browsers/chromium-1194/chrome-linux/chrome','/opt/pw-browsers/chromium'].find(p=>fs.existsSync(p)) || '/opt/pw-browsers/chromium';
 const server = http.createServer((req, res) => { const u0 = req.url.split('?')[0], u = (u0 === '/' ? '/index.html' : u0);
