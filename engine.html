@@ -10743,7 +10743,7 @@ const __tk=(n,d)=>{ const v=(typeof globalThis!=='undefined')?globalThis[n]:unde
 // Shannon split, sz4(lo)+sz4(hi)+4, an UPPER bound. Default 4: today's world, byte-identical.
 const TASK_IN=(TASKS_ON&&(__tk('__TASK_IN',4)|0)===5)?5:4;
 const TASK_EPOCH=Math.max(5,__tk('__TASK_EPOCHN',50)|0), TASK_F=0.2,   // #471: TASK_EPOCHN, the epoch in ticks (50, never varied before)
-  TASK_NFL=(TASK_IN===5)?17:16, TASK_NF=1<<TASK_NFL, TASK_NFS=32-TASK_NFL,   /* #523: log2 of the payment table's slots; a 4x table was tested in a mature field and not shipped (1.030x, PREREG-mature-nfl.md) */
+  TASK_NFL=(TASK_IN===5)?Math.max(17,Math.min(20,__tk('__TASK_NFL',19)|0)):16, TASK_NF=1<<TASK_NFL, TASK_NFS=32-TASK_NFL,   /* #524 SHIPPED with TASK_LAZYR: log2 of the payment table's slots, 19 (524,288; was 17). Alone it was 1.030x (#523); with the lazy refill 1.115x in a mature field (PREREG-mature-lazy.md). ~23 MB a universe */
   TASK_OP0=CORE_OPCODES+MAX_BOUND_OPCODES-5;
 const TASK_CAP=__tk('__TASK_CAPM',400)/1000, TASK_RATE=__tk('__TASK_RATEM',20)/1000, TASK_TROPH=__tk('__TASK_TROPHP',50)/100;
 const TASK_SUN=__tk('__TASK_SUNP',25)/100, TASK_DRAWP=__tk('__TASK_DRAWP',25)/100;
@@ -10816,6 +10816,11 @@ const tIc=TASKS_ON?new Uint8Array(CAP):null, tPE=TASKS_ON?new Int32Array(CAP).fi
 const TASK_PAYS=Math.max(1,__tk('__TASK_PAYS',32)|0)   /* #485 SHIPPED (PREREG-pays32.md): 32 after #484, against 8: 8 of 8, median 1.85x, size 17+ 1.96x; 8 restores */, tPN=TASKS_ON?new Uint8Array(CAP):null;
 const tRd=TASKS_ON?new Uint32Array(CAP*4):null, tRdE=TASKS_ON?new Int32Array(CAP*4).fill(-1):null, tRdI=TASKS_ON?new Uint8Array(CAP):null;
 const tCap=TASKS_ON?new Float64Array(TASK_NF):null, tRes=TASKS_ON?new Float64Array(TASK_NF):null;
+// #524: TASK_LAZYR=1 - a pool regrows in closed form when it is touched (cap - (cap-res)*(1-rate)^ticks) instead of a step every tick
+// over every live slot, which is what made #523's 4x table tick 0.88x. The same curve in exact arithmetic; rounding differs, so it is
+// a world change. #524 SHIPPED (default 1, with TASK_NFL 19): TASK_NFL=17 TASK_LAZYR=0 restores the world before, byte-identical.
+const TASK_LAZYR=TASKS_ON&&(__tk('__TASK_LAZYR',1)|0)!==0, tResAt=TASK_LAZYR?new Int32Array(TASK_NF):null; let tRefillN=0;
+function tResUp(T){ const d=tRefillN-tResAt[T]; if(d>0){ tRes[T]=tCap[T]-(tCap[T]-tRes[T])*Math.pow(1-TASK_RATE,d); tResAt[T]=tRefillN; } }
 const tE=TASKS_ON?new Float64Array(TASK_NF):null, tN=TASKS_ON?new Uint32Array(TASK_NF):null;   // income and payments per function, cumulative
 // #369: every function this UNIVERSE has ever been paid for, across reloads (tN is this session's only). Carried in the population
 // snapshot (#368) and restored with it, so the history's "new functions" are new to the universe and not re-findings after a reload.
@@ -10842,7 +10847,7 @@ function taskSz5(F){ let best=255; for(let v=0;v<5;v++){ const p=4-v;
     if(z<best)best=z; } return best; }
 function taskSlot5(F){ if(F===0||F===0xFFFFFFFF)return -1; let h=Math.imul(F,2654435761)>>>TASK_NFS;
   for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===F)return h; if(k===0){ if(tSlotN>=TASK_NF*0.9){ tEv.full=(tEv.full|0)+1; return -1; }
-      tKey[h]=F; TASK_SZ[h]=taskSz5(F); tCap[h]=TASK_CAP*TASK_SZ[h]; tRes[h]=tCap[h]; tSlots[tSlotN++]=h; return h; } } return -1; }
+      tKey[h]=F; TASK_SZ[h]=taskSz5(F); tCap[h]=TASK_CAP*TASK_SZ[h]; tRes[h]=tCap[h]; if(TASK_LAZYR)tResAt[h]=tRefillN; tSlots[tSlotN++]=h; return h; } } return -1; }
 const TASK_TRIV5=[0xFFFF0000,0xFF00FF00,0xF0F0F0F0,0xCCCCCCCC,0xAAAAAAAA];   // the five bare inputs, canonical
 // a PUBLISHED word only looks its function up: a slot is taken when a function is first PAID (and its pool starts full then, as every
 // pool does at four inputs). Measured: allocating on publish took 21,424 slots in 1,500 ticks for 4,300 functions ever paid.
@@ -10873,9 +10878,10 @@ function seen5Put(F){ if(tSet5N*2>=tSet5.length){ const o=tSet5; tSet5=new Uint3
 const tLastPaid=(TASK_IN===5)?new Int32Array(TASK_NF):null;
 function taskRebuild5(){ const keep=[]; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tick-tLastPaid[T]<1000)keep.push(T); }
   keep.sort((a,b)=>tLastPaid[b]-tLastPaid[a]); if(keep.length>(TASK_NF>>1))keep.length=TASK_NF>>1;
+  if(TASK_LAZYR)for(const T of keep)tResUp(T);
   const K=keep.map(T=>[tKey[T],TASK_SZ[T],tCap[T],tRes[T],tE[T],tN[T],tSeen[T],tLastPaid[T],TASK_OPEN?oM[T]:0,TASK_OPEN?oC[T]:0]);
   tKey.fill(0); TASK_SZ.fill(0); tCap.fill(0); tRes.fill(0); tE.fill(0); tN.fill(0); tSeen.fill(0); tLastPaid.fill(0); tSlotN=0; if(TASK_OPEN){ oM.fill(0); oC.fill(0); }
-  for(const r of K){ let h=Math.imul(r[0],2654435761)>>>TASK_NFS; while(tKey[h]!==0)h=(h+1)&(TASK_NF-1); tKey[h]=r[0]; TASK_SZ[h]=r[1]; tCap[h]=r[2]; tRes[h]=r[3]; tE[h]=r[4]; tN[h]=r[5]; tSeen[h]=r[6]; tLastPaid[h]=r[7]; if(TASK_OPEN){ oM[h]=r[8]; oC[h]=r[9]; } tSlots[tSlotN++]=h; }
+  for(const r of K){ let h=Math.imul(r[0],2654435761)>>>TASK_NFS; while(tKey[h]!==0)h=(h+1)&(TASK_NF-1); tKey[h]=r[0]; TASK_SZ[h]=r[1]; tCap[h]=r[2]; tRes[h]=r[3]; if(TASK_LAZYR)tResAt[h]=tRefillN; tE[h]=r[4]; tN[h]=r[5]; tSeen[h]=r[6]; tLastPaid[h]=r[7]; if(TASK_OPEN){ oM[h]=r[8]; oC[h]=r[9]; } tSlots[tSlotN++]=h; }
   tLastK.fill(-1); tRT.fill(-1); tEv.rebuilds=(tEv.rebuilds|0)+1; }
 function taskFind5(F){ if(F===0||F===0xFFFFFFFF)return -1; let h=Math.imul(F,2654435761)>>>TASK_NFS; for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===F)return h; if(k===0)return -1; } return -1; }
 function taskDrawInputs(){ if(TASK_IN===5)return taskDrawInputs5(); const rows=new Uint8Array(32); for(let q=0;q<32;q++)rows[q]=q&15;
@@ -10887,7 +10893,7 @@ function taskFn(v){ if(TASK_IN===5)return taskSlot5(taskTT5(v)); const I=tWin; l
 function taskTick(){   // once per tick, before the solo programs run: the epoch, then every pool regrows toward its cap
   const e=Math.floor(tick/TASK_EPOCH);
   if(e!==tEpoch){ tEpoch=e; if(TASK_IN===5&&tSlotN>=TASK_NF*0.85)taskRebuild5(); if(TASK_OPEN)oEpoch(); else { taskDrawInputs(); for(let q=0;q<CAP*4;q++){ tJ[q]=(tJ[q]|tDm[q])>>>0; tDm[q]=0; } } tK.fill(-1); }   // last epoch's input bits are junk now; read keys do not outlive it
-  if(TASK_IN===5){ for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); } if(TASK_GAME&&oRowInv)gameTick(); return; }   // #513
+  if(TASK_IN===5){ if(TASK_LAZYR)tRefillN++; else for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); } if(TASK_GAME&&oRowInv)gameTick(); return; }   // #513
   for(let T=0;T<TASK_NF;T++)tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); }
 function taskBirth(i){ const o=i*4; tW.fill(0,o,o+4); tJ.fill(0,o,o+4); tDm.fill(0,o,o+4); tK.fill(-1,o*4,o*4+16); tLast[i]=0; tLastE[i]=-1; tLastJ[i]=0xFFFFFFFF; tLastDm[i]=0; tLastK[i]=-1;
   tIc[i]=0; tPE[i]=-1; tRdE.fill(-1,o,o+4); tRdI[i]=0; tRE[i]=-1; if(TASK_OPEN)oBirth(i); if(TASK_GAME){ gHist[i]=0; gStrat[i]=0xFFFF; } }
@@ -10940,8 +10946,8 @@ function taskOp(t,src,dst,i){ if(TASK_OPEN)return taskOpN(t,src,dst,i); const d=
   else { T=taskFn(v); if(T<0||T===0||T===0xFFFF||T===0xFF00||T===0xF0F0||T===0xCCCC||T===0xAAAA){ tEv.trivial++; return; } if(tPE[i]===e)return; }
   tPE[i]=e;   // one payment per epoch
   if(TASK_IN===5)tLastK[i]=T;   // #392: the slot this payment may just have taken
-  const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; if(TASK_IN===5){ tLastPaid[T]=tick; tSeen[T]=1; if(seen5Add(tKey[T]))tSeenN++; } else if(!tSeen[T]){ tSeen[T]=1; tSeenN++; } tEv.paid++; if(tG!==null){ const c=sunCell(i); tG[c]=tKey[T]; tGZ[c]=TASK_SZ[T]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; } if(__taskOnPay!==null)__taskOnPay(i,T,D);   /* #356: a rig's read-only hook; the word's read keys are tK[D*4..D*4+3] */  tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
-  if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let m=0; for(let q=0;q<4;q++) if(tK[D*4+q]>=0)m++; if(m){ const tx=TASK_TROPH*g/m; for(let q=0;q<4;q++){ const k=tK[D*4+q]; if(k<0)continue; const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
+  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; if(TASK_IN===5){ tLastPaid[T]=tick; tSeen[T]=1; if(seen5Add(tKey[T]))tSeenN++; } else if(!tSeen[T]){ tSeen[T]=1; tSeenN++; } tEv.paid++; if(tG!==null){ const c=sunCell(i); tG[c]=tKey[T]; tGZ[c]=TASK_SZ[T]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; } if(__taskOnPay!==null)__taskOnPay(i,T,D);   /* #356: a rig's read-only hook; the word's read keys are tK[D*4..D*4+3] */  tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
+  if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let m=0; for(let q=0;q<4;q++) if(tK[D*4+q]>=0)m++; if(m){ const tx=TASK_TROPH*g/m; for(let q=0;q<4;q++){ const k=tK[D*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
 // #376: TASK_SHUFFLE=1 - the CONTROL for "selected": every payment's energy goes to a uniformly random living creature instead of the one
 // that computed the function. Pools, the drain, one-payment-per-epoch and every counter are unchanged; only the link between
 // computing a function and being fed for it is cut. Off (default) this is never called and draws nothing.
@@ -11058,7 +11064,7 @@ function oSz(off,m,neg){ if(m===5){ let x=oF[off]; if(neg)x=~x; x>>>=0; return x
   if(a===-1)return b+4; if(b===-1)return a+5; if(a===-2)return 1+oSz(off+h,m-1,!neg); if(b===-2)return 2+oSz(off,m-1,!neg); return a+b+4; }
 function oSlot(key,m){ let h=Math.imul(key,2654435761)>>>TASK_NFS;
   for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===key)return h; if(k===0){ if(tSlotN>=TASK_NF*0.9){ tEv.full=(tEv.full|0)+1; return -1; }
-      const z=m===5?taskSz5(key):Math.max(1,Math.min(255,oSz(0,m,false))); tKey[h]=key; TASK_SZ[h]=z; oM[h]=m; oC[h]=oDeps(m); tCap[h]=TASK_CAP*z*(oZE>TASK_ZREF?TASK_ZREF/oZE:1); tRes[h]=tCap[h]; tSlots[tSlotN++]=h; return h; } } return -1; }
+      const z=m===5?taskSz5(key):Math.max(1,Math.min(255,oSz(0,m,false))); tKey[h]=key; TASK_SZ[h]=z; oM[h]=m; oC[h]=oDeps(m); tCap[h]=TASK_CAP*z*(oZE>TASK_ZREF?TASK_ZREF/oZE:1); tRes[h]=tCap[h]; if(TASK_LAZYR)tResAt[h]=tRefillN; tSlots[tSlotN++]=h; return h; } } return -1; }
 function oHash(arr,off,neg){ let h=2166136261; for(let x=0;x<oWD;x++){ const v=neg?~arr[off+x]:arr[off+x]; h=Math.imul(h^v,16777619); h^=h>>>13; } return h>>>0; }
 function oEpoch(){   // at an epoch boundary: perhaps open an input, then draw the rows, and last epoch's input bits become junk
   let _opened=false;
@@ -11183,10 +11189,10 @@ function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o
   if(m>5){ const h=1<<(m-6); let lo=0, hi=0xFFFFFFFF; for(let x=0;x<h;x++){ lo|=oF[x]; hi&=oF[h+x]; } if(lo===0&&hi===0xFFFFFFFF){ tEv.trivial++; return; } }   // a bare input past the fifth
   if(tPE[i]===e&&(TASK_PAYS===1||tPN[i]>=TASK_PAYS)){ if(TASK_GNEW&&tG!==null&&!seen5Has(key))groundNew(i,key,m,WD,e); return; } const T=oSlot(key,m); if(T<0)return; const _gl=oGl!==null&&oGl[kD]===1;
   if(tPE[i]!==e){ tPE[i]=e; tPN[i]=1; } else tPN[i]++; tLastK[i]=T; oZE+=(TASK_SZ[T]-oZE)/500; oWin.paid++; if(oC[T]===tNin)oWin.top++;
-  const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(seen5Add(key)){ tSeenN++; oLog(key,TASK_SZ[T],oC[T]); if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
+  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(seen5Add(key)){ tSeenN++; oLog(key,TASK_SZ[T],oC[T]); if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
   if(tG!==null){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=TASK_SZ[T]; for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; }
   if(__taskOnPay!==null)__taskOnPay(i,T,kD); tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
-  if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let n=0; for(let q=0;q<4;q++) if(tK[kD*4+q]>=0)n++; if(n){ const tx=TASK_TROPH*g/n; for(let q=0;q<4;q++){ const k=tK[kD*4+q]; if(k<0)continue; const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
+  if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let n=0; for(let q=0;q<4;q++) if(tK[kD*4+q]>=0)n++; if(n){ const tx=TASK_TROPH*g/n; for(let q=0;q<4;q++){ const k=tK[kD*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
 // the open world in a snapshot: the input count, the ground's tables and the lifetime record
 // #446 (tested, removed): universes sending each other the functions their grounds hold (a random cell's function, written into a
 // random cell of each receiver; 5% of ticks). One pair of fields: 0.86 of the shipped field's functions, 0.76 of the deep ones,
