@@ -10832,8 +10832,10 @@ function taskDrawInputs5(){ const rows=new Uint8Array(32); for(let q=0;q<32;q++)
   for(let k=0;k<5;k++){ let w=0; for(let q=0;q<32;q++) if((rows[q]>>(4-k))&1)w|=1<<q; tWin[k]=w>>>0; } }
 // the canonical truth table of word v (bit r = the output on row r), its grade, and its slot (allocated the first time; -1 if constant or the table is full)
 function taskTT5(v){ const I=tWin; let F=0; for(let q=0;q<32;q++){ if(!((v>>>q)&1))continue; const k=(((I[0]>>>q)&1)<<4)|(((I[1]>>>q)&1)<<3)|(((I[2]>>>q)&1)<<2)|(((I[3]>>>q)&1)<<1)|((I[4]>>>q)&1); F|=1<<k; } return F>>>0; }
-function taskSz5(F){ let best=255; for(let v=0;v<5;v++){ const p=4-v; let lo=0, hi=0, bl=0, bh=0;
-    for(let r=0;r<32;r++){ const b=(F>>>r)&1; if((r>>p)&1){ if(b)hi|=1<<bh; bh++; } else { if(b)lo|=1<<bl; bl++; } }
+const __SZM=[0x55555555,0x33333333,0x0F0F0F0F,0x00FF00FF,0x0000FFFF];
+function __szCmp(x,p){ x&=__SZM[p]; for(let s=p;s<4;s++)x=(x|(x>>>(1<<s)))&__SZM[s+1]; return x>>>0; }   // #519: the 16 rows whose bit p is 0, in order
+function taskSz5(F){ let best=255; for(let v=0;v<5;v++){ const p=4-v;
+    const lo=__szCmp(F,p), hi=__szCmp(F>>>(1<<p),p);   /* #519: bit-compress, the same halves as the bit-by-bit split it replaces */
     let z; if(lo===hi)z=TASK_SZ4[lo]; else { z=TASK_SZ4[lo]+TASK_SZ4[hi]+4;   // the mux; a constant half has a direct form
       if(lo===0)z=Math.min(z,TASK_SZ4[hi]+4); else if(hi===0)z=Math.min(z,TASK_SZ4[lo]+5); else if(lo===0xFFFF)z=Math.min(z,1+TASK_SZ4[(~hi)&0xFFFF]); else if(hi===0xFFFF)z=Math.min(z,2+TASK_SZ4[(~lo)&0xFFFF]); }
     if(z<best)best=z; } return best; }
@@ -11005,12 +11007,9 @@ const TASK_KEEPREG=TASK_OPEN&&(__tk('__TASK_KEEPREG',1)|0)!==0;   // #484 SHIPPE
 // field's functions on half the ticks, opened nothing in 25 minutes and was shallower by the table's ruler. The table pays better.
 const oWin={paid:0,top:0,at:0}, oOpenAt=[];   // the opening window; the tick each input opened at (a readout)
 function oLog(k,z,m){ if(oLogN>=oLogK.length){ const a=new Uint32Array(oLogN*2), b=new Uint8Array(oLogN*2), c=new Uint8Array(oLogN*2); a.set(oLogK); b.set(oLogZ); c.set(oLogM); oLogK=a; oLogZ=b; oLogM=c; } oLogK[oLogN]=k; oLogZ[oLogN]=z; oLogM[oLogN]=m; oLogN++; }
-// #512: TASK_ACT=1 - A CREATURE'S FUNCTION DECIDES SOMETHING IN ITS LIFE. Its last published word (oL), read at its own sensor vector, gates
-// its birth attempt: a 0 there and it does not try this tick. Until now a function did nothing but earn pay (#510-#511: the value is
-// fixed by the grade and the inventions do not act). Sensors are the first five inputs: 0 rich (store at least twice a birth's price),
-// 1 crowded (three or more in its field cell), 2 its cell's ground holds a function, 3 young (under 100 ticks), 4 the first half of the
-// epoch; inputs past the fifth read 0. A creature that has never published tries as before. Default 0: byte-identical.
-const TASK_ACT=TASK_OPEN&&(__tk('__TASK_ACT',0)|0)!==0; let oRowInv=null;
+// #512 (removed by #521): TASK_ACT, a birth gate read off a creature's published word at its own sensors. Selected toward "mostly yes" and
+// cost novelty: a choice whose best answer does not depend on others is a constraint, not a niche (OEE-NOTES #512). probe-act.js ran it.
+let oRowInv=null;
 // #513: TASK_GAME=k - A REPEATED GAME WHOSE STRATEGIES ARE THE CREATURES' OWN FUNCTIONS (k/1000 store per payoff unit; 0 = off, the world
 // before). Each tick every creature meets its nearest neighbour in one direction (chosen by creature and tick, nothing drawn) and both
 // play a prisoner's dilemma: a move is the creature's last published word read at its history, inputs 0-3 = its own last move, its
@@ -11041,13 +11040,9 @@ function gameTick(){ let cc=0, n=0; for(let i=0;i<N;i++){ if(!palive[i])continue
     const a=gameMove(i), b=gameMove(j); gamePay(i,a?(b?3:0):(b?5:1)); gamePay(j,b?(a?3:0):(a?5:1));
     gHist[i]=((gHist[i]<<2)|(b<<1)|a)&15; gHist[j]=((gHist[j]<<2)|(a<<1)|b)&15; cc+=a+b; n+=2; }
   tEv.gameMoves=(tEv.gameMoves|0)+n; tEv.gameCoop=(tEv.gameCoop|0)+cc; }
-function taskGate(i){ if(tLastE[i]<0)return true; const c=sunCell(i);
-  const s0=pE[i]>=2*birthPrice()?1:0, s1=sunCnt[c]>=3?1:0, s2=(tG!==null&&tG[c]!==0)?1:0, s3=page[i]<100?1:0, s4=(tick%TASK_EPOCH)<(TASK_EPOCH>>1)?1:0;
-  const k=(s0<<4)|(s1<<3)|(s2<<2)|(s3<<1)|s4, q=oRowInv[k]; const ok=((oL[i*OWM+(q>>>5)]>>>(q&31))&1)===1;
-  tEv.gateTry=(tEv.gateTry|0)+1; if(ok)tEv.gateOpen=(tEv.gateOpen|0)+1; return ok; }
 function oDrawInputs(){ const R=32*oWD; for(let q=0;q<R;q++)oRow[q]=q; for(let q=R-1;q>0;q--){ const j=(Math.random()*(q+1))|0, t=oRow[q]; oRow[q]=oRow[j]; oRow[j]=t; }
   for(let q=0;q<R;q++)oRowI[oRow[q]]=q; oRowIW=oWD;   /* #517: the inverse row map, for the ground read */
-  if(TASK_ACT||TASK_GAME){ if(!oRowInv||oRowInv.length<R)oRowInv=new Uint32Array(R); for(let q=0;q<R;q++)oRowInv[oRow[q]]=q; }   // #512, #513
+  if(TASK_GAME){ if(!oRowInv||oRowInv.length<R)oRowInv=new Uint32Array(R); for(let q=0;q<R;q++)oRowInv[oRow[q]]=q; }   // #512, #513
   for(let j=0;j<tNin;j++){ const bp=j<5?4-j:j, b=j*OWM; oIn.fill(0,b,b+oWD); for(let q=0;q<R;q++) if((oRow[q]>>bp)&1)oIn[b+(q>>>5)]|=1<<(q&31); } }
 // the canonical table of the word at arr[off..] into oF, and how many inputs it spans (5 at least)
 function oCanon(arr,off){ if(oCanOn){ for(let x=0;x<oWD;x++)oF[x]=arr[off+x]; } else { oF.fill(0,0,oWD); for(let x=0;x<oWD;x++){ let v=arr[off+x]|0; const b0=x<<5; while(v!==0){ const t=v&-v, k=oRow[b0+31-Math.clz32(t)]; oF[k>>>5]|=1<<(k&31); v^=t; } } }   /* #518: a copy in the canonical store; #517: visits only the set bits (lowest first); the same bits as testing all 32*oWD rows one by one, which was 28% of a 12-input universe's loop */
@@ -11084,7 +11079,7 @@ function oEpoch(){   // at an epoch boundary: perhaps open an input, then draw t
 // a copy, a kept epoch moves nothing. An epoch that reinterprets the rows (an opening, or every epoch under TASK_KEEPREG=0), and a load,
 // converts to the raw order and runs the old code unchanged, then converts back after the draw: the world is the same, bit for bit
 // (the refusal hash is taken over the canonical word, so only a 32-bit hash collision could differ). Off under the light, the game
-// and the birth gate (TASK_GLOW, TASK_GAME, TASK_ACT), which read raw positions; they run the old code.
+// (TASK_GLOW, TASK_GAME), which read raw positions; they run the old code.
 function oPermRegs(toCan){ const WD=oWD; if(!__oTmp||__oTmp.length<3*OWM)__oTmp=new Uint32Array(3*OWM); const map=toCan?oRow:oRowI;
   for(let r=0;r<CAP*4;r++){ const b=r*OWM; let nz=0; for(let x=0;x<WD;x++)nz|=oW[b+x]|oJ[b+x]|oD[b+x]; if(nz===0)continue; __oTmp.fill(0,0,3*WD);
     for(let a=0;a<3;a++){ const A=a===0?oW:a===1?oJ:oD, T0=a*WD; for(let x=0;x<WD;x++){ let v=A[b+x]|0; const b0=x<<5; while(v!==0){ const t=v&-v, k=map[b0+31-Math.clz32(t)]; __oTmp[T0+(k>>>5)]|=1<<(k&31); v^=t; } } }
@@ -11114,7 +11109,7 @@ const __hashTok=(re)=>{ try{ return ((typeof location!=='undefined'&&location.ha
 // looks sees the interference of every pulse whose ring is passing over its cell NOW: near shiners soon, far ones later, some of them
 // since changed or dead. Light older than the epoch it was made in carries nothing (its inputs have been redrawn).
 const TASK_GLOW=TASK_OPEN?(((__tk('__TASK_GLOW',0)|0)===2||__hashTok(/(^|[#,])(light|relativity)(,|$)/))?2:(((__tk('__TASK_GLOW',0)|0)!==0||__hashTok(/(^|[#,])glow(,|$)/))?1:0)):0, GLOW_MAX=16;
-const OCAN=TASK_OPEN&&!TASK_GLOW&&!TASK_GAME&&!TASK_ACT;   // #518: the canonical store (above oPermRegs)
+const OCAN=TASK_OPEN&&!TASK_GLOW&&!TASK_GAME;   // #518: the canonical store (above oPermRegs)
 // #453: LIGHT_NEAR (default 1): a look sees only the NEAREST wavefront carrying light, not every ring out to the reach. #452's first
 // version summed all 169 cells and drowned in itself (60-110 pulses at once). LIGHT_NEAR=0 restores #452's light.
 const LIGHT_REACH=6, LIGHT_S=LIGHT_REACH+1, LIGHT_NEAR=(__tk('__LIGHT_NEAR',1)|0)!==0;
@@ -26453,7 +26448,7 @@ function executeSoloVM(){
     if(DIMS>4){ tend[i*DIMS+4]+=vmActions[7]*soloInfluence*0.01; { const _v4=tend[i*DIMS+4]; tend[i*DIMS+4]=Number.isFinite(_v4)?Math.max(-1,Math.min(1,_v4)):0; } }
     mutPressureAccum+=vmActions[6]*soloInfluence*0.00005;
     if(REPL_COST){ pE[i]-=REPL_INSTR_C*nInst; if(pE[i]<0){ pE[i]=0; pAdq[i]=0; } }   // #283: the run is paid for
-    if(REPL_ON&&vmActions[4]>REPL_T&&pE[i]>=birthPrice()&&(!TASK_ACT||taskGate(i))){   // #273: the program asked, the store pays (in addParticle's gate); #512: and its function agrees
+    if(REPL_ON&&vmActions[4]>REPL_T&&pE[i]>=birthPrice()){   // #273: the program asked, the store pays (in addParticle's gate)
       const _nt=new Float32Array(DIMS); for(let _d=0;_d<DIMS;_d++)_nt[_d]=tend[i*DIMS+_d];
       const _ci=addParticle(px[i]+(Math.random()-0.5)*12,py[i]+(Math.random()-0.5)*12,_nt,true,i,-1); if(_ci>=0){ if(TASK_GAME&&TASK_GAMEH)gStrat[_ci]=(TASK_GAMEHM===2&&Math.random()>=TASK_GAMEM)?gStrat[i]:gameStratOf(i); /* #513c-d */ birthsThisTick++; fired('repl.birth'); if(REPL_SEX)replSexBirth(_ci,i); } }
     applyUserEffects(i,-1,soloInfluence); // #132: authored verbs, solo path. j=-1, so CONSERVED mode
