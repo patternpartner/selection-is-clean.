@@ -33386,3 +33386,17 @@ field time, 27 universes in every sample, no crash or failed boot.
 Caveats that travel with it: one more field (two in all), on a 15 GB box, not a phone; the grade past five inputs is an upper bound
 that loosens with each input, so the size series (25 -> 131) is not a clean depth series; a count across spaces of different size
 is partly mechanical (#438).
+
+### #552 — A NIGHT FIELD AT THE CEILING (#516's constant opening window, #517's engine): 264.9 million in 7.9 hours, the rate held at 0.86x
+Measuring session. `PREREG-night3.md`. One field alone, pinned `88818c6bcf48`, 22 legs of 1,300 s, 27 universes in every sample.
+- **The ceiling binds early and for good:** first universe at 12 inputs at 47 minutes, 24 of 27 by 86, 26 by 108, all 27 by 6.9 hours.
+- **New functions per tick, field-wide:** 139, 278, 359, 370 (legs 1-4), 331-354 (5-12), easing to 303-326 (13-22). Legs 20-22 against
+  4-6: **0.86x, RATE HOLDS** by the rule (bar 0.5x), but unlike #551 (rate rising through the night while universes still widened) it
+  is not flat: a field that has stopped widening loses about 1% a leg for ten legs, then sits.
+- **Universes at 12 are not held back relative to universes below them:** in the two legs with both, those at 12 found more per second
+  (724 against 566-688; 599 against 505). Per universe at 12: 471 -> 378 a tick, 724 -> 396 a second over the night; the registered
+  rule reads that as IN BETWEEN (0.55x per second, bar 0.75), no recommendation. The per-second fall is mostly ticks (47k -> 33k a leg).
+- So for the engine session's question (#517: does the rate hold once every universe is at 12?): **it holds to within 15%, with a slow
+  early decline**; a higher ceiling is not shown to be needed, and not shown useless. The decline matches #524's diagnosis in time
+  (the payment table filling, 6.7-8.1% refused in a mature field); #524 shipped after this run began, so this night is the world before it.
+Caveats: one field; the grade past five inputs is an upper bound; the union is not comparable with #551's (different input spaces).
