@@ -33304,3 +33304,12 @@ Predation stays (it was on). The depleted universes differ from the healthy ones
 small economy, not its cause. Two checks of what holds a depleted universe down, migration (#514's note: migrants arrive at the same rate)
 and predation, have both come back no; opening it (#507) is the one change that touched it, and the measuring session's fresh fields
 (#550) show depletion is rare before eight hours, so the next look is at a later horizon, not a sharper test now.
+
+### #515 — WHAT WIDTH COSTS A TICK, by inputs held (mature field)
+`field-phase.js` on a copy of #504's eight-hour field (2 minutes warm, 2 timed; `out-phase491/phase514.json`), each universe matched to
+the inputs it holds: per creature-tick 46 microseconds at six inputs, 45 at seven, 51 at eight, 65 at nine, 62 at ten (the one
+eleven-input universe is depleted, 355 creatures, not usable). **Width costs about 1.35-1.4x per creature-tick from six inputs to
+nine or ten, not an exponential**: most of a tick is not the words. So a fixed-width representation (#511's option 1) would buy back
+at most about a third in the widest universes; not worth its redesign now. The limit more likely to bind is the CEILING (`TASK_NMAX` 12):
+with #507's lower bar universes open faster, and #511's constant window put five at 12 within 22 minutes of a mature field. Asked the
+measuring session to report, in its repeat night on today's engine, how many universes reach 12 and when.
