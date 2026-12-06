@@ -367,6 +367,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#504`: ONE FIELD THROUGH A NIGHT, the claim's longest measurement: 272 million distinct functions in about eight hours, and the
   rate per tick NEVER FELL** (97-136 new a tick in the first 2.4 hours, 160-202 from 2.8 hours to the end; per leg 10-15 million,
   fewer ticks as universes opened to ten and eleven inputs). One field, desktop-class box; depth past six inputs is an upper bound.
+  **`#551`: a second night field agrees** (273.7 million in 7.9 hours on one pinned engine, OPENP 30 from the start: per tick 128 in the
+  first leg, 266-290 from leg 10 to the end; the 12-input ceiling never reached under the doubling window).
   It took `#494`, `#500`-`#503` to get there: the field had stopped at 100 minutes, 132 minutes and six hours on memory and reload
   faults, each fixed byte-identically in the world. **`#503`: `TASK_SEENMAX` (4 million) bounds each universe's lifetime set in two
   generations**; without it a field held 20-40 bytes for every function ever found and could not reload past ~208 million.
