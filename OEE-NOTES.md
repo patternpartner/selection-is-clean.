@@ -33368,4 +33368,4 @@ epoch's random row map (no structure to exploit: a Fisher-Yates shuffle of rows)
 ground read** (through an inverse map `oRowI`, used only at the width it was drawn at, so an opening before the next draw falls back to
 the old loop). Byte-identical: digests equal at 12 inputs (`241a19e0`), 10 (`3932e8fc`), a world opening 11 -> 12 mid-run (`736f18d6`),
 and the default world (`80060195`). Node: 1.51x the ticks at 12 inputs, 1.2x at 10, the default unchanged. substrate-test 264/0 at 40,
-default and 900; open-save-test 6/6; pop-test 11/11. Whether the field turns it into functions: `PREREG-mature-canon.md`.
+default and 900; open-save-test 6/6; pop-test 11/11. **In a mature field it does, almost one for one** (`PREREG-mature-canon.md`, four 1,300 s restarts of #516's wf2-wfix field, alone, interleaved): 15.65M and 15.52M new functions against 11.69M and 11.12M, **1.34x and 1.40x, on 1.34x and 1.39x the ticks**. Unlike #395b, where a node speed-up bought a field nothing, here the field's binding cost is the words. A fresh field (five to seven inputs) gains little; the gain grows as a field widens.

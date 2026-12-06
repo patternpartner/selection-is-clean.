@@ -19,3 +19,13 @@ Measure: distinct functions added to the union in the run (F_end - F_start), and
   wide path (the task word loops, `oSz`, `oKeepRegs`).
 - below 1.10 in either pair: record that node speed again did not carry to the field and stop speed work on the wide path.
 Run-to-run SD of this design is 2.4-4% (#505-#507), so 1.10 is outside two runs' noise.
+
+## Result (all four runs, alone, 1,300 s, engines base c1ec4907766b and new 88818c6bcf48)
+| run | functions added | field ticks |
+|---|---|---|
+| b1 | 11,691,586 | 32,518 |
+| n1 | 15,646,398 | 43,460 |
+| n2 | 15,516,859 | 43,475 |
+| b2 | 11,117,894 | 31,212 |
+Pair 1 (b1, n1) 1.338x; pair 2 (n2, b2) 1.396x; ticks 1.336x and 1.393x. **Both >= 1.10: the wide tick's cost binds; continue on the
+wide path.** The node speed-up (1.51x at 12 inputs) carries to the mature field almost one for one, unlike #395b's.
