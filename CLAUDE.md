@@ -367,6 +367,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#504`: ONE FIELD THROUGH A NIGHT, the claim's longest measurement: 272 million distinct functions in about eight hours, and the
   rate per tick NEVER FELL** (97-136 new a tick in the first 2.4 hours, 160-202 from 2.8 hours to the end; per leg 10-15 million,
   fewer ticks as universes opened to ten and eleven inputs). One field, desktop-class box; depth past six inputs is an upper bound.
+  **`#551`: a second night field agrees** (273.7 million in 7.9 hours on one pinned engine, OPENP 30 from the start: per tick 128 in the
+  first leg, 266-290 from leg 10 to the end; the 12-input ceiling never reached under the doubling window).
+  **`#552`: under #516's constant window the ceiling binds by 108 minutes** (26 of 27 at 12) and a night still holds (264.9 million;
+  legs 20-22 at 0.86x the rate per tick of legs 4-6, easing about 1% a leg from leg 7 to 18, then level). Engine before #524.
   It took `#494`, `#500`-`#503` to get there: the field had stopped at 100 minutes, 132 minutes and six hours on memory and reload
   faults, each fixed byte-identically in the world. **`#503`: `TASK_SEENMAX` (4 million) bounds each universe's lifetime set in two
   generations**; without it a field held 20-40 bytes for every function ever found and could not reload past ~208 million.
@@ -377,7 +381,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   level, removed. #489's INPUT weight: 1.003, removed. **`#507`: a lower opening bar SHIPPED (`TASK_OPENP` 30, was 50)**: late in a
   field, universes at six inputs found 50 new functions a tick against 255-463 at eight to ten, nine of 27 never opened all night
   (shares 0.23-0.45 under the 0.5 bar), and the bar at 30% gave 1.068x (six-input universes 9 -> 1-4). A third of those stuck
-  universes are collapses that never regrew; untouched. Not measured: the lower bar from a field's start over hours.
+  universes are collapses that never regrew; untouched. **`#550`: from a field's start too** (two 151-minute pairs of fresh fields:
+  1.52x and 1.59x the distinct functions; under the old bar 22-25 of 27 universes were still at six inputs at 151 minutes).
   **`#510`-`#511`: NOVELTY IS NOT INNOVATION HERE, and the wall is the input space.** `lab/port/probe-activity.js`: 30-78% of all
   payments go to functions born in the last two thousand ticks (selected: frozen under `TASK_SHUFFLE`), but functions that become
   ESTABLISHED (50+ payments in a later window) arrive almost only right after an input opens (900-1,900 per cohort against 1-55
@@ -391,6 +396,17 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   start of an arms race ONLY once the strategy is heritable (two designs failed by playing the creature's current word, then a word read
   fresh at every birth): cooperation falls, conditional strategies appear, memory rises on every seed. But 8,000 ticks is about 20
   generations here and novelty falls to 0.06-0.37x. Too slow at this engine's generation time to show what it is for.
+  **`#516`: THE OPENING WINDOW NO LONGER DOUBLES, SHIPPED (`TASK_OPENWFIX` 1).** Two long pairs of fresh fields (151 minutes each):
+  1.213x and 1.235x the distinct functions, last legs 1.19x and 1.17x, on about 0.77x the ticks; `TASK_OPENWFIX=0` restores. With #507's
+  lower bar (confirmed from a fresh start by the measuring session's #550: 1.52x, 1.59x) a field now opens fast, and the 12-input
+  CEILING binds by 2.5 hours (11-15 of 27 universes at 12). `TASK_NMAX` is settable to 13-14 (#515; ~58 MB of words per universe at 14).
+  **`#517`-`#523`: A MATURE FIELD FINDS ABOUT 1.9x ON THE SAME WORLD (byte-identical speed-ups at width).** At 12 inputs the words ARE
+  the tick: `oCanon` permuted 4,096 bits one at a time. Set-bit loops (#517, 1.34x/1.40x in mature restarts) and a CANONICAL STORE
+  (#518: registers kept in row order, so judging and ground reads are copies; 1.34x) carry to the field one for one, unlike #395b.
+  **A saved field opened on the wrong PORT boots from founders and reads plausibly**: `field-rate.js`/`field-phase.js` now refuse it.
+  The rig's per-minute read costs ~8% of a mature field's ticks. **The 12-input ceiling HOLDS the rate** (#552's night field: 26 of
+  27 at 12, field new/tick flat for six legs), so it is not the lever. 6.7-8.7% of a mature field's outputs are refused by a full
+  payment table (#523; `seen().ev`, field-rate column 12); a 4x table found 1.16x per tick but ticked 0.88x (the per-tick refill): 1.030x, not shipped.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
