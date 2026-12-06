@@ -31,3 +31,15 @@ held. A count across spaces of different size is partly mechanical (wfix opens m
 | 7 | 44,219,966 | 53,620,680 | **1.213** | **1.19** | 0.30 |
 Inputs held at the end: base 1 at 7, 26 at 8; wfix 2 at 10, 14 at 11, 11 at 12 (the ceiling). Ticks in all 0.74x. Size 17+ of what is
 new over the run about level (278,589 against 274,255 at the end sample). wf1 clears R >= 1.15 and R7 >= 1.0; the rule needs wf2 too.
+
+## Pair wf2 (counts: every reload legs 2-7 restored 27 of 27 in both fields)
+Union at leg ends, base / wfix: 4.30 / 4.44, 9.22 / 11.47, 16.17 / 19.00, 23.21 / 28.55, 29.96 / 37.45, 35.79 / 44.52, **41.03 / 50.66
+million: R 1.235, last leg R7 1.17**, ticks 0.79x in all. Inputs held at the end: base 27 at 8; wfix 4 at 10, 8 at 11, 15 at 12.
+
+## Ruling: SHIP
+Both pairs: R 1.213 and 1.235 (>= 1.15), R7 1.19 and 1.17 (>= 1.0). `TASK_OPENWFIX` defaults to 1 (engine sha1 `c1ec4907766b`);
+`TASK_OPENWFIX=0` restores the doubling window (digest at 2,000 ticks `4fe346ea`, unchanged). Rigs: substrate-test 264/0 at 40, default and
+900; open-save-test 6/6; pop-test 11/11.
+**Caveats that travel with it:** a count across spaces of different size is partly mechanical (the arm's universes hold 10-12 inputs
+against 8); the 12-input ceiling now binds (15 of 27 universes at 12 by 151 minutes in wf2), so past about 2.5 hours the gain should
+shrink unless the ceiling is raised; size 17+ of what is new about level at the end samples.
