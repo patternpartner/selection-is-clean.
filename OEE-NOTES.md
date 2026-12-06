@@ -33327,3 +33327,22 @@ hours (1.52x, 1.59x). Two long pairs of fresh fields (`PREREG-wfix-long.md`, #55
 **1.213x and 1.235x the distinct functions (last legs 1.19x and 1.17x), on 0.74x and 0.79x the ticks**. Every reload 27 of 27.
 `TASK_OPENWFIX=0` restores the doubling (byte-identical to the world before). **Now the ceiling binds**: 11 and 15 of 27 universes sat at
 12 inputs by 151 minutes. `TASK_NMAX` can be set to 13-14 (#515); whether a higher ceiling pays past 2.5 hours is the next long question.
+
+### #550 — THE LOWER OPENING BAR FROM A FIELD'S START, over 151 minutes: CONFIRMED (two long pairs, 1.52x and 1.59x)
+Measuring session (branch `measure-long`, session_01BtH8YqbRoLcXmjNEMui4Bo). `PREREG-openp-long.md`, registered before leg 1.
+#507 shipped `TASK_OPENP` 30 on restarts of a mature field and left open whether the lower bar pays from a field's START (opening
+earlier costs ticks earlier). Two pairs of fresh fields, each pair run together on one machine, seven chained 1,300 s legs
+(`lab/port/openp-long-leg.sh`: both engines pinned as frozen copies, shipped sha1 `3781fed31ebf` against the same with OPENP 50;
+memory logged), the default field (collective mind learning). Read with `lab/port/analyse-openp-long.js op1|op2`.
+- **Union of distinct functions at 151 minutes: 50.6M against 33.3M (op1, R 1.52) and 47.7M against 30.0M (op2, R 1.59)**, on 0.95x
+  the ticks. Cumulative R climbs through every leg in both (1.05-1.11 at 21 minutes, 1.5-1.6 from 86 minutes). The last leg alone:
+  1.31 (op1, its OPENP-50 field had begun to open) and 1.71 (op2). **The pairs agree on the level, not on the late trend.**
+- **The old bar barely opens a fresh field**: at 151 minutes 22-25 of 27 universes were still at six inputs; under 30 every universe
+  was at eight by about two hours. So the bar is not a late-field detail: it decides whether a field widens at all inside 2.5 hours.
+- Size 17+ of what was new, last leg: 1.40x and 1.84x; the mean formula size of what was new 53-55 against 29-35. Neither is a clean
+  depth comparison (the grade past five inputs loosens with each input), and a count across spaces of different size is partly
+  mechanical (#438): read these with `OPEN.n`, not alone.
+- Every reload restored 27 of 27 in all four fields. Depleted universes (under 1,000 alive): one per field at 2.5 hours (three in op2's
+  OPENP-50 field), so #504's six of 27 at eight hours is a late-field state these runs cannot speak to. op2 paused five hours between
+  legs 3 and 4 on a usage limit; both fields reloaded as at any leg boundary.
+**Ruling: CONFIRMED, `TASK_OPENP` 30 stays.** Not measured: past 151 minutes from a start, a phone.
