@@ -33386,3 +33386,18 @@ field time, 27 universes in every sample, no crash or failed boot.
 Caveats that travel with it: one more field (two in all), on a 15 GB box, not a phone; the grade past five inputs is an upper bound
 that loosens with each input, so the size series (25 -> 131) is not a clean depth series; a count across spaces of different size
 is partly mechanical (#438).
+
+### #518 — THE CANONICAL STORE: a mature field finds 1.34x again (byte-identical; cumulative with #517 about 1.9x)
+After #517 a line profile of a 12-input world still put the permutations at about 30% (oCanon 20%, the ground read 6%, oKeepRegs 4%).
+All three exist only to translate between the epoch's random row order and the canonical one, and every task op on a word is bitwise,
+so row order does not matter to the computation. **Registers are now held in canonical order while the row map is valid at the current
+width**: judging a word is a copy, a ground read is a copy, a kept epoch moves nothing, an INPUT reads a fixed canonical input word.
+What does depend on row order is kept exact: an epoch that REINTERPRETS the rows (an opening, or every epoch under `TASK_KEEPREG=0`)
+and a load convert the registers to raw order, run the old code unchanged and convert back after the draw (stale bits meet new inputs
+at the same rows as before, which decides what comes out dirty); `tLast` (the display's first 32 raw rows) is rebuilt through `oRow`;
+the random draws are unchanged. The light, the game and the birth gate read raw positions and keep the old code (`OCAN`). Digests equal
+on five worlds (12 inputs `241a19e0`, opening 11 -> 12 `736f18d6`, default `80060195`, `TASK_KEEPREG=0` `d7328ba2`, 10 inputs).
+The refusal hash is now taken over the canonical word, so a 32-bit hash collision is the only way the two could part. Node: 800 ticks
+at 12 inputs in 36 s (51 s at #517, 86 s before). substrate-test 264/0 at 40, default and 900; open-save-test 6/6; pop-test 11/11.
+**Field (`PREREG-mature-canon.md`, one pair on #516's mature field, alone, 1,300 s): 22.0M against 16.5M new functions, 1.34x, on
+1.37x the ticks**; with #517 about 1.9x what the same field found this morning. A field speed claim at width, measured where width is.
