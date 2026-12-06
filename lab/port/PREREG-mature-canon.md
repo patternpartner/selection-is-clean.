@@ -36,3 +36,6 @@ on a 12-input world, a world opening 11 -> 12, the default world and a `TASK_KEE
 inputs in 36 s against 51 s (#517) and 86 s (before #517). Field check, the same design, ONE pair (new then base, base = #517's engine
 88818c6bcf48): the change stays whatever it shows (byte-identical); >= 1.10x functions continues the wide-path work (the next cost
 from a fresh profile), below 1.10 stops it.
+**#518 result:** n1 22,035,819 functions on 62,379 ticks (every universe at 12 inputs by the end); b1 (#517's engine) 16,453,034 on
+45,704. **1.339x the functions, 1.365x the ticks: >= 1.10, continue.** Against the engine before #517 (b1/b2 above, 11.1-11.7M) the
+same mature field now finds about 1.9x in 1,300 s.
