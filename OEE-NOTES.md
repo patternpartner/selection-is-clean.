@@ -33387,6 +33387,57 @@ Caveats that travel with it: one more field (two in all), on a 15 GB box, not a 
 that loosens with each input, so the size series (25 -> 131) is not a clean depth series; a count across spaces of different size
 is partly mechanical (#438).
 
+### #518 — THE CANONICAL STORE: a mature field finds 1.34x again (byte-identical; cumulative with #517 about 1.9x)
+After #517 a line profile of a 12-input world still put the permutations at about 30% (oCanon 20%, the ground read 6%, oKeepRegs 4%).
+All three exist only to translate between the epoch's random row order and the canonical one, and every task op on a word is bitwise,
+so row order does not matter to the computation. **Registers are now held in canonical order while the row map is valid at the current
+width**: judging a word is a copy, a ground read is a copy, a kept epoch moves nothing, an INPUT reads a fixed canonical input word.
+What does depend on row order is kept exact: an epoch that REINTERPRETS the rows (an opening, or every epoch under `TASK_KEEPREG=0`)
+and a load convert the registers to raw order, run the old code unchanged and convert back after the draw (stale bits meet new inputs
+at the same rows as before, which decides what comes out dirty); `tLast` (the display's first 32 raw rows) is rebuilt through `oRow`;
+the random draws are unchanged. The light, the game and the birth gate read raw positions and keep the old code (`OCAN`). Digests equal
+on five worlds (12 inputs `241a19e0`, opening 11 -> 12 `736f18d6`, default `80060195`, `TASK_KEEPREG=0` `d7328ba2`, 10 inputs).
+The refusal hash is now taken over the canonical word, so a 32-bit hash collision is the only way the two could part. Node: 800 ticks
+at 12 inputs in 36 s (51 s at #517, 86 s before). substrate-test 264/0 at 40, default and 900; open-save-test 6/6; pop-test 11/11.
+**Field (`PREREG-mature-canon.md`, one pair on #516's mature field, alone, 1,300 s): 22.0M against 16.5M new functions, 1.34x, on
+1.37x the ticks**; with #517 about 1.9x what the same field found this morning. A field speed claim at width, measured where width is.
+
+### #519-#521 — the grade's split by bit-compress; native copies (no); the birth gate removed
+**#519**: `taskSz5` (the five-input grade, called 128 times for one grade at 12 inputs) split a table into its two halves on each input
+a bit at a time; a mask and four shift-or steps give the same halves (0 mismatches in 10 million random splits; digests equal on five
+worlds). 8% at 12 inputs in node; no field check (under one pair's noise). **#520**: native typed-array copies for INPUT, COPY, READ
+and publishing bought 4% at 12 inputs and nothing at 8: reverted. What is left of a wide tick is word work proper, the VM, entropy and
+the pair loop, spread thin; the wide path's large costs are gone. **The ceiling again**: in node on today's engine, 400 ticks from
+founders find 219k, 223k, 222k functions at 12, 13 and 14 inputs on 18, 23 and 34 s, so a higher ceiling still predicts nothing. The
+deciding measurement is whether a field's rate HOLDS once every universe sits at 12 (asked of the measuring session's night field on
+the shipped engine). **#521: `TASK_ACT` (#512's birth gate) removed**: measured as a constraint, not a niche, off since; it read raw
+row positions, one of the knobs that kept the canonical store off. Byte-identical (five worlds, and a `TASK_GAME` world `dbcd945f`).
+**#522 (reverted)**: at the ceiling `oD` is never read again (only an opening, `TASK_KEEPREG=0` or a boot load reads it), so a universe
+at `TASK_NMAX` could skip writing it. Byte-identical (five worlds, and one capped at 9 that reaches its ceiling mid-run), but about 5%
+at 12 inputs in node, the size of #520: not worth branches in six paths. The speed work on the wide path stops here; a mature field
+now ticks about 1.7x as fast as this morning (field-phase on #516's field: 6,890 ticks in 150 s against 4,016; `out-phase/wide521.json`).
+
+### #523 — WHERE A WIDE WORLD'S OUTPUTS GO, and a bigger payment table: NOT SHIPPED (1.030x)
+**Instrument**: the worker's `seen()` now returns the output counters (`ev`: outs, paid, full, gNew, refused, trivial, dirty, slots) and
+`field-rate.js` writes them as slot column 12. **In a mature field** (#516's field restarted on today's engine): 51% of outputs paid,
+13% new but over the epoch's payment limit (to the ground, uncounted), 10% refused as a copy of a word read, 10% trivial, 0.7% dirty,
+and **6.7-8.7% refused because the payment table (131,072 slots) was 90% full mid-epoch** (it is pruned only at epoch boundaries).
+In node at 12 inputs 94% of those refused are functions the world had never paid. A 4x table (`PREREG-mature-nfl.md`, 3v3 mature
+restarts): no refusals, about 1.16x the functions per tick, but 0.88x the ticks (the per-tick pool refill runs over every live
+slot), **1.030x in all: not shipped**, knob removed. The loss is real and the remedy costs what it buys; a cheaper refill (closed form,
+a world change) is the named way to have both.
+**The ceiling, settled by the measuring session's night field (#552, engine 88818c6bcf48):** with 26 of 27 universes at 12 inputs from
+leg 5, field new functions per tick 354, 354, 340, 331, 340, 344, 343 (legs 5-11): it HOLDS at the ceiling. Raising `TASK_NMAX` is
+not the lever on this evidence.
+
+### #524 — THE 4x PAYMENT TABLE WITH A LAZY REFILL: SHIPPED (1.115x in a mature field)
+#523's 4x table found 1.16x per tick and lost it to the per-tick refill of every live pool. `TASK_LAZYR` regrows a pool in closed form
+when it is touched (payment, the drain, a prune; `tResUp`), the same curve in exact arithmetic, so the loop is gone (node at 12 inputs:
+59.1 s at 19 lazy against 63.6 s eager and 58.5 s at 17). `PREREG-mature-lazy.md`, 3v3 mature restarts of #516's field, alone,
+1,300 s: **25.87M, 25.79M, 24.68M against 23.28M, 22.47M, 22.70M: 1.115x, all three above; SHIPPED** (`TASK_NFL` 19, `TASK_LAZYR` 1),
+on 0.98x the ticks, refusals 8% -> 0. `TASK_NFL=17 TASK_LAZYR=0` restores, byte-identical. It came from asking where a mature world's
+outputs go (#523's counters), the question that found #484. Price ~17 MB more a universe. Not measured: a fresh field, a phone.
+
 ### #552 — A NIGHT FIELD AT THE CEILING (#516's constant opening window, #517's engine): 264.9 million in 7.9 hours, the rate held at 0.86x
 Measuring session. `PREREG-night3.md`. One field alone, pinned `88818c6bcf48`, 22 legs of 1,300 s, 27 universes in every sample.
 - **The ceiling binds early and for good:** first universe at 12 inputs at 47 minutes, 24 of 27 by 86, 26 by 108, all 27 by 6.9 hours.

@@ -29,3 +29,13 @@ Run-to-run SD of this design is 2.4-4% (#505-#507), so 1.10 is outside two runs'
 | b2 | 11,117,894 | 31,212 |
 Pair 1 (b1, n1) 1.338x; pair 2 (n2, b2) 1.396x; ticks 1.336x and 1.393x. **Both >= 1.10: the wide tick's cost binds; continue on the
 wide path.** The node speed-up (1.51x at 12 inputs) carries to the mature field almost one for one, unlike #395b's.
+
+## #518 addendum (registered before its runs): the canonical store
+Registers held in canonical row order while the row map is valid (see the engine comment above `oPermRegs`). Byte-identical digests
+on a 12-input world, a world opening 11 -> 12, the default world and a `TASK_KEEPREG=0` world (`d7328ba2`). Node: 800 ticks at 12
+inputs in 36 s against 51 s (#517) and 86 s (before #517). Field check, the same design, ONE pair (new then base, base = #517's engine
+88818c6bcf48): the change stays whatever it shows (byte-identical); >= 1.10x functions continues the wide-path work (the next cost
+from a fresh profile), below 1.10 stops it.
+**#518 result:** n1 22,035,819 functions on 62,379 ticks (every universe at 12 inputs by the end); b1 (#517's engine) 16,453,034 on
+45,704. **1.339x the functions, 1.365x the ticks: >= 1.10, continue.** Against the engine before #517 (b1/b2 above, 11.1-11.7M) the
+same mature field now finds about 1.9x in 1,300 s.

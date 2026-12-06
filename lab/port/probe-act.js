@@ -1,3 +1,4 @@
+// #521: TASK_ACT was REMOVED from the engine; this probe ran it at #512 and no longer changes anything. Kept as the record of how it was read.
 // #512: what a gate does to a world. Every 1,000 ticks: alive, distinct functions found (seen), births, and how often a creature's
 // function let it try (gateOpen / gateTry). Read-only (engine counters).   SEED=11 TASKS=1 MIND=20 TICKS=6000 [TASK_ACT=1] node lab/port/probe-act.js
 const fs = require('fs'), path = require('path'); const ROOT = path.join(__dirname, '..', '..');
