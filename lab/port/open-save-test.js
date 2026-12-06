@@ -13,14 +13,14 @@ m._compile(code+`
   const n0=tNin, keys=Array.from(tG), filled=keys.filter(k=>k!==0).length, logN=oLogN, w={}; oSave(w);
   ok('the world opened an input', n0>5, 'inputs '+n0+', ground cells filled '+filled+', record '+logN);
   const seen0=tSeenN;
-  const wipe=()=>{ tG.fill(0); tGZ.fill(0); oG.fill(0); oLogN=0; tNin=5; oWD=1; tSet5.fill(0); tSet5N=0; tSeenN=0; };
+  const wipe=()=>{ tG.fill(0); tGZ.fill(0); oG.fill(0); oLogN=0; oLogCut=0; tSet5Old=null; tNin=5; oWD=1; tSet5.fill(0); tSet5N=0; tSeenN=0; };   // #524: and the lifetime set's rotation state (#503), as a fresh boot has it
   wipe(); oLoad(JSON.parse(JSON.stringify(w.open)));
   let same=0; for(let c=0;c<keys.length;c++) if(tG[c]===keys[c])same++;
   ok('reload: inputs', tNin===n0, tNin+' of '+n0); ok('reload: every ground key', same===keys.length, same+' of '+keys.length); ok('reload: the record', oLogN===logN, oLogN+' of '+logN); ok('reload: the lifetime set', tSeenN===seen0&&tSeenBoot===seen0, tSeenN+' of '+seen0);
-  const cells=tG.length, wide=new Uint32Array(cells*32); for(let c=0;c<cells;c++) for(let x=0;x<32;x++)wide[c*32+x]=oG[c*OWM+(x&(OWM-1))];
+  const GW=Math.max(32,OWM*2), cells=tG.length, wide=new Uint32Array(cells*GW); for(let c=0;c<cells;c++) for(let x=0;x<GW;x++)wide[c*GW+x]=oG[c*OWM+(x&(OWM-1))];   // #524: wider than the world's own word (a world at 11 inputs is 64 words)
   const u=new Uint8Array(wide.buffer); let b=''; for(let q=0;q<u.length;q++)b+=String.fromCharCode(u[q]); const O=JSON.parse(JSON.stringify(w.open)); O.g=btoa(b);
   wipe(); oLoad(O); same=0; for(let c=0;c<keys.length;c++) if(tG[c]===keys[c])same++;
-  ok('a ground saved 32 words wide loads at '+OWM, same===keys.length&&tNin===n0, same+' of '+keys.length);
+  ok('a ground saved '+GW+' words wide loads at '+OWM, same===keys.length&&tNin===n0, same+' of '+keys.length);
   return out; };`, m.filename);
 const out=globalThis.__T(parseInt(process.env.OPEN_TICKS||'6000',10)); console.log(out.join('\n')); const bad=out.filter(l=>l.startsWith('FAIL')).length;
 console.log(bad?bad+' FAILED':'all '+out.length+' ok'); process.exit(bad?1:0);
