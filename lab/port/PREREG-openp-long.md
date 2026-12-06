@@ -31,4 +31,20 @@ asymmetric on purpose.
   read from the samples' `pop`/`bootT`) or crashed for more than one leg is reported and does not count; it is replaced by a new pair.
 
 ## Result
-(written after the runs)
+Both pairs ran all seven legs (9,060 s of field time each, about 151 minutes); every reload in both fields of both pairs restored
+27 of 27 universes, so both count. op2 paused for about five hours between legs 3 and 4 (the session hit a usage limit); both of
+its fields were saved and reloaded as at every other leg boundary, so the pair is continuous in field time.
+
+| | F (OPENP 30) | F (OPENP 50) | **R** | R7 (last leg) | ticks 30/50 | size 17+ last leg | inputs held at end, 30 | at end, 50 |
+|---|---|---|---|---|---|---|---|---|
+| op1 | 50,622,805 | 33,300,317 | **1.520** | 1.313 | 0.954 | 1.40 | 27 at 8 | 22 at 6, 4 at 7, 1 at 8 |
+| op2 | 47,665,035 | 29,978,453 | **1.590** | 1.705 | 0.951 | 1.84 | 26 at 8, 1 at 9 | 25 at 6, 2 at 7 |
+
+Cumulative R by leg: op1 1.11, 1.28, 1.46, 1.54, 1.56, 1.56, 1.52; op2 1.05, 1.26, 1.41, 1.51, 1.56, 1.58, 1.59.
+Per-leg R: op1 1.11, 1.43, 1.88, 1.82, 1.65, 1.51, 1.31; op2 1.05, 1.47, 1.70, 1.93, 1.84, 1.67, 1.71.
+**CONFIRMED (R >= 1.0 in both pairs): `TASK_OPENP` 30 stays, and #507's caveat ("not measured from a field's start") is answered.**
+The two pairs agree on the level (1.52, 1.59) and not on the trend in the last legs (op1's lead per leg narrowing to 1.31 as its
+OPENP-50 field began opening, op2's holding at 1.7). Under OPENP 50 most universes were still at six inputs at 151 minutes in both
+pairs; the lower bar had all universes at eight by about two hours. The mean formula size of what was new in the last sample: 55.0 /
+53.4 under 30 against 34.9 / 28.7 under 50 (grades are not comparable across input counts: an upper bound that loosens with each input).
+Depleted universes (under 1,000 alive) at the end: 1 and 1 under 30, 1 and 3 under 50. Renderer memory for a pair peaked at 11.0-11.2 GB.

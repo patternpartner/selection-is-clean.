@@ -377,7 +377,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   level, removed. #489's INPUT weight: 1.003, removed. **`#507`: a lower opening bar SHIPPED (`TASK_OPENP` 30, was 50)**: late in a
   field, universes at six inputs found 50 new functions a tick against 255-463 at eight to ten, nine of 27 never opened all night
   (shares 0.23-0.45 under the 0.5 bar), and the bar at 30% gave 1.068x (six-input universes 9 -> 1-4). A third of those stuck
-  universes are collapses that never regrew; untouched. Not measured: the lower bar from a field's start over hours.
+  universes are collapses that never regrew; untouched. **`#550`: from a field's start too** (two 151-minute pairs of fresh fields:
+  1.52x and 1.59x the distinct functions; under the old bar 22-25 of 27 universes were still at six inputs at 151 minutes).
   **`#510`-`#511`: NOVELTY IS NOT INNOVATION HERE, and the wall is the input space.** `lab/port/probe-activity.js`: 30-78% of all
   payments go to functions born in the last two thousand ticks (selected: frozen under `TASK_SHUFFLE`), but functions that become
   ESTABLISHED (50+ payments in a later window) arrive almost only right after an input opens (900-1,900 per cohort against 1-55
