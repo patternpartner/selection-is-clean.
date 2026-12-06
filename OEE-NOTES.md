@@ -33273,6 +33273,47 @@ fell** (seed 11: 626,202 against 1,367,892 at 6,000 ticks, 0.46x; seed 12 about 
 the recent history, and memory length grew open-endedly. Here that maps directly: inputs are history bits, a function's truth table is a
 strategy, and opening an input is a longer memory. That is #513.
 
+### #513 — A REPEATED GAME WHOSE STRATEGIES ARE THE CREATURES' OWN FUNCTIONS (four designs; nothing shipped)
+The route #512 named: make a function's value depend on what the others do. `TASK_GAME=k` (k/1000 store per payoff unit; default 0,
+byte-identical): each tick every creature plays a prisoner's dilemma with its nearest neighbour in one direction; a strategy is a
+16-entry table over four history bits (its own and its partner's last two moves); payoffs 3/0/5/1 go to the store that pays births.
+`lab/port/probe-game.js` reports cooperation, distinct strategies, the leader's share, top-10 turnover and MEMORY (how many of the four
+history inputs the strategies use, Lindgren's measure of strategy complexity). Seeds 11-13, 8,000 ticks each (`out-game/`).
+- **#513 (one round, the creature's current word, changing partners)**: always-cooperate and always-defect coexist, memory 0.4-1.5 with
+  no growth, top-10 kept 7-10 of 10; novelty 0.04-0.08x at k=50, 0.36-0.7x at k=10.
+- **#513b (eight rounds per encounter with its own history, 2% noise)**: the same. My error: a "strategy" was the creature's CURRENT word,
+  which changes many times a life as it computes for pay, so the game had no stable trait to select.
+- **#513c (a strategy fixed at birth, read off the parent's word)**: the same again. My second error: every child's strategy was read off
+  the parent's word, so nothing was inherited past one generation.
+- **#513d (`TASK_GAMEH=2`: the child inherits its parent's strategy, and 5% of births take a new one from the parent's word)**: THE FIRST
+  DYNAMICS. From founders who all cooperate, cooperation falls 0.95 -> 0.79-0.82 over 8,000 ticks; distinct strategies 27-84; MEMORY RISES
+  on every run (0.30 -> 0.73, 0.30 -> 0.67, 0.32 -> 0.45 at k=10; 0.23 -> 0.55, 0.15 -> 0.38, 0.22 -> 0.56 at k=30); tit-for-tat-like
+  `cccc` establishes on seed 13. Novelty pays for it: 0.06-0.37x of the shipped world by 8,000 ticks (selection is split between
+  computing and playing).
+**What it says.** The game works only once the strategy is a heritable trait with variation, and then it shows the start of Lindgren's
+arms race (defectors invade, conditional strategies appear, memory climbs). But 8,000 ticks is about 20 generations here (a creature's
+generation is about 400 ticks), where Lindgren's dynamics took thousands; a night-long field gives a universe about a hundred. So in this
+engine the game is too slow to show what it is for, and it halves novelty or worse. Not shipped; the knobs stay off. What would make it
+pay: far more generations per hour (shorter lives, smaller programs), or a game whose payoff is a small part of births. Open.
+
+### #514 — PREDATION IN A MATURE FIELD: load-bearing by the rule (0.922x without it), but it is not what the depleted universes lack
+`PREREG-mature-prey.md`. Three restarts of #504's field with `REPL_PREY=0`: 14.01 / 11.79 / 10.97 million against #507's 13.12 / 13.54 /
+13.24 (0.922x; per tick about 0.93x). Healthy universes kept their population; the depleted five did not regrow with predation off or on.
+Predation stays (it was on). The depleted universes differ from the healthy ones in predation (906 prey events in five minutes against
+397 thousand, #509), but taking predation away from the healthy ones did not make them depleted, so the difference is a symptom of the
+small economy, not its cause. Two checks of what holds a depleted universe down, migration (#514's note: migrants arrive at the same rate)
+and predation, have both come back no; opening it (#507) is the one change that touched it, and the measuring session's fresh fields
+(#550) show depletion is rare before eight hours, so the next look is at a later horizon, not a sharper test now.
+
+### #515 — WHAT WIDTH COSTS A TICK, by inputs held (mature field)
+`field-phase.js` on a copy of #504's eight-hour field (2 minutes warm, 2 timed; `out-phase491/phase514.json`), each universe matched to
+the inputs it holds: per creature-tick 46 microseconds at six inputs, 45 at seven, 51 at eight, 65 at nine, 62 at ten (the one
+eleven-input universe is depleted, 355 creatures, not usable). **Width costs about 1.35-1.4x per creature-tick from six inputs to
+nine or ten, not an exponential**: most of a tick is not the words. So a fixed-width representation (#511's option 1) would buy back
+at most about a third in the widest universes; not worth its redesign now. The limit more likely to bind is the CEILING (`TASK_NMAX` 12):
+with #507's lower bar universes open faster, and #511's constant window put five at 12 within 22 minutes of a mature field. Asked the
+measuring session to report, in its repeat night on today's engine, how many universes reach 12 and when.
+
 ### #550 — THE LOWER OPENING BAR FROM A FIELD'S START, over 151 minutes: CONFIRMED (two long pairs, 1.52x and 1.59x)
 Measuring session (branch `measure-long`, session_01BtH8YqbRoLcXmjNEMui4Bo). `PREREG-openp-long.md`, registered before leg 1.
 #507 shipped `TASK_OPENP` 30 on restarts of a mature field and left open whether the lower bar pays from a field's START (opening

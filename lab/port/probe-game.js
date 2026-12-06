@@ -8,7 +8,7 @@ const code = fs.readFileSync(path.join(ROOT, 'engine.html'), 'utf8').match(/<scr
 const Module = require('module'); const m = new Module('/tmp/pgame.js'); m.filename = '/tmp/pgame.js'; m.paths = Module._nodeModulePaths('/tmp');
 m._compile(code + `
 ;(function(ticks){ let prevTop = new Set(), mv0 = 0, cc0 = 0, errs = 0;
-  const strat = i => { if (tLastE[i] < 0 || !oRowInv) return -1; let s = 0; for (let h = 0; h < 16; h++) { const k = ((h&1)<<4)|(((h>>1)&1)<<3)|(((h>>2)&1)<<2)|(((h>>3)&1)<<1), q = oRowInv[k]; if ((oL[i*OWM+(q>>>5)]>>>(q&31))&1) s |= 1 << h; } return s; };
+  const strat = i => { if (TASK_GAMEH) return gStrat[i]; if (tLastE[i] < 0 || !oRowInv) return -1; let s = 0; for (let h = 0; h < 16; h++) { const k = ((h&1)<<4)|(((h>>1)&1)<<3)|(((h>>2)&1)<<2)|(((h>>3)&1)<<1), q = oRowInv[k]; if ((oL[i*OWM+(q>>>5)]>>>(q&31))&1) s |= 1 << h; } return s; };
   const mem = s => { let d = 0; for (let b = 0; b < 4; b++) { let dep = false; for (let h = 0; h < 16; h++) if (((s >> h) & 1) !== ((s >> (h ^ (1 << b))) & 1)) { dep = true; break; } if (dep) d++; } return d; };
   for (let t = 1; t <= ticks; t++) { globalThis.__detMs += 5; try { loop(); } catch (e) { if (errs++ < 2) process.stderr.write(String(e && e.stack || e).slice(0, 300) + String.fromCharCode(10)); }
     if (t % 1000 === 0) { let al = 0; const cnt = new Map(); let msum = 0, mn = 0;
