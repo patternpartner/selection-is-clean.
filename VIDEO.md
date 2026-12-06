@@ -2780,3 +2780,41 @@ NOT CHECKED: by ear. Physics is a sketch: a real drop would ring every mode, not
 real plate's.
 Rendered: 4,195 frames, 139.8 s, -14.5 LUFS, -0.3 dBFS peak after AAC. Share copy 720p two-pass, 26 MB. Backed up:
 library/finals/one-plate{.mp4,-share.mp4,.wav}.
+
+### A Plate Has No Fifth (`video/plate/plate.py`, `out/plate/a-plate-has-no-fifth.mp4`, 2:17, 1080x1920, $0 of Modal)
+THE USER on One Plate: "Its on the right tracks. I wouldnt say this is the best of your potential. Would you?" I said no, and why:
+the timbre sounded synthetic, the composition had no development, the physics was faked (one note, one figure), and nothing
+listened to the result. They said "As you wish" to the fix. What changed:
+- THE INSTRUMENT IS REAL PHYSICS. A simply supported square plate (Kirchhoff), modes 2 sin(m pi x) sin(n pi y) at u (m^2 + n^2),
+  u = 6.5 Hz, 1,052 modes to 9 kHz, damping 2.0 + 2.5e-7 f^2 per second, degenerate (m,n)/(n,m) pairs split +-0.0004 (they beat).
+  Every sound is a FORCE at a point convolved with the exact modal impulse response to two pickups: a bow (band-limited Helmholtz
+  sawtooth with jitter and bow noise), a ping (a 45 ms bow stroke left ringing), a mallet and raindrops (half-sine pulses). A bow
+  sits at whichever of 8 fixed points moves its target mode most, so each note's timbre is which multiples of it the plate has.
+- THE SCALE IS THE PLATE'S. Its pitches are 6.5 Hz x k, k a sum of two squares: no 3, 6, 7, 11, 12... and, provably, no two pitches
+  a 3:2 apart (3 divides a sum of two squares only to an even power). The melody is written as harmonic numbers over 32.5 Hz
+  (16 17 18 20 25 26 29 32 = 0 105 204 386 773 841 1030 1200 cents); moved anywhere, each note snaps to the plate's nearest mode,
+  so the tune BENDS where the plate has nothing (shown on screen: "the tune asked for k = 55.6, the plate gave 58: bent +75 cents").
+- THE MUSIC DEVELOPS (mine, 72 bpm, ternary with a development): I. rain, then the bow finds six modes (10 20 40 50 65 80);
+  II. theme A and B over bowed chords on the plate's harmonics 4:5:8:10:13 of each bass; III. the head carried up by 13/10 a bar
+  (bending as it goes), the theme INVERTED (400/h) and AUGMENTED, bowed low under arpeggios, then a STRETTO of the head at
+  1, 5/4, 13/10, 8/5 against itself with a mallet on each downbeat; IV. the theme home in two octaves with arpeggios, mallets and
+  dense rain; V. the head slower, then the first mode alone for ten seconds.
+- EARS, OF A KIND. A spectrogram, Plomp-Levelt/Sethares roughness per 250 ms, loudness per section (-24, -21.5, -20.6, -22.7,
+  -19.6, -18.7, -26 dB rms: a rise to the return and a fall) and MELODY SALIENCE (is each tune note's partial the loudest, or in the
+  top three, 80 ms after onset). CAUGHT: the inverted theme was 10.6 dB under the loudest partial, never top three; raised 7.5 dB
+  and the arpeggios over it thinned. Then it measured top three 100%, though half that "fix" was the probe: it had been measuring
+  during the bow's 0.12 s attack. Remeasure a bowed voice after its attack.
+- THE PICTURE IS THE SAME MOTION. Each mode's complex envelope at frame rate (the force projected on the mode, through the mode's
+  own resonator, demodulated at 6.5 Hz x k). SAND is thrown where the RMS ACCELERATION is high (what throws a real grain; modes at
+  one k add coherently, so split pairs rotate their figure at the true splitting rate); it is carried by the melody and harmony
+  modes (k 65-234). The LIGHT is the caustic of the DISPLACEMENT seen by a strobe at 6.5 Hz: every mode is a harmonic of it, so
+  each stands nearly still and drifts by its own mistuning; it is carried by the bass (k 10-26). A RULER shows every k the plate
+  has (red dots: the ones it has not), lit by acceleration, with a dashed red "a fifth" where 3/2 of the current note would be.
+  Bow points (squares) light while bowed, drops and the mallet ring where they land; the circle draws the dry pickups; the stave
+  strip is the mix's constant-Q spectrogram.
+CAUGHT in previews: sand never sorted (thrown too gently: x3.5); then ALL the sand left. The rim of a simply supported plate never
+moves, so it is the one nodal line every mode shares, and two minutes of diffusion put every grain on it. Now sand that reaches
+the rim falls off and fresh sand is sprinkled at the same rate. BLAS threads in four workers took the box to load 15 (pinned to 1).
+NOT CHECKED: by ear, again. The plate is ideal (no stiffness dispersion past Kirchhoff, uniform damping law, no air loading); the
+pickups are velocity, not a microphone; the room is a 0.6 s noise tail. Where the tune moves every half second the sand cannot
+form a figure, and it is left restless rather than faked.

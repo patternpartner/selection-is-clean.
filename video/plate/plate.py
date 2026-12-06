@@ -443,7 +443,8 @@ def pass1(jobs):
                 ck[f'c{f}'] = sd.P.copy(); sd.r = np.random.default_rng(1000 + f)     # the same draws a chunk starting here will use
             sd.step()
         np.savez(f'{OUT}/sand.npz', **ck)
-    G['sand'] = np.load(f'{OUT}/sand.npz')
+    with np.load(f'{OUT}/sand.npz') as z:
+        G['sand'] = {k: z[k] for k in z.files}        # in memory: forked workers must not share one zip handle
 
 
 def stave_cqt(mix):
