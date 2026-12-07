@@ -33500,3 +33500,14 @@ regrowing (#509's late depletion, which #514 found is not predation). The field-
 **None regrew**: afterwards they hover at 350-960 (L2_2 for 14 legs; L2_0 at 955-1,241 in its last three). Births per universe are not
 in the field samples (slot columns: ticks, alive, finds, boot, inputs, opening window, payment counters), so "what births did" is not
 answered here; a crash of that shape in two minutes is an event (an outbreak, or a mass failure to pay), not a slow decline.
+**#553d — the falls are not payment failures, and the survivors are paid as well as anyone** (same samples, slot [12] differenced
+minute by minute; the engine session's two questions).
+(1) **Payment does not fail first.** In the ten minutes before each fall, paid per output held at 0.42-0.56 (L2_2), 0.49-0.55 (L1_7),
+0.39-0.48 (L2_0) and outputs per tick at 1,790-1,930, with no full-table refusals. Outputs and payments fall in the SAME minute as
+alive and in proportion to it (paid per creature-tick 0.56-0.72 through the fall, against 0.49-0.63 before). Births are not in these
+samples, but a payment failure is ruled out: the population dies with its income intact, which fits an outbreak or a mass death, not
+starvation.
+(2) **After the fall, a depleted universe's survivors earn at least as much per creature-tick as healthy ones**: 0.48-0.84 against
+0.51-0.53 in the same legs (legs 10-22), ticking 1.0-2.6 a second. So the survivors are not short of income; something keeps the
+population from growing back. Candidates: the crowd price and store (a birth costs store, #416), or predators holding it down; the
+counters to separate them (births, deaths, kills, mean store) are what the engine session is adding to `seen()`.
