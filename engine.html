@@ -12871,7 +12871,7 @@ const scaffoldField=new Float32Array(FIELD_W*FIELD_H); // morphogen scaffold lay
 // Read by EPIGEN_READ (op187), written by EPIGEN_SET (op188) / EPIGEN_CLR (op189).
 const pEpigen=new Uint8Array(CAP);
 
-let deathsThisTick=0,birthsThisTick=0; let __cumBirths=0, __preyN=0, __preyDrain=0;   /* #527: cumulative births and predation, read by the field (seen().life); counters only, the world is unchanged */
+let deathsThisTick=0,birthsThisTick=0; let __cumBirths=0, __preyN=0, __preyDrain=0, __cumDP=0, __cumDA=0;   /* #527: cumulative births, predation and deaths by starvation and age (deathsByPhysics and deathsByAge reset at every instrument window), read by the field (seen().life); counters only, the world is unchanged */
 // #97 — deathsThisWindow. MEASURED DEFECT: deathsThisTick is cleared at the top of applyEntropy on EVERY
 // tick, but birthsThisTick is cleared only inside the tick%60 self-model block, so it accumulates 60 ticks
 // of births. The self-model reads both and multiplies both by 60, which inflates birthRate 60x relative to
@@ -22611,7 +22611,7 @@ function applyEntropy(){
         // design it produces persistence, NOT radiation, so the 2×2 can attribute which lever fills empty cells.
         amp[i]=_deathT;
       } else if(amp[i]<_deathT){
-        deaths.push(i);deathsThisTick++;deathsByPhysics++;
+        deaths.push(i);deathsThisTick++;deathsByPhysics++;__cumDP++;
         addBits(px[i],py[i],2,pR[i],pG[i],pB[i],0.3);
         palive[i]=0;
         {const _drx=__cl(Math.floor(px[i]/(W/FIELD_W)),0,FIELD_W-1),_dry=__cl(Math.floor(py[i]/(H/FIELD_H)),0,FIELD_H-1);rootField[_dry*FIELD_W+_drx]=Math.min(5,rootField[_dry*FIELD_W+_drx]+0.18);} // death deposits into substrate — the organism's body becomes soil, deepening the root network where life was
@@ -22650,7 +22650,7 @@ function applyEntropy(){
       }
       if(_haz>0 && !_ig){
         if(Math.random()<_haz){
-          deaths.push(i);deathsThisTick++;deathsByAge++;
+          deaths.push(i);deathsThisTick++;deathsByAge++;__cumDA++;
           if(pMode[i]===MODE_SURGE&&pProvision[i]<=0)deathsBySurge++; // LEAP 33
           addBits(px[i],py[i],2,pR[i],pG[i],pB[i],0.25);
           palive[i]=0;

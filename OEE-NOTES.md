@@ -33532,4 +33532,4 @@ For the collapse question #553 left: why does a universe halve in two minutes wi
 The engine now keeps cumulative births and predation events and drain beside its existing deaths-by-cause counters, and `seen()`
 returns them per universe (`life`: `b` births, `dP` starvation, `dA` age, `dE` escape, `pN`/`pD` predation events and store drained,
 `sM` mean store, `al` alive); `field-rate.js` writes them as slot column 13. Digest `b1632060` unchanged; substrate 264/0 at 40.
-Founders placed at boot are not births. The measuring session runs the night that reads them.
+Founders placed at boot are not births. **Corrected the same hour:** `deathsByPhysics` and `deathsByAge` are reset at every instrument window, so the first `dP`/`dA` were window counts, not cumulative (caught by a negative difference in `probe-life.js`). `__cumDP`/`__cumDA` now count at the same sites; there are exactly three death sites (starvation, age, escape), so the three partition all deaths.
