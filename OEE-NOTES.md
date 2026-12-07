@@ -33470,3 +33470,18 @@ Measuring session. `PREREG-night3.md`. One field alone, pinned `88818c6bcf48`, 2
   early decline**; a higher ceiling is not shown to be needed, and not shown useless. The decline matches #524's diagnosis in time
   (the payment table filling, 6.7-8.1% refused in a mature field); #524 shipped after this run began, so this night is the world before it.
 Caveats: one field; the grade past five inputs is an upper bound; the union is not comparable with #551's (different input spaces).
+
+### #526 - LEAN WORDS AT THE CEILING: 1.052x in a mature field, byte-identical, kept
+At 12 inputs under kept registers the junk and dependency shadows of every word (`oJ`, `oD`) are read by nothing: junk is made only by an
+opening's junking and `oD` is read only at an opening, and the ceiling has no openings. Once a scan finds no junk in any register or
+published word, `oLeanCheck` turns the shadows off and every word op touches the word alone. Digests equal to #524's engine on five
+worlds, including one that opened into 12 with 6,566 dirty outputs (lean from tick 1,550, 550 ticks after the opening). Node 1.16x.
+Mature restarts (`PREREG-mature-lean.md`), 3 against 3 with the base inside the set: **1.052x the distinct functions on 1.040x the
+ticks**; finds per tick equal (the same world). `TASK_LEAN0=1` restores the old loops. **The container restarted mid-set onto a
+different host** (kernel v1252 -> v1300, ticks 75-79k -> 54-58k a run); the set was re-based on the new host by a pre-committed
+amendment and the old-host runs (also 1.06x) reported only. A restart can change the machine: check `uname -r` before pooling runs.
+**#553b-d (the measuring session's night on #524's engine):** a populated universe at the ceiling does not slow through a night (finds
+per tick 496 / 511 / 498 by leg block); the field's late 0.90x is 1-3 of 27 universes collapsing suddenly (halved in 2-3 minutes,
+with income per creature-tick intact before and through the fall) and never regrowing (survivors earn as much per creature-tick as
+healthy universes, so something stops births). Depleted universes find at ~45% of a healthy one's rate per tick, so the cost is bounded
+at ~5-6% of a field. Next: births, deaths and predation counted per universe in the field, to separate an outbreak from a birth block.

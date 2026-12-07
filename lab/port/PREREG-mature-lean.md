@@ -22,3 +22,15 @@ The container was restarted during A2 (lost at ~21 of 21.7 minutes, rerun) and c
 not compared (CLAUDE.md), so A1, B1, B2 (old host) are set aside and reported only, and the set is 3 against 3 on the new host:
 A2 (done), A3 (running at this amendment), then B3, B4, A4, B5. The rule is unchanged.
 Old host, reported only: A1 29,117,482 (74,935 ticks); B1 31,705,433 (79,100); B2 30,269,069 (74,556).
+
+## Result (new host)
+| run | functions added | ticks |
+|---|---|---|
+| A2 | 21,037,783 | 55,202 |
+| A3 | 22,205,253 | 53,842 |
+| B3 | 23,343,614 | 57,138 |
+| B4 | 23,344,771 | 57,528 |
+| A4 | 22,937,116 | 56,164 |
+| B5 | 22,948,283 | 57,164 |
+Mean B / mean A = 23,212,223 / 22,060,051 = **1.052x** on 1.040x the ticks; finds per tick 405 against 401 (the same world).
+**KEEP: lean words stay on by default.** Old host, reported only: B1 and B2 against A1, 1.06x. `TASK_LEAN0=1` restores the old loops.
