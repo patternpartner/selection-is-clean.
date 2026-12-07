@@ -33438,6 +33438,25 @@ when it is touched (payment, the drain, a prune; `tResUp`), the same curve in ex
 on 0.98x the ticks, refusals 8% -> 0. `TASK_NFL=17 TASK_LAZYR=0` restores, byte-identical. It came from asking where a mature world's
 outputs go (#523's counters), the question that found #484. Price ~17 MB more a universe. Not measured: a fresh field, a phone.
 
+### #525 - A LIBRARY OF ESTABLISHED FUNCTIONS: innovation comes back at the ceiling in node, the count does not move enough in a field (removed)
+#510-#511 put the wall at the input space: functions that come to carry usage (paid 50+ times in a later window) arrive only when an
+input opens, and since #516 the 12-input ceiling ends the openings within 2.5 hours. Checked again at the ceiling (`TASK_N0=12`,
+`probe-activity.js`, seeds 11-13, 6,000 ticks): after the first window the shipped world establishes 0-36 functions per cohort.
+`TASK_LIB=4` gave each universe a library: every `TASK_LIBW` ticks the four functions whose pools paid out most in the window, loadable
+by an INPUT with source operand 8-11. **Ranked by payment COUNT the library was useless: the top four in every window were complements
+of a single input** (NOT x, a one-NAND function the trivial filter does not refuse, paid ~5,800 times a window each at 12 inputs).
+Ranked by INCOME it held 12-input functions of grade 52-248, 3-5% of payments were built on a library word, and establishment came
+back on 3 of 3 seeds (33-112 per later cohort with a 1,000-tick window, 11-134 with 300). Node counts 0.96-1.19x.
+**The mature-field test (`PREREG-mature-lib.md`, window 300) failed its rule: 1.043x** (27.04M against 25.92M; B3 below A's mean),
+1.054x per tick. Removed; the engine is #524's (`e9d4aa5a0072`). A pre-registered guard did its job: the fresh base run A4 came in
+1.050x above #524's three runs of the same engine on the same machine (faster ticks today), which voided reusing them; against
+those old runs the library would have read 1.063x and passed.
+**What this says.** Making the world's established functions into primitives restores INNOVATION in Bedau's sense (new functions
+that come to carry usage) without widening, and that is not the same as finding more: at the horizon of a mature restart the field's
+distinct-function count is level within the design's resolution. Not measured: a long field (establishment matters over hours, not
+22 minutes), a library that is saved, the count in a fresh field. **Reuse of base runs from an earlier set is fragile even on one
+machine on one day: run the base arm inside the set.**
+
 ### #552 — A NIGHT FIELD AT THE CEILING (#516's constant opening window, #517's engine): 264.9 million in 7.9 hours, the rate held at 0.86x
 Measuring session. `PREREG-night3.md`. One field alone, pinned `88818c6bcf48`, 22 legs of 1,300 s, 27 universes in every sample.
 - **The ceiling binds early and for good:** first universe at 12 inputs at 47 minutes, 24 of 27 by 86, 26 by 108, all 27 by 6.9 hours.
@@ -33451,3 +33470,112 @@ Measuring session. `PREREG-night3.md`. One field alone, pinned `88818c6bcf48`, 2
   early decline**; a higher ceiling is not shown to be needed, and not shown useless. The decline matches #524's diagnosis in time
   (the payment table filling, 6.7-8.1% refused in a mature field); #524 shipped after this run began, so this night is the world before it.
 Caveats: one field; the grade past five inputs is an upper bound; the union is not comparable with #551's (different input spaces).
+
+### #526 - LEAN WORDS AT THE CEILING: 1.052x in a mature field, byte-identical, kept
+At 12 inputs under kept registers the junk and dependency shadows of every word (`oJ`, `oD`) are read by nothing: junk is made only by an
+opening's junking and `oD` is read only at an opening, and the ceiling has no openings. Once a scan finds no junk in any register or
+published word, `oLeanCheck` turns the shadows off and every word op touches the word alone. Digests equal to #524's engine on five
+worlds, including one that opened into 12 with 6,566 dirty outputs (lean from tick 1,550, 550 ticks after the opening). Node 1.16x.
+Mature restarts (`PREREG-mature-lean.md`), 3 against 3 with the base inside the set: **1.052x the distinct functions on 1.040x the
+ticks**; finds per tick equal (the same world). `TASK_LEAN0=1` restores the old loops. **The container restarted mid-set onto a
+different host** (kernel v1252 -> v1300, ticks 75-79k -> 54-58k a run); the set was re-based on the new host by a pre-committed
+amendment and the old-host runs (also 1.06x) reported only. A restart can change the machine: check `uname -r` before pooling runs.
+**#553b-d (the measuring session's night on #524's engine):** a populated universe at the ceiling does not slow through a night (finds
+per tick 496 / 511 / 498 by leg block); the field's late 0.90x is 1-3 of 27 universes collapsing suddenly (halved in 2-3 minutes,
+with income per creature-tick intact before and through the fall) and never regrowing (survivors earn as much per creature-tick as
+healthy universes, so something stops births). Depleted universes find at ~45% of a healthy one's rate per tick, so the cost is bounded
+at ~5-6% of a field. Next: births, deaths and predation counted per universe in the field, to separate an outbreak from a birth block.
+
+### #553 — A NIGHT ON #524'S ENGINE: 444.9 million in 7.9 hours; the table's decline is gone, a late one is not (0.900x, no claim)
+Measuring session. `PREREG-night4.md` (the engine session's reading, registered before leg 1). One field alone, pinned `e9d4aa5a0072`
+(the shipped engine: #516 constant window, #517-#519 speed, #524 4x payment table with lazy refill), 22 legs, 27 universes throughout.
+- **Union 444,867,481** in 28,560 s, all 27 universes at the 12-input ceiling from 86 minutes (first at 35). New per tick: 424, 419, 423
+  in legs 4-6; 393-419 through legs 7-19 (0.966x); 391, 361, 388 in legs 20-22. **0.9001x: partly removed, no claim** (rule: 0.95
+  removed, 0.90 something else), on the line.
+- **Full-table refusals under 0.1% of outputs all night** (old table: 6.7-8.1% in a mature field, #523). The middle of the night is
+  flat where #552's eased about 1% a leg, so the table was part of #552's decline and #524 took that part.
+- **A late drop remains** (legs 20-22), with no refusals: per universe at 12, finds per tick fell 493 -> 445-476. Depleted universes rose
+  from none (to leg 7) to three of 27 by the end (352-504 creatures). One field does not separate those universes from a field-wide
+  trend; the next look is per-universe finds in the last legs with the depleted ones set apart.
+- **Beside #552** (264.9 million in the same field time, engine before #518-#524): 1.68x. One field each; this is the level a viewer's
+  field now reaches overnight, not a comparison of engines (A/A spread about 15%, #482).
+Caveats: one field; grade past five inputs an upper bound; the union is in a 12-input space for most of the night in both #552 and here.
+**#553b — the late drop is the depleted universes, not the healthy ones** (from the samples, no run). Each universe's own finds per tick
+(slot [3] over slot [1], within a leg), splitting off the three that ever fell under 1,000 alive (L2_2 in leg 8, L1_7 in leg 14, L2_0 in leg 20):
+**the healthy universes found 493-501 a tick in legs 4-6 and 503, 480, 510 in legs 20-22 (about 1.00x), and 488-529 in every leg
+between.** The depleted ones found 71-237 a tick once depleted (one at 493 in the leg it fell). So on #524's engine a universe that
+stays populated does not slow through a night at the 12-input ceiling; what the field loses late is universes collapsing and not
+regrowing (#509's late depletion, which #514 found is not predation). The field-wide 0.90x is that, plus fewer ticks per leg.
+
+**#553c — how the three fell** (the engine session's questions, from the same samples). (a) The 24 healthy universes: 496 a tick in legs
+4-6, 511 in legs 8-19, 498 in legs 20-22 (0.97x of 8-19, 1.00x of 4-6): the field's late drop is the depleted three plus fewer ticks.
+(b) All three were at 12 inputs, long past opening, when they fell: L2_2 at 2.9 hours (leg 8), L1_7 at 5.0 (leg 14), L2_0 at 7.1
+(leg 20). (c) **Each fall is sudden**: alive steady at 1,550-1,750 minute after minute, then 1,435 -> 1,139 -> 854 -> 600 (L2_2),
+1,675 -> 1,199 -> 715 (L1_7), 1,601 -> 1,297 -> 909 (L2_0), a halving in two to three minutes with nothing in the minutes before it.
+**None regrew**: afterwards they hover at 350-960 (L2_2 for 14 legs; L2_0 at 955-1,241 in its last three). Births per universe are not
+in the field samples (slot columns: ticks, alive, finds, boot, inputs, opening window, payment counters), so "what births did" is not
+answered here; a crash of that shape in two minutes is an event (an outbreak, or a mass failure to pay), not a slow decline.
+**#553d — the falls are not payment failures, and the survivors are paid as well as anyone** (same samples, slot [12] differenced
+minute by minute; the engine session's two questions).
+(1) **Payment does not fail first.** In the ten minutes before each fall, paid per output held at 0.42-0.56 (L2_2), 0.49-0.55 (L1_7),
+0.39-0.48 (L2_0) and outputs per tick at 1,790-1,930, with no full-table refusals. Outputs and payments fall in the SAME minute as
+alive and in proportion to it (paid per creature-tick 0.56-0.72 through the fall, against 0.49-0.63 before). Births are not in these
+samples, but a payment failure is ruled out: the population dies with its income intact, which fits an outbreak or a mass death, not
+starvation.
+(2) **After the fall, a depleted universe's survivors earn at least as much per creature-tick as healthy ones**: 0.48-0.84 against
+0.51-0.53 in the same legs (legs 10-22), ticking 1.0-2.6 a second. So the survivors are not short of income; something keeps the
+population from growing back. Candidates: the crowd price and store (a birth costs store, #416), or predators holding it down; the
+counters to separate them (births, deaths, kills, mean store) are what the engine session is adding to `seen()`.
+
+### #527 - births, deaths by cause and predation in the field (instrument only, the world is unchanged)
+For the collapse question #553 left: why does a universe halve in two minutes with its income intact, and why does it never regrow?
+The engine now keeps cumulative births and predation events and drain beside its existing deaths-by-cause counters, and `seen()`
+returns them per universe (`life`: `b` births, `dP` starvation, `dA` age, `dE` escape, `pN`/`pD` predation events and store drained,
+`sM` mean store, `al` alive); `field-rate.js` writes them as slot column 13. Digest `b1632060` unchanged; substrate 264/0 at 40.
+Founders placed at boot are not births. **Corrected the same hour:** `deathsByPhysics` and `deathsByAge` are reset at every instrument window, so the first `dP`/`dA` were window counts, not cumulative (caught by a negative difference in `probe-life.js`). `__cumDP`/`__cumDA` now count at the same sites; there are exactly three death sites (starvation, age, escape), so the three partition all deaths. **And births (#527c):** counted first at the two `birthsThisTick` sites, which missed the REPL path (about 1,000 deaths a window against 0-3 births with alive steady), then at function entry, which counted refused calls (11,000-36,000); now at `const i=N++` in `addParticle` and `addCompound`, after every refusal. Check: births - (dP+dA+dE) equals the change in alive (-109/-109, 123/123, -83/-83, 9/8). `bR` is the engine's refused-birth count.
+
+### #528 - A LAW ON PROBATION SURVIVES A RELOAD, AND A LAW NEVER JUDGED DOES NOT: SHIPPED (`LAW_TRIALSAVE` 1)
+**Why a universe collapsed and never regrew.** #553's late loss is 1-3 of 27 universes halving in 2-3 minutes with income intact.
+#527's counters in node (`probe-life.js`, six 12-input worlds, 12,000 ticks) caught one on seed 2: births stop (848 -> 409 -> 622 -> 0
+per 200 ticks, refused births 0 -> ~100), age deaths run on, starvation and predation negligible, mean store normal. The birth price
+jumped from 4.32 to 9.25 with the population unchanged: the cosmos (`attemptLawMutation`, #183) had proposed `BIRTH_ENERGY_COST`
+0.25 -> 0.624. In node that trial is judged after its 4,000-tick probation and REVERTED (population back to 1,666 by tick 9,707).
+**In a field it never is.** #216x saves law values but not the trial on probation, so a reload leaves the proposal in force with no
+verdict to come; a trial needs ~5,300 ticks from a boot and a chained field reloads every 25 minutes. #516's 151-minute field holds an
+EMPTY verdict log in all 27 universes while laws have moved in most, and its two depleted universes hold birth prices 1.382 and 0.726.
+So a world could raise its own birth price, and a reload made the raise permanent.
+**The change.** The trial is saved (`LAWT`) and resumed on load with its elapsed ticks, baseline and running sum; and on load a law
+away from its declared default that the saved record never KEPT, and that is not the resumed trial, returns to its default (`law_repair`
+event). A running world is byte-identical (`b1632060`); `LAW_TRIALSAVE=0` restores the old save and load. `lab/port/law-save-test.js`
+6/6 (3 failing under `=0`). **This changes saved universes on reload**: in a field nearly every moved law was never judged.
+**Mature test (pre-registered, `PREREG-lawtrial.md`; NOT WORSE, ship if mean(B) >= 0.96 mean(A)).** Copies of `wf2-wfix`, alone,
+1,300 s, one host (`6.18.44-fc-v1300` throughout), order A1 B1 B2 A2 A3 B3:
+
+| arm | new functions (M) | ticks | universes depleted | birth prices seen |
+|---|---|---|---|---|
+| A (old load) | 25.18, 25.46, 23.73 (mean 24.79) | 62,280 62,671 60,444 | 2, 2, 2 | 0.25, 0.726, 1.382 (1.556 in A3) |
+| B (shipped) | 25.07, 26.40, 25.76 (mean 25.74) | 59,713 62,412 59,465 | 0, 0, 0 | 0.25 only |
+
+**1.039x, SHIP.** Not a claim of gain (the design resolves about 4%), a repair of a judge that never ran. On 0.98x the ticks.
+The reason for it is the long horizon, which 22 minutes cannot show: whether a field still loses universes through a night on this
+engine is the measuring session's to report. **Independent sighting the same afternoon:** #554's first collapse (leg 9, 3.05 h, on the
+engine before this) had births per creature ~0.005/min against 0.23-0.25 healthy, store 1.1x healthy, predation 0: a birth block.
+Not verified to be a law trial.
+
+### #554 — AN INSTRUMENTED NIGHT: a collapse is a two-to-four-minute STOP of births, and this night's field slowed to 0.44x while full
+Measuring session. `PREREG-night5.md` (registered before leg 1; two false starts discarded: #527's death counters reset per window, then
+births undercounted tenfold, caught by the balance row). One field alone, pinned `7eb9d4f8d72d` (#527c: per-universe births, deaths by
+cause, predation, mean store; world identical to #526), 22 legs, 7.9 hours, 27 universes in every sample. Union 323.1 million.
+- **Two collapses (L1_5 at 3.05 h, L2_4 at 6.8 h), the same shape:** births fall to 0-7 a minute for two to four minutes while age deaths
+  run on (1.5-1.7x), with no predation (absent, or falling to zero before) and no starvation spike; stores normal or high. Afterwards
+  births come in bursts and the universe partly regrows (about 1,100 of 1,700). **None of the registered readings fits** (they looked
+  for death spikes), and regrowth is not birth-blocked over three legs (0.84x, 1.17x of healthy births per creature). The event is an
+  absence of births, matching the engine session's frozen birth-price trial (#528) in shape; this night cannot see the law.
+- **RATE FALLS: legs 20-22 at 0.436x legs 4-6** (194.5 against 446.2 new a tick), the first of my nights under 0.5x, and **it is the
+  healthy universes slowing while full**: own finds per tick 525 -> 230. The output mix moved the whole night: copies of words read this
+  epoch 0.14 -> 0.31, trivial 0.10 -> 0.21, paid 0.53 -> 0.31. #553 showed the same drift but it plateaued at leg 10 (copies 0.21-0.23)
+  and its healthy universes held. Two nights, one direction, different depths; one field each. The engine session's #529-#530 reading:
+  with stores overflowing and births going to the oldest in array order, pay no longer decides who reproduces, so nothing removes copiers,
+  and a rising copy share may be neighbourhoods converging (REPL_RANK, ranking births by income, is its test).
+Caveats: one field; this container moved host after #553, so the level is not compared with #550-#553; the pre-#528 engine keeps
+moved laws across reloads, and the chained legs reload every 22 minutes.

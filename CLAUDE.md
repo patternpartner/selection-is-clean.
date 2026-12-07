@@ -371,6 +371,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   first leg, 266-290 from leg 10 to the end; the 12-input ceiling never reached under the doubling window).
   **`#552`: under #516's constant window the ceiling binds by 108 minutes** (26 of 27 at 12) and a night still holds (264.9 million;
   legs 20-22 at 0.86x the rate per tick of legs 4-6, easing about 1% a leg from leg 7 to 18, then level). Engine before #524.
+  **`#553`: on #524's engine a night found 444.9 million**; the middle of the night is flat (the full table was #552's decline), and the
+  late drop (0.90x) is three universes collapsing: **a universe that stays populated found as much per tick in the last legs as in legs 4-6**.
   It took `#494`, `#500`-`#503` to get there: the field had stopped at 100 minutes, 132 minutes and six hours on memory and reload
   faults, each fixed byte-identically in the world. **`#503`: `TASK_SEENMAX` (4 million) bounds each universe's lifetime set in two
   generations**; without it a field held 20-40 bytes for every function ever found and could not reload past ~208 million.
@@ -407,6 +409,21 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   The rig's per-minute read costs ~8% of a mature field's ticks. **The 12-input ceiling HOLDS the rate** (#552's night field: 26 of
   27 at 12, field new/tick flat for six legs), so it is not the lever. 6.7-8.7% of a mature field's outputs are refused by a full
   payment table (#523; `seen().ev`, field-rate column 12); a 4x table found 1.16x per tick but ticked 0.88x (the per-tick refill): 1.030x, not shipped.
+  **`#525`: a library of each universe's four highest-INCOME functions, loadable by INPUT, brought establishment back at the
+  12-input ceiling in node (33-112 per cohort against 0-36) and found 1.043x in a mature field: removed.** Innovation is not count.
+  Ranked by payment COUNT the top functions are complements of one input (NOT x is paid at size 1). And run the base arm INSIDE a
+  set: a fresh base run read 1.050x above the same engine's runs from hours earlier on the same machine.
+  **`#526`: lean words at the ceiling (the junk and dependency shadows are dropped once nothing can read them): byte-identical,
+  1.052x in a mature field, kept (`TASK_LEAN0=1` restores).** A container restart moved the set to another host (ticks 75k -> 55k a run):
+  **check `uname -r` before pooling runs across a restart.** `#553`: populated universes do not slow through a night at 12 inputs; the
+  late loss is sudden collapses that never regrow (income intact before and after), bounded at ~5-6% of a field.
+  **`#528`: A UNIVERSE THAT COLLAPSED AND NEVER REGREW HAD RAISED ITS OWN BIRTH PRICE, and a reload made it permanent: fixed,
+  SHIPPED (`LAW_TRIALSAVE` 1).** The cosmos proposes a law and judges it after 4,000 ticks of probation; the trial was not saved, so a
+  chained field (reloads every 25 minutes) never judged one (empty verdict logs in all 27 universes of a 151-minute field) and kept every
+  proposal, including birth prices of 0.73-1.56. Now the trial is saved and resumed, and an unjudged law returns to its default on load.
+  Mature restarts: 1.039x (not worse), depleted universes 2,2,2 -> 0,0,0. A running world is byte-identical; `=0` restores.
+  **A knob a world tunes for itself is a judge, and a judge that a reload interrupts is no judge**: check that any in-run verdict
+  survives the save before reading what it chose.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
