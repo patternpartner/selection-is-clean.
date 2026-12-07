@@ -33485,3 +33485,44 @@ per tick 496 / 511 / 498 by leg block); the field's late 0.90x is 1-3 of 27 univ
 with income per creature-tick intact before and through the fall) and never regrowing (survivors earn as much per creature-tick as
 healthy universes, so something stops births). Depleted universes find at ~45% of a healthy one's rate per tick, so the cost is bounded
 at ~5-6% of a field. Next: births, deaths and predation counted per universe in the field, to separate an outbreak from a birth block.
+
+### #553 — A NIGHT ON #524'S ENGINE: 444.9 million in 7.9 hours; the table's decline is gone, a late one is not (0.900x, no claim)
+Measuring session. `PREREG-night4.md` (the engine session's reading, registered before leg 1). One field alone, pinned `e9d4aa5a0072`
+(the shipped engine: #516 constant window, #517-#519 speed, #524 4x payment table with lazy refill), 22 legs, 27 universes throughout.
+- **Union 444,867,481** in 28,560 s, all 27 universes at the 12-input ceiling from 86 minutes (first at 35). New per tick: 424, 419, 423
+  in legs 4-6; 393-419 through legs 7-19 (0.966x); 391, 361, 388 in legs 20-22. **0.9001x: partly removed, no claim** (rule: 0.95
+  removed, 0.90 something else), on the line.
+- **Full-table refusals under 0.1% of outputs all night** (old table: 6.7-8.1% in a mature field, #523). The middle of the night is
+  flat where #552's eased about 1% a leg, so the table was part of #552's decline and #524 took that part.
+- **A late drop remains** (legs 20-22), with no refusals: per universe at 12, finds per tick fell 493 -> 445-476. Depleted universes rose
+  from none (to leg 7) to three of 27 by the end (352-504 creatures). One field does not separate those universes from a field-wide
+  trend; the next look is per-universe finds in the last legs with the depleted ones set apart.
+- **Beside #552** (264.9 million in the same field time, engine before #518-#524): 1.68x. One field each; this is the level a viewer's
+  field now reaches overnight, not a comparison of engines (A/A spread about 15%, #482).
+Caveats: one field; grade past five inputs an upper bound; the union is in a 12-input space for most of the night in both #552 and here.
+**#553b — the late drop is the depleted universes, not the healthy ones** (from the samples, no run). Each universe's own finds per tick
+(slot [3] over slot [1], within a leg), splitting off the three that ever fell under 1,000 alive (L2_2 in leg 8, L1_7 in leg 14, L2_0 in leg 20):
+**the healthy universes found 493-501 a tick in legs 4-6 and 503, 480, 510 in legs 20-22 (about 1.00x), and 488-529 in every leg
+between.** The depleted ones found 71-237 a tick once depleted (one at 493 in the leg it fell). So on #524's engine a universe that
+stays populated does not slow through a night at the 12-input ceiling; what the field loses late is universes collapsing and not
+regrowing (#509's late depletion, which #514 found is not predation). The field-wide 0.90x is that, plus fewer ticks per leg.
+
+**#553c — how the three fell** (the engine session's questions, from the same samples). (a) The 24 healthy universes: 496 a tick in legs
+4-6, 511 in legs 8-19, 498 in legs 20-22 (0.97x of 8-19, 1.00x of 4-6): the field's late drop is the depleted three plus fewer ticks.
+(b) All three were at 12 inputs, long past opening, when they fell: L2_2 at 2.9 hours (leg 8), L1_7 at 5.0 (leg 14), L2_0 at 7.1
+(leg 20). (c) **Each fall is sudden**: alive steady at 1,550-1,750 minute after minute, then 1,435 -> 1,139 -> 854 -> 600 (L2_2),
+1,675 -> 1,199 -> 715 (L1_7), 1,601 -> 1,297 -> 909 (L2_0), a halving in two to three minutes with nothing in the minutes before it.
+**None regrew**: afterwards they hover at 350-960 (L2_2 for 14 legs; L2_0 at 955-1,241 in its last three). Births per universe are not
+in the field samples (slot columns: ticks, alive, finds, boot, inputs, opening window, payment counters), so "what births did" is not
+answered here; a crash of that shape in two minutes is an event (an outbreak, or a mass failure to pay), not a slow decline.
+**#553d — the falls are not payment failures, and the survivors are paid as well as anyone** (same samples, slot [12] differenced
+minute by minute; the engine session's two questions).
+(1) **Payment does not fail first.** In the ten minutes before each fall, paid per output held at 0.42-0.56 (L2_2), 0.49-0.55 (L1_7),
+0.39-0.48 (L2_0) and outputs per tick at 1,790-1,930, with no full-table refusals. Outputs and payments fall in the SAME minute as
+alive and in proportion to it (paid per creature-tick 0.56-0.72 through the fall, against 0.49-0.63 before). Births are not in these
+samples, but a payment failure is ruled out: the population dies with its income intact, which fits an outbreak or a mass death, not
+starvation.
+(2) **After the fall, a depleted universe's survivors earn at least as much per creature-tick as healthy ones**: 0.48-0.84 against
+0.51-0.53 in the same legs (legs 10-22), ticking 1.0-2.6 a second. So the survivors are not short of income; something keeps the
+population from growing back. Candidates: the crowd price and store (a birth costs store, #416), or predators holding it down; the
+counters to separate them (births, deaths, kills, mean store) are what the engine session is adding to `seen()`.
