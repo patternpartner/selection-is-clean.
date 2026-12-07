@@ -417,6 +417,13 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   1.052x in a mature field, kept (`TASK_LEAN0=1` restores).** A container restart moved the set to another host (ticks 75k -> 55k a run):
   **check `uname -r` before pooling runs across a restart.** `#553`: populated universes do not slow through a night at 12 inputs; the
   late loss is sudden collapses that never regrow (income intact before and after), bounded at ~5-6% of a field.
+  **`#528`: A UNIVERSE THAT COLLAPSED AND NEVER REGREW HAD RAISED ITS OWN BIRTH PRICE, and a reload made it permanent: fixed,
+  SHIPPED (`LAW_TRIALSAVE` 1).** The cosmos proposes a law and judges it after 4,000 ticks of probation; the trial was not saved, so a
+  chained field (reloads every 25 minutes) never judged one (empty verdict logs in all 27 universes of a 151-minute field) and kept every
+  proposal, including birth prices of 0.73-1.56. Now the trial is saved and resumed, and an unjudged law returns to its default on load.
+  Mature restarts: 1.039x (not worse), depleted universes 2,2,2 -> 0,0,0. A running world is byte-identical; `=0` restores.
+  **A knob a world tunes for itself is a judge, and a judge that a reload interrupts is no judge**: check that any in-run verdict
+  survives the save before reading what it chose.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

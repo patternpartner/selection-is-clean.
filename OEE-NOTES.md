@@ -33533,3 +33533,31 @@ The engine now keeps cumulative births and predation events and drain beside its
 returns them per universe (`life`: `b` births, `dP` starvation, `dA` age, `dE` escape, `pN`/`pD` predation events and store drained,
 `sM` mean store, `al` alive); `field-rate.js` writes them as slot column 13. Digest `b1632060` unchanged; substrate 264/0 at 40.
 Founders placed at boot are not births. **Corrected the same hour:** `deathsByPhysics` and `deathsByAge` are reset at every instrument window, so the first `dP`/`dA` were window counts, not cumulative (caught by a negative difference in `probe-life.js`). `__cumDP`/`__cumDA` now count at the same sites; there are exactly three death sites (starvation, age, escape), so the three partition all deaths. **And births (#527c):** counted first at the two `birthsThisTick` sites, which missed the REPL path (about 1,000 deaths a window against 0-3 births with alive steady), then at function entry, which counted refused calls (11,000-36,000); now at `const i=N++` in `addParticle` and `addCompound`, after every refusal. Check: births - (dP+dA+dE) equals the change in alive (-109/-109, 123/123, -83/-83, 9/8). `bR` is the engine's refused-birth count.
+
+### #528 - A LAW ON PROBATION SURVIVES A RELOAD, AND A LAW NEVER JUDGED DOES NOT: SHIPPED (`LAW_TRIALSAVE` 1)
+**Why a universe collapsed and never regrew.** #553's late loss is 1-3 of 27 universes halving in 2-3 minutes with income intact.
+#527's counters in node (`probe-life.js`, six 12-input worlds, 12,000 ticks) caught one on seed 2: births stop (848 -> 409 -> 622 -> 0
+per 200 ticks, refused births 0 -> ~100), age deaths run on, starvation and predation negligible, mean store normal. The birth price
+jumped from 4.32 to 9.25 with the population unchanged: the cosmos (`attemptLawMutation`, #183) had proposed `BIRTH_ENERGY_COST`
+0.25 -> 0.624. In node that trial is judged after its 4,000-tick probation and REVERTED (population back to 1,666 by tick 9,707).
+**In a field it never is.** #216x saves law values but not the trial on probation, so a reload leaves the proposal in force with no
+verdict to come; a trial needs ~5,300 ticks from a boot and a chained field reloads every 25 minutes. #516's 151-minute field holds an
+EMPTY verdict log in all 27 universes while laws have moved in most, and its two depleted universes hold birth prices 1.382 and 0.726.
+So a world could raise its own birth price, and a reload made the raise permanent.
+**The change.** The trial is saved (`LAWT`) and resumed on load with its elapsed ticks, baseline and running sum; and on load a law
+away from its declared default that the saved record never KEPT, and that is not the resumed trial, returns to its default (`law_repair`
+event). A running world is byte-identical (`b1632060`); `LAW_TRIALSAVE=0` restores the old save and load. `lab/port/law-save-test.js`
+6/6 (3 failing under `=0`). **This changes saved universes on reload**: in a field nearly every moved law was never judged.
+**Mature test (pre-registered, `PREREG-lawtrial.md`; NOT WORSE, ship if mean(B) >= 0.96 mean(A)).** Copies of `wf2-wfix`, alone,
+1,300 s, one host (`6.18.44-fc-v1300` throughout), order A1 B1 B2 A2 A3 B3:
+
+| arm | new functions (M) | ticks | universes depleted | birth prices seen |
+|---|---|---|---|---|
+| A (old load) | 25.18, 25.46, 23.73 (mean 24.79) | 62,280 62,671 60,444 | 2, 2, 2 | 0.25, 0.726, 1.382 (1.556 in A3) |
+| B (shipped) | 25.07, 26.40, 25.76 (mean 25.74) | 59,713 62,412 59,465 | 0, 0, 0 | 0.25 only |
+
+**1.039x, SHIP.** Not a claim of gain (the design resolves about 4%), a repair of a judge that never ran. On 0.98x the ticks.
+The reason for it is the long horizon, which 22 minutes cannot show: whether a field still loses universes through a night on this
+engine is the measuring session's to report. **Independent sighting the same afternoon:** #554's first collapse (leg 9, 3.05 h, on the
+engine before this) had births per creature ~0.005/min against 0.23-0.25 healthy, store 1.1x healthy, predation 0: a birth block.
+Not verified to be a law trial.
