@@ -33526,3 +33526,10 @@ starvation.
 0.51-0.53 in the same legs (legs 10-22), ticking 1.0-2.6 a second. So the survivors are not short of income; something keeps the
 population from growing back. Candidates: the crowd price and store (a birth costs store, #416), or predators holding it down; the
 counters to separate them (births, deaths, kills, mean store) are what the engine session is adding to `seen()`.
+
+### #527 - births, deaths by cause and predation in the field (instrument only, the world is unchanged)
+For the collapse question #553 left: why does a universe halve in two minutes with its income intact, and why does it never regrow?
+The engine now keeps cumulative births and predation events and drain beside its existing deaths-by-cause counters, and `seen()`
+returns them per universe (`life`: `b` births, `dP` starvation, `dA` age, `dE` escape, `pN`/`pD` predation events and store drained,
+`sM` mean store, `al` alive); `field-rate.js` writes them as slot column 13. Digest `b1632060` unchanged; substrate 264/0 at 40.
+Founders placed at boot are not births. The measuring session runs the night that reads them.
