@@ -10656,7 +10656,7 @@ function replKeyBirth(i,p){ const ok=p>=0&&p<N&&p!==i; for(let m=0;m<4;m++){
   else { pKey[i*4+m]=Math.random()*2-1; pDef[i*4+m]=Math.random()*2-1; } } }
 function replTake(i,j){ let d2=0; for(let m=0;m<REPL_KEYD;m++){ const e=pKey[i*4+m]-pDef[j*4+m]; d2+=e*e; } return 1-REPL_DEFMAX*Math.exp(-d2/(REPL_KEYW*REPL_KEYW)); }
 const SUN_ON=REPL_ON||((typeof globalThis!=='undefined')&&((globalThis.__SUN|0)!==0));
-const SUN_TAKE=0.2, SUN_ENDOW=0.5, SUN_SEED=0.5, SUN_STORE=4;
+const SUN_TAKE=0.2, SUN_ENDOW=0.5, SUN_SEED=0.5, SUN_STORE=__tkG('__SUN_STORE',4);   /* #529: the store's cap is a knob (default 4 as before). At the crowd price's equilibrium a birth costs about the cap, so births wait on deaths and go to whoever is full */
 const sunField=SUN_ON?new Float32Array(FIELD_W*FIELD_H).fill(WORLD_ENERGY_MAX/(FIELD_W*FIELD_H)):null;
 const sunScratch=SUN_ON?new Float32Array(FIELD_W*FIELD_H):null, sunCnt=SUN_ON?new Int32Array(FIELD_W*FIELD_H):null;
 const sunHead=SUN_ON?new Int32Array(FIELD_W*FIELD_H).fill(-1):null, sunNext=SUN_ON?new Int32Array(CAP).fill(-1):null;   // #280: who stands in each cell this tick (for REPL_SEX mates)
