@@ -32,6 +32,16 @@ than 5%, the reuse is void: run A5 and A6 and rule on A4-A6 alone. Reported, not
 |---|---|---|
 | B1 | 27,320,221 | 65,980 |
 | A4 | 26,729,318 | 70,966 |
+| B2 | 28,221,070 | 67,024 |
+| A5 | 26,460,069 | 65,033 |
+| B3 | 25,571,951 | 62,080 |
+| A6 | 24,585,123 | 61,225 |
 
 A4 is 1.0504x the mean of #524's three runs (25,446,191): past 5%, so by the rule above the reuse is VOID (the machine runs faster
 today: 71k ticks against 61-65k). A5 and A6 are added; the order continues B2 A5 B3 A6 and the rule is applied to A4-A6 against B1-B3.
+
+## Result
+Mean B / mean A(4-6) = 27,037,747 / 25,924,837 = **1.043x**, under 1.05, and B3 (25.57M) is below mean(A). **NOT SHIPPED; `TASK_LIB`
+and `TASK_LIBW` removed** (the engine is `e9d4aa5a0072` again, #524's). Reported, not ruled on: per tick 1.054x (B 195,084 ticks, A
+197,224). The node establishment result stands as measured: at the 12-input ceiling a library of the world's highest-income functions
+brings establishment back between openings. In a 22-minute restart of a mature field it did not buy 5% more distinct functions.
