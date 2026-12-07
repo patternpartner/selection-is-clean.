@@ -26457,8 +26457,12 @@ function replBirth(i){ const _nt=new Float32Array(DIMS); for(let _d=0;_d<DIMS;_d
 /* (REPL_RANK, its knobs and arrays are declared beside iOut, before anything can be born or paid) */
 function rScore(i){ const dt=tick-rIncT[i]; return dt>0?rInc[i]*Math.pow(REPL_RANKD,dt):rInc[i]; }
 function rPay(i,g){ rInc[i]=rScore(i)+g; rIncT[i]=tick; }
-function replRankPass(){ if(replReq.length===0)return; if(replReq.length>CAP-N){ const sc=new Map(); for(const i of replReq)sc.set(i,rScore(i)); replReq.sort((a,b)=>sc.get(b)-sc.get(a)); __liveness['repl.rankContest']=(__liveness['repl.rankContest']|0)+1; }
-  for(const i of replReq){ if(N>=CAP)break; if(!palive[i]||pE[i]<birthPrice())continue; const g0=genome; genome=pGenome[i]||genome; try{ replBirth(i); }finally{ genome=g0; } }
+const rSc=new Float64Array(CAP), rOrd=new Int32Array(CAP);
+function replRankPass(){ const n=replReq.length; if(n===0)return; if(N>=CAP){ replReq.length=0; return; }   /* no room: nobody is born, nothing to rank */
+  let m=0; for(let q=0;q<n;q++){ const i=replReq[q]; if(palive[i]&&pE[i]>=birthPrice()){ rOrd[m]=i; rSc[m]=rScore(i); m++; } }
+  const k=CAP-N; if(m>k){ __liveness['repl.rankContest']=(__liveness['repl.rankContest']|0)+1;   /* the k best first: a partial selection, k is small (the slots one compaction opened) */
+    for(let a=0;a<k;a++){ let b=a; for(let q=a+1;q<m;q++) if(rSc[q]>rSc[b])b=q; if(b!==a){ const ti=rOrd[a]; rOrd[a]=rOrd[b]; rOrd[b]=ti; const ts=rSc[a]; rSc[a]=rSc[b]; rSc[b]=ts; } } m=k; }
+  for(let q=0;q<m;q++){ if(N>=CAP)break; const i=rOrd[q]; if(!palive[i]||pE[i]<birthPrice())continue; const g0=genome; genome=pGenome[i]||genome; try{ replBirth(i); }finally{ genome=g0; } }
   replReq.length=0; }
 function executeSoloVM(){ try{ executeSoloVM0(); }finally{ if(REPL_RANK)replRankPass(); } }
 function executeSoloVM0(){
