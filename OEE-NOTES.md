@@ -33438,6 +33438,25 @@ when it is touched (payment, the drain, a prune; `tResUp`), the same curve in ex
 on 0.98x the ticks, refusals 8% -> 0. `TASK_NFL=17 TASK_LAZYR=0` restores, byte-identical. It came from asking where a mature world's
 outputs go (#523's counters), the question that found #484. Price ~17 MB more a universe. Not measured: a fresh field, a phone.
 
+### #525 - A LIBRARY OF ESTABLISHED FUNCTIONS: innovation comes back at the ceiling in node, the count does not move enough in a field (removed)
+#510-#511 put the wall at the input space: functions that come to carry usage (paid 50+ times in a later window) arrive only when an
+input opens, and since #516 the 12-input ceiling ends the openings within 2.5 hours. Checked again at the ceiling (`TASK_N0=12`,
+`probe-activity.js`, seeds 11-13, 6,000 ticks): after the first window the shipped world establishes 0-36 functions per cohort.
+`TASK_LIB=4` gave each universe a library: every `TASK_LIBW` ticks the four functions whose pools paid out most in the window, loadable
+by an INPUT with source operand 8-11. **Ranked by payment COUNT the library was useless: the top four in every window were complements
+of a single input** (NOT x, a one-NAND function the trivial filter does not refuse, paid ~5,800 times a window each at 12 inputs).
+Ranked by INCOME it held 12-input functions of grade 52-248, 3-5% of payments were built on a library word, and establishment came
+back on 3 of 3 seeds (33-112 per later cohort with a 1,000-tick window, 11-134 with 300). Node counts 0.96-1.19x.
+**The mature-field test (`PREREG-mature-lib.md`, window 300) failed its rule: 1.043x** (27.04M against 25.92M; B3 below A's mean),
+1.054x per tick. Removed; the engine is #524's (`e9d4aa5a0072`). A pre-registered guard did its job: the fresh base run A4 came in
+1.050x above #524's three runs of the same engine on the same machine (faster ticks today), which voided reusing them; against
+those old runs the library would have read 1.063x and passed.
+**What this says.** Making the world's established functions into primitives restores INNOVATION in Bedau's sense (new functions
+that come to carry usage) without widening, and that is not the same as finding more: at the horizon of a mature restart the field's
+distinct-function count is level within the design's resolution. Not measured: a long field (establishment matters over hours, not
+22 minutes), a library that is saved, the count in a fresh field. **Reuse of base runs from an earlier set is fragile even on one
+machine on one day: run the base arm inside the set.**
+
 ### #552 — A NIGHT FIELD AT THE CEILING (#516's constant opening window, #517's engine): 264.9 million in 7.9 hours, the rate held at 0.86x
 Measuring session. `PREREG-night3.md`. One field alone, pinned `88818c6bcf48`, 22 legs of 1,300 s, 27 universes in every sample.
 - **The ceiling binds early and for good:** first universe at 12 inputs at 47 minutes, 24 of 27 by 86, 26 by 108, all 27 by 6.9 hours.
