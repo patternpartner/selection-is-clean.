@@ -1248,7 +1248,7 @@ const LIVENESS_DECLARED=[
   // #183: cosmos.law already existed and now actually fires - it is a PROPOSAL, and the two verdicts
   // are declared beside it so a run where every law was reverted is distinguishable from one where
   // none was ever proposed.
-  'phys.reaction','cosmos.lawKept','cosmos.lawRevert','cosmos.lawUndo','cosmos.lawRelax',
+  'phys.reaction','cosmos.lawKept','cosmos.lawRevert','cosmos.lawUndo','cosmos.lawRelax','cosmos.trialResumed','cosmos.lawRepair',
   'law.capacityRefused',   // #232: a proposal refused because it would lift carrying capacity past LAW_K_MAX
   'mech.propose','mech.kept','mech.revert','mech.undo',   // #253: the switchboard - a world switching its own mechanisms
   'probe.author','probe.drift','probe.claim','probe.promote','oee.bonus',   // #184
@@ -2505,6 +2505,24 @@ function demeAllows(i,j){
 // ABSENT KEY MEANS DECLARATIONS, which is exactly the pre-#216x behaviour and the correct inheritance
 // for every save written before this line existed.
 function lawPersistOn(){ return (typeof globalThis==='undefined')||((globalThis.__LAW_PERSIST??1)|0)!==0; }
+// #528: A LAW ON PROBATION SURVIVES A RELOAD, AND A LAW NEVER JUDGED DOES NOT. #216x saved the law VALUES but not the trial on probation,
+// so a reload left a proposal in force with no verdict ever to come. In a field a reload comes every chained leg, every tab kill and every
+// container restart, and a trial needs ~5,300 ticks from a boot (600 of baseline, ~670 to a proposal, 4,000 of probation): 35-45 minutes
+// of a mature field. A 151-minute chained field held ZERO verdicts in all 27 universes while laws had moved in most of them, and its two
+// depleted universes held BIRTH_ENERGY_COST at 1.382 and 0.726 (default 0.25): a birth price no store could meet, kept unjudged. Node
+// never reloads, so there the same trial was reverted (seed 2: proposed at 5,706, reverted at 9,707, the population back). Now (1) the trial
+// is saved (LAWT) and resumed with its elapsed ticks, baseline and running sum; (2) on load, a law away from its declared default that the
+// saved record never KEPT, and that is not the resumed trial, returns to its default (a world change on reload, said so in
+// PREREG-lawtrial.md). LAW_TRIALSAVE=0 restores the old load and save exactly.
+function lawTrialSaveOn(){ return (typeof globalThis==='undefined')||((globalThis.__LAW_TRIALSAVE??1)|0)!==0; }
+function lawRestoreTrial(g){ let keep=null;
+  const t=g&&g.LAWT; if(t&&typeof t==='object'&&typeof t.law==='string'){ const idx=LAW_DECLARED.findIndex(r=>r.name===t.law);
+    if(idx>=0&&isFinite(+t.from)&&isFinite(+t.to)&&isFinite(+t.base)){ __lawTrial={idx,from:+t.from,to:+t.to,startTick:(tick|0)-Math.max(0,t.el|0),baseline:+t.base,sum:+t.sum||0,n:t.n|0,viable:isFinite(+t.viable)?+t.viable:LAW_VIABLE,probation:isFinite(+t.prob)?+t.prob:LAW_PROBATION}; keep=t.law; fired('cosmos.trialResumed'); } }
+  if(!__lawDefaults)return; let fixed=0;
+  for(const r of LAW_DECLARED){ if(r.name===keep)continue; const d=__lawDefaults[r.name]; if(typeof d!=='number')continue; let v; try{ v=+r.get(); }catch(_){ continue; } if(!isFinite(v)||v===d)continue;
+    let kept=false; for(const e of __lawLog) if(e&&e[1]===r.name&&e[4]===1){ kept=true; break; } if(kept)continue;
+    try{ r.set(d); fixed++; }catch(_){} }
+  if(fixed){ fired('cosmos.lawRepair'); recordEvent('law_repair',{n:fixed},0); } }
 // === #253 - THE SWITCHBOARD: a world may switch its own mechanisms off, and back on ======================
 // #252's first stage (OEE-NOTES). #249 culled what was switched OFF; this hands the LIVE mechanisms to the world.
 // Each name below is a mechanism the LIVE block turns on and reads at call time, so flipping it mid-run takes
@@ -13062,6 +13080,7 @@ function encodeGenome(){
     SWBL:switchboardOn()?__mechLog.slice(-40):undefined,
     LAWV:lawPersistOn()?(function(){ const o={}; for(const _r of LAW_DECLARED){ try{ const _v=+_r.get();
       if(isFinite(_v))o[_r.name]=+(_v).toPrecision(7); }catch(_){} } return o; })():undefined,   // #216x the values, not just the record
+    LAWT:(lawPersistOn()&&lawTrialSaveOn()&&__lawTrial&&__lawTrial.mech===undefined&&LAW_DECLARED[__lawTrial.idx])?{law:LAW_DECLARED[__lawTrial.idx].name,from:+__lawTrial.from,to:+__lawTrial.to,el:(tick-__lawTrial.startTick)|0,base:+__lawTrial.baseline,sum:+__lawTrial.sum,n:__lawTrial.n|0,viable:+(__lawTrial.viable!==undefined?__lawTrial.viable:LAW_VIABLE),prob:+(__lawTrial.probation!==undefined?__lawTrial.probation:LAW_PROBATION)}:undefined,   // #528: the law on probation, so a reload resumes its trial
     ace:genome.autonomyCede===undefined?undefined:+(+genome.autonomyCede).toFixed(4), // #182 how much this lineage cedes to its collective
     ufm:genome.uaFoldMode===undefined?undefined:(Math.round(genome.uaFoldMode)|0),   // #181 compiler output stage
     ufk:genome.uaFoldK===undefined?undefined:+(+genome.uaFoldK).toFixed(4),
@@ -13451,6 +13470,7 @@ function decodeGenome(data){
         // change reached no existing universe: all but one in the user's field held LAW_RATE at exactly 0.0006.
         if(typeof _v==='number'&&isFinite(_v)&&LAW_SUPERSEDED[_r.name]===_v) continue;
         if(typeof _v==='number'&&isFinite(_v)){ try{ _r.set(__cl(_v,_r.lo,_r.hi)); }catch(_){} } } }
+    if(lawPersistOn()&&lawTrialSaveOn())lawRestoreTrial(g);   // #528
     if(typeof g.ace==='number')genome.autonomyCede=+g.ace;     // #182 (absent -> undefined -> reads 0.5 -> the pre-#182 boundary)
     if(typeof g.ufm==='number')genome.uaFoldMode=g.ufm|0;      // #181 (absent -> undefined -> mode 0 -> the pre-#181 compiler)
     if(typeof g.ufk==='number')genome.uaFoldK=+g.ufk;
