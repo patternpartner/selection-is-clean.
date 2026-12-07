@@ -33486,8 +33486,17 @@ Measuring session. `PREREG-night4.md` (the engine session's reading, registered 
   field now reaches overnight, not a comparison of engines (A/A spread about 15%, #482).
 Caveats: one field; grade past five inputs an upper bound; the union is in a 12-input space for most of the night in both #552 and here.
 **#553b — the late drop is the depleted universes, not the healthy ones** (from the samples, no run). Each universe's own finds per tick
-(slot [3] over slot [1], within a leg), splitting off the three that ever fell under 1,000 alive (L1_7 from leg 8, L2_2 and L2_0 later):
+(slot [3] over slot [1], within a leg), splitting off the three that ever fell under 1,000 alive (L2_2 in leg 8, L1_7 in leg 14, L2_0 in leg 20):
 **the healthy universes found 493-501 a tick in legs 4-6 and 503, 480, 510 in legs 20-22 (about 1.00x), and 488-529 in every leg
 between.** The depleted ones found 71-237 a tick once depleted (one at 493 in the leg it fell). So on #524's engine a universe that
 stays populated does not slow through a night at the 12-input ceiling; what the field loses late is universes collapsing and not
 regrowing (#509's late depletion, which #514 found is not predation). The field-wide 0.90x is that, plus fewer ticks per leg.
+
+**#553c — how the three fell** (the engine session's questions, from the same samples). (a) The 24 healthy universes: 496 a tick in legs
+4-6, 511 in legs 8-19, 498 in legs 20-22 (0.97x of 8-19, 1.00x of 4-6): the field's late drop is the depleted three plus fewer ticks.
+(b) All three were at 12 inputs, long past opening, when they fell: L2_2 at 2.9 hours (leg 8), L1_7 at 5.0 (leg 14), L2_0 at 7.1
+(leg 20). (c) **Each fall is sudden**: alive steady at 1,550-1,750 minute after minute, then 1,435 -> 1,139 -> 854 -> 600 (L2_2),
+1,675 -> 1,199 -> 715 (L1_7), 1,601 -> 1,297 -> 909 (L2_0), a halving in two to three minutes with nothing in the minutes before it.
+**None regrew**: afterwards they hover at 350-960 (L2_2 for 14 legs; L2_0 at 955-1,241 in its last three). Births per universe are not
+in the field samples (slot columns: ticks, alive, finds, boot, inputs, opening window, payment counters), so "what births did" is not
+answered here; a crash of that shape in two minutes is an event (an outbreak, or a mass failure to pay), not a slow decline.
