@@ -33451,3 +33451,18 @@ Measuring session. `PREREG-night3.md`. One field alone, pinned `88818c6bcf48`, 2
   early decline**; a higher ceiling is not shown to be needed, and not shown useless. The decline matches #524's diagnosis in time
   (the payment table filling, 6.7-8.1% refused in a mature field); #524 shipped after this run began, so this night is the world before it.
 Caveats: one field; the grade past five inputs is an upper bound; the union is not comparable with #551's (different input spaces).
+
+### #553 — A NIGHT ON #524'S ENGINE: 444.9 million in 7.9 hours; the table's decline is gone, a late one is not (0.900x, no claim)
+Measuring session. `PREREG-night4.md` (the engine session's reading, registered before leg 1). One field alone, pinned `e9d4aa5a0072`
+(the shipped engine: #516 constant window, #517-#519 speed, #524 4x payment table with lazy refill), 22 legs, 27 universes throughout.
+- **Union 444,867,481** in 28,560 s, all 27 universes at the 12-input ceiling from 86 minutes (first at 35). New per tick: 424, 419, 423
+  in legs 4-6; 393-419 through legs 7-19 (0.966x); 391, 361, 388 in legs 20-22. **0.9001x: partly removed, no claim** (rule: 0.95
+  removed, 0.90 something else), on the line.
+- **Full-table refusals under 0.1% of outputs all night** (old table: 6.7-8.1% in a mature field, #523). The middle of the night is
+  flat where #552's eased about 1% a leg, so the table was part of #552's decline and #524 took that part.
+- **A late drop remains** (legs 20-22), with no refusals: per universe at 12, finds per tick fell 493 -> 445-476. Depleted universes rose
+  from none (to leg 7) to three of 27 by the end (352-504 creatures). One field does not separate those universes from a field-wide
+  trend; the next look is per-universe finds in the last legs with the depleted ones set apart.
+- **Beside #552** (264.9 million in the same field time, engine before #518-#524): 1.68x. One field each; this is the level a viewer's
+  field now reaches overnight, not a comparison of engines (A/A spread about 15%, #482).
+Caveats: one field; grade past five inputs an upper bound; the union is in a 12-input space for most of the night in both #552 and here.
