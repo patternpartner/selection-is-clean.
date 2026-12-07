@@ -10832,7 +10832,9 @@ const tIc=TASKS_ON?new Uint8Array(CAP):null, tPE=TASKS_ON?new Int32Array(CAP).fi
 // size 17+ 1.28x. #475 SHIPPED (PREREG-pays8.md): 8, against 4: 8 of 8 ahead, median 1.16x, size 17+ 1.22x. #473: no limit (255)
 // doubled the count against 2 and halved size 17+ (not shipped). TASK_PAYS=4, 2 or 1 restores. tPN counts them.
 const TASK_PAYS=Math.max(1,__tk('__TASK_PAYS',32)|0)   /* #485 SHIPPED (PREREG-pays32.md): 32 after #484, against 8: 8 of 8, median 1.85x, size 17+ 1.96x; 8 restores */, tPN=TASKS_ON?new Uint8Array(CAP):null;
-const iOut=new Uint32Array(CAP), iRef=new Uint32Array(CAP), iTriv=new Uint32Array(CAP), iPay=new Uint32Array(CAP), iKid=new Uint32Array(CAP), iT0=new Int32Array(CAP);   /* #529: per creature, its life: outputs, copies refused, trivial, paid, offspring (instrument only; no draws) */
+const iOut=new Uint32Array(CAP), iRef=new Uint32Array(CAP), iTriv=new Uint32Array(CAP), iPay=new Uint32Array(CAP), iKid=new Uint32Array(CAP), iT0=new Int32Array(CAP);
+const REPL_RANK=(__tkG('__REPL_RANK',0)|0)!==0, REPL_RANKT=Math.max(1,__tkG('__REPL_RANKT',100)), REPL_RANKD=Math.exp(-1/REPL_RANKT);
+const replReq=[], rInc=new Float64Array(CAP), rIncT=new Int32Array(CAP);   /* #530: see replRankPass */   /* #529: per creature, its life: outputs, copies refused, trivial, paid, offspring (instrument only; no draws) */
 const tRd=TASKS_ON?new Uint32Array(CAP*4):null, tRdE=TASKS_ON?new Int32Array(CAP*4).fill(-1):null, tRdI=TASKS_ON?new Uint8Array(CAP):null;
 const tCap=TASKS_ON?new Float64Array(TASK_NF):null, tRes=TASKS_ON?new Float64Array(TASK_NF):null;
 // #524: TASK_LAZYR=1 - a pool regrows in closed form when it is touched (cap - (cap-res)*(1-rate)^ticks) instead of a step every tick
@@ -10917,7 +10919,7 @@ function taskTick(){   // once per tick, before the solo programs run: the epoch
 function taskBirth(i){ const o=i*4; tW.fill(0,o,o+4); tJ.fill(0,o,o+4); tDm.fill(0,o,o+4); tK.fill(-1,o*4,o*4+16); tLast[i]=0; tLastE[i]=-1; tLastJ[i]=0xFFFFFFFF; tLastDm[i]=0; tLastK[i]=-1;
   tIc[i]=0; tPE[i]=-1; tRdE.fill(-1,o,o+4); tRdI[i]=0; tRE[i]=-1; if(TASK_OPEN)oBirth(i); if(TASK_GAME){ gHist[i]=0; gStrat[i]=0xFFFF; } }
 function taskMove(w,r){ const a=w*4, b=r*4; for(let q=0;q<4;q++){ tW[a+q]=tW[b+q]; tJ[a+q]=tJ[b+q]; tDm[a+q]=tDm[b+q]; tRd[a+q]=tRd[b+q]; tRdE[a+q]=tRdE[b+q]; } for(let q=0;q<16;q++)tK[a*4+q]=tK[b*4+q];
-  tLast[w]=tLast[r]; tLastE[w]=tLastE[r]; tLastJ[w]=tLastJ[r]; tLastDm[w]=tLastDm[r]; tLastK[w]=tLastK[r]; tIc[w]=tIc[r]; tPE[w]=tPE[r]; tPN[w]=tPN[r]; if(TASK_GAME){ gHist[w]=gHist[r]; gStrat[w]=gStrat[r]; } tRdI[w]=tRdI[r]; tRx[w]=tRx[r]; tRy[w]=tRy[r]; tRE[w]=tRE[r]; tRT[w]=tRT[r]; iOut[w]=iOut[r]; iRef[w]=iRef[r]; iTriv[w]=iTriv[r]; iPay[w]=iPay[r]; iKid[w]=iKid[r]; iT0[w]=iT0[r]; if(TASK_OPEN)oMove(w,r); }
+  tLast[w]=tLast[r]; tLastE[w]=tLastE[r]; tLastJ[w]=tLastJ[r]; tLastDm[w]=tLastDm[r]; tLastK[w]=tLastK[r]; tIc[w]=tIc[r]; tPE[w]=tPE[r]; tPN[w]=tPN[r]; if(TASK_GAME){ gHist[w]=gHist[r]; gStrat[w]=gStrat[r]; } tRdI[w]=tRdI[r]; tRx[w]=tRx[r]; tRy[w]=tRy[r]; tRE[w]=tRE[r]; tRT[w]=tRT[r]; iOut[w]=iOut[r]; iRef[w]=iRef[r]; iTriv[w]=iTriv[r]; iPay[w]=iPay[r]; iKid[w]=iKid[r]; iT0[w]=iT0[r]; rInc[w]=rInc[r]; rIncT[w]=rIncT[r]; if(TASK_OPEN)oMove(w,r); }
 // the nearest living particle in sector s (of 8, world axes) within one interaction radius, from the cells sunStep listed this tick
 function taskNeighbour(i,s){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.floor(px[i]/fw),0,FIELD_W-1), cy=__cl(Math.floor(py[i]/fh),0,FIELD_H-1); let best=-1, bd=CELL*CELL;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){ const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=FIELD_W||y>=FIELD_H)continue;
@@ -10965,7 +10967,7 @@ function taskOp(t,src,dst,i){ if(TASK_OPEN)return taskOpN(t,src,dst,i); const d=
   else { T=taskFn(v); if(T<0||T===0||T===0xFFFF||T===0xFF00||T===0xF0F0||T===0xCCCC||T===0xAAAA){ tEv.trivial++; return; } if(tPE[i]===e)return; }
   tPE[i]=e;   // one payment per epoch
   if(TASK_IN===5)tLastK[i]=T;   // #392: the slot this payment may just have taken
-  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; if(TASK_IN===5){ tLastPaid[T]=tick; tSeen[T]=1; if(seen5Add(tKey[T]))tSeenN++; } else if(!tSeen[T]){ tSeen[T]=1; tSeenN++; } tEv.paid++; if(tG!==null){ const c=sunCell(i); tG[c]=tKey[T]; tGZ[c]=TASK_SZ[T]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; } if(__taskOnPay!==null)__taskOnPay(i,T,D);   /* #356: a rig's read-only hook; the word's read keys are tK[D*4..D*4+3] */  tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
+  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; if(TASK_IN===5){ tLastPaid[T]=tick; tSeen[T]=1; if(seen5Add(tKey[T]))tSeenN++; } else if(!tSeen[T]){ tSeen[T]=1; tSeenN++; } tEv.paid++; if(tG!==null){ const c=sunCell(i); tG[c]=tKey[T]; tGZ[c]=TASK_SZ[T]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; } if(__taskOnPay!==null)__taskOnPay(i,T,D);   /* #356: a rig's read-only hook; the word's read keys are tK[D*4..D*4+3] */  tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; if(REPL_RANK)rPay(P,g); const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
   if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let m=0; for(let q=0;q<4;q++) if(tK[D*4+q]>=0)m++; if(m){ const tx=TASK_TROPH*g/m; for(let q=0;q<4;q++){ const k=tK[D*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
 // #376: TASK_SHUFFLE=1 - the CONTROL for "selected": every payment's energy goes to a uniformly random living creature instead of the one
 // that computed the function. Pools, the drain, one-payment-per-epoch and every counter are unchanged; only the link between
@@ -11219,7 +11221,7 @@ function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o
   if(tPE[i]!==e){ tPE[i]=e; tPN[i]=1; } else tPN[i]++; tLastK[i]=T; oZE+=(TASK_SZ[T]-oZE)/500; oWin.paid++; if(oC[T]===tNin)oWin.top++;
   if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(seen5Add(key)){ tSeenN++; oLog(key,TASK_SZ[T],oC[T]); if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
   if(tG!==null){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=TASK_SZ[T]; for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; }
-  if(__taskOnPay!==null)__taskOnPay(i,T,kD); tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
+  if(__taskOnPay!==null)__taskOnPay(i,T,kD); tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; if(REPL_RANK)rPay(P,g); const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
   if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let n=0; for(let q=0;q<4;q++) if(tK[kD*4+q]>=0)n++; if(n){ const tx=TASK_TROPH*g/n; for(let q=0;q<4;q++){ const k=tK[kD*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
 // the open world in a snapshot: the input count, the ground's tables and the lifetime record
 // #446 (tested, removed): universes sending each other the functions their grounds hold (a random cell's function, written into a
@@ -22209,7 +22211,7 @@ function addParticle(x,y,tv,born,parentA,parentB){
     worldEnergy-=BIRTH_ENERGY_COST; fired('birth.paid'); }
   }
   const i=N++; if(tick>0)__cumBirths++;   /* #527c: every creature made after boot, after every refusal */
-  iOut[i]=0; iRef[i]=0; iTriv[i]=0; iPay[i]=0; iKid[i]=0; iT0[i]=tick; if(parentA>=0&&parentA<CAP)iKid[parentA]++;
+  iOut[i]=0; iRef[i]=0; iTriv[i]=0; iPay[i]=0; iKid[i]=0; iT0[i]=tick; rInc[i]=0; rIncT[i]=tick; if(parentA>=0&&parentA<CAP)iKid[parentA]++;
   px[i]=x;py[i]=y;
   vx[i]=(Math.random()-.5)*(born?2:.3);vy[i]=(Math.random()-.5)*(born?2:.3);
   for(let d=0;d<DIMS;d++){const _t=tv?tv[d]:0; tend[i*DIMS+d]=Number.isFinite(_t)?_t:0;} // chokepoint: a particle must never be born with a non-finite tendency (stale pre-growth source vectors can carry NaN)
@@ -22334,7 +22336,7 @@ function addCompound(x,y,nt,nvx,nvy,na,np,nf,parentA,parentB){
     worldEnergy-=BIRTH_ENERGY_COST; fired('birth.paid'); }
   }
   const i=N++; if(tick>0)__cumBirths++;   /* #527c: every creature made after boot, after every refusal */
-  iOut[i]=0; iRef[i]=0; iTriv[i]=0; iPay[i]=0; iKid[i]=0; iT0[i]=tick; if(parentA>=0&&parentA<CAP)iKid[parentA]++;
+  iOut[i]=0; iRef[i]=0; iTriv[i]=0; iPay[i]=0; iKid[i]=0; iT0[i]=tick; rInc[i]=0; rIncT[i]=tick; if(parentA>=0&&parentA<CAP)iKid[parentA]++;
   px[i]=x;py[i]=y;vx[i]=nvx;vy[i]=nvy;
   for(let d=0;d<DIMS;d++){const _t=nt[d]; tend[i*DIMS+d]=Number.isFinite(_t)?_t:0;} // chokepoint: never born with a non-finite tendency
   if(parentA>=0&&parentA<N) inheritMutate(i);   // INHERIT -- see addParticle
@@ -26444,7 +26446,22 @@ function updateParticles(){
   }
 }
 
-function executeSoloVM(){
+function replBirth(i){ const _nt=new Float32Array(DIMS); for(let _d=0;_d<DIMS;_d++)_nt[_d]=tend[i*DIMS+_d];
+  const _ci=addParticle(px[i]+(Math.random()-0.5)*12,py[i]+(Math.random()-0.5)*12,_nt,true,i,-1); if(_ci>=0){ if(TASK_GAME&&TASK_GAMEH)gStrat[_ci]=(TASK_GAMEHM===2&&Math.random()>=TASK_GAMEM)?gStrat[i]:gameStratOf(i); /* #513c-d */ birthsThisTick++; fired('repl.birth'); if(REPL_SEX)replSexBirth(_ci,i); } }
+/* #530: WHO GETS THE BIRTH WHEN THERE IS NO ROOM. The array is full nearly always (a mature 12-input universe holds ~1,700 of 1,800
+   slots; at five inputs in node 54,000-153,000 births a 500-tick window are refused for space against ~50 for want of store), so the
+   free slots a compaction opens went to the first requesters in array order: the oldest (parents' age rank 0.86, slot fraction 0.15).
+   And 97% of task income overflowed the store's cap, so pay bought nothing once a store was full: copiers (30-60% of outputs copies)
+   had as many offspring as computers. REPL_RANK=1: requests wait for the end of the solo pass; if they outnumber the free slots, the
+   slots go to the highest recent income (an exponential average of payments, time constant REPL_RANKT ticks). Off: byte-identical. */
+/* (REPL_RANK, its knobs and arrays are declared beside iOut, before anything can be born or paid) */
+function rScore(i){ const dt=tick-rIncT[i]; return dt>0?rInc[i]*Math.pow(REPL_RANKD,dt):rInc[i]; }
+function rPay(i,g){ rInc[i]=rScore(i)+g; rIncT[i]=tick; }
+function replRankPass(){ if(replReq.length===0)return; if(replReq.length>CAP-N){ const sc=new Map(); for(const i of replReq)sc.set(i,rScore(i)); replReq.sort((a,b)=>sc.get(b)-sc.get(a)); __liveness['repl.rankContest']=(__liveness['repl.rankContest']|0)+1; }
+  for(const i of replReq){ if(N>=CAP)break; if(!palive[i]||pE[i]<birthPrice())continue; const g0=genome; genome=pGenome[i]||genome; try{ replBirth(i); }finally{ genome=g0; } }
+  replReq.length=0; }
+function executeSoloVM(){ try{ executeSoloVM0(); }finally{ if(REPL_RANK)replRankPass(); } }
+function executeSoloVM0(){
   for(let i=0;i<N;i++){
     if(!palive[i])continue;
     if(__STIME&&!particleActive(i)){ __tickSkips++; continue; }   // #192: between beats, a particle does not run its program alone either
@@ -26495,8 +26512,7 @@ function executeSoloVM(){
     mutPressureAccum+=vmActions[6]*soloInfluence*0.00005;
     if(REPL_COST){ pE[i]-=REPL_INSTR_C*nInst; if(pE[i]<0){ pE[i]=0; pAdq[i]=0; } }   // #283: the run is paid for
     if(REPL_ON&&vmActions[4]>REPL_T&&pE[i]>=birthPrice()){   // #273: the program asked, the store pays (in addParticle's gate)
-      const _nt=new Float32Array(DIMS); for(let _d=0;_d<DIMS;_d++)_nt[_d]=tend[i*DIMS+_d];
-      const _ci=addParticle(px[i]+(Math.random()-0.5)*12,py[i]+(Math.random()-0.5)*12,_nt,true,i,-1); if(_ci>=0){ if(TASK_GAME&&TASK_GAMEH)gStrat[_ci]=(TASK_GAMEHM===2&&Math.random()>=TASK_GAMEM)?gStrat[i]:gameStratOf(i); /* #513c-d */ birthsThisTick++; fired('repl.birth'); if(REPL_SEX)replSexBirth(_ci,i); } }
+      if(REPL_RANK)replReq.push(i); else replBirth(i); }   /* #530: under REPL_RANK the request waits for the end of the pass */
     applyUserEffects(i,-1,soloInfluence); // #132: authored verbs, solo path. j=-1, so CONSERVED mode
                                           // has no partner to trade with and falls back to LOCAL —
                                           // the same honesty op227/op231 already use in solo context.
