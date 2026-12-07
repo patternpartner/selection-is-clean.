@@ -407,6 +407,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   The rig's per-minute read costs ~8% of a mature field's ticks. **The 12-input ceiling HOLDS the rate** (#552's night field: 26 of
   27 at 12, field new/tick flat for six legs), so it is not the lever. 6.7-8.7% of a mature field's outputs are refused by a full
   payment table (#523; `seen().ev`, field-rate column 12); a 4x table found 1.16x per tick but ticked 0.88x (the per-tick refill): 1.030x, not shipped.
+  **`#525`: a library of each universe's four highest-INCOME functions, loadable by INPUT, brought establishment back at the
+  12-input ceiling in node (33-112 per cohort against 0-36) and found 1.043x in a mature field: removed.** Innovation is not count.
+  Ranked by payment COUNT the top functions are complements of one input (NOT x is paid at size 1). And run the base arm INSIDE a
+  set: a fresh base run read 1.050x above the same engine's runs from hours earlier on the same machine.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
