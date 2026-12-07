@@ -15,3 +15,10 @@ Measure: distinct functions added to the union; ticks.
 
 **Rule.** The world is identical, so this asks only whether the speed carries into a field. **KEEP** (lean on by default) if mean(B)
 >= mean(A); otherwise the lean branches are removed (no gain shown is no reason to carry the code). The ratio is reported either way.
+
+## Amendment (before any new-host B result was seen)
+The container was restarted during A2 (lost at ~21 of 21.7 minutes, rerun) and came back on a different host (kernel
+6.18.44-fc-v1252 -> v1300). The rerun A2 ticked 55,202 against 74,556-79,100 for the three runs before. Runs on two machines are
+not compared (CLAUDE.md), so A1, B1, B2 (old host) are set aside and reported only, and the set is 3 against 3 on the new host:
+A2 (done), A3 (running at this amendment), then B3, B4, A4, B5. The rule is unchanged.
+Old host, reported only: A1 29,117,482 (74,935 ticks); B1 31,705,433 (79,100); B2 30,269,069 (74,556).
