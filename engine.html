@@ -22180,7 +22180,7 @@ function addParticle(x,y,tv,born,parentA,parentB){
     else { if(worldEnergy<BIRTH_ENERGY_COST){ fired('birth.refused'); return-1; }
     worldEnergy-=BIRTH_ENERGY_COST; fired('birth.paid'); }
   }
-  const i=N++;
+  const i=N++; if(tick>0)__cumBirths++;   /* #527c: every creature made after boot, after every refusal */
   px[i]=x;py[i]=y;
   vx[i]=(Math.random()-.5)*(born?2:.3);vy[i]=(Math.random()-.5)*(born?2:.3);
   for(let d=0;d<DIMS;d++){const _t=tv?tv[d]:0; tend[i*DIMS+d]=Number.isFinite(_t)?_t:0;} // chokepoint: a particle must never be born with a non-finite tendency (stale pre-growth source vectors can carry NaN)
@@ -22304,7 +22304,7 @@ function addCompound(x,y,nt,nvx,nvy,na,np,nf,parentA,parentB){
     else { if(worldEnergy<BIRTH_ENERGY_COST){ fired('birth.refused'); return-1; }
     worldEnergy-=BIRTH_ENERGY_COST; fired('birth.paid'); }
   }
-  const i=N++;
+  const i=N++; if(tick>0)__cumBirths++;   /* #527c: every creature made after boot, after every refusal */
   px[i]=x;py[i]=y;vx[i]=nvx;vy[i]=nvy;
   for(let d=0;d<DIMS;d++){const _t=nt[d]; tend[i*DIMS+d]=Number.isFinite(_t)?_t:0;} // chokepoint: never born with a non-finite tendency
   if(parentA>=0&&parentA<N) inheritMutate(i);   // INHERIT -- see addParticle
@@ -25841,7 +25841,7 @@ function executeVM(i,j,sim,d){
     for(let dd=0;dd<DIMS;dd++)nt[dd]=inheritOn()?(Math.random()<0.5?tend[i*DIMS+dd]:tend[j*DIMS+dd]):(tend[i*DIMS+dd]+tend[j*DIMS+dd])*0.5;   // INHERIT: each axis whole from one parent (particulate) instead of the midpoint (blending)
     addParticle(cx,cy,nt,false,i,j);
     amp[i]*=0.7;amp[j]*=0.7;
-    birthsThisTick++; __cumBirths++;
+    birthsThisTick++;
     if(__SPEC.assort)_specAccept(i);
     }
   }
@@ -26030,7 +26030,7 @@ function executeClusterVM(i,j,sim,d){
     for(let dd=0;dd<DIMS;dd++)nt[dd]=inheritOn()?(Math.random()<0.5?tend[i*DIMS+dd]:tend[j*DIMS+dd]):(tend[i*DIMS+dd]+tend[j*DIMS+dd])*0.5;   // INHERIT: each axis whole from one parent (particulate) instead of the midpoint (blending)
     addParticle(cx,cy,nt,false,i,j);
     amp[i]*=0.75;amp[j]*=0.75;
-    birthsThisTick++; __cumBirths++;
+    birthsThisTick++;
     if(__SPEC.assort)_specAccept(i);
     }
   }
