@@ -6,7 +6,7 @@ samples had no births or deaths. #527 (engine session; instrument only, digest u
 written by `field-rate.js` as slot column 13, cumulative since boot: b births, dP starvation deaths (store fails upkeep), dA age, dE
 escape, pN predation events, pD store drained by predators, sM mean store of the living, al alive.
 
-**Design:** the same arrangement as #553: one fresh field alone, default field, pinned engine sha1 `a8bcc6fb1ee0` (repo `64ab7e07`; #527b, after a false start on `fed82f4f29ec` whose dP and dA reset every window, stopped at two minutes and discarded),
+**Design:** the same arrangement as #553: one fresh field alone, default field, pinned engine sha1 `b43047c269b9` (main `28aded34`, #527b; the engine session quoted `a8bcc6fb1ee0`, main's file hashes to this one and carries `__cumDP`/`__cumDA`, after a false start on `fed82f4f29ec` whose dP and dA reset every window, stopped at two minutes and discarded),
 22 legs of 1,300 s (`night-leg.sh`, `NAME=ln5 FZ=/home/user/night4`). This container moved host after #553 (kernel 6.18.44-fc-v1252
 then, v1300 now), so this night's rates are not pooled with #550-#553. Read with `analyse-night.js ln5` (`LIFE=1`: per universe that
 falls under 1,000 alive, per minute from 10 minutes before the fall to 3 legs after, the per-minute differences of b, dP, dA, dE, pN,
