@@ -33533,3 +33533,21 @@ The engine now keeps cumulative births and predation events and drain beside its
 returns them per universe (`life`: `b` births, `dP` starvation, `dA` age, `dE` escape, `pN`/`pD` predation events and store drained,
 `sM` mean store, `al` alive); `field-rate.js` writes them as slot column 13. Digest `b1632060` unchanged; substrate 264/0 at 40.
 Founders placed at boot are not births. **Corrected the same hour:** `deathsByPhysics` and `deathsByAge` are reset at every instrument window, so the first `dP`/`dA` were window counts, not cumulative (caught by a negative difference in `probe-life.js`). `__cumDP`/`__cumDA` now count at the same sites; there are exactly three death sites (starvation, age, escape), so the three partition all deaths. **And births (#527c):** counted first at the two `birthsThisTick` sites, which missed the REPL path (about 1,000 deaths a window against 0-3 births with alive steady), then at function entry, which counted refused calls (11,000-36,000); now at `const i=N++` in `addParticle` and `addCompound`, after every refusal. Check: births - (dP+dA+dE) equals the change in alive (-109/-109, 123/123, -83/-83, 9/8). `bR` is the engine's refused-birth count.
+
+### #554 — AN INSTRUMENTED NIGHT: a collapse is a two-to-four-minute STOP of births, and this night's field slowed to 0.44x while full
+Measuring session. `PREREG-night5.md` (registered before leg 1; two false starts discarded: #527's death counters reset per window, then
+births undercounted tenfold, caught by the balance row). One field alone, pinned `7eb9d4f8d72d` (#527c: per-universe births, deaths by
+cause, predation, mean store; world identical to #526), 22 legs, 7.9 hours, 27 universes in every sample. Union 323.1 million.
+- **Two collapses (L1_5 at 3.05 h, L2_4 at 6.8 h), the same shape:** births fall to 0-7 a minute for two to four minutes while age deaths
+  run on (1.5-1.7x), with no predation (absent, or falling to zero before) and no starvation spike; stores normal or high. Afterwards
+  births come in bursts and the universe partly regrows (about 1,100 of 1,700). **None of the registered readings fits** (they looked
+  for death spikes), and regrowth is not birth-blocked over three legs (0.84x, 1.17x of healthy births per creature). The event is an
+  absence of births, matching the engine session's frozen birth-price trial (#528) in shape; this night cannot see the law.
+- **RATE FALLS: legs 20-22 at 0.436x legs 4-6** (194.5 against 446.2 new a tick), the first of my nights under 0.5x, and **it is the
+  healthy universes slowing while full**: own finds per tick 525 -> 230. The output mix moved the whole night: copies of words read this
+  epoch 0.14 -> 0.31, trivial 0.10 -> 0.21, paid 0.53 -> 0.31. #553 showed the same drift but it plateaued at leg 10 (copies 0.21-0.23)
+  and its healthy universes held. Two nights, one direction, different depths; one field each. The engine session's #529-#530 reading:
+  with stores overflowing and births going to the oldest in array order, pay no longer decides who reproduces, so nothing removes copiers,
+  and a rising copy share may be neighbourhoods converging (REPL_RANK, ranking births by income, is its test).
+Caveats: one field; this container moved host after #553, so the level is not compared with #550-#553; the pre-#528 engine keeps
+moved laws across reloads, and the chained legs reload every 22 minutes.
