@@ -33485,3 +33485,9 @@ Measuring session. `PREREG-night4.md` (the engine session's reading, registered 
 - **Beside #552** (264.9 million in the same field time, engine before #518-#524): 1.68x. One field each; this is the level a viewer's
   field now reaches overnight, not a comparison of engines (A/A spread about 15%, #482).
 Caveats: one field; grade past five inputs an upper bound; the union is in a 12-input space for most of the night in both #552 and here.
+**#553b — the late drop is the depleted universes, not the healthy ones** (from the samples, no run). Each universe's own finds per tick
+(slot [3] over slot [1], within a leg), splitting off the three that ever fell under 1,000 alive (L1_7 from leg 8, L2_2 and L2_0 later):
+**the healthy universes found 493-501 a tick in legs 4-6 and 503, 480, 510 in legs 20-22 (about 1.00x), and 488-529 in every leg
+between.** The depleted ones found 71-237 a tick once depleted (one at 493 in the leg it fell). So on #524's engine a universe that
+stays populated does not slow through a night at the 12-input ceiling; what the field loses late is universes collapsing and not
+regrowing (#509's late depletion, which #514 found is not predation). The field-wide 0.90x is that, plus fewer ticks per leg.

@@ -371,6 +371,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   first leg, 266-290 from leg 10 to the end; the 12-input ceiling never reached under the doubling window).
   **`#552`: under #516's constant window the ceiling binds by 108 minutes** (26 of 27 at 12) and a night still holds (264.9 million;
   legs 20-22 at 0.86x the rate per tick of legs 4-6, easing about 1% a leg from leg 7 to 18, then level). Engine before #524.
+  **`#553`: on #524's engine a night found 444.9 million**; the middle of the night is flat (the full table was #552's decline), and the
+  late drop (0.90x) is three universes collapsing: **a universe that stays populated found as much per tick in the last legs as in legs 4-6**.
   It took `#494`, `#500`-`#503` to get there: the field had stopped at 100 minutes, 132 minutes and six hours on memory and reload
   faults, each fixed byte-identically in the world. **`#503`: `TASK_SEENMAX` (4 million) bounds each universe's lifetime set in two
   generations**; without it a field held 20-40 bytes for every function ever found and could not reload past ~208 million.
