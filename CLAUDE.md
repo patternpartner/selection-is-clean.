@@ -413,6 +413,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   12-input ceiling in node (33-112 per cohort against 0-36) and found 1.043x in a mature field: removed.** Innovation is not count.
   Ranked by payment COUNT the top functions are complements of one input (NOT x is paid at size 1). And run the base arm INSIDE a
   set: a fresh base run read 1.050x above the same engine's runs from hours earlier on the same machine.
+  **`#526`: lean words at the ceiling (the junk and dependency shadows are dropped once nothing can read them): byte-identical,
+  1.052x in a mature field, kept (`TASK_LEAN0=1` restores).** A container restart moved the set to another host (ticks 75k -> 55k a run):
+  **check `uname -r` before pooling runs across a restart.** `#553`: populated universes do not slow through a night at 12 inputs; the
+  late loss is sudden collapses that never regrow (income intact before and after), bounded at ~5-6% of a field.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
