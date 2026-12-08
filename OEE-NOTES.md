@@ -33822,3 +33822,22 @@ functions rose to 1,900-2,600 in legs 4-5, then **settled at 1,490-1,660 from le
 and is not drifting toward noise, and depth does not grow there either. **This is why a higher pay ceiling cannot be the next value (#505,
 #531): past some level a size grade pays most for a coin flip.** Any value for depth at the ceiling must rank a table against noise, not
 by size alone.
+
+### #543 - WHAT ESTABLISHES IS SIMPLE: establishment counts a finite stock of few-input functions, not building (read-only probe)
+#510 and #537 read establishment (a function born in one 1,000-tick window and paid 50+ times in a later one) as innovation, and found it
+arrives almost only after an input opens. `lab/port/probe-estab.js` (wraps the engine's own `estRoll`, draws nothing) records, at each roll,
+the inputs each newly established function DEPENDS on (`oC`) and its grade, against everything born in the window. Node, 6,000 ticks,
+outputs in `lab/port/out-estab/`:
+- **At the ceiling** (`TASK_N0=12`, seeds 11-13): 249-275 established at the first roll, of which 154-189 depend on 1-3 inputs (mostly
+  exactly 2) and 163-198 grade 8 or less; the rest are the founder's own functions (the same 12/12/24 on every seed). After that 1-40 a
+  window, again mostly 2-3 inputs and grade <= 8; deep functions (grade 255, 11-12 inputs) establish a handful in one window, then none.
+  Meanwhile 260-440 thousand are born each window, nearly all spanning all 12 inputs. **Born functions of <= 3 inputs fall from 2,200-2,850 in
+  the first window to 77-304 a window by the sixth.**
+- **The open world** (default, seeds 11-12, opening to 11 inputs): what establishes after each opening depends on 1-4 inputs and grades <= 8
+  (358 at the first opening on seed 12: 129 of 3 inputs, 118 of 4).
+The stock is small and finite: over 12 inputs there are 24 functions of one input, 660 of exactly two and about 48,000 of exactly three. So
+establishment measures **a world using up the simple functions of a space**, and an opening refills that stock (every new input adds
+11 x 10 two-input functions). Deep functions, which are 99% of what is new and what the grade rewards, almost never establish, because a deep
+function is a lineage's own word, paid while that lineage holds it. **Read any establishment verdict (including #557's) as a measure of
+the simple-function stock, not of whether the world still builds.** The building question at the ceiling belongs to the depth of what is new
+(#542: held at about 0.4 of noise all night) and the rate (held or rose all night, #553-#556).
