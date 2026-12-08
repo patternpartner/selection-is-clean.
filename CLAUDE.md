@@ -435,6 +435,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   a world selects; **#219's array order came back unseen under a new birth path**: whenever births are refused for space, ask who gets the slot.
   **`#534`: who DIES is age alone (the dying earn more than the living); culling the lowest earners found 1.3x per tick in node and
   0.955x per hour in a mature set (fewer, dearer ticks), deeper by 1.2x: removed.**
+  **`#538`: THE SIMILARITY/AMPLITUDE-PREDATION SCAN IS SKIPPED UNDER TASKS, SHIPPED (`ENTROPY_SCAN`).** 12.6% of a mature field's loop,
+  moving only amplitude, which does not kill under `STORE_DEATH`: mature set 1.16x (every run above every base run), per tick level, grade
+  1.058x. `ENTROPY_SCAN=1` restores (`6907fbeb`); default `4b65a93e`. **Ask what a costly scan still changes in today's world.**
   **`#556` (measuring session, a night on #530): the rate per tick ROSE all night** (813 -> 1,141 union-new a tick by 6.85 hours, 544.5
   million; own finds per tick 1.19x by the end), no universe depleted, four universes kept a 25x cheaper birth. **A union chain past
   ~537 million keys broke `field-rate.js`'s 2 GB write**: use `UNION=bits` (the union as a 512 MB bitmap) for any run that long.

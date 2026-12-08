@@ -33721,6 +33721,33 @@ in slot column 12. Byte-identical (`6907fbeb`, `c8803031`). Checked against the 
 reads about a fifth low**, nearly all of it the first cohort: the payment table drops pools unpaid for 1,000 ticks, and a function that
 returns after that gets an untracked pool (a pool is tracked only from a function's first ever payment, so a reload starts it clean). Read it
 as establishment within a pool's life. Per window it shows the wall #510 drew: 327 in the first window after the start, then 21, 35, 17, 1.
+**In a field** (one mature restart of `wf2-wfix`, 1,300 s, today's engine): 26.46M new functions and 149 established, all at age 1, nearly all
+in the last few minutes, as universes went from 11 to 12 inputs (7 established before that). A field universe ran about 1,660 ticks in the
+run, so a 1,000-tick window is about 13 minutes of a field and a 22-minute run sees under two windows: **the counter is for nights, not for
+mature restarts.**
+
+### #538 - THE SIMILARITY AND AMPLITUDE-PREDATION SCAN, SKIPPED UNDER TASKS: SHIPPED (1.16x in a mature set, a speed-up that removes a layer)
+Found by reading where a mature field's tick goes (#535: `applyEntropy` 12.6% of the loop, nearly all one neighbour scan) and asking what
+the scan does in today's world: it charges amplitude for similar neighbours (LEAP 12) and moves amplitude from weaker distant ones (LEAP
+14), and under `STORE_DEATH` amplitude does not kill and births are paid from the store and ranked by income. Node (12 inputs, seeds 11-12,
+4,000 ticks): 0.96x and 0.99x the new functions per tick, ticks about 1.25x faster. `PREREG-scan.md`, mature restarts, one host `v1362`:
+
+| run | scan | new functions | ticks | per tick | uncapped grade | under 1,000 |
+|---|---|---|---|---|---|---|
+| A1 (design) | on | 31.00M | 50,781 | 610 | 798 | 0 |
+| B1 (design) | off | 38.58M | 63,722 | 605 | 851 | 1 |
+| A2 | on | 29.29M | 48,261 | 607 | 809 | 0 |
+| B2 | off | 33.54M | 55,585 | 603 | 850 | 0 |
+| B3 | off | 36.03M | 58,688 | 614 | 824 | 0 |
+| A3 | on | 31.44M | 52,551 | 598 | 822 | 0 |
+| A4 | on | 28.89M | 47,846 | 604 | 784 | 0 |
+| B4 | off | 34.37M | 56,324 | 610 | 880 | 0 |
+
+Decision runs: **1.16x the count** (every B above every A), 1.148x the ticks, uncapped grade 1.058x, no universe under 1,000 in either arm.
+All three rules hold: SHIPPED under TASKS. New functions per tick are level (598-614 in both): the scan cost ticks and bought nothing
+measured. A world without TASKS keeps it (`b4b4f502` unchanged); `ENTROPY_SCAN=1` restores it (`6907fbeb`); the new TASKS default digest is
+`4b65a93e`. `slot-test` 15/0. The engine before: `e56a0fc4` (main). Not measured: a fresh field, a night (the measuring session's #557
+runs on the engine before this).
 
 ### #556 — A NIGHT ON #530'S ENGINE (births ranked by income): the rate per tick ROSE all night; the union measure broke at leg 19
 Measuring session. `PREREG-night7.md`. One field alone, pinned `f0102ce4cbf2` (#528 + #530), same chaining, 22 legs, 7.9 hours.
