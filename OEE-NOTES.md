@@ -33711,3 +33711,13 @@ browser's memory rose from 5.8 to 7.0 GB through the run (peak 8.0 GB at a save)
 13 inputs is a new key by construction), and the wider space still came in under. Before the run I wrote that a level result would earn a
 registered set; I did not run one, because a 1.03x win is unlikely against that bias and the memory cost is real on the field's largest
 target (a phone). Not changed. Not measured: establishment after the 13th opening in a field, anything past 22 minutes.
+
+### #537 - ESTABLISHMENT, COUNTED BY THE ENGINE (instrument; the world is unchanged)
+#510's innovation question could only be asked in node (`probe-activity.js`). The engine now counts it, so a field can: a function born
+(first ever paid in a universe) in 1,000-tick window w is established when its pool is paid 50+ times in one later window. `seen().ev` carries
+`est` (cumulative) and its split by age (`estA1` the next window, `estA2` two to three later, `estA4` four or more); `field-rate.js` keeps it
+in slot column 12. Byte-identical (`6907fbeb`, `c8803031`). Checked against the probe on one world (seed 11, 12 inputs, 6,000 ticks, the same
+4,139,227 functions): engine 401 (342 at age 1, 56 at 2-3, 3 at 4+), probe 492 (440 from the first cohort, then 17, 8, 15, 12). **The engine
+reads about a fifth low**, nearly all of it the first cohort: the payment table drops pools unpaid for 1,000 ticks, and a function that
+returns after that gets an untracked pool (a pool is tracked only from a function's first ever payment, so a reload starts it clean). Read it
+as establishment within a pool's life. Per window it shows the wall #510 drew: 327 in the first window after the start, then 21, 35, 17, 1.
