@@ -441,6 +441,11 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#556` (measuring session, a night on #530): the rate per tick ROSE all night** (813 -> 1,141 union-new a tick by 6.85 hours, 544.5
   million; own finds per tick 1.19x by the end), no universe depleted, four universes kept a 25x cheaper birth. **A union chain past
   ~537 million keys broke `field-rate.js`'s 2 GB write**: use `UNION=bits` (the union as a 512 MB bitmap) for any run that long.
+  **`#542`-`#543`: WHAT THE TWO LATE RULERS MEASURE.** A random 12-input table grades 3,805 (`lab/port/probe-noise.js`); a night's new
+  functions held at about 0.4 of that from leg 6 to 18, so late depth is structure, not noise, and it does not grow at the ceiling. And
+  **what ESTABLISHES is simple** (`probe-estab.js`): 1-3 inputs, grade <= 8, from a finite stock (660 two-input functions over 12 inputs)
+  that an opening refills; deep functions almost never establish. **Establishment counts the simple-function stock, not building.**
+  `#539`-`#541`: the pair loop's encounter bodies cost a field nothing (its 15% is the walk), and life length is a null.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
