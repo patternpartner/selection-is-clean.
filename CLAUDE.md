@@ -446,6 +446,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **what ESTABLISHES is simple** (`probe-estab.js`): 1-3 inputs, grade <= 8, from a finite stock (660 two-input functions over 12 inputs)
   that an opening refills; deep functions almost never establish. **Establishment counts the simple-function stock, not building.**
   `#539`-`#541`: the pair loop's encounter bodies cost a field nothing (its 15% is the walk), and life length is a null.
+  **`#557`: innovation at the ceiling over a night** (establishment, #537): in bursts (0-10 per 1,000 ticks a leg), legs 20-22 at 0.43x
+  the first ceiling legs (no claim); novelty 1.20x, union 611 million. By #543 establishment counts a finite stock of SIMPLE functions
+  (1-3 inputs), refilled by openings: read building at the ceiling from the rate and the uncapped depth of what is new, not from it.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
