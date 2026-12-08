@@ -20,3 +20,11 @@ must be born and then paid 50+ times in a LATER window, which a reload cuts). Al
 - **INNOVATION HOLDS** if legs 20-22 are at least 0.5x legs 6-8.
 - In between: reported, no claim.
 - Novelty (union new per tick, legs 20-22 against 4-6) is reported beside it as in #551-#556, with the 0.5x bar.
+
+## Amendment before leg 3 (feasibility, not results)
+The registered reading skips each universe's first 1,000 ticks of a leg. A universe runs only about 1,100-1,700 ticks a leg here
+(45,000 field ticks / 27 in leg 2, falling later), so leg 1 counted 19 universes, leg 2 only 7, and later legs would count almost
+none: the rule cannot be computed. **Amended (before any ruled leg, 2-3 or 6-8, is complete): establishment per 1,000 ticks over the
+WHOLE leg, every universe that did not re-boot in it.** A reload cuts establishment at every leg start, which biases every leg down by a
+share that grows as ticks per leg shrink, i.e. AGAINST the late legs: this amendment makes "stops" easier to reach, not "holds". The
+thresholds (0.25x legs 2-3, 0.5x legs 6-8) are unchanged. `analyse-est.js` reports both (`WHOLE=1` for the amended reading).
