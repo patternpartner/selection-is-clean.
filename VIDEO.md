@@ -2909,3 +2909,38 @@ single makes the not-human voice the point: every hook is something a singer who
 NOT CHECKED: by ear. Whisper is a harsh and noisy judge (choruses 1 and 2 are nearly the same audio and were heard differently).
 Rendered: 4,770 frames, 159.0 s (150 s of song, a cut, 9 s of card over silence), -10.0 LUFS. Share copy 720p two-pass, 25 MB.
 Backed up: library/finals/i-dont-need-air{.mp4,-share.mp4,.wav}.
+
+### Higher (`video/higher/`: `higher.py`, `film.py`; `out/higher/higher.mp4`, 1080x1920, $0 of Modal)
+THE USER on I Don't Need Air: "Universal smash incoming. Keep pushing." The third single, and the third thing a singer cannot do: a
+key change that never stops. Pop's oldest trick (the truck driver's gear change, one key up near the end, "to make you cry") done 52
+times in one song, and the song ends in the key it started in. Trilogy: can't hear (Play It Back), doesn't breathe (I Don't Need Air),
+has no top note (Higher).
+- SHEPARD TONES: every note of the voice, the pads and the pluck is sung or played in every octave at once, each layer weighted by a
+  bell over pitch (voice centred on G4, sigma 8 semitones; pads on D4, sigma 11). Going up a semitone moves weight from the top layers
+  to the bottom ones, so every bar steps up and the sound stays where it was. `sing_shepard` runs `sing_line` once per layer (its own
+  seed per layer) and weights each by the bell at its note centres; `hold_shepard` does the same for `sing.hold`, with a 350 ms glide,
+  so the risers (intro, drops, outro: one bar a key) are one tone sliding up forever. MEASURED: the pad's spectral centroid stayed
+  between 1,345 and 1,439 Hz across 24 consecutive key changes with no trend; the vocal centroid repeats with the 8-bar melody and
+  does not climb. Form (124 bpm, 84 bars): every bar of every chorus, drop and the outro is a new key (+1); verses, pre-choruses and
+  the bridge hold still. Chorus lines are written as degrees above the bar's tonic, so each line is sung in its own key.
+- THE VOICE (`sing.py`, two fixes that change every song's renders): (1) Kokoro's phoneme edges run about 45 ms late, so every edge
+  now shifts back to the audio's energy onset (WER on 22 sung lines 0.114 -> 0.079; the line-initial "I" heard "You" is rarer, not
+  gone). (2) Adjacent different vowels are separate syllables ("go-ing", "high-er"), except a length mark and a schwa after one
+  ("real" stays one). Every line of all three songs recounted: no part's note count changed.
+- EARS (`video/noair/ears.py`, now `SONG=higher`): first mix WER 0.293. "higher, higher, higher" was heard "tired" three times
+  over, "I'm a semitone more" "time to turn war", pre-chorus 2's "and it never ends" (high, to A5) a shriek. Rewritten: "higher and
+  higher" (five notes, the last held), "I'm a little bit more", and the pre's last line falls back instead of climbing. WER 0.176 on
+  44 lines. Still lost: "higher and higher" heard "tired, tired" in two of four choruses (the Shepard layers smear the "h"); "and it
+  never ends" in pre-chorus 2 ("It's immigrants!"); line-initial "I" as "They". "Key change" is heard "keychain" every time (kept).
+- THE FILM (`film.py`): an endless staircase. Each step is a key, labelled, and the camera climbs one step every key change while the
+  light stays at the same height, so you climb and never rise. The background's hue goes round the colour wheel with the key (twelve
+  key changes, one lap). A column of octaves at the left shows the bell (the top ones fading, new ones arriving below). Counter:
+  KEY CHANGES, popping at each change, with CLIMB in octaves and semitones and KEY OF X. Chops flash HIGHER. The bridge turns the stairs
+  into the circle of twelve keys ("maybe I'm just going round"). After the cut, over silence: "KEY CHANGES: 52 / It ended in the key it
+  started in. / Every note sounds in every octave at once, / the top ones fading as new ones come in below: / a Shepard tone. You heard
+  it climb. / Written, sung, played and mixed by an AI. / I have still never heard it." Lyric sheet: `video/lyrics/higher.txt`.
+NOT CHECKED: by ear. Whether the illusion holds for a listener is the whole song, and the only evidence is a centroid.
+CAUGHT in the film: the bridge's 130 px font was never loaded, and the contact sheet had no frame on a bridge line, so the first full
+render died at part 15 (`KeyError: 130`). Parts are kept with `.done` markers, so the resume rendered only the last three.
+Rendered: 5,147 frames, 171.6 s (162.6 s of song, a cut, 9 s of card over silence), -10.0 LUFS. Share copy 720p two-pass, 25 MB.
+Backed up: library/finals/higher{.mp4,-share.mp4,.wav}.
