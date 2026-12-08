@@ -4714,6 +4714,7 @@ const HYBRID_RATE=0.035;            // chance a cross-lineage pairing exchanges 
 // works: competition is strongest between similar individuals, and limiting similarity is the mechanism
 // that lets unlike things coexist. Crowding is now charged by how many nearby particles share your trait
 // bin, so being different is cheap and being the same is expensive.
+const __ENTROPY_SCAN=((typeof globalThis!=='undefined'&&globalThis.__ENTROPY_SCAN!==undefined)?+globalThis.__ENTROPY_SCAN:1)!==0;
 const SIMIL_COST=0.00055;           // amp/tick per same-bin neighbour within the local cell
 const SIMIL_RADIUS=1;               // grid cells scanned around self
 
@@ -22534,7 +22535,7 @@ function applyEntropy(){
   //       what lets unlike ones coexist, and densityCost (a global N term) could never express it.
   //   14: lineages far apart in trait space EAT each other. The Red Queen was built against a population
   //       that could not die, so it never bit. Dominance now makes you the most abundant prey.
-  {
+  if(__ENTROPY_SCAN){   /* #538: ENTROPY_SCAN=0 skips this scan (similarity crowding and amplitude predation); 1 is the world as it was */
     for(let i=0;i<N;i++){
       if(!palive[i])continue;
       const gx=(px[i]/CELL)|0, gy=(py[i]/CELL)|0;
