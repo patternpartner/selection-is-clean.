@@ -435,6 +435,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   a world selects; **#219's array order came back unseen under a new birth path**: whenever births are refused for space, ask who gets the slot.
   **`#534`: who DIES is age alone (the dying earn more than the living); culling the lowest earners found 1.3x per tick in node and
   0.955x per hour in a mature set (fewer, dearer ticks), deeper by 1.2x: removed.**
+  **`#538`: THE SIMILARITY/AMPLITUDE-PREDATION SCAN IS SKIPPED UNDER TASKS, SHIPPED (`ENTROPY_SCAN`).** 12.6% of a mature field's loop,
+  moving only amplitude, which does not kill under `STORE_DEATH`: mature set 1.16x (every run above every base run), per tick level, grade
+  1.058x. `ENTROPY_SCAN=1` restores (`6907fbeb`); default `4b65a93e`. **Ask what a costly scan still changes in today's world.**
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

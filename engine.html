@@ -4714,7 +4714,7 @@ const HYBRID_RATE=0.035;            // chance a cross-lineage pairing exchanges 
 // works: competition is strongest between similar individuals, and limiting similarity is the mechanism
 // that lets unlike things coexist. Crowding is now charged by how many nearby particles share your trait
 // bin, so being different is cheap and being the same is expensive.
-const __ENTROPY_SCAN=((typeof globalThis!=='undefined'&&globalThis.__ENTROPY_SCAN!==undefined)?+globalThis.__ENTROPY_SCAN:1)!==0;
+let __ENTROPY_SCAN=null;   /* #538 SHIPPED under TASKS (PREREG-scan.md): see applyEntropy */
 const SIMIL_COST=0.00055;           // amp/tick per same-bin neighbour within the local cell
 const SIMIL_RADIUS=1;               // grid cells scanned around self
 
@@ -22535,7 +22535,12 @@ function applyEntropy(){
   //       what lets unlike ones coexist, and densityCost (a global N term) could never express it.
   //   14: lineages far apart in trait space EAT each other. The Red Queen was built against a population
   //       that could not die, so it never bit. Dominance now makes you the most abundant prey.
-  if(__ENTROPY_SCAN){   /* #538: ENTROPY_SCAN=0 skips this scan (similarity crowding and amplitude predation); 1 is the world as it was */
+  /* #538 SHIPPED under TASKS (PREREG-scan.md): this scan (similarity crowding and amplitude predation) is skipped, since under STORE_DEATH
+     amplitude does not kill and births are paid from the store. Mature set: 33.54, 36.03, 34.37M new functions against 29.29, 31.44,
+     28.89M (1.16x) on 1.148x the ticks, uncapped grade 1.058x, no universe under 1,000 in either arm; new per tick level. A world without
+     TASKS keeps it; ENTROPY_SCAN=1 restores it under TASKS. */
+  if(__ENTROPY_SCAN===null)__ENTROPY_SCAN=__tkG('__ENTROPY_SCAN',TASKS_ON?0:1)!==0;
+  if(__ENTROPY_SCAN){
     for(let i=0;i<N;i++){
       if(!palive[i])continue;
       const gx=(px[i]/CELL)|0, gy=(py[i]/CELL)|0;
