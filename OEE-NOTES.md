@@ -33654,3 +33654,27 @@ without ranking 1,483, 17, 2, 1, 0 and 1,194, 2, 0, 1, 3; with ranking 440, 17, 
 payments going to functions born in the last two windows: 0.53-0.59 without, 0.92-0.97 with. **Ranking turns the payments over almost
 completely, and establishment between openings stays at a handful per 600,000-830,000 new functions either way.** So #530 is a faster,
 deeper search, not innovation: #510's wall (functions that matter arrive only when an input opens) is untouched. Outputs `lab/port/out-act/`.
+
+### #534 - DEATH BY INCOME AS WELL AS BIRTH: more per tick, fewer ticks, behind per hour; removed (`REPL_CULL`)
+`lab/port/probe-turnover.js` (read-only, no draws) on 12-input node worlds under #530: about 1,250 creatures request a birth at each pass
+against about 20 free slots, and deaths are by age alone. **The dying earn more than the living** (recent income 46-55 against 36-40;
+41-44% of deaths in the top income quartile). So selection acts on births only. `REPL_CULL=q`: at each compaction after a pass that
+refused births for space, the q/1000 lowest recent earners at least 100 ticks old died (no draws; 0 byte-identical, `6907fbeb`).
+Node, seeds 11-12, 6,000 ticks: 1.25x and 1.37x the new functions per tick at q 50, 1.35x and 1.42x at q 150 (slower ticks).
+**Mature set (`PREREG-cull.md`, one host `v1362`, base arm inside):**
+
+| run | engine | new functions | ticks | new per tick | uncapped mean grade |
+|---|---|---|---|---|---|
+| A1 (design) | shipped | 27.23M | 45,554 | 598 | 786 |
+| B1 (design) | cull 50 | 28.83M | 38,060 | 758 | 892 |
+| A2 | shipped | 27.78M | 47,077 | 590 | 784 |
+| B2 | cull 50 | 27.40M | 37,574 | 729 | 911 |
+| B3 | cull 50 | 27.15M | 35,480 | 765 | 954 |
+| A3 | shipped | 29.34M | 51,620 | 568 | 761 |
+
+Decision runs: B 27.27M against A 28.56M (0.955x), so rule (1) (1.03x) cannot be met: B4 would need about 31M, above every run of either
+engine. **The set was stopped at four of six for that reason**, not on a direction; by its rule (mean B below mean A) the knob is
+removed. The trade is the one #381 named: about 1.29x the finds per tick on 0.75x the ticks. A culled world holds more creatures (more
+births) and a tick costs more. What it found was deeper (uncapped grade 911-954 against 761-784), as with every change on this page that
+puts more of the slots under income. **Per tick is not per hour, again; node said 1.3x on both seeds.** Why a culled tick is dearer (births,
+younger programs, more alive) is not measured. `probe-turnover.js` is kept.

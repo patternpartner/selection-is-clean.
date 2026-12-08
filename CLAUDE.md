@@ -433,6 +433,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   what is new 216-222 against 116-118 in every base run. `REPL_RANK=0` restores (`b1632060`); default digest `6907fbeb`. **A rising copy
   share is not idleness**: copies doubled under the fix (neighbours become clones). Read `seen().cs` and `ev.overflow` before reading what
   a world selects; **#219's array order came back unseen under a new birth path**: whenever births are refused for space, ask who gets the slot.
+  **`#534`: who DIES is age alone (the dying earn more than the living); culling the lowest earners found 1.3x per tick in node and
+  0.955x per hour in a mature set (fewer, dearer ticks), deeper by 1.2x: removed.**
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
