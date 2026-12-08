@@ -33763,3 +33763,5 @@ Measuring session. `PREREG-night7.md`. One field alone, pinned `f0102ce4cbf2` (#
 - Copies start at 0.43 and fall to 0.21-0.24 (the reverse of #553-#555's rise to the same level); paid rises to 0.48. Depth is pinned at
   the grade's ceiling (p50 = p90 = 255 from leg 5), so depth past 255 is invisible on this engine (#531: paying past it trades count).
 Caveats: one field; one rig fault (above) and two OOM-cut leg-12 runs (dropped); per-hour figures moved with the rig's memory.
+**Pushed as main `3cb75fb0`, engine sha1 `03513796c8f1`.** My first message to the measuring session gave two hashes I had written
+before the push returned (neither exists); corrected within a minute. Read a hash from the pushed tree, after the push, every time.
