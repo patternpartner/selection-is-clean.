@@ -33701,3 +33701,13 @@ Removed again (engine `5a76c063`'s). **A mechanism's earlier result belongs to t
 53% of the loop (`taskOpN` 36%, `oSlot` 6%, `oHash` 4%, `taskNeighbour` 4%), the pair loop 15%, `applyEntropy` 12.6% (its crowding and
 predation scan over neighbours; 21.6% self in node). Stopping that scan's distance sum once its verdict is fixed was byte-identical and no
 faster in node (58.8 s against 61.3 s a thousand ticks): the cost is the neighbour walk, not the arithmetic. Reverted.
+
+### #536 - A 13th INPUT IN A MATURE FIELD: level on count, dearer in memory; the ceiling stays at 12 (one design pair)
+Since #516 every universe reaches the 12-input ceiling within about two hours and openings, the only source of establishment (#510, #533),
+stop. `TASK_NMAX=13` (settable since #515) against the shipped 12, one mature pair (copies of `wf2-wfix`, 1,300 s, alone, `v1362`):
+ceiling 12 found 27.33M on 44,760 ticks (every universe at 12 by the end); ceiling 13 found 26.24M on 45,102 (0.96x), with 19 of 27
+universes at 13 by the end and the per-minute increments level until the last block (1.33 then 1.10M against 1.17 then 1.46M). The
+browser's memory rose from 5.8 to 7.0 GB through the run (peak 8.0 GB at a save). The count is biased TOWARD the wider space (a function of
+13 inputs is a new key by construction), and the wider space still came in under. Before the run I wrote that a level result would earn a
+registered set; I did not run one, because a 1.03x win is unlikely against that bias and the memory cost is real on the field's largest
+target (a phone). Not changed. Not measured: establishment after the 13th opening in a field, anything past 22 minutes.
