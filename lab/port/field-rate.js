@@ -70,14 +70,29 @@ class U32Set { constructor(b) { this.t = new Uint32Array(1 << b); this.m = (1 <<
     this.t[h] = k; this.size++; if (this.size > this.t.length * 0.6) this._grow(); return this; }
   _grow() { const o = this.t; this.t = new Uint32Array(o.length * 2); this.m = this.t.length - 1; for (let q = 0; q < o.length; q++) if (o[q] !== 0) this.t[this._slot(o[q])] = o[q]; }
   *[Symbol.iterator]() { if (this.z) yield 0; const t = this.t; for (let q = 0; q < t.length; q++) if (t[q] !== 0) yield t[q]; } }
-const union = new Uint8Array(NF); let union5 = new U32Set(22);   // #392: five-input worlds report canonical truth tables
+// #556: UNION=bits keeps the union as a bitmap of all 2^32 keys (512 MB, fixed) instead of the open-addressed table, which reached 4 GB
+// at 325 million keys and, beside a ranked-birth field's 8.5 GB renderer, got the renderer OOM-killed twice. Same has/add/size/iteration,
+// so the count is exactly the same set; iteration is in key order.
+class Bits32 { constructor() { this.t = new Uint8Array(2 ** 29); this.size = 0; }
+  has(k) { k >>>= 0; return ((this.t[k >>> 3] >>> (k & 7)) & 1) === 1; }
+  add(k) { k >>>= 0; const i = k >>> 3, m = 1 << (k & 7); if (!(this.t[i] & m)) { this.t[i] |= m; this.size++; } return this; }
+  *[Symbol.iterator]() { const t = this.t; for (let i = 0; i < t.length; i++) { const v = t[i]; if (v) for (let b = 0; b < 8; b++) if (v & (1 << b)) yield ((i << 3) | b) >>> 0; } } }
+const BITS = process.env.UNION === 'bits';
+const union = new Uint8Array(NF); let union5 = BITS ? new Bits32() : new U32Set(22);   // #392: five-input worlds report canonical truth tables
 let F = 0;
 if (CHAIN && fs.existsSync(CHAIN)) { const c = JSON.parse(fs.readFileSync(CHAIN, 'utf8')); T_OFF = c.elapsed | 0; LEG = (c.legs | 0) + 1;
+  // #556: a chain written as a bitmap (bits:2) is the union's own 512 MB array; loading it is a copy. Any other chain must hold exactly n
+  // keys: #556's leg 19 hit node's 2 GB single-write limit at 544 million keys, left a truncated .bin, and the next leg silently loaded a
+  // fifth of the union and counted re-finds as new. A size mismatch now stops the leg before it reads anything.
+  if (c.bin === 2) { const raw = fs.readFileSync(CHAIN + '.bin'); if (raw.length !== 2 ** 29) { console.error('chain bitmap is ' + raw.length + ' bytes, not 2^29'); process.exit(3); }
+    union5 = new Bits32(); union5.t.set(raw); union5.size = c.n; F = c.n; }
+  else {
   const b = c.bin ? fs.readFileSync(CHAIN + '.bin') : Buffer.from(c.tables, 'base64');
+  if (c.bin && b.length !== c.n * 4) { console.error('chain .bin holds ' + b.length / 4 + ' keys, chain says ' + c.n); process.exit(3); }
   // #500: a chain is written in the table's slot order, i.e. sorted by hash, and inserting that into a SMALLER table piles it into a few
   // long probe runs (37 million keys took over ten minutes). Sized to hold it all from the start, each key lands in its own slot.
-  union5 = new U32Set(Math.max(22, Math.ceil(Math.log2((b.length / 4 + 1) / 0.55))));
-  for (let j = 0; j + 3 < b.length; j += 4) union5.add(b.readUInt32LE(j)); F = union5.size; }   // #493: tables in a binary side file
+  union5 = BITS ? new Bits32() : new U32Set(Math.max(22, Math.ceil(Math.log2((b.length / 4 + 1) / 0.55))));
+  for (let j = 0; j + 3 < b.length; j += 4) union5.add(b.readUInt32LE(j)); F = union5.size; } }   // #493: tables in a binary side file
 const perSlot = {};   // slot -> {max n-boot, last ticks}
 const emit = o => { const s = JSON.stringify(o); if (OUT) fs.appendFileSync(OUT, s + '\n'); else console.log(s); };
 
@@ -187,7 +202,9 @@ const readField = (page, ms, from, cap) => page.evaluate(async ([ms, from, cap])
     try { await sample(at >= SECS, at); } catch (e) { emit({ t: at, sampleErr: String(e && e.message) }); }
   }
   if (errs.length) emit({ pageErrors: errs.slice(0, 5) });
-  if (CHAIN) { const u = new Uint32Array(union5.size); let q = 0; for (const Fk of union5) u[q++] = Fk;
+  if (CHAIN && BITS) { fs.writeFileSync(CHAIN + '.bin.tmp', union5.t); fs.renameSync(CHAIN + '.bin.tmp', CHAIN + '.bin');   // #556: the bitmap itself, written then renamed
+    fs.writeFileSync(CHAIN, JSON.stringify({ elapsed: T_OFF + SECS, legs: LEG, n: union5.size, bin: 2 })); }
+  else if (CHAIN) { const u = new Uint32Array(union5.size); let q = 0; for (const Fk of union5) u[q++] = Fk;
     fs.writeFileSync(CHAIN + '.bin', Buffer.from(u.buffer)); fs.writeFileSync(CHAIN, JSON.stringify({ elapsed: T_OFF + SECS, legs: LEG, n: u.length, bin: 1 })); }
   if (browser) await browser.close(); else await ctx.close(); server.close();
 })().catch(e => { emit({ fatal: String(e && e.stack || e) }); process.exit(1); });
