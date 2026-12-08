@@ -424,6 +424,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   Mature restarts: 1.039x (not worse), depleted universes 2,2,2 -> 0,0,0. A running world is byte-identical; `=0` restores.
   **A knob a world tunes for itself is a judge, and a judge that a reload interrupts is no judge**: check that any in-run verdict
   survives the save before reading what it chose.
+  **`#554`-`#555` (measuring session, same chaining): before #528 a night slowed to 0.44x while full and two universes collapsed
+  (births stopped for minutes); on #528's engine no universe fell under 1,000 all night and the rate held at 1.05x** (538 million).
   **`#529`-`#530`: BIRTHS WENT TO THE OLDEST, AND PAY BOUGHT NOTHING: now they go to the earner, SHIPPED (`REPL_RANK` 1 under TASKS).**
   A mature universe holds ~1,700 of 1,800 slots, so births wait for a compaction and the free slots went to the first requesters in
   array order (parents' age rank 0.86), and 97% of income overflowed the store's cap. Copiers had as many offspring as computers.
