@@ -1,0 +1,1 @@
+{"t":1000,"alive":1776,"N":1800,"meanAge":149,"meanInc":32.707,"earners":0.96,"reqPerPass":899.1,"eligPerPass":899.1,"freePerPass":579.3,"contestShare":0.65,"deaths":6677,"ageAtDeath":214,"incAtDeath":34.6,"diedTopQuartile":0.16,"births":8365,"parentAge":204,"seen":760510,"n":12,"ms":132289}
