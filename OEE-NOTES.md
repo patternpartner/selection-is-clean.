@@ -33780,3 +33780,11 @@ Under the rule written before the pair (1.05x or better earns a registered set; 
 small) it is a null and the knob is removed. **What it does say: the pair loop's 15% is the neighbour WALK, not the encounter.** Skipping
 every encounter body bought no ticks at all. 600 lines of pair and cluster machinery run in every TASKS world and nothing measured
 depends on them; one pair cannot show "level" (the set resolves about 4%), so they are not removed on this.
+
+### #540 - PASSING CAPPED NEIGHBOURS IN THE PAIR WALK: byte-identical, unseen in a field, reverted
+Following #539 (the pair loop's cost is its walk): under REPL a neighbour that has had its encounter this tick can do nothing, so the walk
+could pass it before reading its distance and reach. Byte-identical (`4b65a93e`; `a2d21cdd` at 12 inputs; `b4b4f502` without TASKS), node
+2-7% faster. `field-phase.js` on a copy of `wf2-wfix` (150 s warm, 150 s timed, `v1362`): `processGrid` 16.6% -> 15.0% of the loop, mean loop
+69.8 ms -> 72.2 ms (noise in the other direction). About a tenth of the pair loop, unresolvable in ticks, so reverted. The field's pair
+loop is the per-creature passes (reach, grid build, resets) and the walk to the first eligible partner, not the rejections. The loop is
+now 57% creatures' own programs (`taskOpN` 39%): **a mature field's tick is mostly the world computing**, and the speed-up route is spent.

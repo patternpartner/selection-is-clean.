@@ -26584,9 +26584,6 @@ function processGrid(){
       if(nnx<0||nny<0||nnx>=gW||nny>=gH)continue;
       let j=grid[nny*gW+nnx];
       let _lc=0;while(j>=0&&j<CAP&&_lc++<CAP){
-        /* #540: under REPL a neighbour that has had its encounters this tick can do nothing (the pair needs pIntCount[j]<cap and
-           interferenceCreate returns at once), so it is passed before its distance and reach are read. Byte-identical. */
-        if(REPL_ON&&pIntCount[j]>=_capK){ j=pnext[j]; continue; }
         // === #191 - SYMMETRIC PAIR DISCOVERY ======================================================
         // The old guard was `j>i`, which is a correct dedup only while every particle has the SAME
         // reach. Once reaches differ it becomes a new positional artifact of exactly #58's kind, one
