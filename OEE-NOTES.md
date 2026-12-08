@@ -33721,3 +33721,7 @@ in slot column 12. Byte-identical (`6907fbeb`, `c8803031`). Checked against the 
 reads about a fifth low**, nearly all of it the first cohort: the payment table drops pools unpaid for 1,000 ticks, and a function that
 returns after that gets an untracked pool (a pool is tracked only from a function's first ever payment, so a reload starts it clean). Read it
 as establishment within a pool's life. Per window it shows the wall #510 drew: 327 in the first window after the start, then 21, 35, 17, 1.
+**In a field** (one mature restart of `wf2-wfix`, 1,300 s, today's engine): 26.46M new functions and 149 established, all at age 1, nearly all
+in the last few minutes, as universes went from 11 to 12 inputs (7 established before that). A field universe ran about 1,660 ticks in the
+run, so a 1,000-tick window is about 13 minutes of a field and a 22-minute run sees under two windows: **the counter is for nights, not for
+mature restarts.**
