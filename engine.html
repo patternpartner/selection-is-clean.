@@ -1359,7 +1359,7 @@ const LIVENESS_DECLARED=[
   // Refused reading zero is a world that has made children free; paid reading zero is one that has
   // stopped having them. Both are reachable now that the four constants are laws.
   'mind.see','mind.propose','mind.train',   // #296: the mind in the real engine (off unless MIND / #mind)
-  'repl.birth','repl.cull','repl.prey','repl.gift','repl.scavenge','repl.atomNew','repl.atomStep','repl.sex','repl.headRestored','task.trickle','birth.paid','birth.refused','birth.rationed','birth.unprovisioned',   // RATION: refused by the fair lottery, before the pool is read
+  'repl.birth','repl.prey','repl.gift','repl.scavenge','repl.atomNew','repl.atomStep','repl.sex','repl.headRestored','task.trickle','birth.paid','birth.refused','birth.rationed','birth.unprovisioned',   // RATION: refused by the fair lottery, before the pool is read
   // #212: clusterGenomes was the one carry-forward store that never let go -- ~1,000 entries against
   // 6-11 live clusters, and a measured working set exactly one detection cycle deep. This fires when
   // an entry ages past the horizon. Reading zero on a long run means either the horizon never binds
@@ -10840,11 +10840,9 @@ const TASK_PAYS=Math.max(1,__tk('__TASK_PAYS',32)|0)   /* #485 SHIPPED (PREREG-p
 const iOut=new Uint32Array(CAP), iRef=new Uint32Array(CAP), iTriv=new Uint32Array(CAP), iPay=new Uint32Array(CAP), iKid=new Uint32Array(CAP), iT0=new Int32Array(CAP);
 const REPL_RANK=(__tkG('__REPL_RANK',TASKS_ON?1:0)|0)!==0,   /* #530 SHIPPED under TASKS (PREREG-rank.md): mature set 1.016x the count, mean size of what is new 216-222 against 116-118 in every base run; REPL_RANK=0 restores */
   REPL_RANKT=Math.max(1,__tkG('__REPL_RANKT',100)), REPL_RANKD=Math.exp(-1/REPL_RANKT);
-/* #534: REPL_CULL=q (per mille; 0, off, is the world before): DEATH BY INCOME AS WELL AS BIRTH. In a mature world ~1,250 creatures ask
-   to be born at each pass against ~20 free slots, and deaths are by age alone: the dying earn more than the living (41-44% of them in
-   the top income quartile, probe-turnover.js). At each compaction after a pass that refused births for space, the q/1000 of the living
-   with the lowest recent income (rScore), among those at least REPL_CULLA ticks old, die. No draws. */
-let replContest=false; const REPL_CULL=REPL_RANK?Math.max(0,Math.min(500,__tkG('__REPL_CULL',0)|0)):0, REPL_CULLA=Math.max(0,__tkG('__REPL_CULLA',100)|0); let __cumDC=0;
+/* #534 (tested, removed): REPL_CULL, the q/1000 lowest recent earners (100+ ticks old) died at each compaction after births were refused
+   for space. Node 1.25-1.37x per tick; mature set (PREREG-cull.md) at q 50: 28.83M, 27.40M, 27.15M against 27.23M, 27.78M, 29.34M,
+   on 0.73-0.84x the ticks: more per tick, fewer ticks, behind per hour. Removed (stopped at four of six once shipping was out of reach). */
 const replReq=[], rInc=new Float64Array(CAP), rIncT=new Int32Array(CAP);   /* #530: see replRankPass */   /* #529: per creature, its life: outputs, copies refused, trivial, paid, offspring (instrument only; no draws) */
 const tRd=TASKS_ON?new Uint32Array(CAP*4):null, tRdE=TASKS_ON?new Int32Array(CAP*4).fill(-1):null, tRdI=TASKS_ON?new Uint8Array(CAP):null;
 const tCap=TASKS_ON?new Float64Array(TASK_NF):null, tRes=TASKS_ON?new Float64Array(TASK_NF):null;
@@ -26474,14 +26472,10 @@ function replRankPass(){ const n=replReq.length; if(n===0)return; if(N>=CAP){ re
   /* #532 (tested, removed): the slots drawn by a lottery weighted by income instead of to the k best. One mature pair, one host: 1.11x
      the count (30.94M against 27.94M) on 1.24x the ticks, but new functions half the size (uncapped mean grade 439 against 827; capped
      189 against 221). #473's trade (more, shallower); not shipped by its precedent. */
-  const k=CAP-N; if(m>k){ __liveness['repl.rankContest']=(__liveness['repl.rankContest']|0)+1; replContest=true;   /* the k best first: a partial selection, k is small (the slots one compaction opened) */
+  const k=CAP-N; if(m>k){ __liveness['repl.rankContest']=(__liveness['repl.rankContest']|0)+1;   /* the k best first: a partial selection, k is small (the slots one compaction opened) */
     for(let a=0;a<k;a++){ let b=a; for(let q=a+1;q<m;q++) if(rSc[q]>rSc[b])b=q; if(b!==a){ const ti=rOrd[a]; rOrd[a]=rOrd[b]; rOrd[b]=ti; const ts=rSc[a]; rSc[a]=rSc[b]; rSc[b]=ts; } } m=k; }
   for(let q=0;q<m;q++){ if(N>=CAP)break; const i=rOrd[q]; if(!palive[i]||pE[i]<birthPrice())continue; const g0=genome; genome=pGenome[i]||genome; try{ replBirth(i); }finally{ genome=g0; } }
   replReq.length=0; }
-function replCull(){ let m=0; for(let i=0;i<N;i++) if(palive[i]&&page[i]>=REPL_CULLA){ rOrd[m]=i; rSc[m]=rScore(i); m++; }   /* #534 */
-  let al=0; for(let i=0;i<N;i++)if(palive[i])al++; const c=Math.min(m,Math.floor(al*REPL_CULL/1000)); if(c<=0)return;
-  const ix=Array.from(rOrd.subarray(0,m)), sc=new Map(); for(let q=0;q<m;q++)sc.set(rOrd[q],rSc[q]); ix.sort((a,b)=>(sc.get(a)-sc.get(b))||(a-b));
-  for(let q=0;q<c;q++){ const i=ix[q]; palive[i]=0; deathsThisTick++; __cumDC++; deathReturn(i); } fired('repl.cull'); }
 function executeSoloVM(){ try{ executeSoloVM0(); }finally{ if(REPL_RANK)replRankPass(); } }
 function executeSoloVM0(){
   for(let i=0;i<N;i++){
@@ -30565,7 +30559,7 @@ function loop(){
     birthsProcessed++;
   }
   if(birthQueue.length>20)birthQueue.length=0;
-  if(tick%45===0){ if(REPL_CULL&&replContest)replCull(); replContest=false; compact(); }
+  if(tick%45===0)compact();
   if(tick%120===0)wireAtomCallSites(); // LEAP 7 (#52): authored atoms reach living programs
   if(tick%120===0)wireEffectCallSites(); // #179: and authored VERBS do too — 0 of 1,424 instructions in the field carried EFFECT_EMIT
   if(tick%150===0)wireModeOpcodes();   // #57 fix: the mode decision reaches living programs
