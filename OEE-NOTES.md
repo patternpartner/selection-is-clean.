@@ -33803,3 +33803,22 @@ age p50 200-211, p90 427-481. So the constant sets generation time. Node screen,
 Bar written before: 1.2x per tick on both seeds without dearer ticks earns a field pair. Shorter life found 1.12x and 1.09x per tick on
 1.08x dearer ticks (about level per hour); longer was level. Null, not run in a field. A shorter life is like #534's cull: more per tick,
 dearer ticks.
+
+### #542 - WHAT A COIN-FLIP TABLE GRADES: the world's new functions sit at about 0.4 of noise, and held there all night (instrument)
+The uncapped grade of what is new reached about 1,600 in night fields (#556, #557), and a Shannon-split size grade is largest for a random
+table. So is late "depth" an approach to noise? `lab/port/probe-noise.js` (read-only: wraps `oSlot`, draws nothing during the run) records
+the span m and uncapped grade of every function entering the payment table, then grades random tables of each span with the same `oSz`.
+Random tables grade tightly: m=10 946, m=11 1,900, **m=12 3,805** (p50 = mean, 300 tables a span). Node, 12 inputs, seeds 11-12:
+
+| window | new functions | at 12 inputs | median grade (m=12) | p90 |
+|---|---|---|---|---|
+| 0-1,000 | 620k / 654k | 88% | 130 / 87 | 865 / 700 |
+| 1,000-2,000 | 638k / 635k | 94% | 580 / 587 | 1,267 / 1,332 |
+| 2,000-3,000 | 638k / 630k | 95% | 632 / 641 | 1,326 / 1,383 |
+
+The #557 night (the measuring session's `ln9.jsonl` on `measure-long`, `ev.zSum/zN` differenced every 25 samples): the mean grade of new
+functions rose to 1,900-2,600 in legs 4-5, then **settled at 1,490-1,660 from leg 6 to leg 18 and held**. That is about 0.4 of a random
+12-input table, flat for some five hours. So what is new at the ceiling is structured (a tenth of it reaches even half of noise in node)
+and is not drifting toward noise, and depth does not grow there either. **This is why a higher pay ceiling cannot be the next value (#505,
+#531): past some level a size grade pays most for a coin flip.** Any value for depth at the ceiling must rank a table against noise, not
+by size alone.
