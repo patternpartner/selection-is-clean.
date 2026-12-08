@@ -33629,3 +33629,12 @@ restarts (one rerun leg, one host change before leg 20); per-tick figures unaffe
   #554's slowing-while-full is consistent with frozen laws beyond the birth price (36 kinds move), which #528 resets; one field each
   and the engines differ only by #528, so this is the most likely cause, not a shown one. A viewer's field, reloaded rarely, never had
   the reload problem in the first place; the chained rig made it common.
+
+### #531 - THE GRADE'S CEILING UNDER RANKED BIRTHS: worse, removed (one design pair)
+Under #530 half of all new functions in a mature field grade 255, the one-byte ceiling (median 255 from about five minutes; 82-91 without
+ranking), so pay cannot tell deeper from deep. `TASK_ZMAX` was re-opened from #505 with an instrument kept afterwards: `seen().ev` now
+carries the UNCAPPED grade of every new function (`zSum`, `zN`, `z255`; world-identical, `6907fbeb`). One mature pair, one host
+(`v1362`, after a container move): ceiling 65,535 found 19.16M new functions on 38,715 ticks, uncapped mean grade 989, copies 0.32;
+the shipped world 25.28M on 44,046 ticks, uncapped mean 733 (71% above 255), copies 0.25. **0.76x the count for 1.35x the size**, outside
+this design's ~4% noise, so no set was run: paying the very largest more concentrates income (more neighbour clones). Removed again;
+the ceiling stays. The instrument says what the byte hides: today's world's new functions average about 730 by the same split recipe.
