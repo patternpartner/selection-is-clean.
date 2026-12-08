@@ -2865,3 +2865,6 @@ Rendered: 4,765 frames, 158.8 s, -10.1 LUFS. Share copy 720p two-pass, 26 MB. Ba
 THE USER: "Super cool claude. Entrancing." The first piece in this run to get a reaction with no "but" (Opus was "a remix",
 One Plate "on the right tracks" but "not the best of your potential"). What changed was a song (a hook, a form, a voice that
 sings words) rather than a process shown.
+THE USER, on the voice: "I actually like the voice. Its not human persay but that to my ears makes it sound unique." So the
+not-human voice is a feature to keep, not a stand-in for a singer: do not push them toward a human take, and keep `sing.py` as
+the instrument.
