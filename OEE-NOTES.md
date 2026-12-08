@@ -33579,3 +33579,18 @@ cause, predation, mean store; world identical to #526), 22 legs, 7.9 hours, 27 u
   and a rising copy share may be neighbourhoods converging (REPL_RANK, ranking births by income, is its test).
 Caveats: one field; this container moved host after #553, so the level is not compared with #550-#553; the pre-#528 engine keeps
 moved laws across reloads, and the chained legs reload every 22 minutes.
+
+### #555 — A NIGHT ON #528'S ENGINE: no universe depleted, and the rate per tick held (1.05x) where #554 fell to 0.44x
+Measuring session. `PREREG-night6.md` (registered before leg 1; the engine session's descriptive claim). One field alone, pinned
+`e1aebad0a1fe` (#528, `LAW_TRIALSAVE` 1), same chaining as #553-#554 (a reload every 22 minutes), 22 legs, 7.9 hours. Two container
+restarts (one rerun leg, one host change before leg 20); per-tick figures unaffected.
+- **No universe ever fell under 1,000 alive** (lowest sample 1,093; SUPPORTED: no universe stays depleted across a reload, because
+  none was depleted). No birth cost left 0.25. The cosmos ran trials all night (23-27 running per leg; 36 laws moved somewhere).
+- **Rate: legs 20-22 at 1.051x legs 4-6** (445 against 424 new a tick); per universe it ROSE, own finds per tick 501 -> 573. #554,
+  same chaining on the engine before #528: 0.436x with healthy universes falling 525 -> 230. Union 538.3 million in 7.9 hours, the
+  largest night measured (#553 444.9, #554 323.1; one field each).
+- **The copy drift is not the decline on its own**: copies rose 0.13 -> 0.25 here too and held from leg 13, while the rate rose.
+- **Reading:** on the engine where an unjudged law no longer survives a reload, a chained night neither collapsed nor slowed. So
+  #554's slowing-while-full is consistent with frozen laws beyond the birth price (36 kinds move), which #528 resets; one field each
+  and the engines differ only by #528, so this is the most likely cause, not a shown one. A viewer's field, reloaded rarely, never had
+  the reload problem in the first place; the chained rig made it common.

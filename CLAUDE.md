@@ -424,6 +424,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   Mature restarts: 1.039x (not worse), depleted universes 2,2,2 -> 0,0,0. A running world is byte-identical; `=0` restores.
   **A knob a world tunes for itself is a judge, and a judge that a reload interrupts is no judge**: check that any in-run verdict
   survives the save before reading what it chose.
+  **`#554`-`#555` (measuring session, same chaining): before #528 a night slowed to 0.44x while full and two universes collapsed
+  (births stopped for minutes); on #528's engine no universe fell under 1,000 all night and the rate held at 1.05x** (538 million).
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
