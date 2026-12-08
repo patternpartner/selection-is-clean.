@@ -424,6 +424,23 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   Mature restarts: 1.039x (not worse), depleted universes 2,2,2 -> 0,0,0. A running world is byte-identical; `=0` restores.
   **A knob a world tunes for itself is a judge, and a judge that a reload interrupts is no judge**: check that any in-run verdict
   survives the save before reading what it chose.
+  **`#554`-`#555` (measuring session, same chaining): before #528 a night slowed to 0.44x while full and two universes collapsed
+  (births stopped for minutes); on #528's engine no universe fell under 1,000 all night and the rate held at 1.05x** (538 million).
+  **`#529`-`#530`: BIRTHS WENT TO THE OLDEST, AND PAY BOUGHT NOTHING: now they go to the earner, SHIPPED (`REPL_RANK` 1 under TASKS).**
+  A mature universe holds ~1,700 of 1,800 slots, so births wait for a compaction and the free slots went to the first requesters in
+  array order (parents' age rank 0.86), and 97% of income overflowed the store's cap. Copiers had as many offspring as computers.
+  Raising or removing the cap changed nothing (the limit is slots). Ranked by recent income: mature set 1.016x the count, mean size of
+  what is new 216-222 against 116-118 in every base run. `REPL_RANK=0` restores (`b1632060`); default digest `6907fbeb`. **A rising copy
+  share is not idleness**: copies doubled under the fix (neighbours become clones). Read `seen().cs` and `ev.overflow` before reading what
+  a world selects; **#219's array order came back unseen under a new birth path**: whenever births are refused for space, ask who gets the slot.
+  **`#534`: who DIES is age alone (the dying earn more than the living); culling the lowest earners found 1.3x per tick in node and
+  0.955x per hour in a mature set (fewer, dearer ticks), deeper by 1.2x: removed.**
+  **`#538`: THE SIMILARITY/AMPLITUDE-PREDATION SCAN IS SKIPPED UNDER TASKS, SHIPPED (`ENTROPY_SCAN`).** 12.6% of a mature field's loop,
+  moving only amplitude, which does not kill under `STORE_DEATH`: mature set 1.16x (every run above every base run), per tick level, grade
+  1.058x. `ENTROPY_SCAN=1` restores (`6907fbeb`); default `4b65a93e`. **Ask what a costly scan still changes in today's world.**
+  **`#556` (measuring session, a night on #530): the rate per tick ROSE all night** (813 -> 1,141 union-new a tick by 6.85 hours, 544.5
+  million; own finds per tick 1.19x by the end), no universe depleted, four universes kept a 25x cheaper birth. **A union chain past
+  ~537 million keys broke `field-rate.js`'s 2 GB write**: use `UNION=bits` (the union as a 512 MB bitmap) for any run that long.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
