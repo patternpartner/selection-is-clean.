@@ -2861,3 +2861,7 @@ NOT CHECKED: by ear. The voice is a vocoder voice (WORLD), so it will sound synt
 user wants a human-sounding take, `video/lyrics/play-it-back.txt` is the lyric sheet with the form, tempo and chords for their
 song tool, and `film.py` re-times from any `lyrics.json`-shaped word timing.
 Rendered: 4,765 frames, 158.8 s, -10.1 LUFS. Share copy 720p two-pass, 26 MB. Backed up: library/finals/play-it-back{.mp4,-share.mp4,.wav}.
+
+THE USER: "Super cool claude. Entrancing." The first piece in this run to get a reaction with no "but" (Opus was "a remix",
+One Plate "on the right tracks" but "not the best of your potential"). What changed was a song (a hook, a form, a voice that
+sings words) rather than a process shown.
