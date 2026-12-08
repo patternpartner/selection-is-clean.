@@ -33763,3 +33763,62 @@ Measuring session. `PREREG-night7.md`. One field alone, pinned `f0102ce4cbf2` (#
 - Copies start at 0.43 and fall to 0.21-0.24 (the reverse of #553-#555's rise to the same level); paid rises to 0.48. Depth is pinned at
   the grade's ceiling (p50 = p90 = 255 from leg 5), so depth past 255 is invisible on this engine (#531: paying past it trades count).
 Caveats: one field; one rig fault (above) and two OOM-cut leg-12 runs (dropped); per-hour figures moved with the rig's memory.
+**Pushed as main `3cb75fb0`, engine sha1 `03513796c8f1`.** My first message to the measuring session gave two hashes I had written
+before the push returned (neither exists); corrected within a minute. Read a hash from the pushed tree, after the push, every time.
+
+### #539 - THE PAIR LOOP'S PARTS UNDER TASKS: they cost nothing and change nothing measurable (one design pair), knob removed
+After #538 the question was the pair loop (`processGrid`, 15% of a mature field's tick by `field-phase.js`). At each encounter it runs
+entrainment, the pair VM (`executeVM`, 434 lines: it writes amplitude, traits, phase, velocity, its own registers, and can call
+`addParticle`, which pays from the store and fails while the array is full), the cluster VM, the neighbour models, the signal and the
+trait bleed with magnetism. None of it runs a task op. A probe knob `PAIR_SKIP` (bitmask, one bit a part; 0 byte-identical, `4b65a93e`):
+- Node, 12 inputs (`TASK_N0=12`), seeds 11-12, 4,000 ticks, four at a time: every arm level on new functions (all six parts off
+  2.55M/2.65M against 2.51M/2.54M) and on ticks (169 s against 177-183 s). One single-part arm (pair VM off, seed 12) collapsed to 353
+  alive, but the all-off arm, which also has the pair VM off, did not; read as node's draw order (#397).
+- Mature design pair (copies of `wf2-wfix`, alone, 1,300 s, `v1362`): all parts on 40.51M on 64,050 ticks, grade 938.3, one universe under
+  1,000; all off 41.24M on 64,276 ticks, grade 938.0, none. 1.018x, ticks 1.004x.
+Under the rule written before the pair (1.05x or better earns a registered set; under 0.95 a null; between, a null since the ceiling is
+small) it is a null and the knob is removed. **What it does say: the pair loop's 15% is the neighbour WALK, not the encounter.** Skipping
+every encounter body bought no ticks at all. 600 lines of pair and cluster machinery run in every TASKS world and nothing measured
+depends on them; one pair cannot show "level" (the set resolves about 4%), so they are not removed on this.
+
+### #540 - PASSING CAPPED NEIGHBOURS IN THE PAIR WALK: byte-identical, unseen in a field, reverted
+Following #539 (the pair loop's cost is its walk): under REPL a neighbour that has had its encounter this tick can do nothing, so the walk
+could pass it before reading its distance and reach. Byte-identical (`4b65a93e`; `a2d21cdd` at 12 inputs; `b4b4f502` without TASKS), node
+2-7% faster. `field-phase.js` on a copy of `wf2-wfix` (150 s warm, 150 s timed, `v1362`): `processGrid` 16.6% -> 15.0% of the loop, mean loop
+69.8 ms -> 72.2 ms (noise in the other direction). About a tenth of the pair loop, unresolvable in ticks, so reverted. The field's pair
+loop is the per-creature passes (reach, grid build, resets) and the walk to the first eligible partner, not the rejections. The loop is
+now 57% creatures' own programs (`taskOpN` 39%): **a mature field's tick is mostly the world computing**, and the speed-up route is spent.
+
+### #541 - LIFE LENGTH UNDER TASKS: neither half nor double the senescence rate (node screen), nothing run in a field
+#534 found death is age alone. Senescence is `REPL_SCALE` (0.02) times age past `REPL_ONSET` (150) over the heritable `lifespanBias`, and in
+today's world that gene does not move: 10th-90th percentile 0.94-1.06 at 3,000 ticks, none near #278's 1.5 cap (12 inputs, seeds 11-12),
+age p50 200-211, p90 427-481. So the constant sets generation time. Node screen, 12 inputs, seeds 11-12, 4,000 ticks, six at once, base inside:
+
+| arm | new functions s11 / s12 | ms s11 / s12 | births | age at death |
+|---|---|---|---|---|
+| base | 2.51M / 2.54M | 264k / 270k | 18.6k / 18.3k | 372 / 389 |
+| half the rate (longer) | 2.50M / 2.59M | 265k / 249k | 15.2k / 15.5k | 482 / 485 |
+| double the rate (shorter) | 2.81M / 2.77M | 285k / 295k | 20.8k / 20.9k | 341 / 341 |
+
+Bar written before: 1.2x per tick on both seeds without dearer ticks earns a field pair. Shorter life found 1.12x and 1.09x per tick on
+1.08x dearer ticks (about level per hour); longer was level. Null, not run in a field. A shorter life is like #534's cull: more per tick,
+dearer ticks.
+
+### #542 - WHAT A COIN-FLIP TABLE GRADES: the world's new functions sit at about 0.4 of noise, and held there all night (instrument)
+The uncapped grade of what is new reached about 1,600 in night fields (#556, #557), and a Shannon-split size grade is largest for a random
+table. So is late "depth" an approach to noise? `lab/port/probe-noise.js` (read-only: wraps `oSlot`, draws nothing during the run) records
+the span m and uncapped grade of every function entering the payment table, then grades random tables of each span with the same `oSz`.
+Random tables grade tightly: m=10 946, m=11 1,900, **m=12 3,805** (p50 = mean, 300 tables a span). Node, 12 inputs, seeds 11-12:
+
+| window | new functions | at 12 inputs | median grade (m=12) | p90 |
+|---|---|---|---|---|
+| 0-1,000 | 620k / 654k | 88% | 130 / 87 | 865 / 700 |
+| 1,000-2,000 | 638k / 635k | 94% | 580 / 587 | 1,267 / 1,332 |
+| 2,000-3,000 | 638k / 630k | 95% | 632 / 641 | 1,326 / 1,383 |
+
+The #557 night (the measuring session's `ln9.jsonl` on `measure-long`, `ev.zSum/zN` differenced every 25 samples): the mean grade of new
+functions rose to 1,900-2,600 in legs 4-5, then **settled at 1,490-1,660 from leg 6 to leg 18 and held**. That is about 0.4 of a random
+12-input table, flat for some five hours. So what is new at the ceiling is structured (a tenth of it reaches even half of noise in node)
+and is not drifting toward noise, and depth does not grow there either. **This is why a higher pay ceiling cannot be the next value (#505,
+#531): past some level a size grade pays most for a coin flip.** Any value for depth at the ceiling must rank a table against noise, not
+by size alone.
