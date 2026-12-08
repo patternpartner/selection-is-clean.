@@ -33736,3 +33736,18 @@ Measuring session. `PREREG-night7.md`. One field alone, pinned `f0102ce4cbf2` (#
 - Copies start at 0.43 and fall to 0.21-0.24 (the reverse of #553-#555's rise to the same level); paid rises to 0.48. Depth is pinned at
   the grade's ceiling (p50 = p90 = 255 from leg 5), so depth past 255 is invisible on this engine (#531: paying past it trades count).
 Caveats: one field; one rig fault (above) and two OOM-cut leg-12 runs (dropped); per-hour figures moved with the rig's memory.
+
+### #557 — INNOVATION AT THE CEILING OVER A NIGHT: establishment in bursts, no claim (0.43x); novelty 1.20x and a 611-million union
+Measuring session. `PREREG-night8.md` (one feasibility amendment before any ruled leg: establishment read over the whole leg). One field
+alone, pinned `d6efd004605f` (#528 + #530 + #537; the engine before #538), 22 legs, 7.9 hours, 27 universes throughout, lowest 1,085.
+- **Established functions per 1,000 ticks:** 26.4 in leg 1, 5.4-5.8 in legs 2-3, then at the ceiling (all 27 at 12 inputs from leg 7) in
+  BURSTS: 9.9 (leg 6), 6.5 (12), 6.8-6.9 (15-16), with legs of 0-1 between. Legs 20-22 at 2.55: 0.43x legs 6-8, 0.46x legs 2-3. **By the
+  rule: in between, no claim** (holds needed 0.5x).
+- **Novelty held and grew:** union new per tick 1.20x (legs 20-22 against 4-6); uncapped grade of what is new about 1,600 from leg 7 on, 97%
+  above 255. **Union 611.1 million in 7.9 hours**, the largest night (#555 538.3, #556 544.5 by 6.85 hours before its rig fault).
+- **What establishment measures (engine session #543):** almost only SIMPLE functions establish (1-3 inputs, grade 8 or less), of which a
+  12-input space holds a finite stock (660 of exactly two inputs, ~48,000 of three) that each opening refills. So establishment at the
+  ceiling is that stock running down in bursts, not a reading of building; building at the ceiling is the rate and depth of what is new,
+  both of which held. #542: new functions sit at about 0.4 of a random 12-input table's grade, flat from leg 6 to 18.
+Caveats: one field; the amended establishment reading is biased against late legs; #538 (a faster engine, same per-tick world) shipped
+during the run.
