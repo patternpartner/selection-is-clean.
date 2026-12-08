@@ -33638,3 +33638,19 @@ carries the UNCAPPED grade of every new function (`zSum`, `zN`, `z255`; world-id
 the shipped world 25.28M on 44,046 ticks, uncapped mean 733 (71% above 255), copies 0.25. **0.76x the count for 1.35x the size**, outside
 this design's ~4% noise, so no set was run: paying the very largest more concentrates income (more neighbour clones). Removed again;
 the ceiling stays. The instrument says what the byte hides: today's world's new functions average about 730 by the same split recipe.
+
+### #532 - A LOTTERY FOR THE FREE SLOTS INSTEAD OF THE k BEST: more, shallower; removed (one design pair)
+Strict ranking (#530) doubled copies (neighbour clones), so a softer rule was tried: `REPL_RANK=2` drew the slots by a lottery weighted by
+recent income (Efraimidis-Spirakis keys). One mature pair, one host (`v1362`): lottery 30.94M new functions on 58,252 ticks, uncapped mean
+grade of what was new 439 (capped 189), copies 0.22; strict ranking 27.94M on 46,931 ticks, uncapped 827 (capped 221), copies 0.24.
+**1.11x the count for half the size** - #473's trade, which its size guard refused. Not run as a set; removed. Weighted by size the strict
+rule finds about 1.7x more (count x mean uncapped grade). Beside #531 (0.76x the count for 1.35x the size), strict ranking at the
+255 ceiling sits between the two trades.
+
+### #533 - RANKED BIRTHS AND INNOVATION: faster search, more turnover, no more establishment (node, two seeds, descriptive)
+`probe-activity.js` (#510; read-only) on 12-input node worlds (`TASK_N0=12 MIND=20`, seeds 11 and 12, 6,000 ticks), REPL_RANK 0 against 1.
+New functions 2.60M/2.92M against 4.14M/4.07M (1.4-1.6x). Established later (50+ payments in a later 1,000-tick window), per cohort:
+without ranking 1,483, 17, 2, 1, 0 and 1,194, 2, 0, 1, 3; with ranking 440, 17, 8, 15, 12 and 301, 6, 7, 2, 5. Share of each window's
+payments going to functions born in the last two windows: 0.53-0.59 without, 0.92-0.97 with. **Ranking turns the payments over almost
+completely, and establishment between openings stays at a handful per 600,000-830,000 new functions either way.** So #530 is a faster,
+deeper search, not innovation: #510's wall (functions that matter arrive only when an input opens) is untouched. Outputs `lab/port/out-act/`.

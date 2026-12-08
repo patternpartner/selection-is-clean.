@@ -26466,6 +26466,9 @@ function rPay(i,g){ rInc[i]=rScore(i)+g; rIncT[i]=tick; }
 const rSc=new Float64Array(CAP), rOrd=new Int32Array(CAP);
 function replRankPass(){ const n=replReq.length; if(n===0)return; if(N>=CAP){ replReq.length=0; return; }   /* no room: nobody is born, nothing to rank */
   let m=0; for(let q=0;q<n;q++){ const i=replReq[q]; if(palive[i]&&pE[i]>=birthPrice()){ rOrd[m]=i; rSc[m]=rScore(i); m++; } }
+  /* #532 (tested, removed): the slots drawn by a lottery weighted by income instead of to the k best. One mature pair, one host: 1.11x
+     the count (30.94M against 27.94M) on 1.24x the ticks, but new functions half the size (uncapped mean grade 439 against 827; capped
+     189 against 221). #473's trade (more, shallower); not shipped by its precedent. */
   const k=CAP-N; if(m>k){ __liveness['repl.rankContest']=(__liveness['repl.rankContest']|0)+1;   /* the k best first: a partial selection, k is small (the slots one compaction opened) */
     for(let a=0;a<k;a++){ let b=a; for(let q=a+1;q<m;q++) if(rSc[q]>rSc[b])b=q; if(b!==a){ const ti=rOrd[a]; rOrd[a]=rOrd[b]; rOrd[b]=ti; const ts=rSc[a]; rSc[a]=rSc[b]; rSc[b]=ts; } } m=k; }
   for(let q=0;q<m;q++){ if(N>=CAP)break; const i=rOrd[q]; if(!palive[i]||pE[i]<birthPrice())continue; const g0=genome; genome=pGenome[i]||genome; try{ replBirth(i); }finally{ genome=g0; } }
