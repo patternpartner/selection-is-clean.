@@ -33678,3 +33678,26 @@ removed. The trade is the one #381 named: about 1.29x the finds per tick on 0.75
 births) and a tick costs more. What it found was deeper (uncapped grade 911-954 against 761-784), as with every change on this page that
 puts more of the slots under income. **Per tick is not per hour, again; node said 1.3x on both seeds.** Why a culled tick is dearer (births,
 younger programs, more alive) is not measured. `probe-turnover.js` is kept.
+**Where the dearer tick goes (node, seed 11, 12 inputs, ticks 2,000-3,000):** not births (0.5-0.6 s of 63-74 s, about 1%, in both worlds).
+The solo pass is 44-46% of a tick in both, and per creature it costs 1.20x in the culled world (33.96 s for 1,709 creatures against
+27.79 s for 1,681); the rest of the tick grows with it. So a culled creature's own program costs more to run. That fits deeper words costing
+more to judge, but it is not shown.
+
+### #535 - THE LIBRARY UNDER RANKED BIRTHS: it no longer brings establishment back (node, removed); and where a mature field's tick goes
+`TASK_LIB=4` (#525: each universe's four highest-income functions of the last window, loadable by INPUT) restored on today's engine (lean-word
+aware; off byte-identical) and read with `probe-activity.js` exactly as #533 (12 inputs, `MIND=20`, seeds 11-12, 6,000 ticks). Functions per
+1,000-tick cohort later paid 50+ times in a window, cohorts 1-4:
+
+| seed | shipped (#533) | library, window 1,000 | library, window 300 |
+|---|---|---|---|
+| 11 | 17, 8, 15, 12 (4.14M new) | 38, 10, 7, 0 (3.92M) | 17, 10, 5, 4 (4.15M) |
+| 12 | 6, 7, 2, 5 (4.07M) | 39, 40, 2, 1 (3.93M) | 46, 37, 11, 5 (3.86M) |
+
+Before #530 the same library gave 33-112 per later cohort against 0-36. Under ranked births 92-97% of payments go to functions born in the
+last two windows (#533), so a window's highest earners are its new functions, not lasting ones, and building on them establishes nothing more.
+Removed again (engine `5a76c063`'s). **A mechanism's earlier result belongs to the world it ran in**: #530 changed what "highest income" means.
+
+**Where a mature field's tick goes** (`field-phase.js` on a copy of `wf2-wfix`, 27 universes, 120 s after 120 s warm, `v1362`): own programs
+53% of the loop (`taskOpN` 36%, `oSlot` 6%, `oHash` 4%, `taskNeighbour` 4%), the pair loop 15%, `applyEntropy` 12.6% (its crowding and
+predation scan over neighbours; 21.6% self in node). Stopping that scan's distance sum once its verdict is fixed was byte-identical and no
+faster in node (58.8 s against 61.3 s a thousand ticks): the cost is the neighbour walk, not the arithmetic. Reverted.
