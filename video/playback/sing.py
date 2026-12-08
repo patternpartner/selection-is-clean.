@@ -90,8 +90,10 @@ def syllables(toks, edges):
     return out
 
 
-def sing_line(text, notes, voice='af_heart', speed=0.9, bpm=124.0, seed=0, vib=1.0, glide=0.06, bright=0.0):
-    """notes: [(start_beat, dur_beats, midi)] one per syllable; returns (audio at SR, start offset in seconds)"""
+def sing_line(text, notes, voice='af_heart', speed=0.9, bpm=124.0, seed=0, vib=1.0, glide=0.06, bright=0.0, speech=None):
+    """notes: [(start_beat, dur_beats, midi)] one per syllable; returns (audio at SR, start offset in seconds).
+    speech=midi: rap. The syllables still land on the notes' times, but the pitch is the speaking voice's own contour,
+    transposed so its median sits at that midi note (a sung pitch on every syllable of a fast line turns it to mush)."""
     rng = np.random.default_rng(seed)
     phon = g2p(text)
     audio, toks, edges = speak(phon, voice, speed)
@@ -143,6 +145,11 @@ def sing_line(text, notes, voice='af_heart', speed=0.9, bpm=124.0, seed=0, vib=1
     SP = sp[i0] * (1 - w) + sp[i1] * w; AP = ap[i0] * (1 - w) + ap[i1] * w
     voiced = (f0[np.rint(srcf).astype(int)] > 0) & inside
     # sustained vowels are voiced even where the speech whispered them off at the end of a word
+    if speech is not None:
+        sf0 = np.interp(srcf, np.arange(len(f0)), np.where(f0 > 0, f0, np.nan))
+        sf0 = np.where(np.isfinite(sf0), sf0, 0.0); vv = voiced & (sf0 > 0)
+        k = 440 * 2 ** ((speech - 69) / 12) / np.median(sf0[vv]) if vv.any() else 1.0
+        tgt_f0 = sf0 * k; voiced = vv
     F0 = np.where(voiced, tgt_f0, 0.0)
     SP[~inside] = SP.min(); AP[~inside] = 1.0
     if bright:
@@ -174,3 +181,64 @@ def _analyse(voice, phon, speed):
     f0, t = pw.harvest(x, SR, f0_floor=70, f0_ceil=600, frame_period=FP)
     sp = pw.cheaptrick(x, f0, t, SR); ap = pw.d4c(x, f0, t, SR)
     return f0, sp, ap
+
+
+# ---------------------------------------------------------------- a voice that does not stop (added for "I Don't Need Air")
+VOWEL_WORDS = {'a': 'ah', 'e': 'air', 'i': 'ee', 'o': 'oh', 'u': 'oo'}
+
+
+def count(text, voice='af_heart', speed=0.9):
+    """how many sung syllables sing_line will want for this text"""
+    phon = g2p(text); audio, toks, edges = speak(phon, voice, speed)
+    return len(syllables(toks, edges))
+
+
+@functools.lru_cache(maxsize=None)
+def vowel(voice, key):
+    """the mouth shape of one vowel: mean log spectral envelope and aperiodicity over the steady middle of the spoken vowel"""
+    phon = g2p(VOWEL_WORDS[key]); audio, toks, edges = speak(phon, voice, 0.8)
+    f0, sp, ap = _analyse(voice, phon, 0.8)
+    v = np.nonzero(f0 > 0)[0]                          # the voiced stretch (the phoneme edges drift on a one-word utterance)
+    i0, i1 = v[0], v[-1] + 1
+    keep = {'e': 0.45, 'o': 0.5}.get(key, 1.0)        # air ends in r, oh glides to u: keep the front of them
+    i1 = i0 + max(4, int((i1 - i0) * keep))
+    lo, hi = i0 + (i1 - i0) // 4, i0 + (i1 - i0) * 3 // 4
+    return np.log(sp[lo:hi] + 1e-12).mean(0), ap[lo:hi].mean(0)
+
+
+def hold(segs, voice='af_heart', bpm=128.0, seed=0, vib=1.0, glide=0.07, morph=0.12, fade_in=0.015, fade_out=0.04):
+    """one unbroken sung tone: segs = [(start_beat, dur_beats, midi, vowel_key)], legato and contiguous.
+    The pitch glides between notes and the mouth moves between vowels, and it never stops for breath.
+    Returns audio at SR starting at segs[0]'s start."""
+    rng = np.random.default_rng(seed); beat = 60.0 / bpm
+    b0 = segs[0][0]; T = (segs[-1][0] + segs[-1][1] - b0) * beat
+    nT = int(T * 1000 / FP) + 1; tt = np.arange(nT) * FP / 1000
+    cents = np.zeros(nT); hz = np.zeros(nT); LSP = None; AP = None
+    tgt_l = []; tgt_a = []
+    for k, (sb, db, mid, vk) in enumerate(segs):
+        s = (sb - b0) * beat; e = (sb + db - b0) * beat
+        m = (tt >= s) & (tt < e) if k + 1 < len(segs) else (tt >= s)
+        hz[m] = 440 * 2 ** ((mid - 69) / 12)
+        l, a = vowel(voice, vk); tgt_l.append((m, l)); tgt_a.append((m, a))
+    LSP = np.zeros((nT, tgt_l[0][1].size)); AP = np.zeros((nT, tgt_a[0][1].size))
+    for (m, l), (_, a) in zip(tgt_l, tgt_a):
+        LSP[m] = l; AP[m] = a
+    # portamento on the pitch and on the mouth: one-pole smoothing in log-frequency and log-spectrum
+    lf = np.log(hz); al = np.exp(-FP / 1000 / glide); am = np.exp(-FP / 1000 / morph)
+    lf = signal.lfilter([1 - al], [1, -al], lf - lf[0]) + lf[0]
+    LSP = signal.lfilter([1 - am], [1, -am], LSP - LSP[0], axis=0) + LSP[0]
+    AP = signal.lfilter([1 - am], [1, -am], AP - AP[0], axis=0) + AP[0]
+    # vibrato: continuous phase, depth rising on each held note, slow rate wander; a little drift
+    onset = np.zeros(nT)
+    for sb, db, mid, vk in segs:
+        s = (sb - b0) * beat; onset[tt >= s] = s
+    depth = vib * 30 * np.clip((tt - onset - 0.25) / 0.5, 0, 1)
+    rate = 5.2 + 0.4 * signal.lfilter([0.002], [1, -0.998], rng.normal(0, 1, nT)) * 20
+    vibr = depth * np.sin(2 * np.pi * np.cumsum(rate) * FP / 1000)
+    drift = signal.lfilter([0.02], [1, -0.98], rng.normal(0, 1, nT)) * 5
+    F0 = np.exp(lf) * 2 ** ((vibr + drift) / 1200)
+    SP = np.exp(LSP)
+    y = pw.synthesize(np.ascontiguousarray(F0), np.ascontiguousarray(SP), np.ascontiguousarray(np.clip(AP, 0, 1)), SR, FP)
+    n = len(y); t = np.arange(n) / SR
+    y *= np.clip(t / max(fade_in, 1e-3), 0, 1) * np.clip((T - t) / max(fade_out, 1e-3), 0, 1)
+    return y
