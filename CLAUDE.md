@@ -435,9 +435,17 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   a world selects; **#219's array order came back unseen under a new birth path**: whenever births are refused for space, ask who gets the slot.
   **`#534`: who DIES is age alone (the dying earn more than the living); culling the lowest earners found 1.3x per tick in node and
   0.955x per hour in a mature set (fewer, dearer ticks), deeper by 1.2x: removed.**
+  **`#538`: THE SIMILARITY/AMPLITUDE-PREDATION SCAN IS SKIPPED UNDER TASKS, SHIPPED (`ENTROPY_SCAN`).** 12.6% of a mature field's loop,
+  moving only amplitude, which does not kill under `STORE_DEATH`: mature set 1.16x (every run above every base run), per tick level, grade
+  1.058x. `ENTROPY_SCAN=1` restores (`6907fbeb`); default `4b65a93e`. **Ask what a costly scan still changes in today's world.**
   **`#556` (measuring session, a night on #530): the rate per tick ROSE all night** (813 -> 1,141 union-new a tick by 6.85 hours, 544.5
   million; own finds per tick 1.19x by the end), no universe depleted, four universes kept a 25x cheaper birth. **A union chain past
   ~537 million keys broke `field-rate.js`'s 2 GB write**: use `UNION=bits` (the union as a 512 MB bitmap) for any run that long.
+  **`#542`-`#543`: WHAT THE TWO LATE RULERS MEASURE.** A random 12-input table grades 3,805 (`lab/port/probe-noise.js`); a night's new
+  functions held at about 0.4 of that from leg 6 to 18, so late depth is structure, not noise, and it does not grow at the ceiling. And
+  **what ESTABLISHES is simple** (`probe-estab.js`): 1-3 inputs, grade <= 8, from a finite stock (660 two-input functions over 12 inputs)
+  that an opening refills; deep functions almost never establish. **Establishment counts the simple-function stock, not building.**
+  `#539`-`#541`: the pair loop's encounter bodies cost a field nothing (its 15% is the walk), and life length is a null.
   **`#557`: innovation at the ceiling over a night** (establishment, #537): in bursts (0-10 per 1,000 ticks a leg), legs 20-22 at 0.43x
   the first ceiling legs (no claim); novelty 1.20x, union 611 million. By #543 establishment counts a finite stock of SIMPLE functions
   (1-3 inputs), refilled by openings: read building at the ceiling from the rate and the uncapped depth of what is new, not from it.

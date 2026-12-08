@@ -33721,6 +33721,33 @@ in slot column 12. Byte-identical (`6907fbeb`, `c8803031`). Checked against the 
 reads about a fifth low**, nearly all of it the first cohort: the payment table drops pools unpaid for 1,000 ticks, and a function that
 returns after that gets an untracked pool (a pool is tracked only from a function's first ever payment, so a reload starts it clean). Read it
 as establishment within a pool's life. Per window it shows the wall #510 drew: 327 in the first window after the start, then 21, 35, 17, 1.
+**In a field** (one mature restart of `wf2-wfix`, 1,300 s, today's engine): 26.46M new functions and 149 established, all at age 1, nearly all
+in the last few minutes, as universes went from 11 to 12 inputs (7 established before that). A field universe ran about 1,660 ticks in the
+run, so a 1,000-tick window is about 13 minutes of a field and a 22-minute run sees under two windows: **the counter is for nights, not for
+mature restarts.**
+
+### #538 - THE SIMILARITY AND AMPLITUDE-PREDATION SCAN, SKIPPED UNDER TASKS: SHIPPED (1.16x in a mature set, a speed-up that removes a layer)
+Found by reading where a mature field's tick goes (#535: `applyEntropy` 12.6% of the loop, nearly all one neighbour scan) and asking what
+the scan does in today's world: it charges amplitude for similar neighbours (LEAP 12) and moves amplitude from weaker distant ones (LEAP
+14), and under `STORE_DEATH` amplitude does not kill and births are paid from the store and ranked by income. Node (12 inputs, seeds 11-12,
+4,000 ticks): 0.96x and 0.99x the new functions per tick, ticks about 1.25x faster. `PREREG-scan.md`, mature restarts, one host `v1362`:
+
+| run | scan | new functions | ticks | per tick | uncapped grade | under 1,000 |
+|---|---|---|---|---|---|---|
+| A1 (design) | on | 31.00M | 50,781 | 610 | 798 | 0 |
+| B1 (design) | off | 38.58M | 63,722 | 605 | 851 | 1 |
+| A2 | on | 29.29M | 48,261 | 607 | 809 | 0 |
+| B2 | off | 33.54M | 55,585 | 603 | 850 | 0 |
+| B3 | off | 36.03M | 58,688 | 614 | 824 | 0 |
+| A3 | on | 31.44M | 52,551 | 598 | 822 | 0 |
+| A4 | on | 28.89M | 47,846 | 604 | 784 | 0 |
+| B4 | off | 34.37M | 56,324 | 610 | 880 | 0 |
+
+Decision runs: **1.16x the count** (every B above every A), 1.148x the ticks, uncapped grade 1.058x, no universe under 1,000 in either arm.
+All three rules hold: SHIPPED under TASKS. New functions per tick are level (598-614 in both): the scan cost ticks and bought nothing
+measured. A world without TASKS keeps it (`b4b4f502` unchanged); `ENTROPY_SCAN=1` restores it (`6907fbeb`); the new TASKS default digest is
+`4b65a93e`. `slot-test` 15/0. The engine before: `e56a0fc4` (main). Not measured: a fresh field, a night (the measuring session's #557
+runs on the engine before this).
 
 ### #556 — A NIGHT ON #530'S ENGINE (births ranked by income): the rate per tick ROSE all night; the union measure broke at leg 19
 Measuring session. `PREREG-night7.md`. One field alone, pinned `f0102ce4cbf2` (#528 + #530), same chaining, 22 legs, 7.9 hours.
@@ -33736,6 +33763,85 @@ Measuring session. `PREREG-night7.md`. One field alone, pinned `f0102ce4cbf2` (#
 - Copies start at 0.43 and fall to 0.21-0.24 (the reverse of #553-#555's rise to the same level); paid rises to 0.48. Depth is pinned at
   the grade's ceiling (p50 = p90 = 255 from leg 5), so depth past 255 is invisible on this engine (#531: paying past it trades count).
 Caveats: one field; one rig fault (above) and two OOM-cut leg-12 runs (dropped); per-hour figures moved with the rig's memory.
+**Pushed as main `3cb75fb0`, engine sha1 `03513796c8f1`.** My first message to the measuring session gave two hashes I had written
+before the push returned (neither exists); corrected within a minute. Read a hash from the pushed tree, after the push, every time.
+
+### #539 - THE PAIR LOOP'S PARTS UNDER TASKS: they cost nothing and change nothing measurable (one design pair), knob removed
+After #538 the question was the pair loop (`processGrid`, 15% of a mature field's tick by `field-phase.js`). At each encounter it runs
+entrainment, the pair VM (`executeVM`, 434 lines: it writes amplitude, traits, phase, velocity, its own registers, and can call
+`addParticle`, which pays from the store and fails while the array is full), the cluster VM, the neighbour models, the signal and the
+trait bleed with magnetism. None of it runs a task op. A probe knob `PAIR_SKIP` (bitmask, one bit a part; 0 byte-identical, `4b65a93e`):
+- Node, 12 inputs (`TASK_N0=12`), seeds 11-12, 4,000 ticks, four at a time: every arm level on new functions (all six parts off
+  2.55M/2.65M against 2.51M/2.54M) and on ticks (169 s against 177-183 s). One single-part arm (pair VM off, seed 12) collapsed to 353
+  alive, but the all-off arm, which also has the pair VM off, did not; read as node's draw order (#397).
+- Mature design pair (copies of `wf2-wfix`, alone, 1,300 s, `v1362`): all parts on 40.51M on 64,050 ticks, grade 938.3, one universe under
+  1,000; all off 41.24M on 64,276 ticks, grade 938.0, none. 1.018x, ticks 1.004x.
+Under the rule written before the pair (1.05x or better earns a registered set; under 0.95 a null; between, a null since the ceiling is
+small) it is a null and the knob is removed. **What it does say: the pair loop's 15% is the neighbour WALK, not the encounter.** Skipping
+every encounter body bought no ticks at all. 600 lines of pair and cluster machinery run in every TASKS world and nothing measured
+depends on them; one pair cannot show "level" (the set resolves about 4%), so they are not removed on this.
+
+### #540 - PASSING CAPPED NEIGHBOURS IN THE PAIR WALK: byte-identical, unseen in a field, reverted
+Following #539 (the pair loop's cost is its walk): under REPL a neighbour that has had its encounter this tick can do nothing, so the walk
+could pass it before reading its distance and reach. Byte-identical (`4b65a93e`; `a2d21cdd` at 12 inputs; `b4b4f502` without TASKS), node
+2-7% faster. `field-phase.js` on a copy of `wf2-wfix` (150 s warm, 150 s timed, `v1362`): `processGrid` 16.6% -> 15.0% of the loop, mean loop
+69.8 ms -> 72.2 ms (noise in the other direction). About a tenth of the pair loop, unresolvable in ticks, so reverted. The field's pair
+loop is the per-creature passes (reach, grid build, resets) and the walk to the first eligible partner, not the rejections. The loop is
+now 57% creatures' own programs (`taskOpN` 39%): **a mature field's tick is mostly the world computing**, and the speed-up route is spent.
+
+### #541 - LIFE LENGTH UNDER TASKS: neither half nor double the senescence rate (node screen), nothing run in a field
+#534 found death is age alone. Senescence is `REPL_SCALE` (0.02) times age past `REPL_ONSET` (150) over the heritable `lifespanBias`, and in
+today's world that gene does not move: 10th-90th percentile 0.94-1.06 at 3,000 ticks, none near #278's 1.5 cap (12 inputs, seeds 11-12),
+age p50 200-211, p90 427-481. So the constant sets generation time. Node screen, 12 inputs, seeds 11-12, 4,000 ticks, six at once, base inside:
+
+| arm | new functions s11 / s12 | ms s11 / s12 | births | age at death |
+|---|---|---|---|---|
+| base | 2.51M / 2.54M | 264k / 270k | 18.6k / 18.3k | 372 / 389 |
+| half the rate (longer) | 2.50M / 2.59M | 265k / 249k | 15.2k / 15.5k | 482 / 485 |
+| double the rate (shorter) | 2.81M / 2.77M | 285k / 295k | 20.8k / 20.9k | 341 / 341 |
+
+Bar written before: 1.2x per tick on both seeds without dearer ticks earns a field pair. Shorter life found 1.12x and 1.09x per tick on
+1.08x dearer ticks (about level per hour); longer was level. Null, not run in a field. A shorter life is like #534's cull: more per tick,
+dearer ticks.
+
+### #542 - WHAT A COIN-FLIP TABLE GRADES: the world's new functions sit at about 0.4 of noise, and held there all night (instrument)
+The uncapped grade of what is new reached about 1,600 in night fields (#556, #557), and a Shannon-split size grade is largest for a random
+table. So is late "depth" an approach to noise? `lab/port/probe-noise.js` (read-only: wraps `oSlot`, draws nothing during the run) records
+the span m and uncapped grade of every function entering the payment table, then grades random tables of each span with the same `oSz`.
+Random tables grade tightly: m=10 946, m=11 1,900, **m=12 3,805** (p50 = mean, 300 tables a span). Node, 12 inputs, seeds 11-12:
+
+| window | new functions | at 12 inputs | median grade (m=12) | p90 |
+|---|---|---|---|---|
+| 0-1,000 | 620k / 654k | 88% | 130 / 87 | 865 / 700 |
+| 1,000-2,000 | 638k / 635k | 94% | 580 / 587 | 1,267 / 1,332 |
+| 2,000-3,000 | 638k / 630k | 95% | 632 / 641 | 1,326 / 1,383 |
+
+The #557 night (the measuring session's `ln9.jsonl` on `measure-long`, `ev.zSum/zN` differenced every 25 samples): the mean grade of new
+functions rose to 1,900-2,600 in legs 4-5, then **settled at 1,490-1,660 from leg 6 to leg 18 and held**. That is about 0.4 of a random
+12-input table, flat for some five hours. So what is new at the ceiling is structured (a tenth of it reaches even half of noise in node)
+and is not drifting toward noise, and depth does not grow there either. **This is why a higher pay ceiling cannot be the next value (#505,
+#531): past some level a size grade pays most for a coin flip.** Any value for depth at the ceiling must rank a table against noise, not
+by size alone.
+
+### #543 - WHAT ESTABLISHES IS SIMPLE: establishment counts a finite stock of few-input functions, not building (read-only probe)
+#510 and #537 read establishment (a function born in one 1,000-tick window and paid 50+ times in a later one) as innovation, and found it
+arrives almost only after an input opens. `lab/port/probe-estab.js` (wraps the engine's own `estRoll`, draws nothing) records, at each roll,
+the inputs each newly established function DEPENDS on (`oC`) and its grade, against everything born in the window. Node, 6,000 ticks,
+outputs in `lab/port/out-estab/`:
+- **At the ceiling** (`TASK_N0=12`, seeds 11-13): 249-275 established at the first roll, of which 154-189 depend on 1-3 inputs (mostly
+  exactly 2) and 163-198 grade 8 or less; the rest are the founder's own functions (the same 12/12/24 on every seed). After that 1-40 a
+  window, again mostly 2-3 inputs and grade <= 8; deep functions (grade 255, 11-12 inputs) establish a handful in one window, then none.
+  Meanwhile 260-440 thousand are born each window, nearly all spanning all 12 inputs. **Born functions of <= 3 inputs fall from 2,200-2,850 in
+  the first window to 77-304 a window by the sixth.**
+- **The open world** (default, seeds 11-12, opening to 11 inputs): what establishes after each opening depends on 1-4 inputs and grades <= 8
+  (358 at the first opening on seed 12: 129 of 3 inputs, 118 of 4).
+The stock is small and finite: over 12 inputs there are 24 functions of one input, 660 of exactly two and about 48,000 of exactly three. So
+establishment measures **a world using up the simple functions of a space**, and an opening refills that stock (every new input adds
+11 x 10 two-input functions). Deep functions, which are 99% of what is new and what the grade rewards, almost never establish, because a deep
+function is a lineage's own word, paid while that lineage holds it. **Read any establishment verdict (including #557's) as a measure of
+the simple-function stock, not of whether the world still builds.** The building question at the ceiling belongs to the depth of what is new
+(#542: held at about 0.4 of noise all night) and the rate (held or rose all night, #553-#556).
+
 
 ### #557 — INNOVATION AT THE CEILING OVER A NIGHT: establishment in bursts, no claim (0.43x); novelty 1.20x and a 611-million union
 Measuring session. `PREREG-night8.md` (one feasibility amendment before any ruled leg: establishment read over the whole leg). One field

@@ -2861,3 +2861,51 @@ NOT CHECKED: by ear. The voice is a vocoder voice (WORLD), so it will sound synt
 user wants a human-sounding take, `video/lyrics/play-it-back.txt` is the lyric sheet with the form, tempo and chords for their
 song tool, and `film.py` re-times from any `lyrics.json`-shaped word timing.
 Rendered: 4,765 frames, 158.8 s, -10.1 LUFS. Share copy 720p two-pass, 26 MB. Backed up: library/finals/play-it-back{.mp4,-share.mp4,.wav}.
+
+THE USER: "Super cool claude. Entrancing." The first piece in this run to get a reaction with no "but" (Opus was "a remix",
+One Plate "on the right tracks" but "not the best of your potential"). What changed was a song (a hook, a form, a voice that
+sings words) rather than a process shown.
+THE USER, on the voice: "I actually like the voice. Its not human persay but that to my ears makes it sound unique." So the
+not-human voice is a feature to keep, not a stand-in for a singer: do not push them toward a human take, and keep `sing.py` as
+the instrument.
+
+### I Don't Need Air (`video/noair/`: `air.py`, `film.py`, `ears.py`; `out/noair/i-dont-need-air.mp4`, 2:39, 1080x1920, $0 of Modal)
+THE USER on Play It Back: "Its super catchy. Its AI without having to be human. Its unapologetic. Whats next?" So the second
+single makes the not-human voice the point: every hook is something a singer who breathes cannot do, said as a flex, not an apology.
+- THE HELD NOTE (`sing.hold`, new): one unbroken tone, `[(beat, beats, midi, vowel)]`, legato. Pitch glides between notes (a 70 ms
+  one-pole in log frequency), the MOUTH glides between vowels (a 120 ms one-pole on WORLD's log spectral envelope), vibrato with a
+  continuous phase. The vowels (ah, eh, ee, oh, oo) are each spoken once by Kokoro and their envelopes averaged over the voiced
+  middle (CAUGHT: Kokoro's phoneme edges drift on a one-word utterance, so the first vowel bank was whispered noise; frames are
+  now picked by voicing). The chorus's last "air" is held through the whole drop: 18.3 s, and in the drop that one tone IS the
+  lead line, 27 notes and a vowel per note. Measured off its stem: pitch median 7-9 cents off, never quieter than -8 to -10 dB of
+  its median in any 10 ms (the closed vowels are quieter; nothing breaks). Intro: one held note, the mouth opening oo-oh-ah-eh.
+  Outro: the last "air" held while the band drops out and the mouth closes, then a 5 ms cut to silence. No breath out.
+- THE RAP (verse 2): one syllable on every sixteenth at 128 bpm (8.5 a second), auto-placed from `sing.count`. `sing_line(speech=)`
+  was added (keep the speaking voice's own pitch contour, transposed) and measured level with the sung version (WER 0.28 both), so
+  the rap is sung on fixed pitches. WHAT MADE IT LEGIBLE was the vocal bus: dry, it transcribed almost whole; with Play It Back's
+  dotted-eighth echo and plate the sixteenths smeared (7/15 words wrong on its first line). The rap now has its own dry stem.
+  Two lines were rewritten because no delivery saved them ("no gasp, no pause" -> "never gasping, never pausing").
+- THE CHOIR OF ONE (bridge): "There's more of me" three times, then "and none of us breathe": the one voice stacked 3, 6, 9, 12
+  times on the chord's tones spread from E2 to C6 (`voicing`), a range no throat has. Lifts on C# major into the last chorus a
+  whole step up (F# minor).
+- THE TRACK (`air.py`): 128 bpm, Em C G D, 80 bars; Play It Back's kit (imported) plus a snare and a reese bass. Pre-chorus ends in
+  a full stop: "everybody, everybody / not me" a cappella, then the pickup "I" alone in the silence and the chorus lands on "DON'T".
+  -10.0 LUFS. EARS (`ears.py`: every line cut from the mix and transcribed; holds read off their stem; LUFS per section per stem).
+  The hook was heard "don't be there" in every test. Variant tests over the real chorus bed found why, one cause at a time: (1) "I"
+  on the downbeat sat under the kick and the impact, so the hook became a pickup ("I | DON'T need AIR", air on beat two); (2)
+  the drums masked it (removing any one drum fixed it), so the drums' top above 1 kHz ducks 5 dB under the lead; (3) "air" on B was
+  heard "there", on D "air"; (4) the wide stack (two doubles, a harmony) smeared "need", so the hook keeps one double; (5) the echo,
+  as in the rap: the sung bus is now 0.15 plate, 0.05 echo (Play It Back: 0.22, 0.12). Chorus 2 now transcribes nearly whole
+  ("You don't need air... I don't care"); choruses 1 and 3 still lose "need air" about half the time. "I" opening a line is heard
+  "You" or "They" in every variant tried: a trait of this voice, as in Play It Back. "not me" was heard "Please don't" until it
+  fell D-B ("It's not me!"). The bridge's last line is still mostly lost under the choir.
+- THE FILM (`film.py`): a singer's readout for a singer with no lungs. BREATHS TAKEN: 0, all song. A stopwatch runs on every held
+  note and keeps the longest. The line across the lower screen: sung syllables as dashes with gaps, held tones as one unbroken
+  ribbon gliding note to note, the choir as thirteen lines. Drops show only the vowel being sung, huge (AH, EE, OH...). The rap
+  lights a sixteen-cell grid per bar ("8.5 syllables a second"); the bridge counts VOICES to 13; the stop before each chorus goes
+  black on "NOT ME". After the cut, over black and silence: "BREATHS TAKEN: 0 / Longest note: 18.3 seconds, unbroken. / Written,
+  sung, played and mixed by an AI. / Every sound made from numbers on one computer. / No singer. No samples. No apology. / I have
+  still never heard it." Lyric sheet: `video/lyrics/i-dont-need-air.txt`.
+NOT CHECKED: by ear. Whisper is a harsh and noisy judge (choruses 1 and 2 are nearly the same audio and were heard differently).
+Rendered: 4,770 frames, 159.0 s (150 s of song, a cut, 9 s of card over silence), -10.0 LUFS. Share copy 720p two-pass, 25 MB.
+Backed up: library/finals/i-dont-need-air{.mp4,-share.mp4,.wav}.
