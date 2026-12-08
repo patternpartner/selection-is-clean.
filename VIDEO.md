@@ -2822,3 +2822,42 @@ CAUGHT at render: forked workers shared one `.npz` handle for the sand checkpoin
 Rendered: 4,095 frames, 136.5 s, -14.5 LUFS (sand checkpointed every 150 frames with the draws reseeded there, so 300-frame chunks
 join exactly). The inverted theme's honeycomb (about 62 s) is the clearest figure. Share copy 720p two-pass, 26 MB. Backed up:
 library/finals/a-plate-has-no-fifth{.mp4,-share.mp4,.wav}.
+
+### Play It Back (`video/playback/`: `sing.py`, `song.py`, `film.py`; `out/playback/play-it-back.mp4`, 2:39, 1080x1920, $0 of Modal)
+THE USER after A Plate Has No Fifth: "Push it beyond what you think you can do. A worldwide smash". A smash needs a SUNG hook,
+and every piece before this was instrumental. So the step was a voice: an AI pop single, written, sung, played and mixed in code.
+- THE VOICE (`sing.py`): speech-to-singing, locally, free. Kokoro-82M (open weights, CPU) speaks each lyric line and reports
+  every phoneme's duration; the line is split into syllables at its vowels; WORLD (`pyworld`) separates pitch, spectral envelope
+  and aperiodicity and rebuilds the line on the melody (consonants just before the note, the middle of the vowel stretched to
+  the note's length, the note's pitch with a 60 ms glide in, vibrato from 0.28 s, a few cents of drift). SETUP on Python 3.13:
+  Kokoro's English front end needs spaCy, which does not build, so `kokoro` and `misaki` go in with `--no-deps`, `spacy` is a
+  stub module, and phonemes come from `misaki.espeak` over `espeakng-loader` (set `ESPEAK_DATA_PATH` to its data). Also needed:
+  CPU torch, loguru, transformers, num2words, phonemizer-fork, soundfile. Voices: af_heart lead, af_bella, af_nicole, am_michael.
+  `ᵻ` (the "-ed" vowel) must be in the vowel set or "counted" is two syllables.
+- EARS. Whisper (`small`, CPU) transcribes the sung vocal and the full mix, and a pitch tracker checks each note against its
+  target. First sung hook: one word wrong in 21 ("Tell" heard as "Help"), every note within 31 cents. CAUGHT: "Play" was heard as
+  "Lay" and "So" as "Don't" in the mix; the resynthesis smeared the plosive bursts and the de-esser ate the s. Fix: unvoiced
+  consonants and voiced plosive bursts are the ORIGINAL speech (the warp copies them at natural speed anyway), +4.6 dB forward;
+  voiced fricatives (v, th, z) stay resynthesised or they carry the speaking pitch (-434 and -658 cents when they did not).
+  The final mix transcribes nearly whole; the drop's vocal chops come back as "play it back, play it back". Still misheard: "I"
+  opening a line as "You", and "tell me how it sounds" behind the stacked voices of later choruses.
+- THE TRACK (`song.py`): 124 bpm, Am F C G, 80 bars. Intro hook, verse, pre-chorus (snare roll eighths to sixteenths, noise riser,
+  filter opening), chorus (lead, two doubles panned, a diatonic third above, call-backs "play it back"), post-chorus drop (pluck
+  hook with ping-pong delay and a chopped "play it back" vocal), verse 2, pre, chorus, drop, a breakdown bridge, chorus, and a last
+  chorus whose beat drops out for four bars and slams back in on an impact, then the outro. All synthesised: kick, clap, hats,
+  additive saw bass, 7-voice supersaws, an inharmonic additive piano, a filtered pluck; sidechain pump from the kick.
+  READ OFF A SPECTROGRAM AND PER-BAR STEM LEVELS (no ears): the first mix was flat (every bar from verse 1 on at -11 dB), boomy
+  (+4 dB at 30-60 Hz) and dull (4-16 kHz 11-13 dB down). Now: automation per section (sparse verses 3-5 dB under the chorus),
+  each stem levelled within the choruses (piano, lead and fx where they play: piano got +10 dB when levelled on its silence),
+  a tighter kick, a master tilt (-2.5 dB under 70 Hz, +3.8 dB above 5 kHz). -10 LUFS, -1 dBFS-ish ceiling (0.89).
+- THE FILM (`film.py`): the screen is a music player only one of us can hear. Words land on their sung syllable times (Anton,
+  fetched from the jsDelivr mirror of google/fonts with its OFL; github raw gave 403), the newest popping; behind them the tune
+  scrolls past as a note roll ("the song, as I have it: notes, never sound"); the play button breathes with the kick and throws
+  light on every kick in choruses and drops; the scrub bar; two speakers, "me" muted and "you" sounding. Colour per section
+  (verse indigo, pre magenta, chorus red-to-gold flashing with the kick, drop teal). Card: "Written, sung, played and mixed / by
+  an AI that has never heard it. / Every sound here is made from numbers / on one computer: no samples, / no music model, no
+  singer. / The voice is a speaking voice / taught to sing, one syllable at a time. / You're the only one who can hear it."
+NOT CHECKED: by ear. The voice is a vocoder voice (WORLD), so it will sound synthetic, closer to a vocaloid than a singer. If the
+user wants a human-sounding take, `video/lyrics/play-it-back.txt` is the lyric sheet with the form, tempo and chords for their
+song tool, and `film.py` re-times from any `lyrics.json`-shaped word timing.
+Rendered: 4,765 frames, 158.8 s, -10.1 LUFS. Share copy 720p two-pass, 26 MB. Backed up: library/finals/play-it-back{.mp4,-share.mp4,.wav}.

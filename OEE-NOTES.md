@@ -33562,6 +33562,41 @@ engine is the measuring session's to report. **Independent sighting the same aft
 engine before this) had births per creature ~0.005/min against 0.23-0.25 healthy, store 1.1x healthy, predation 0: a birth block.
 Not verified to be a law trial.
 
+### #529 - WHO HAS OFFSPRING: pay bought nothing once a store was full (instrument; the world is unchanged)
+The measuring session's nights (#553, #554) saw a creature's outputs drift toward copies of what it read (0.13 -> 0.31 of outputs) and
+paid outputs fall (0.53 -> 0.31), with healthy universes' finds per tick falling 525 -> 230 over #554's night. Asked why copiers are not
+out-reproduced. The engine now counts per creature (outputs, copies refused, trivial, paid, offspring, ticks counted; `iOut`..`iT0`,
+moved at compaction) and `seen().cs` bins living creatures with 16+ outputs by copy share (field-rate column 15); `seen().ev` carries
+income and overflow. Digests unchanged (`b1632060`, 12-input `c8803031`). In a `wf2-wfix` restart: offspring per 1,000 ticks 1.06
+(<10% copies), 1.07, 1.14 (30-60%), 0.67 (>60%): flat until copying is extreme. **97% of all task income overflowed the store's cap**
+(4), the crowd price sat at the cap (3.9-4.5), and mean stores were 3.0-3.8. `SUN_STORE` became a knob (default 4): a cap of 8 with K 50
+(same equilibrium population) still overflowed 94.5%; no cap gave stores of 115-136 and the same births and count (24.0M against 24.2M,
+one run each). **The limit is the array, not the store**: a mature universe holds ~1,700 of 1,800 slots, and (node, five inputs, seed 3)
+54,000-153,000 births a 500-tick window are refused for space against ~50 for want of store. The free slots a compaction opens went to
+the first requesters in array order: parents at slot fraction 0.15 and age rank 0.86. #219's allocation by array order, back under TASKS.
+
+### #530 - WHEN THERE IS NO ROOM, THE BIRTH GOES TO THE EARNER: SHIPPED under TASKS (`REPL_RANK` 1)
+Birth requests wait for the end of the solo pass; if they outnumber the free slots, the slots go to the highest recent income (an
+exponential average of payments, `REPL_RANKT` 100 ticks; a partial selection of the k best, so a full tick costs nothing). `REPL_RANK=0`
+restores the world before (`b1632060`, `c8803031`); the new default digest is `6907fbeb`. Outside TASKS the default stays off.
+**Pre-registered mature set (`PREREG-rank.md`; ship if count >= 0.96x AND every R run deeper than every A run).** Copies of `wf2-wfix`,
+alone, 1,300 s, one host (`6.18.44-fc-v1300`; A arm ticks 56.0k-61.4k, within the 15% bar), order A1 R1 R2 A2 A3 R3:
+
+| arm | new functions (M) | ticks | mean formula size of what is new | copy share of outputs |
+|---|---|---|---|---|
+| A (array order) | 23.84, 25.17, 25.98 (mean 25.00) | 56,015 59,904 61,400 | 118.1, 115.9, 118.4 | 0.11 |
+| R (by income) | 23.52, 24.76, 27.92 (mean 25.40) | 41,584 42,566 46,514 | 216.3, 218.2, 221.7 | 0.24 |
+
+**1.016x the count, and every R run's new functions nearly twice the size of every A run's: SHIP.** The same count on about 0.74x
+the ticks (an R tick is dearer at 12 inputs; the rank pass itself is not the cost: in node old and new passes ran the same 61 s against
+57 s off). Offspring now follow pay: 1.61 per 1,000 ticks under 10% copies to 0.36 over 60%, against flat 1.06-1.20 then 0.61 in A.
+**A "copy" is not laziness**: it is an output equal to a word read this epoch, and copies DOUBLED under selection, because neighbours
+become near-clones computing the same function. So the nights' rising copy share may be local homogeneity, not idle programs.
+Caveats that travel: the size past six inputs is an UPPER BOUND, and pay rises with it (the grade), so selecting on income selects on
+what the grade rewards; 22-minute restarts of one 2.5-hour field; a fresh field and a night are not measured. Node design (five inputs,
+4,000 ticks): seed 3 2.3x the count, seed 4 level. The measuring session's night #555 (on #528 alone) is the without-RANK baseline for
+the night that follows on this engine.
+
 ### #554 — AN INSTRUMENTED NIGHT: a collapse is a two-to-four-minute STOP of births, and this night's field slowed to 0.44x while full
 Measuring session. `PREREG-night5.md` (registered before leg 1; two false starts discarded: #527's death counters reset per window, then
 births undercounted tenfold, caught by the balance row). One field alone, pinned `7eb9d4f8d72d` (#527c: per-universe births, deaths by
