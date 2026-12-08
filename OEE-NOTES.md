@@ -33765,3 +33765,18 @@ Measuring session. `PREREG-night7.md`. One field alone, pinned `f0102ce4cbf2` (#
 Caveats: one field; one rig fault (above) and two OOM-cut leg-12 runs (dropped); per-hour figures moved with the rig's memory.
 **Pushed as main `3cb75fb0`, engine sha1 `03513796c8f1`.** My first message to the measuring session gave two hashes I had written
 before the push returned (neither exists); corrected within a minute. Read a hash from the pushed tree, after the push, every time.
+
+### #539 - THE PAIR LOOP'S PARTS UNDER TASKS: they cost nothing and change nothing measurable (one design pair), knob removed
+After #538 the question was the pair loop (`processGrid`, 15% of a mature field's tick by `field-phase.js`). At each encounter it runs
+entrainment, the pair VM (`executeVM`, 434 lines: it writes amplitude, traits, phase, velocity, its own registers, and can call
+`addParticle`, which pays from the store and fails while the array is full), the cluster VM, the neighbour models, the signal and the
+trait bleed with magnetism. None of it runs a task op. A probe knob `PAIR_SKIP` (bitmask, one bit a part; 0 byte-identical, `4b65a93e`):
+- Node, 12 inputs (`TASK_N0=12`), seeds 11-12, 4,000 ticks, four at a time: every arm level on new functions (all six parts off
+  2.55M/2.65M against 2.51M/2.54M) and on ticks (169 s against 177-183 s). One single-part arm (pair VM off, seed 12) collapsed to 353
+  alive, but the all-off arm, which also has the pair VM off, did not; read as node's draw order (#397).
+- Mature design pair (copies of `wf2-wfix`, alone, 1,300 s, `v1362`): all parts on 40.51M on 64,050 ticks, grade 938.3, one universe under
+  1,000; all off 41.24M on 64,276 ticks, grade 938.0, none. 1.018x, ticks 1.004x.
+Under the rule written before the pair (1.05x or better earns a registered set; under 0.95 a null; between, a null since the ceiling is
+small) it is a null and the knob is removed. **What it does say: the pair loop's 15% is the neighbour WALK, not the encounter.** Skipping
+every encounter body bought no ticks at all. 600 lines of pair and cluster machinery run in every TASKS world and nothing measured
+depends on them; one pair cannot show "level" (the set resolves about 4%), so they are not removed on this.
