@@ -33629,3 +33629,18 @@ restarts (one rerun leg, one host change before leg 20); per-tick figures unaffe
   #554's slowing-while-full is consistent with frozen laws beyond the birth price (36 kinds move), which #528 resets; one field each
   and the engines differ only by #528, so this is the most likely cause, not a shown one. A viewer's field, reloaded rarely, never had
   the reload problem in the first place; the chained rig made it common.
+
+### #556 — A NIGHT ON #530'S ENGINE (births ranked by income): the rate per tick ROSE all night; the union measure broke at leg 19
+Measuring session. `PREREG-night7.md`. One field alone, pinned `f0102ce4cbf2` (#528 + #530), same chaining, 22 legs, 7.9 hours.
+- **Union-based new functions per tick: 813 (legs 4-6) -> 1,141 (leg 19), 1.40x; union 544.5 million at 6.85 hours** (#555 at the same
+  time 452.8 million, legs 4-6 at 424 a tick). Ranked births about doubled the per-tick rate from a fresh field, and it kept rising.
+- **The registered measure could not be finished**: at 544.5 million keys the rig's chain write hit node's 2 GB single-write limit,
+  left a truncated file, and the next leg loaded a fraction of the union and counted re-finds as new. **Substitute (each universe's own
+  finds per tick, independent of the chain): legs 20-22 at 1.186x legs 4-6, RATE HOLDS.** The rig now saves the union as a 512 MB
+  bitmap (`UNION=bits`, also the fix for two OOM kills of the renderer at leg 12) and refuses a chain whose size does not match.
+- **No universe depleted** (lowest 1,410). **Four universes cut their own birth cost 25x (0.25 -> 0.010) and the cosmos KEPT it** after
+  trial (verdict logs), on #528's engine where an unjudged move would have reverted. They stayed healthy: a cheaper birth is a law
+  some universes choose, not a failure mode.
+- Copies start at 0.43 and fall to 0.21-0.24 (the reverse of #553-#555's rise to the same level); paid rises to 0.48. Depth is pinned at
+  the grade's ceiling (p50 = p90 = 255 from leg 5), so depth past 255 is invisible on this engine (#531: paying past it trades count).
+Caveats: one field; one rig fault (above) and two OOM-cut leg-12 runs (dropped); per-hour figures moved with the rig's memory.
