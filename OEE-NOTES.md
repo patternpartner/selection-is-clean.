@@ -33638,3 +33638,11 @@ carries the UNCAPPED grade of every new function (`zSum`, `zN`, `z255`; world-id
 the shipped world 25.28M on 44,046 ticks, uncapped mean 733 (71% above 255), copies 0.25. **0.76x the count for 1.35x the size**, outside
 this design's ~4% noise, so no set was run: paying the very largest more concentrates income (more neighbour clones). Removed again;
 the ceiling stays. The instrument says what the byte hides: today's world's new functions average about 730 by the same split recipe.
+
+### #532 - A LOTTERY FOR THE FREE SLOTS INSTEAD OF THE k BEST: more, shallower; removed (one design pair)
+Strict ranking (#530) doubled copies (neighbour clones), so a softer rule was tried: `REPL_RANK=2` drew the slots by a lottery weighted by
+recent income (Efraimidis-Spirakis keys). One mature pair, one host (`v1362`): lottery 30.94M new functions on 58,252 ticks, uncapped mean
+grade of what was new 439 (capped 189), copies 0.22; strict ranking 27.94M on 46,931 ticks, uncapped 827 (capped 221), copies 0.24.
+**1.11x the count for half the size** - #473's trade, which its size guard refused. Not run as a set; removed. Weighted by size the strict
+rule finds about 1.7x more (count x mean uncapped grade). Beside #531 (0.76x the count for 1.35x the size), strict ranking at the
+255 ceiling sits between the two trades.
