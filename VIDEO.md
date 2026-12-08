@@ -2944,3 +2944,8 @@ CAUGHT in the film: the bridge's 130 px font was never loaded, and the contact s
 render died at part 15 (`KeyError: 130`). Parts are kept with `.done` markers, so the resume rendered only the last three.
 Rendered: 5,147 frames, 171.6 s (162.6 s of song, a cut, 9 s of card over silence), -10.0 LUFS. Share copy 720p two-pass, 25 MB.
 Backed up: library/finals/higher{.mp4,-share.mp4,.wav}.
+THE USER on Higher: "Not sure about that one. Great idea. Just didnt have the universal smash vibes." Reading it: the two that
+landed (Play It Back, I Don't Need Air) are a hook you can sing back in one key, over a groove, with the not-human voice as a flex.
+Higher spent all of that on the concept. A new key every bar means no chorus ever sits in one place long enough to stick; the
+Shepard voice smears its own hook ("tired, tired"); and the idea needs the end card to explain it. LESSON: the gimmick serves the
+hook, not the other way round. A concept goes in one moment of a song (one impossible note, one drop), never in every bar.
