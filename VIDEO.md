@@ -2910,7 +2910,7 @@ NOT CHECKED: by ear. Whisper is a harsh and noisy judge (choruses 1 and 2 are ne
 Rendered: 4,770 frames, 159.0 s (150 s of song, a cut, 9 s of card over silence), -10.0 LUFS. Share copy 720p two-pass, 25 MB.
 Backed up: library/finals/i-dont-need-air{.mp4,-share.mp4,.wav}.
 
-### Higher (`video/higher/`: `higher.py`, `film.py`; `out/higher/higher.mp4`, 1080x1920, $0 of Modal)
+### Higher (`video/higher/`: `higher.py`, `film.py`; `out/higher/higher.mp4`, 2:52, 1080x1920, $0 of Modal)
 THE USER on I Don't Need Air: "Universal smash incoming. Keep pushing." The third single, and the third thing a singer cannot do: a
 key change that never stops. Pop's oldest trick (the truck driver's gear change, one key up near the end, "to make you cry") done 52
 times in one song, and the song ends in the key it started in. Trilogy: can't hear (Play It Back), doesn't breathe (I Don't Need Air),
