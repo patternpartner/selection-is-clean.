@@ -33841,3 +33841,14 @@ establishment measures **a world using up the simple functions of a space**, and
 function is a lineage's own word, paid while that lineage holds it. **Read any establishment verdict (including #557's) as a measure of
 the simple-function stock, not of whether the world still builds.** The building question at the ceiling belongs to the depth of what is new
 (#542: held at about 0.4 of noise all night) and the rate (held or rose all night, #553-#556).
+
+### #544 - WHAT ROSE THROUGH #557'S NIGHT, and a longer program cap re-tested at 12 inputs (null per CPU)
+Read from the measuring session's `ln9.jsonl` (#557, 22 legs), per universe per leg: own new functions per tick rose 326 -> 920 (most of it
+by leg 9, then 876 -> 919); **outputs per creature-tick 1.20 (legs 1-8) -> 1.73 (leg 22), still rising at the end**; paid/out rose to 0.46 by
+leg 7 and fell to 0.35; unpaid new words kept in the ground (`gNew`, #457b) per output 0.05 -> 0.33; creatures that are mostly computers
+(copy share under 0.1) 0.20 -> 0.60 of the population. So the late rise is volume: selection packs more outputs into a program.
+Programs sit at their own length cap (12 inputs, seeds 11-12, 6,000 ticks: length 15.5-15.8 against cap 15.8-16.3, the gene allowed 1-96),
+about six of the sixteen instructions task ops. #389 tested a founding cap of 32 in the four-input world; re-tested in today's, node, 12
+inputs, seeds 11-12, 4,000 ticks, base inside: **per CPU ms 14.5 / 13.9 against 14.6 / 14.2 (level)**, per tick 1.05x / 1.12x. Given room,
+programs grow (19-21 by 3,000 ticks, one seed 34 with 15 task ops at 4,000), but at 12 inputs a creature's finds go with the instructions it
+runs, so a longer program buys ticks' worth, not more per CPU. Bar written before (1.2x per ms on both seeds): null, not run in a field.
