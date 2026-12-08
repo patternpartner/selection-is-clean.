@@ -33678,3 +33678,7 @@ removed. The trade is the one #381 named: about 1.29x the finds per tick on 0.75
 births) and a tick costs more. What it found was deeper (uncapped grade 911-954 against 761-784), as with every change on this page that
 puts more of the slots under income. **Per tick is not per hour, again; node said 1.3x on both seeds.** Why a culled tick is dearer (births,
 younger programs, more alive) is not measured. `probe-turnover.js` is kept.
+**Where the dearer tick goes (node, seed 11, 12 inputs, ticks 2,000-3,000):** not births (0.5-0.6 s of 63-74 s, about 1%, in both worlds).
+The solo pass is 44-46% of a tick in both, and per creature it costs 1.20x in the culled world (33.96 s for 1,709 creatures against
+27.79 s for 1,681); the rest of the tick grows with it. So a culled creature's own program costs more to run. That fits deeper words costing
+more to judge, but it is not shown.
