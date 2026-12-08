@@ -33630,6 +33630,98 @@ restarts (one rerun leg, one host change before leg 20); per-tick figures unaffe
   and the engines differ only by #528, so this is the most likely cause, not a shown one. A viewer's field, reloaded rarely, never had
   the reload problem in the first place; the chained rig made it common.
 
+### #531 - THE GRADE'S CEILING UNDER RANKED BIRTHS: worse, removed (one design pair)
+Under #530 half of all new functions in a mature field grade 255, the one-byte ceiling (median 255 from about five minutes; 82-91 without
+ranking), so pay cannot tell deeper from deep. `TASK_ZMAX` was re-opened from #505 with an instrument kept afterwards: `seen().ev` now
+carries the UNCAPPED grade of every new function (`zSum`, `zN`, `z255`; world-identical, `6907fbeb`). One mature pair, one host
+(`v1362`, after a container move): ceiling 65,535 found 19.16M new functions on 38,715 ticks, uncapped mean grade 989, copies 0.32;
+the shipped world 25.28M on 44,046 ticks, uncapped mean 733 (71% above 255), copies 0.25. **0.76x the count for 1.35x the size**, outside
+this design's ~4% noise, so no set was run: paying the very largest more concentrates income (more neighbour clones). Removed again;
+the ceiling stays. The instrument says what the byte hides: today's world's new functions average about 730 by the same split recipe.
+
+### #532 - A LOTTERY FOR THE FREE SLOTS INSTEAD OF THE k BEST: more, shallower; removed (one design pair)
+Strict ranking (#530) doubled copies (neighbour clones), so a softer rule was tried: `REPL_RANK=2` drew the slots by a lottery weighted by
+recent income (Efraimidis-Spirakis keys). One mature pair, one host (`v1362`): lottery 30.94M new functions on 58,252 ticks, uncapped mean
+grade of what was new 439 (capped 189), copies 0.22; strict ranking 27.94M on 46,931 ticks, uncapped 827 (capped 221), copies 0.24.
+**1.11x the count for half the size** - #473's trade, which its size guard refused. Not run as a set; removed. Weighted by size the strict
+rule finds about 1.7x more (count x mean uncapped grade). Beside #531 (0.76x the count for 1.35x the size), strict ranking at the
+255 ceiling sits between the two trades.
+
+### #533 - RANKED BIRTHS AND INNOVATION: faster search, more turnover, no more establishment (node, two seeds, descriptive)
+`probe-activity.js` (#510; read-only) on 12-input node worlds (`TASK_N0=12 MIND=20`, seeds 11 and 12, 6,000 ticks), REPL_RANK 0 against 1.
+New functions 2.60M/2.92M against 4.14M/4.07M (1.4-1.6x). Established later (50+ payments in a later 1,000-tick window), per cohort:
+without ranking 1,483, 17, 2, 1, 0 and 1,194, 2, 0, 1, 3; with ranking 440, 17, 8, 15, 12 and 301, 6, 7, 2, 5. Share of each window's
+payments going to functions born in the last two windows: 0.53-0.59 without, 0.92-0.97 with. **Ranking turns the payments over almost
+completely, and establishment between openings stays at a handful per 600,000-830,000 new functions either way.** So #530 is a faster,
+deeper search, not innovation: #510's wall (functions that matter arrive only when an input opens) is untouched. Outputs `lab/port/out-act/`.
+
+### #534 - DEATH BY INCOME AS WELL AS BIRTH: more per tick, fewer ticks, behind per hour; removed (`REPL_CULL`)
+`lab/port/probe-turnover.js` (read-only, no draws) on 12-input node worlds under #530: about 1,250 creatures request a birth at each pass
+against about 20 free slots, and deaths are by age alone. **The dying earn more than the living** (recent income 46-55 against 36-40;
+41-44% of deaths in the top income quartile). So selection acts on births only. `REPL_CULL=q`: at each compaction after a pass that
+refused births for space, the q/1000 lowest recent earners at least 100 ticks old died (no draws; 0 byte-identical, `6907fbeb`).
+Node, seeds 11-12, 6,000 ticks: 1.25x and 1.37x the new functions per tick at q 50, 1.35x and 1.42x at q 150 (slower ticks).
+**Mature set (`PREREG-cull.md`, one host `v1362`, base arm inside):**
+
+| run | engine | new functions | ticks | new per tick | uncapped mean grade |
+|---|---|---|---|---|---|
+| A1 (design) | shipped | 27.23M | 45,554 | 598 | 786 |
+| B1 (design) | cull 50 | 28.83M | 38,060 | 758 | 892 |
+| A2 | shipped | 27.78M | 47,077 | 590 | 784 |
+| B2 | cull 50 | 27.40M | 37,574 | 729 | 911 |
+| B3 | cull 50 | 27.15M | 35,480 | 765 | 954 |
+| A3 | shipped | 29.34M | 51,620 | 568 | 761 |
+
+Decision runs: B 27.27M against A 28.56M (0.955x), so rule (1) (1.03x) cannot be met: B4 would need about 31M, above every run of either
+engine. **The set was stopped at four of six for that reason**, not on a direction; by its rule (mean B below mean A) the knob is
+removed. The trade is the one #381 named: about 1.29x the finds per tick on 0.75x the ticks. A culled world holds more creatures (more
+births) and a tick costs more. What it found was deeper (uncapped grade 911-954 against 761-784), as with every change on this page that
+puts more of the slots under income. **Per tick is not per hour, again; node said 1.3x on both seeds.** Why a culled tick is dearer (births,
+younger programs, more alive) is not measured. `probe-turnover.js` is kept.
+**Where the dearer tick goes (node, seed 11, 12 inputs, ticks 2,000-3,000):** not births (0.5-0.6 s of 63-74 s, about 1%, in both worlds).
+The solo pass is 44-46% of a tick in both, and per creature it costs 1.20x in the culled world (33.96 s for 1,709 creatures against
+27.79 s for 1,681); the rest of the tick grows with it. So a culled creature's own program costs more to run. That fits deeper words costing
+more to judge, but it is not shown.
+
+### #535 - THE LIBRARY UNDER RANKED BIRTHS: it no longer brings establishment back (node, removed); and where a mature field's tick goes
+`TASK_LIB=4` (#525: each universe's four highest-income functions of the last window, loadable by INPUT) restored on today's engine (lean-word
+aware; off byte-identical) and read with `probe-activity.js` exactly as #533 (12 inputs, `MIND=20`, seeds 11-12, 6,000 ticks). Functions per
+1,000-tick cohort later paid 50+ times in a window, cohorts 1-4:
+
+| seed | shipped (#533) | library, window 1,000 | library, window 300 |
+|---|---|---|---|
+| 11 | 17, 8, 15, 12 (4.14M new) | 38, 10, 7, 0 (3.92M) | 17, 10, 5, 4 (4.15M) |
+| 12 | 6, 7, 2, 5 (4.07M) | 39, 40, 2, 1 (3.93M) | 46, 37, 11, 5 (3.86M) |
+
+Before #530 the same library gave 33-112 per later cohort against 0-36. Under ranked births 92-97% of payments go to functions born in the
+last two windows (#533), so a window's highest earners are its new functions, not lasting ones, and building on them establishes nothing more.
+Removed again (engine `5a76c063`'s). **A mechanism's earlier result belongs to the world it ran in**: #530 changed what "highest income" means.
+
+**Where a mature field's tick goes** (`field-phase.js` on a copy of `wf2-wfix`, 27 universes, 120 s after 120 s warm, `v1362`): own programs
+53% of the loop (`taskOpN` 36%, `oSlot` 6%, `oHash` 4%, `taskNeighbour` 4%), the pair loop 15%, `applyEntropy` 12.6% (its crowding and
+predation scan over neighbours; 21.6% self in node). Stopping that scan's distance sum once its verdict is fixed was byte-identical and no
+faster in node (58.8 s against 61.3 s a thousand ticks): the cost is the neighbour walk, not the arithmetic. Reverted.
+
+### #536 - A 13th INPUT IN A MATURE FIELD: level on count, dearer in memory; the ceiling stays at 12 (one design pair)
+Since #516 every universe reaches the 12-input ceiling within about two hours and openings, the only source of establishment (#510, #533),
+stop. `TASK_NMAX=13` (settable since #515) against the shipped 12, one mature pair (copies of `wf2-wfix`, 1,300 s, alone, `v1362`):
+ceiling 12 found 27.33M on 44,760 ticks (every universe at 12 by the end); ceiling 13 found 26.24M on 45,102 (0.96x), with 19 of 27
+universes at 13 by the end and the per-minute increments level until the last block (1.33 then 1.10M against 1.17 then 1.46M). The
+browser's memory rose from 5.8 to 7.0 GB through the run (peak 8.0 GB at a save). The count is biased TOWARD the wider space (a function of
+13 inputs is a new key by construction), and the wider space still came in under. Before the run I wrote that a level result would earn a
+registered set; I did not run one, because a 1.03x win is unlikely against that bias and the memory cost is real on the field's largest
+target (a phone). Not changed. Not measured: establishment after the 13th opening in a field, anything past 22 minutes.
+
+### #537 - ESTABLISHMENT, COUNTED BY THE ENGINE (instrument; the world is unchanged)
+#510's innovation question could only be asked in node (`probe-activity.js`). The engine now counts it, so a field can: a function born
+(first ever paid in a universe) in 1,000-tick window w is established when its pool is paid 50+ times in one later window. `seen().ev` carries
+`est` (cumulative) and its split by age (`estA1` the next window, `estA2` two to three later, `estA4` four or more); `field-rate.js` keeps it
+in slot column 12. Byte-identical (`6907fbeb`, `c8803031`). Checked against the probe on one world (seed 11, 12 inputs, 6,000 ticks, the same
+4,139,227 functions): engine 401 (342 at age 1, 56 at 2-3, 3 at 4+), probe 492 (440 from the first cohort, then 17, 8, 15, 12). **The engine
+reads about a fifth low**, nearly all of it the first cohort: the payment table drops pools unpaid for 1,000 ticks, and a function that
+returns after that gets an untracked pool (a pool is tracked only from a function's first ever payment, so a reload starts it clean). Read it
+as establishment within a pool's life. Per window it shows the wall #510 drew: 327 in the first window after the start, then 21, 35, 17, 1.
+
 ### #556 — A NIGHT ON #530'S ENGINE (births ranked by income): the rate per tick ROSE all night; the union measure broke at leg 19
 Measuring session. `PREREG-night7.md`. One field alone, pinned `f0102ce4cbf2` (#528 + #530), same chaining, 22 legs, 7.9 hours.
 - **Union-based new functions per tick: 813 (legs 4-6) -> 1,141 (leg 19), 1.40x; union 544.5 million at 6.85 hours** (#555 at the same

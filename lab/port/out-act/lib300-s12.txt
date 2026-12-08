@@ -1,0 +1,7 @@
+{"w":0,"secs":53,"seen":643849,"inputs":12,"born":643849,"pays":982010,"shareRecent":1}
+{"w":1,"secs":108,"seen":1206718,"inputs":12,"born":562869,"pays":780309,"shareRecent":1}
+{"w":2,"secs":175,"seen":1772819,"inputs":12,"born":566101,"pays":800197,"shareRecent":0.9}
+{"w":3,"secs":253,"seen":2374212,"inputs":12,"born":601393,"pays":814976,"shareRecent":0.909}
+{"w":4,"secs":347,"seen":3073368,"inputs":12,"born":699156,"pays":871894,"shareRecent":0.925}
+{"w":5,"secs":442,"seen":3862363,"inputs":12,"born":788995,"pays":914238,"shareRecent":0.94}
+{"seed":"12","seen":3862363,"inputs":12,"openedAt":[],"ESTAB":50,"RECENT":2,"rows":[{"w":0,"born":643849,"establishedLater":418,"paymentsInWindow":982010,"shareRecent":1},{"w":1,"born":562869,"establishedLater":46,"paymentsInWindow":780309,"shareRecent":1},{"w":2,"born":566101,"establishedLater":37,"paymentsInWindow":800197,"shareRecent":0.9},{"w":3,"born":601393,"establishedLater":11,"paymentsInWindow":814976,"shareRecent":0.909},{"w":4,"born":699156,"establishedLater":5,"paymentsInWindow":871894,"shareRecent":0.925},{"w":5,"born":788995,"establishedLater":0,"paymentsInWindow":914238,"shareRecent":0.94}]}

@@ -433,6 +433,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   what is new 216-222 against 116-118 in every base run. `REPL_RANK=0` restores (`b1632060`); default digest `6907fbeb`. **A rising copy
   share is not idleness**: copies doubled under the fix (neighbours become clones). Read `seen().cs` and `ev.overflow` before reading what
   a world selects; **#219's array order came back unseen under a new birth path**: whenever births are refused for space, ask who gets the slot.
+  **`#534`: who DIES is age alone (the dying earn more than the living); culling the lowest earners found 1.3x per tick in node and
+  0.955x per hour in a mature set (fewer, dearer ticks), deeper by 1.2x: removed.**
   **`#556` (measuring session, a night on #530): the rate per tick ROSE all night** (813 -> 1,141 union-new a tick by 6.85 hours, 544.5
   million; own finds per tick 1.19x by the end), no universe depleted, four universes kept a 25x cheaper birth. **A union chain past
   ~537 million keys broke `field-rate.js`'s 2 GB write**: use `UNION=bits` (the union as a 512 MB bitmap) for any run that long.
