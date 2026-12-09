@@ -451,6 +451,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   count, 1.42x the count at grade >= 255, every B above every A. `TASK_PAYS=32` restores (`4b65a93e`); default `d23ca9b5`. **A limit set
   against today's creatures is a limit on tomorrow's**: re-read a binding allowance after a long run. And guard depth with a COUNT, not a mean
   (the design pair's mean guard failed while the deep count rose 1.21x).
+  **`#546`: 128 PAYMENTS AN EPOCH, SHIPPED (`TASK_PAYS` 128).** #559's night on 64 payments read 57-60 a creature an epoch from leg 11 on:
+  the allowance bound again. Mature set: 1.21x the count, 1.19x the count at grade >= 255, every B above every A, same ticks.
+  `TASK_PAYS=64` restores (`d23ca9b5`); default `8e12e82c`. Third doubling on the same evidence; `tPN` is one byte, so 255 is the last.
   **`#557`: innovation at the ceiling over a night** (establishment, #537): in bursts (0-10 per 1,000 ticks a leg), legs 20-22 at 0.43x
   the first ceiling legs (no claim); novelty 1.20x, union 611 million. By #543 establishment counts a finite stock of SIMPLE functions
   (1-3 inputs), refilled by openings: read building at the ceiling from the rate and the uncapped depth of what is new, not from it.
