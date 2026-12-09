@@ -33888,5 +33888,7 @@ not a count, so `PREREG-pays64.md` was written as a new experiment with the guar
 **Count 1.438x (every B above every A), count at grade >= 255 1.424x, depleted universes 0 against 1: all three clauses hold, SHIPPED.**
 Ticks 0.987x, mean grade 0.90x (reported, not gated). `TASK_PAYS=32` restores (`4b65a93e`); the new default world is `d23ca9b5`; the world
 without TASKS is unchanged (`b4b4f502`). Owed by the registration: one fresh-field pair reading `OPEN.n` at 20 minutes (#475's delay).
+**Pushed as main `a9d22f57`, engine sha1 `af46763f4797`** (read from the pushed tree; the first push was cut by a TLS error and a worker
+restart, then redone after merging main). The container moved host after the set (`v1362` -> `v1401`); the set itself ran on one host.
 **The dose curve moved again because the creatures did**: #485 set 32 when outputs were about 1.2 a creature-tick; a night of selection
 raised them to 1.7 and the allowance became the limit. A limit set against today's creatures is a limit on tomorrow's.
