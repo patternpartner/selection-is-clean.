@@ -39,7 +39,7 @@ def lines():
         x = src[int(max(a, 0) * SR):int(b * SR)].mean(1); x = resample_poly(x, 1, 3).astype(np.float32)
         segs, _ = m.transcribe(x, language='en', condition_on_previous_text=False, vad_filter=False, beam_size=5)
         hyp = ' '.join(s.text for s in segs).strip()
-        r, h = norm(l['text']), norm(hyp); e = wer(r, h); errs += e; words += len(r)
+        r, h = norm(l.get('sung', l['text'])), norm(hyp); e = wer(r, h); errs += e; words += len(r)
         print(f"{l['sec']:8s} {e:2d}/{len(r):2d}  {l['text']!r:60s} heard {hyp!r}")
     print(f'WORD ERROR RATE {errs}/{words} = {errs / words:.3f}')
 
