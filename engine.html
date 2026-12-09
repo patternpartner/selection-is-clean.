@@ -10837,7 +10837,7 @@ const tIc=TASKS_ON?new Uint8Array(CAP):null, tPE=TASKS_ON?new Int32Array(CAP).fi
 // median 1.93x distinct functions at 20 minutes, size 17+ 1.55x. #474 SHIPPED (PREREG-pays4.md): 4, against 2: 8 of 8 ahead, median 1.46x,
 // size 17+ 1.28x. #475 SHIPPED (PREREG-pays8.md): 8, against 4: 8 of 8 ahead, median 1.16x, size 17+ 1.22x. #473: no limit (255)
 // doubled the count against 2 and halved size 17+ (not shipped). TASK_PAYS=4, 2 or 1 restores. tPN counts them.
-const TASK_PAYS=Math.max(1,__tk('__TASK_PAYS',32)|0)   /* #485 SHIPPED (PREREG-pays32.md): 32 after #484, against 8: 8 of 8, median 1.85x, size 17+ 1.96x; 8 restores */, tPN=TASKS_ON?new Uint8Array(CAP):null;
+const TASK_PAYS=Math.max(1,__tk('__TASK_PAYS',64)|0)   /* #545 SHIPPED (PREREG-pays64.md): 64, mature set 1.44x the count, 1.42x the count at grade >= 255; 32 restores (#485's, against 8: 1.85x) */, tPN=TASKS_ON?new Uint8Array(CAP):null;
 const iOut=new Uint32Array(CAP), iRef=new Uint32Array(CAP), iTriv=new Uint32Array(CAP), iPay=new Uint32Array(CAP), iKid=new Uint32Array(CAP), iT0=new Int32Array(CAP);
 const REPL_RANK=(__tkG('__REPL_RANK',TASKS_ON?1:0)|0)!==0,   /* #530 SHIPPED under TASKS (PREREG-rank.md): mature set 1.016x the count, mean size of what is new 216-222 against 116-118 in every base run; REPL_RANK=0 restores */
   REPL_RANKT=Math.max(1,__tkG('__REPL_RANKT',100)), REPL_RANKD=Math.exp(-1/REPL_RANKT);
