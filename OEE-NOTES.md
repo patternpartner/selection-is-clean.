@@ -33969,3 +33969,9 @@ of the same outputs paid.
 That is a limit chasing its creatures; the next one would need `tPN` wider than a byte (255 wraps). A rule the world sets for itself (for
 example an allowance tied to the world's own mean output) would be a judge, and judges have failed here (#424, #456); a fixed number
 re-read after each night has worked three times. Owed by the registration: one fresh-field pair reading `OPEN.n` at 20 minutes, and a night.
+**#546's owed check: opening slightly later at 15 minutes, caught up by 20** (one fresh-field pair run together, 1,200 s, `v1422`,
+`lab/port/out-pays128/`). Universes by inputs held, 128 against 64: at 10 minutes 19 at five and 8 at six in both; at 15 minutes 10 at
+five and 17 at six, against 1 and 26; at 20 minutes 1 at five, 23 at six and 3 at seven in both. Distinct functions 9.33M against 9.34M
+by 20 minutes (1.00x, on 0.93x the ticks, 41,979 against 45,215). A young field's creatures do not reach 64 payments an epoch, so the
+gain is a mature-field gain; #545's and #475's lesson (payments can delay opening) holds here as a five-minute lag that closes. The
+measuring session's #560 is a night on this engine (pinned `67df2d178ddb`), compared leg for leg against #559.
