@@ -33941,3 +33941,31 @@ Measuring session. `PREREG-night10.md`. One field alone, pinned `af46763f4797` (
 - **Establishment (whole-leg):** legs 2-3 25.4, 6-8 17.4, 20-22 5.2 per 1,000 ticks (0.30x legs 6-8), in bursts (0, 0, 15.1 in legs
   20-22). By #543 the simple-function stock; no rule, and it is 2-3.5x #558's at each stage.
 Caveats: one field; the late-leg comparison with #558 is one field against one field on one host.
+
+### #546 - 128 PAYMENTS AN EPOCH: SHIPPED (`TASK_PAYS` 128, mature set 1.21x the count, 1.19x the deep count)
+Found by reading #559's night per leg (the measuring session's `ln11.jsonl`, #545's engine): payments a creature an epoch rose 27 -> 49 by
+leg 4 and sat at 57-60 from leg 11 to the end against #545's allowance of 64, while outputs per creature-tick kept rising (1.39 -> 2.78).
+#558's night (allowance 32) read 27-30 against 32: the same shape one doubling down. `PREREG-pays128.md`, committed before any run, with
+#545's three clauses (count >= 1.05x, count at grade >= 255 >= 0.95x, depleted <= A + 3). No design pair; the night was the design reading.
+Mature restarts (copies of `wf2-wfix`, alone, 1,300 s, one host `v1422` throughout, base inside), order A2 B2 B3 A3 A4 B4:
+
+| run | payments | new functions | at grade >= 255 | mean uncapped grade | ticks | paid/out | gNew/out | paid a creature an epoch | under 1,000 |
+|---|---|---|---|---|---|---|---|---|---|
+| A2 | 64 | 48.21M | 37.75M | 748 | 54,604 | 0.591 | 0.069 | 41.7 | 0 |
+| B2 | 128 | 59.65M | 44.84M | 692 | 55,821 | 0.685 | 0.027 | 66.7 | 0 |
+| B3 | 128 | 56.19M | 42.88M | 668 | 54,717 | 0.679 | 0.021 | 64.9 | 0 |
+| A3 | 64 | 46.14M | 36.39M | 759 | 53,552 | 0.599 | 0.072 | 41.9 | 0 |
+| A4 | 64 | 50.33M | 38.88M | 703 | 56,333 | 0.591 | 0.073 | 42.6 | 0 |
+| B4 | 128 | 59.60M | 46.98M | 713 | 55,369 | 0.686 | 0.016 | 63.1 | 0 |
+
+**Count 1.213x (every B above every A), count at grade >= 255 1.192x, depleted 0 against 0: all three clauses hold, SHIPPED.** Ticks
+1.009x, so the gain is per tick; mean grade 0.94x (reported, not gated). `TASK_PAYS=64` restores (`d23ca9b5`); the new default world is
+`8e12e82c`; the world without TASKS is unchanged (`b4b4f502`). (B4 was first started detached by mistake, killed by PID within a minute and
+rerun from a fresh copy; the partial files were deleted, so the six runs above are each one clean run.)
+**Mean payments a creature an epoch went from 42 to 65 within 1,300 s**: B's creatures were already past the old limit, so A was capping
+a large part of each mature population. Outputs per creature-tick also rose (1.44 -> 1.91): more payments buy more outputs, not just more
+of the same outputs paid.
+**The third doubling in a row (#485 32, #545 64, #546 128) on the same evidence: a night's selection raises output to the allowance.**
+That is a limit chasing its creatures; the next one would need `tPN` wider than a byte (255 wraps). A rule the world sets for itself (for
+example an allowance tied to the world's own mean output) would be a judge, and judges have failed here (#424, #456); a fixed number
+re-read after each night has worked three times. Owed by the registration: one fresh-field pair reading `OPEN.n` at 20 minutes, and a night.
