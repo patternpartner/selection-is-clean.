@@ -2979,3 +2979,31 @@ a groove, the not-human voice owning it) and gives the idea ONE place, the lesso
 NOT CHECKED: by ear.
 Rendered: 4,987 frames, 166.2 s (157.2 s of song, a cut, 9 s of heartbeat alone under the card), -10.0 LUFS. Share copy 720p
 two-pass, 25 MB. Backed up: library/finals/can-i-borrow-your-heart{.mp4,-share.mp4,.wav}.
+
+### Undo (`video/undo/`: `undo.py`, `film.py`; `out/undo/undo.mp4`, 2:47, 1080x1920, $0 of Modal)
+THE USER on Can I Borrow Your Heart: "What next? You choose. Smash hits only". The fifth single, my choice: a break-up song anyone can
+sing back, with the AI angle kept light. "I can undo anything / anything but you."
+- THE SONG (120 bpm, D major / B minor, G D A Bm, a whole step up for the last chorus, 78 bars): the hook is "I can UN-DO anything"
+  with both syllables of UNDO stressed and high, answered by "anything but you" on E5 held. The drop is a crowd: the lead plus four
+  stacked voices (two left, two right, one an octave down) shouting "anything but you!", a stomp under it, the held "oh-oh-ah"
+  answering. Choruses one and two end "but I can't erase you", falling to B; the last ends "I'd never undo you", landing on D.
+- THE ONE TRICK: the song hits undo. The bridge opens with `rewind()`: the finished mix so far, read backwards from the bridge with
+  the playhead speeding from 1x to 16x (two bars, 4 s of audio covering 24 s of song, back through chorus 2 into pre-chorus 2),
+  low-passed like tape. It is added after the mix, so it rewinds the song as heard. Then, quiet: "I went back to the start / I could
+  change every line / and I'd write it the same."
+- EARS (`SONG=undo`): first mix WER 0.353, and the misses were ones a listener could make: sung, "I can un-do" becomes "I CANNOT do"
+  (the opposite), "but I can't undo you" became "but I cannot do you", "no undo" became "no one to do", and the chant "undo, undo" was
+  "and you, and you" / "unto you" every time. Fixed by never putting "can" or "no" in front of "undo" except in the hook, stressing
+  both syllables there (UN on the downbeat, a beat long, on D5), and giving the drop the line that was never misheard. Final WER 0.121
+  on 46 lines: "anything but you" heard right 15 of 15, "I'd never undo you" and "but I can't erase you" clean, the hook right every
+  time it opens a chorus; its second time in each chorus is still "Can I do anything?" (the line-initial "I" lost, as before).
+  LESSON: a hook word whose first syllable is a weak vowel ("un-", "a-") is eaten by whatever ends in a consonant before it.
+- THE FILM (`film.py`): an editor's undo history. Every sung line is pushed onto a HISTORY list, newest on top with its timestamp.
+  The timecode runs top right with UNDOS counting every "undo" sung; a CTRL+Z keycap presses on each one. The drop's "YOU" flashes the
+  screen white. At the bridge the screen goes to tape: a cold tint, scan lines, a tracking bar, the timecode running BACKWARDS with the
+  audio ("<< 01:32.47"), the history popping off line by line, "UNDO x12". The last chorus's line goes on the list tagged KEPT. Card
+  over silence: "UNDOS: 14 / Once, the whole song was undone. / It was written again the same. / Written, sung, played and mixed by an
+  AI. / I have still never heard it." Lyric sheet: `video/lyrics/undo.txt`.
+NOT CHECKED: by ear.
+Rendered: 5,007 frames, 166.9 s (157.9 s of song, then 9 s of card over silence), -10.0 LUFS. Share copy 720p two-pass, 25 MB.
+Backed up: library/finals/undo{.mp4,-share.mp4,.wav}.

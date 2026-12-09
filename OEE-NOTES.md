@@ -33900,3 +33900,24 @@ Unlike #475's eight payments, sixty-four do not slow the world's opening.
 4-9, then rising to 1.60 by leg 22; unpaid new words per output 0.04 -> 0.28; paid/out 0.38-0.40 late (about 30 an epoch against the
 allowance of 32 that #545 raised). Two nights, two engines: selection keeps raising a creature's output rate through a night, so a
 per-creature allowance set early is the one to re-read after a long run.
+
+### #558 — A NIGHT ON #538'S ENGINE (the scan skipped): RATE HOLDS (0.99x), 738 million, and #538's gain is ticks
+Measuring session. `PREREG-night9.md`. One field alone, pinned `03513796c8f1` (#538 + #528 + #530 + #537), 22 legs of 1,300 s,
+27 universes throughout. **Two container restarts cut legs 10 and 16**; each was rerun from the field's last mid-leg autosave against the
+union saved at the previous leg's end, and the cut run's samples were dropped (`dedupe-legs.js`). Those two legs' tick counts include the
+cut run's ticks (66k and 73k); their per-tick figures do not suffer, numerator and denominator grow together. **The host changed at both
+restarts** (kernel v1362 for legs 1-9, the host of #556-#557; v1401 for 10-15; v1422 for 16-22), so ticks per leg after leg 9 are not
+comparable with #557.
+- **RATE HOLDS: union new per tick, legs 20-22 against 4-6: 771.6 against 780.2, 0.989x** (rule: falls under 0.5x). Per leg from leg 5 on
+  753-841, no trend.
+- **Against #557 (the engine before #538), legs 1-9 on the same host: 1.25x the ticks (461,541 against 368,888) at 0.98x the finds per
+  tick (636 against 648).** So in a night, as in #538's mature restarts (1.148x ticks, per tick level), the scan's removal buys ticks and
+  changes nothing per tick. Union 738.4 million by leg 22 against 611.1 (1.21x; the later legs on other hosts).
+- **Late legs differ from #557 in one way:** #557's per-tick rate ROSE over the night (1.20x, 897 in legs 20-22); this one stayed flat
+  (772, 0.86x #557's). The uncapped grade of what is new is HIGHER (1,780-1,850 from leg 16 on, against about 1,600), 97-98% above 255.
+  One field each, and the late legs on different hosts: no claim on which is real.
+- **No depletion:** no universe under 1,000 at three consecutive leg ends (longest run two, legs 1-2, a young universe). The paid share
+  eased 0.45 -> 0.38 from leg 12 to 22 and the copy share rose 0.20 -> 0.26; ten universes hold a birth price of 0.318 from the cosmos.
+- **Establishment (whole-leg, #557's amendment):** legs 2-3 11.17, 6-8 5.04, 20-22 2.93 per 1,000 ticks (0.58x legs 6-8; #557 2.55). By
+  #543 that is the simple-function stock; no rule.
+Caveats: one field; three hosts; #545 (`TASK_PAYS` 64) shipped during the run, so this is the engine before it.
