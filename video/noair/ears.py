@@ -9,7 +9,7 @@ import os, sys, json, re
 import numpy as np
 from scipy.signal import resample_poly
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, 'out', 'noair'); SR = 48000
+OUT = os.path.join(ROOT, 'out', os.environ.get('SONG', 'noair')); SR = 48000     # SONG=higher etc.
 L = json.load(open(f'{OUT}/lyrics.json'))
 mix = np.load(f'{OUT}/mix.npy').astype(np.float64)
 st = np.load(f'{OUT}/stems.npz')
@@ -47,7 +47,7 @@ def lines():
 def holds():
     import pyworld as pw
     h = st['hold'].astype(np.float64).mean(1)
-    for s in L['holds']:
+    for s in L.get('holds', []):
         x = resample_poly(h[int(s['start'] * SR):int(s['end'] * SR)], 1, 2)
         f0, t = pw.harvest(np.ascontiguousarray(x), 24000, f0_floor=70, f0_ceil=900, frame_period=5)
         cents = []; gaps = 0
