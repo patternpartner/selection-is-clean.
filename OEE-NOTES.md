@@ -33896,6 +33896,10 @@ raised them to 1.7 and the allowance became the limit. A limit set against today
 inputs held, 64 against 32: at 10 minutes 13 at five and 14 at six, against 18 and 9; at 20 minutes 23 at six and 4 at seven, against 1
 at five, 22 at six and 4 at seven. Distinct functions 9.82M against 8.65M by 20 minutes (1.13x, one pair, ticks 43,890 against 42,824).
 Unlike #475's eight payments, sixty-four do not slow the world's opening.
+**#544 replicated on #558's night** (the measuring session's `ln10.jsonl`, #538's engine): outputs per creature-tick 1.24-1.27 in legs
+4-9, then rising to 1.60 by leg 22; unpaid new words per output 0.04 -> 0.28; paid/out 0.38-0.40 late (about 30 an epoch against the
+allowance of 32 that #545 raised). Two nights, two engines: selection keeps raising a creature's output rate through a night, so a
+per-creature allowance set early is the one to re-read after a long run.
 
 ### #558 — A NIGHT ON #538'S ENGINE (the scan skipped): RATE HOLDS (0.99x), 738 million, and #538's gain is ticks
 Measuring session. `PREREG-night9.md`. One field alone, pinned `03513796c8f1` (#538 + #528 + #530 + #537), 22 legs of 1,300 s,
