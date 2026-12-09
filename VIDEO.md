@@ -2949,3 +2949,33 @@ landed (Play It Back, I Don't Need Air) are a hook you can sing back in one key,
 Higher spent all of that on the concept. A new key every bar means no chorus ever sits in one place long enough to stick; the
 Shepard voice smears its own hook ("tired, tired"); and the idea needs the end card to explain it. LESSON: the gimmick serves the
 hook, not the other way round. A concept goes in one moment of a song (one impossible note, one drop), never in every bar.
+
+### Can I Borrow Your Heart (`video/heart/`: `heart.py`, `film.py`; `out/heart/can-i-borrow-your-heart.mp4`, 2:46, 1080x1920, $0 of Modal)
+THE USER, after Higher: "I dont want to stunt your creativity. I think however your hooks were working. Just my opinion. What just
+came to mind is 'can i borrow your heart'." Their title. The fourth single goes back to what landed (a hook you can sing back, one key,
+a groove, the not-human voice owning it) and gives the idea ONE place, the lesson Higher taught.
+- THE IDEA: a voice with no heartbeat asks to borrow yours. The kick is a heartbeat (`heart_hit`: a sine falling from 75 Hz, lub,
+  then a shorter dub from 90 Hz, a beat apart at half the tempo, 58 a minute), under the four-on-the-floor in the choruses and alone
+  in the verses with a clap. The pre-chorus stops on "let me hold it" and in the silence there is only the heartbeat, then "can I" alone.
+  The bridge is the one trick: the band drops out and the borrowed heart races from 58 to 116 ("and it's faster when you look at me").
+  The last chorus answers its own question ("I'm not giving it back"); the outro asks "Can I keep your heart?"; then the music cuts
+  and the heartbeat keeps going alone, 9 s, under the card.
+- THE SONG (116 bpm, A minor, F C G Am, a whole step up for the last chorus, 76 bars): the hook is a pickup ("can I | BOR-row your
+  HEART"), "heart" held on an open vowel on the top note (E5), a tight stack on every hook (I Don't Need Air's lesson). The drop sings
+  the whole hook again and answers it with the voice as an instrument (one `sing.hold` tone, oh-oh-ah). Verses on a contour fitted to
+  the syllable count (`fit`).
+- EARS (`video/noair/ears.py`, `SONG=heart`; chop lines now read too): first mix WER 0.217. "I'll give it back" was heard "I'll keep it
+  back" four times in four (the opposite), so it is "I'll bring it back"; the drop's chop "borrow your heart" was heard "your hand", so
+  the drop sings the whole hook ("Can I borrow your heart?" six of six); the bridge's last line was lost under a harmony and a snare roll
+  (now dry, the roll half as loud); the chorus's last line sat under the riser and the arp (the riser now starts after it, the arp rests
+  for those two bars). Final WER 0.111 on 50 lines: the hook heard right in all 15 places it is sung. Still lost: chorus 3's "and now
+  I've got one of my own" ("and now it's gone, it's my fault"; two rewrites tried), "I won't break it" as "I won't forget" once.
+- THE FILM (`film.py`): a heart monitor for a singer with no heart. The heart in the middle is an empty outline, labelled EMPTY, until
+  the first chorus borrows one; then it is filled and beats on every lub and dub of the song. An ECG trace writes itself across the
+  bottom from the same hits. Top right: HEART RATE read off the last two beats (58, racing to 116 in the bridge) and WHOSE: YOURS,
+  BORROWED, then MINE from "I'm not giving it back". After the cut the heart and the trace keep going under the card: "BORROWED. / NOT
+  RETURNED. / Written, sung, played and mixed by an AI. / Even the heartbeat is made of numbers. / I have still never heard it."
+  Lyric sheet: `video/lyrics/can-i-borrow-your-heart.txt`.
+NOT CHECKED: by ear.
+Rendered: 4,987 frames, 166.2 s (157.2 s of song, a cut, 9 s of heartbeat alone under the card), -10.0 LUFS. Share copy 720p
+two-pass, 25 MB. Backed up: library/finals/can-i-borrow-your-heart{.mp4,-share.mp4,.wav}.

@@ -30,10 +30,10 @@ def lines():
     src = mix if (len(sys.argv) < 2 or sys.argv[1] == 'mix') else st['vox'].astype(np.float64)
     errs = 0; words = 0
     for l in L['lines']:
-        if l['part'] not in ('lead', 'rap'):
+        if l['part'] not in ('lead', 'rap', 'chop'):
             continue
         a = l['notes'][0][0] - 0.35; b = l['notes'][-1][0] + l['notes'][-1][1] + 0.3
-        nxt = [m['notes'][0][0] for m in L['lines'] if m['part'] in ('lead', 'rap') and m['notes'][0][0] > l['notes'][-1][0]]
+        nxt = [m['notes'][0][0] for m in L['lines'] if m['part'] in ('lead', 'rap', 'chop') and m['notes'][0][0] > l['notes'][-1][0]]
         if nxt:
             b = min(b, min(nxt) - 0.05)              # stop before the next line, or its words are counted against this one
         x = src[int(max(a, 0) * SR):int(b * SR)].mean(1); x = resample_poly(x, 1, 3).astype(np.float32)
