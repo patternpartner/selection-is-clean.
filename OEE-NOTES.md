@@ -33975,3 +33975,18 @@ five and 17 at six, against 1 and 26; at 20 minutes 1 at five, 23 at six and 3 a
 by 20 minutes (1.00x, on 0.93x the ticks, 41,979 against 45,215). A young field's creatures do not reach 64 payments an epoch, so the
 gain is a mature-field gain; #545's and #475's lesson (payments can delay opening) holds here as a five-minute lag that closes. The
 measuring session's #560 is a night on this engine (pinned `67df2d178ddb`), compared leg for leg against #559.
+
+### #547 - WHERE A MATURE TICK GOES ON #546'S ENGINE, and a grade cache too small to ship
+`field-phase.js` on a copy of `wf2-wfix` (27 universes, 120 s after 120 s warm, `v1422`, engine `67df2d178ddb`): own programs 57% of the
+loop (task ops 38.6%: `oSlot` 8.1%, `oHash` 4.5%, `taskNeighbour` 4.0%, `oCanon` 1.3%), the pair loop 17.4%, `updateParticles` 3.4%,
+`applyEntropy` 2.2% (12.6% before #538). Workers 94% inside the loop. In node (a 12-input world, `--cpu-prof`) `oSlot`'s cost is grading new
+functions (`oSz` 11.4% self, `oSlot` itself 1.9%): at 12 inputs a new function's grade calls `taskSz5` at each of its 128 five-input leaves.
+A 65,536-entry direct-mapped cache in front of `taskSz5` is byte-identical (`dba8a19d` on SEED=11 TICKS=1500 TASK_N0=12) and cut `oSz` to
+6.2% self, but the run only 2% (54.95 s against 53.77 s, one run each). Not shipped: about 3% of a field at best, below what any field design
+resolves, and #395b says a node speed-up need not be a field one. Also read and not built: computing the two refusal hashes in one pass
+(`oHash` 4.5%), and `taskNeighbour`'s `atan2` (only evaluated for candidates already closer than the best, and a comparison-based sector
+would not be bit-identical at ties).
+**What binds after #546**: in the mature set at 128 payments 0.68 of outputs are paid, 0.16 refused (copies or complements of a word read
+that epoch), about 0.07 trivial, 0.03 refused by a full table, 0.02 new words over the allowance. Outputs per creature-tick come from how many
+output instructions a program executes in its one pass a tick, which selection sets. The night (#560) says whether 128 binds as 64 did:
+the signal is `gNew/outs` per leg (0.30 late in #559 at 64, 0.02 in the mature set at 128).
