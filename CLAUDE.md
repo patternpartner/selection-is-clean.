@@ -451,9 +451,16 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   count, 1.42x the count at grade >= 255, every B above every A. `TASK_PAYS=32` restores (`4b65a93e`); default `d23ca9b5`. **A limit set
   against today's creatures is a limit on tomorrow's**: re-read a binding allowance after a long run. And guard depth with a COUNT, not a mean
   (the design pair's mean guard failed while the deep count rose 1.21x).
+  **`#546`: 128 PAYMENTS AN EPOCH, SHIPPED (`TASK_PAYS` 128).** #559's night on 64 payments read 57-60 a creature an epoch from leg 11 on:
+  the allowance bound again. Mature set: 1.21x the count, 1.19x the count at grade >= 255, every B above every A, same ticks.
+  `TASK_PAYS=64` restores (`d23ca9b5`); default `8e12e82c`. Third doubling on the same evidence; `tPN` is one byte, so 255 is the last.
   **`#557`: innovation at the ceiling over a night** (establishment, #537): in bursts (0-10 per 1,000 ticks a leg), legs 20-22 at 0.43x
   the first ceiling legs (no claim); novelty 1.20x, union 611 million. By #543 establishment counts a finite stock of SIMPLE functions
   (1-3 inputs), refilled by openings: read building at the ceiling from the rate and the uncapped depth of what is new, not from it.
+  **`#558`: a night on #538's engine holds** (legs 20-22 at 0.99x legs 4-6, 738 million): #538's gain is ticks (1.25x on the same host,
+  0.98x per tick against #557), and it did not rise late as #557 did (one field each, late legs on other hosts after two restarts).
+  **`#559`: a night on #545's engine (64 payments) holds and rises** (legs 20-22 at 1.15x legs 4-6): 1,079.5 million, the first night past a
+  billion; against #558 on one host 1.43x the new functions on 0.79x the ticks. What is new is shallower (uncapped grade ~0.78x), count above 255 ~1.4x.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

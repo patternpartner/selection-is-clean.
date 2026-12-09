@@ -33896,3 +33896,97 @@ raised them to 1.7 and the allowance became the limit. A limit set against today
 inputs held, 64 against 32: at 10 minutes 13 at five and 14 at six, against 18 and 9; at 20 minutes 23 at six and 4 at seven, against 1
 at five, 22 at six and 4 at seven. Distinct functions 9.82M against 8.65M by 20 minutes (1.13x, one pair, ticks 43,890 against 42,824).
 Unlike #475's eight payments, sixty-four do not slow the world's opening.
+**#544 replicated on #558's night** (the measuring session's `ln10.jsonl`, #538's engine): outputs per creature-tick 1.24-1.27 in legs
+4-9, then rising to 1.60 by leg 22; unpaid new words per output 0.04 -> 0.28; paid/out 0.38-0.40 late (about 30 an epoch against the
+allowance of 32 that #545 raised). Two nights, two engines: selection keeps raising a creature's output rate through a night, so a
+per-creature allowance set early is the one to re-read after a long run.
+
+### #558 — A NIGHT ON #538'S ENGINE (the scan skipped): RATE HOLDS (0.99x), 738 million, and #538's gain is ticks
+Measuring session. `PREREG-night9.md`. One field alone, pinned `03513796c8f1` (#538 + #528 + #530 + #537), 22 legs of 1,300 s,
+27 universes throughout. **Two container restarts cut legs 10 and 16**; each was rerun from the field's last mid-leg autosave against the
+union saved at the previous leg's end, and the cut run's samples were dropped (`dedupe-legs.js`). Those two legs' tick counts include the
+cut run's ticks (66k and 73k); their per-tick figures do not suffer, numerator and denominator grow together. **The host changed at both
+restarts** (kernel v1362 for legs 1-9, the host of #556-#557; v1401 for 10-15; v1422 for 16-22), so ticks per leg after leg 9 are not
+comparable with #557.
+- **RATE HOLDS: union new per tick, legs 20-22 against 4-6: 771.6 against 780.2, 0.989x** (rule: falls under 0.5x). Per leg from leg 5 on
+  753-841, no trend.
+- **Against #557 (the engine before #538), legs 1-9 on the same host: 1.25x the ticks (461,541 against 368,888) at 0.98x the finds per
+  tick (636 against 648).** So in a night, as in #538's mature restarts (1.148x ticks, per tick level), the scan's removal buys ticks and
+  changes nothing per tick. Union 738.4 million by leg 22 against 611.1 (1.21x; the later legs on other hosts).
+- **Late legs differ from #557 in one way:** #557's per-tick rate ROSE over the night (1.20x, 897 in legs 20-22); this one stayed flat
+  (772, 0.86x #557's). The uncapped grade of what is new is HIGHER (1,780-1,850 from leg 16 on, against about 1,600), 97-98% above 255.
+  One field each, and the late legs on different hosts: no claim on which is real.
+- **No depletion:** no universe under 1,000 at three consecutive leg ends (longest run two, legs 1-2, a young universe). The paid share
+  eased 0.45 -> 0.38 from leg 12 to 22 and the copy share rose 0.20 -> 0.26; ten universes hold a birth price of 0.318 from the cosmos.
+- **Establishment (whole-leg, #557's amendment):** legs 2-3 11.17, 6-8 5.04, 20-22 2.93 per 1,000 ticks (0.58x legs 6-8; #557 2.55). By
+  #543 that is the simple-function stock; no rule.
+Caveats: one field; three hosts; #545 (`TASK_PAYS` 64) shipped during the run, so this is the engine before it.
+
+### #559 — A NIGHT ON #545'S ENGINE (64 payments): RATE HOLDS AND RISES (1.15x), the first billion, and the new is shallower
+Measuring session. `PREREG-night10.md`. One field alone, pinned `af46763f4797` (#545 `TASK_PAYS` 64 on #538, #528, #530, #537), 22 legs of
+1,300 s, one host throughout (kernel v1422, the host of #558's legs 16-22), no restart, 27 universes throughout.
+- **RATE HOLDS: union new per tick, legs 20-22 against 4-6: 1,438 against 1,254, 1.147x** (rule: falls under 0.5x). Per leg 1,126 (leg 4)
+  rising to 1,490-1,527 (legs 10-14), then 1,359-1,489.
+- **The first night past a billion: 1,079.5 million distinct functions by leg 22** (#558: 738.4 million on the engine before #545).
+- **Against #558 on the same host (legs 17-22): 1.43x the new functions (276.1 against 193.0 million) on 0.79x the ticks (195,363 against
+  247,821), so 1.80x per tick.** #545's mature set said 1.44x the count; the night agrees, and the gain is per tick, not speed.
+- **Opening: a small delay that closed.** First universe at 12 inputs at t = 2,780 (#558: 2,380); 13 of 27 at 12 by leg 3 (16), 25 by leg
+  4 (25), all by leg 5 (all). #475's warning (payments can delay opening) holds in a small dose here and costs nothing a night sees.
+- **What is new is shallower:** the uncapped grade of new functions is 1,280-1,510 from leg 6 on against #558's 1,770-1,850 (about 0.78x),
+  96-97% above 255 against 97-98%. So the count of new functions above 255 is still about 1.4x #558's, at a lower mean. It rose late
+  (1,383 in leg 19 to 1,514 in leg 22). #473 saw the same trade at a smaller cap (count up, size 17+ down); #545's mature set read its
+  grade >= 255 count (1.42x), which the night agrees with. One field each.
+- **No depletion:** one universe under 1,000 at the ends of legs 18-19 (two, not three), recovered by leg 20; no universe holds a dearer
+  birth by leg 20 (#558: ten at 0.318). Copy share 0.16 late (#558 0.26), paid share 0.41-0.43.
+- **Establishment (whole-leg):** legs 2-3 25.4, 6-8 17.4, 20-22 5.2 per 1,000 ticks (0.30x legs 6-8), in bursts (0, 0, 15.1 in legs
+  20-22). By #543 the simple-function stock; no rule, and it is 2-3.5x #558's at each stage.
+Caveats: one field; the late-leg comparison with #558 is one field against one field on one host.
+
+### #546 - 128 PAYMENTS AN EPOCH: SHIPPED (`TASK_PAYS` 128, mature set 1.21x the count, 1.19x the deep count)
+Found by reading #559's night per leg (the measuring session's `ln11.jsonl`, #545's engine): payments a creature an epoch rose 27 -> 49 by
+leg 4 and sat at 57-60 from leg 11 to the end against #545's allowance of 64, while outputs per creature-tick kept rising (1.39 -> 2.78).
+#558's night (allowance 32) read 27-30 against 32: the same shape one doubling down. `PREREG-pays128.md`, committed before any run, with
+#545's three clauses (count >= 1.05x, count at grade >= 255 >= 0.95x, depleted <= A + 3). No design pair; the night was the design reading.
+Mature restarts (copies of `wf2-wfix`, alone, 1,300 s, one host `v1422` throughout, base inside), order A2 B2 B3 A3 A4 B4:
+
+| run | payments | new functions | at grade >= 255 | mean uncapped grade | ticks | paid/out | gNew/out | paid a creature an epoch | under 1,000 |
+|---|---|---|---|---|---|---|---|---|---|
+| A2 | 64 | 48.21M | 37.75M | 748 | 54,604 | 0.591 | 0.069 | 41.7 | 0 |
+| B2 | 128 | 59.65M | 44.84M | 692 | 55,821 | 0.685 | 0.027 | 66.7 | 0 |
+| B3 | 128 | 56.19M | 42.88M | 668 | 54,717 | 0.679 | 0.021 | 64.9 | 0 |
+| A3 | 64 | 46.14M | 36.39M | 759 | 53,552 | 0.599 | 0.072 | 41.9 | 0 |
+| A4 | 64 | 50.33M | 38.88M | 703 | 56,333 | 0.591 | 0.073 | 42.6 | 0 |
+| B4 | 128 | 59.60M | 46.98M | 713 | 55,369 | 0.686 | 0.016 | 63.1 | 0 |
+
+**Count 1.213x (every B above every A), count at grade >= 255 1.192x, depleted 0 against 0: all three clauses hold, SHIPPED.** Ticks
+1.009x, so the gain is per tick; mean grade 0.94x (reported, not gated). `TASK_PAYS=64` restores (`d23ca9b5`); the new default world is
+`8e12e82c`; the world without TASKS is unchanged (`b4b4f502`). (B4 was first started detached by mistake, killed by PID within a minute and
+rerun from a fresh copy; the partial files were deleted, so the six runs above are each one clean run.)
+**Mean payments a creature an epoch went from 42 to 65 within 1,300 s**: B's creatures were already past the old limit, so A was capping
+a large part of each mature population. Outputs per creature-tick also rose (1.44 -> 1.91): more payments buy more outputs, not just more
+of the same outputs paid.
+**The third doubling in a row (#485 32, #545 64, #546 128) on the same evidence: a night's selection raises output to the allowance.**
+That is a limit chasing its creatures; the next one would need `tPN` wider than a byte (255 wraps). A rule the world sets for itself (for
+example an allowance tied to the world's own mean output) would be a judge, and judges have failed here (#424, #456); a fixed number
+re-read after each night has worked three times. Owed by the registration: one fresh-field pair reading `OPEN.n` at 20 minutes, and a night.
+**#546's owed check: opening slightly later at 15 minutes, caught up by 20** (one fresh-field pair run together, 1,200 s, `v1422`,
+`lab/port/out-pays128/`). Universes by inputs held, 128 against 64: at 10 minutes 19 at five and 8 at six in both; at 15 minutes 10 at
+five and 17 at six, against 1 and 26; at 20 minutes 1 at five, 23 at six and 3 at seven in both. Distinct functions 9.33M against 9.34M
+by 20 minutes (1.00x, on 0.93x the ticks, 41,979 against 45,215). A young field's creatures do not reach 64 payments an epoch, so the
+gain is a mature-field gain; #545's and #475's lesson (payments can delay opening) holds here as a five-minute lag that closes. The
+measuring session's #560 is a night on this engine (pinned `67df2d178ddb`), compared leg for leg against #559.
+
+### #547 - WHERE A MATURE TICK GOES ON #546'S ENGINE, and a grade cache too small to ship
+`field-phase.js` on a copy of `wf2-wfix` (27 universes, 120 s after 120 s warm, `v1422`, engine `67df2d178ddb`): own programs 57% of the
+loop (task ops 38.6%: `oSlot` 8.1%, `oHash` 4.5%, `taskNeighbour` 4.0%, `oCanon` 1.3%), the pair loop 17.4%, `updateParticles` 3.4%,
+`applyEntropy` 2.2% (12.6% before #538). Workers 94% inside the loop. In node (a 12-input world, `--cpu-prof`) `oSlot`'s cost is grading new
+functions (`oSz` 11.4% self, `oSlot` itself 1.9%): at 12 inputs a new function's grade calls `taskSz5` at each of its 128 five-input leaves.
+A 65,536-entry direct-mapped cache in front of `taskSz5` is byte-identical (`dba8a19d` on SEED=11 TICKS=1500 TASK_N0=12) and cut `oSz` to
+6.2% self, but the run only 2% (54.95 s against 53.77 s, one run each). Not shipped: about 3% of a field at best, below what any field design
+resolves, and #395b says a node speed-up need not be a field one. Also read and not built: computing the two refusal hashes in one pass
+(`oHash` 4.5%), and `taskNeighbour`'s `atan2` (only evaluated for candidates already closer than the best, and a comparison-based sector
+would not be bit-identical at ties).
+**What binds after #546**: in the mature set at 128 payments 0.68 of outputs are paid, 0.16 refused (copies or complements of a word read
+that epoch), about 0.07 trivial, 0.03 refused by a full table, 0.02 new words over the allowance. Outputs per creature-tick come from how many
+output instructions a program executes in its one pass a tick, which selection sets. The night (#560) says whether 128 binds as 64 did:
+the signal is `gNew/outs` per leg (0.30 late in #559 at 64, 0.02 in the mature set at 128).
