@@ -3047,3 +3047,35 @@ NOT CHECKED: by ear.
 Rendered: 4,848 frames, 161.6 s (151.6 s of song, then 10 s of card over silence), -10.0 LUFS. The 1080p file is 17 MB (mostly dark
 frames), so it is the share copy; a 720p two-pass came out larger.
 Backed up: library/finals/remember-it-for-me{.mp4,-share.mp4,.wav}.
+
+THE USER on v1: "Honest feedback. Feels like we have went backwards not upwards. Beat isnt as catchy. I think less is more in terms
+of words. Not just single words but certainly not to many either. Beat isnt as catchy as you made before."
+WHY (read against Play It Back, not guessed): v1 had NO RIFF. Play It Back's pluck plays the vocal hook ("play it back") as a riff in
+the drops with a ping-pong echo; Heart, Undo and v1 had drifted to arps and stabs that only follow the chords. And I tuned v1's groove
+away for the transcriber: stabs cut wherever a word was sung, the arp ducked 7 dB, the crowd thinned. Words: v1's chorus was four long
+different lines (26 words) and its hook phrase five; "Play it back" is three, "I don't need air" four.
+LESSON (keep): THE RIFF IS THE HOOK, PLAYED. A hook of two to four words said many times. Ears is a GUARD on the hook lines, never a
+reason to take a part out of the beat; fix masking by placement (call and response, a kick skip) not by removal.
+
+### Remember It For Me (v2) (`video/memory/memory2.py`, `film.py` with `MEMV=2`; `out/memory2/remember-it-for-me-v2.mp4`, $0 of Modal)
+The same song remade to that verdict, so the two can be compared on the beat and the words alone.
+- THE RIFF: a pluck an octave up with a ping-pong echo plays the hook as a two-bar riff ("-MEM-ber it ... re-MEM-ber it for me ... re-"),
+  swept open over the intro, answering the voice in the chorus's gaps, and in the drops in CALL AND RESPONSE with the vocal chop: the
+  voice shouts "remember it", the riff answers with the whole phrase. The film draws it as a strip of lights, one per pitch.
+- THE WORDS: the chorus is "remember it / remember it for me / I'll forget it / so remember it for me" (the hook said five times a
+  chorus); verses are four short lines with space ("I know every song / I know every word / but not your name / tomorrow"); the pre is
+  two lines and a stop. 110 words scored against v1's 217.
+- THE BEAT: root on the one and the octave bouncing on the off-beats, open hats on the off-beats, snaps in the verse, a stomp under
+  each shout. The kick SKIPS the downbeats where "MEM" lands (three a chorus, two a drop) so the hook hits alone. The last chorus has no
+  beat for four bars (pad and voice, after the bridge's silence) and slams back on "I'll forget YOU".
+- THE BRIDGE forgets the hook itself, a syllable at a time (`forget()` now mutes syllables): "remember it for me", "remember it for",
+  "remember", "re-"; the last chorus's pickup "re-" finishes the word.
+- EARS: first WER 0.209 -> 0.109. The hook was heard right with nothing under it (the beatless last chorus) and "we're number eight"
+  in choruses 1 and 2; stems removed one at a time named the KICK (I Don't Need Air's lesson again: a stressed word on the downbeat
+  under the kick), and the drop's unison of chop and riff masked the chop ("we eat, we eat"). Fixed by call and response and the kick
+  skips, the impact under the drop low-passed at 1.2 kHz and removed from chorus downbeats, the hook line ridden up 3 dB. Still missed:
+  the first "remember it" of choruses 1 and 2 (it flips right and wrong on changes of a few dB: at the margin, not broken; every
+  "remember it for me" is clean). Lyric sheet: `video/lyrics/remember-it-for-me-v2.txt`.
+NOT CHECKED: by ear.
+Rendered: 5,080 frames, 169.4 s (159.4 s of song, then 10 s of card), -10.0 LUFS, 15 MB at 1080p (the share copy).
+Backed up: library/finals/remember-it-for-me-v2{.mp4,.wav}.

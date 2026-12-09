@@ -14,8 +14,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, 'video', 'playback'))
-OUT = os.path.join(ROOT, 'out', 'memory')
-NAME = 'remember-it-for-me'
+V2 = os.environ.get('MEMV') == '2'                     # MEMV=2: the remake (memory2.py)
+OUT = os.path.join(ROOT, 'out', 'memory2' if V2 else 'memory')
+NAME = 'remember-it-for-me-v2' if V2 else 'remember-it-for-me'
 W, H, FPS, SR = 1080, 1920, 30, 48000
 ANTON = os.path.join(ROOT, 'video', 'playback', 'fonts', 'Anton-Regular.ttf')
 SANS = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; SANSB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
@@ -53,7 +54,7 @@ def setup():
         for w, c in zip(words, counts):
             ws.append((w, notes[k][0], notes[k + c - 1][0] + notes[k + c - 1][1])); k += c
         lines.append({'sec': ln['sec'], 'part': ln['part'], 'text': ln['text'], 'words': ws, 'notes': notes,
-                      'gone': ln.get('gone', []), 'start': notes[0][0] - 0.25, 'end': notes[-1][0] + notes[-1][1]})
+                      'gone': ln.get('gone', []), 'show': ln.get('show'), 'start': notes[0][0] - 0.25, 'end': notes[-1][0] + notes[-1][1]})
     G['lines'] = lines; G['holds'] = L['holds']
     G['br0'] = G['start']['bridge'] * G['bar']; G['br1'] = G['start']['chorus3'] * G['bar']
     G['hist'] = sorted([ln for ln in lines if ln['part'] in ('lead', 'chop')], key=lambda l: l['start'])
@@ -74,6 +75,8 @@ def setup():
             ws.append((w, f0 + span * (0.8 * i / len(old) + 0.2 * r)))
         wall.append(ws)
     G['wall'] = wall; G['bridge'] = br; G['te'] = sorted(te for ws in wall for w, te in ws)
+    rf = L.get('riff', []); G['riff'] = [r[0] if isinstance(r, list) else r for r in rf]
+    G['riffm'] = [r[1] if isinstance(r, list) else 66 + (i * 5) % 13 for i, r in enumerate(rf)]
     G['cut'] = L['cut']; G['dur'] = G['cut'] + TAIL
     G['F'] = {s: ImageFont.truetype(ANTON, s) for s in (64, 90, 110, 130, 150, 170, 190, 220, 300, 360)}
     G['sans'] = ImageFont.truetype(SANS, 26); G['sansb'] = ImageFont.truetype(SANSB, 28); G['small'] = ImageFont.truetype(SANS, 24)
@@ -195,6 +198,19 @@ def wall(d, t):
         y += lh
 
 
+def riff_strip(d, t, k):
+    if not G['riff'] or k not in ('intro', 'drop', 'outro', 'chorus'):
+        return
+    i = bisect.bisect_right(G['riff'], t); y0 = 1000; w = 46; x0 = (W - 13 * (w + 14)) / 2
+    for j in range(13):
+        d.rounded_rectangle((x0 + j * (w + 14), y0, x0 + j * (w + 14) + w, y0 + 16), radius=6, fill=(255, 255, 255, 40))
+    for q in range(max(0, i - 6), i):
+        tq = G['riff'][q]; f = math.exp(-(t - tq) / 0.18)
+        j = int(np.clip(G['riffm'][q] - 66, 0, 12))           # the riff's pitch: its tune, drawn
+        d.rounded_rectangle((x0 + j * (w + 14) - 4, y0 - 4, x0 + j * (w + 14) + w + 4, y0 + 20), radius=8,
+                            fill=(255, 255, 255, int(235 * f)))
+
+
 def big_word(d, txt, size, y, t0, t, alpha=255):
     F = G['F'][size]
     pop = 1 + 0.15 * math.exp(-(t - t0) / 0.1)
@@ -215,11 +231,13 @@ def words_view(d, t, k):
     if ln['part'] == 'chop':                             # the shout, one huge word a note
         on = [i for i, (s, du, m) in enumerate(ln['notes']) if s - 0.03 <= t]
         if on:
-            i = on[-1]; big_word(d, ['BEST', 'NIGHT', 'OF', 'MY', 'LIFE'][min(i, 4)], 360, 470, ln['notes'][i][0], t)
+            syl = ['RE', 'MEM', 'BER', 'IT'] if ln['text'] == 'remember it' else ['BEST', 'NIGHT', 'OF', 'MY', 'LIFE']
+            i = on[-1]; big_word(d, syl[min(i, len(syl) - 1)], 360, 470, ln['notes'][i][0], t)
         return
     size = 190 if k in ('chorus', 'outro') else 150
     F = G['F'][size]; space = F.getlength(' ')
-    items = [(w, a, b, F.getlength(w.upper()), j in ln['gone']) for j, (w, a, b) in enumerate(ln['words'])]
+    shown = ln['show'] or [w for w, a, b in ln['words']]
+    items = [(sw if sw else w, a, b, F.getlength((sw if sw else w).upper()), not sw) for (w, a, b), sw in zip(ln['words'], shown)]
     total = sum(i[3] for i in items) + space * max(0, len(items) - 1)
     nrows = max(1, math.ceil(total / (W - 120)))
     while True:
@@ -279,7 +297,7 @@ def frame(f):
     d.text((60, 56), 'REMEMBER', font=G['F'][90], fill=(255, 255, 255, 240))
     d.text((60, 156), 'IT FOR ME', font=G['F'][90], fill=(255, 255, 255, 240))
     d.text((64, 272), 'the sixth single', font=G['sans'], fill=(255, 255, 255, 150))
-    hud(d, t)
+    hud(d, t); riff_strip(d, t, k)
     if in_bridge(t):
         wall(d, t)
     else:
