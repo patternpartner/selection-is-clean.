@@ -456,6 +456,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   (1-3 inputs), refilled by openings: read building at the ceiling from the rate and the uncapped depth of what is new, not from it.
   **`#558`: a night on #538's engine holds** (legs 20-22 at 0.99x legs 4-6, 738 million): #538's gain is ticks (1.25x on the same host,
   0.98x per tick against #557), and it did not rise late as #557 did (one field each, late legs on other hosts after two restarts).
+  **`#559`: a night on #545's engine (64 payments) holds and rises** (legs 20-22 at 1.15x legs 4-6): 1,079.5 million, the first night past a
+  billion; against #558 on one host 1.43x the new functions on 0.79x the ticks. What is new is shallower (uncapped grade ~0.78x), count above 255 ~1.4x.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

@@ -33917,3 +33917,23 @@ comparable with #557.
 - **Establishment (whole-leg, #557's amendment):** legs 2-3 11.17, 6-8 5.04, 20-22 2.93 per 1,000 ticks (0.58x legs 6-8; #557 2.55). By
   #543 that is the simple-function stock; no rule.
 Caveats: one field; three hosts; #545 (`TASK_PAYS` 64) shipped during the run, so this is the engine before it.
+
+### #559 — A NIGHT ON #545'S ENGINE (64 payments): RATE HOLDS AND RISES (1.15x), the first billion, and the new is shallower
+Measuring session. `PREREG-night10.md`. One field alone, pinned `af46763f4797` (#545 `TASK_PAYS` 64 on #538, #528, #530, #537), 22 legs of
+1,300 s, one host throughout (kernel v1422, the host of #558's legs 16-22), no restart, 27 universes throughout.
+- **RATE HOLDS: union new per tick, legs 20-22 against 4-6: 1,438 against 1,254, 1.147x** (rule: falls under 0.5x). Per leg 1,126 (leg 4)
+  rising to 1,490-1,527 (legs 10-14), then 1,359-1,489.
+- **The first night past a billion: 1,079.5 million distinct functions by leg 22** (#558: 738.4 million on the engine before #545).
+- **Against #558 on the same host (legs 17-22): 1.43x the new functions (276.1 against 193.0 million) on 0.79x the ticks (195,363 against
+  247,821), so 1.80x per tick.** #545's mature set said 1.44x the count; the night agrees, and the gain is per tick, not speed.
+- **Opening: a small delay that closed.** First universe at 12 inputs at t = 2,780 (#558: 2,380); 13 of 27 at 12 by leg 3 (16), 25 by leg
+  4 (25), all by leg 5 (all). #475's warning (payments can delay opening) holds in a small dose here and costs nothing a night sees.
+- **What is new is shallower:** the uncapped grade of new functions is 1,280-1,510 from leg 6 on against #558's 1,770-1,850 (about 0.78x),
+  96-97% above 255 against 97-98%. So the count of new functions above 255 is still about 1.4x #558's, at a lower mean. It rose late
+  (1,383 in leg 19 to 1,514 in leg 22). #473 saw the same trade at a smaller cap (count up, size 17+ down); #545's mature set read its
+  grade >= 255 count (1.42x), which the night agrees with. One field each.
+- **No depletion:** one universe under 1,000 at the ends of legs 18-19 (two, not three), recovered by leg 20; no universe holds a dearer
+  birth by leg 20 (#558: ten at 0.318). Copy share 0.16 late (#558 0.26), paid share 0.41-0.43.
+- **Establishment (whole-leg):** legs 2-3 25.4, 6-8 17.4, 20-22 5.2 per 1,000 ticks (0.30x legs 6-8), in bursts (0, 0, 15.1 in legs
+  20-22). By #543 the simple-function stock; no rule, and it is 2-3.5x #558's at each stage.
+Caveats: one field; the late-leg comparison with #558 is one field against one field on one host.
