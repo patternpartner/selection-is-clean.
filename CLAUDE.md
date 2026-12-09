@@ -461,6 +461,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   0.98x per tick against #557), and it did not rise late as #557 did (one field each, late legs on other hosts after two restarts).
   **`#559`: a night on #545's engine (64 payments) holds and rises** (legs 20-22 at 1.15x legs 4-6): 1,079.5 million, the first night past a
   billion; against #558 on one host 1.43x the new functions on 0.79x the ticks. What is new is shallower (uncapped grade ~0.78x), count above 255 ~1.4x.
+  **`#560`: a night on #546's engine (128 payments) holds** (0.96x; 1,376 million) and carries against #559 on one host (1.26x the count,
+  1.23x above 255), but depth sits ON the registered line: uncapped grade 0.852x (threshold 0.85; legs 20-22 0.81x). Paid per creature flat at
+  ~101 of 128 while dropped new words rose to 0.25 of outputs: the cap binds for the busiest creatures. A fourth doubling would cross the depth line.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

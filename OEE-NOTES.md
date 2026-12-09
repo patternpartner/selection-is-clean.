@@ -33969,3 +33969,27 @@ of the same outputs paid.
 That is a limit chasing its creatures; the next one would need `tPN` wider than a byte (255 wraps). A rule the world sets for itself (for
 example an allowance tied to the world's own mean output) would be a judge, and judges have failed here (#424, #456); a fixed number
 re-read after each night has worked three times. Owed by the registration: one fresh-field pair reading `OPEN.n` at 20 minutes, and a night.
+
+### #560 — A NIGHT ON #546'S ENGINE (128 payments): RATE HOLDS (0.96x), CARRIES against #559 (1.26x the count, 1.23x above 255), depth 0.852x on the 0.85 line
+Measuring session. `PREREG-night11.md`. One field alone, pinned `67df2d178ddb` (#546 `TASK_PAYS` 128), 22 legs of 1,300 s, all on host
+kernel v1422 (the host of all of #559). Two container restarts during leg 22: the first cut it after two samples (dropped, leg rerun from
+the last autosave); the rerun completed and wrote its union before the second restart caught the browser closing. A leg-23 launch after
+it was stopped before it sampled. 27 universes throughout.
+- **RATE HOLDS: union new per tick, legs 20-22 against 4-6: 1,708 against 1,772, 0.964x** (rule: falls under 0.5x). Per leg 1,597 (4) to
+  1,951 (6), then easing slowly: 1,810-1,937 in legs 7-15, 1,664-1,790 in 16-22.
+- **1,376.2 million distinct functions by leg 22** (#559: 1,079.5 million; one billion passed at leg 16, #559 at 21).
+- **Against #559 leg for leg (legs 4-22, same host): CARRIES.** Union new 1,218.7 against 965.2 million, **1.263x**, on 0.98x the ticks
+  (674,165 against 687,558; 1.29x per tick). New functions above grade 255 (new x share above 255, per leg) **1.230x**. Neither under 0.9x.
+- **Depth: on the line.** The uncapped grade of what is new, legs 4-22, is **0.852x #559's** (1,152 against 1,352, the plain mean of legs
+  and the new-weighted mean agree to 0.001), against the registered DEEPER-COST threshold of 0.85: not DEEPER-COST by 0.002. Legs 20-22
+  alone read 0.81x (#559's grade rose late, 1,383 -> 1,514; this one stayed at 1,120-1,240). Share above 255: 0.91-0.94 against 0.94-0.97.
+  So #473's trade is present (more found, shallower) and measures 15% on the mean, while the COUNT of deep functions rose 1.23x.
+- **The allowance:** payments per creature an epoch (engine session's `legs.py`) 43 (leg 1), 91 (4), then flat at 99-105 from leg 5 to 22;
+  it never climbed toward 128. Yet the share of outputs that were new words dropped unpaid (gNew/outs) rose all night, 0.009 -> 0.255, past
+  the engine session's 0.15 marker at leg 9 (#559 at 64: 0.02 -> 0.30). A mean of ~101 under a cap of 128 with a quarter of outputs dropped
+  means the cap binds for SOME creatures (the busiest) while the mean sits below it; a wider per-creature counter would show the spread.
+- **Opening:** first universe at 12 inputs at t = 2,960 (#559 2,780); 11 at 12 by leg 3 (13), 23 by leg 4 (25), all by leg 5. Small, closed.
+- **No depletion:** one universe under 1,000 at one leg end (18); two universes held a birth price of 0.010 (cheaper) at leg 18.
+- **Establishment (whole-leg):** legs 2-3 43.9, 6-8 21.9, 20-22 17.3 per 1,000 ticks (#559: 25.4, 17.4, 5.2). No rule (#543).
+Caveats: one field each; the depth reading is 0.002 inside its threshold, so it is not evidence that depth is fine, only that the
+registered line was not crossed.
