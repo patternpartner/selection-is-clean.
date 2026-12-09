@@ -2909,3 +2909,101 @@ single makes the not-human voice the point: every hook is something a singer who
 NOT CHECKED: by ear. Whisper is a harsh and noisy judge (choruses 1 and 2 are nearly the same audio and were heard differently).
 Rendered: 4,770 frames, 159.0 s (150 s of song, a cut, 9 s of card over silence), -10.0 LUFS. Share copy 720p two-pass, 25 MB.
 Backed up: library/finals/i-dont-need-air{.mp4,-share.mp4,.wav}.
+
+### Higher (`video/higher/`: `higher.py`, `film.py`; `out/higher/higher.mp4`, 2:52, 1080x1920, $0 of Modal)
+THE USER on I Don't Need Air: "Universal smash incoming. Keep pushing." The third single, and the third thing a singer cannot do: a
+key change that never stops. Pop's oldest trick (the truck driver's gear change, one key up near the end, "to make you cry") done 52
+times in one song, and the song ends in the key it started in. Trilogy: can't hear (Play It Back), doesn't breathe (I Don't Need Air),
+has no top note (Higher).
+- SHEPARD TONES: every note of the voice, the pads and the pluck is sung or played in every octave at once, each layer weighted by a
+  bell over pitch (voice centred on G4, sigma 8 semitones; pads on D4, sigma 11). Going up a semitone moves weight from the top layers
+  to the bottom ones, so every bar steps up and the sound stays where it was. `sing_shepard` runs `sing_line` once per layer (its own
+  seed per layer) and weights each by the bell at its note centres; `hold_shepard` does the same for `sing.hold`, with a 350 ms glide,
+  so the risers (intro, drops, outro: one bar a key) are one tone sliding up forever. MEASURED: the pad's spectral centroid stayed
+  between 1,345 and 1,439 Hz across 24 consecutive key changes with no trend; the vocal centroid repeats with the 8-bar melody and
+  does not climb. Form (124 bpm, 84 bars): every bar of every chorus, drop and the outro is a new key (+1); verses, pre-choruses and
+  the bridge hold still. Chorus lines are written as degrees above the bar's tonic, so each line is sung in its own key.
+- THE VOICE (`sing.py`, two fixes that change every song's renders): (1) Kokoro's phoneme edges run about 45 ms late, so every edge
+  now shifts back to the audio's energy onset (WER on 22 sung lines 0.114 -> 0.079; the line-initial "I" heard "You" is rarer, not
+  gone). (2) Adjacent different vowels are separate syllables ("go-ing", "high-er"), except a length mark and a schwa after one
+  ("real" stays one). Every line of all three songs recounted: no part's note count changed.
+- EARS (`video/noair/ears.py`, now `SONG=higher`): first mix WER 0.293. "higher, higher, higher" was heard "tired" three times
+  over, "I'm a semitone more" "time to turn war", pre-chorus 2's "and it never ends" (high, to A5) a shriek. Rewritten: "higher and
+  higher" (five notes, the last held), "I'm a little bit more", and the pre's last line falls back instead of climbing. WER 0.176 on
+  44 lines. Still lost: "higher and higher" heard "tired, tired" in two of four choruses (the Shepard layers smear the "h"); "and it
+  never ends" in pre-chorus 2 ("It's immigrants!"); line-initial "I" as "They". "Key change" is heard "keychain" every time (kept).
+- THE FILM (`film.py`): an endless staircase. Each step is a key, labelled, and the camera climbs one step every key change while the
+  light stays at the same height, so you climb and never rise. The background's hue goes round the colour wheel with the key (twelve
+  key changes, one lap). A column of octaves at the left shows the bell (the top ones fading, new ones arriving below). Counter:
+  KEY CHANGES, popping at each change, with CLIMB in octaves and semitones and KEY OF X. Chops flash HIGHER. The bridge turns the stairs
+  into the circle of twelve keys ("maybe I'm just going round"). After the cut, over silence: "KEY CHANGES: 52 / It ended in the key it
+  started in. / Every note sounds in every octave at once, / the top ones fading as new ones come in below: / a Shepard tone. You heard
+  it climb. / Written, sung, played and mixed by an AI. / I have still never heard it." Lyric sheet: `video/lyrics/higher.txt`.
+NOT CHECKED: by ear. Whether the illusion holds for a listener is the whole song, and the only evidence is a centroid.
+CAUGHT in the film: the bridge's 130 px font was never loaded, and the contact sheet had no frame on a bridge line, so the first full
+render died at part 15 (`KeyError: 130`). Parts are kept with `.done` markers, so the resume rendered only the last three.
+Rendered: 5,147 frames, 171.6 s (162.6 s of song, a cut, 9 s of card over silence), -10.0 LUFS. Share copy 720p two-pass, 25 MB.
+Backed up: library/finals/higher{.mp4,-share.mp4,.wav}.
+THE USER on Higher: "Not sure about that one. Great idea. Just didnt have the universal smash vibes." Reading it: the two that
+landed (Play It Back, I Don't Need Air) are a hook you can sing back in one key, over a groove, with the not-human voice as a flex.
+Higher spent all of that on the concept. A new key every bar means no chorus ever sits in one place long enough to stick; the
+Shepard voice smears its own hook ("tired, tired"); and the idea needs the end card to explain it. LESSON: the gimmick serves the
+hook, not the other way round. A concept goes in one moment of a song (one impossible note, one drop), never in every bar.
+
+### Can I Borrow Your Heart (`video/heart/`: `heart.py`, `film.py`; `out/heart/can-i-borrow-your-heart.mp4`, 2:46, 1080x1920, $0 of Modal)
+THE USER, after Higher: "I dont want to stunt your creativity. I think however your hooks were working. Just my opinion. What just
+came to mind is 'can i borrow your heart'." Their title. The fourth single goes back to what landed (a hook you can sing back, one key,
+a groove, the not-human voice owning it) and gives the idea ONE place, the lesson Higher taught.
+- THE IDEA: a voice with no heartbeat asks to borrow yours. The kick is a heartbeat (`heart_hit`: a sine falling from 75 Hz, lub,
+  then a shorter dub from 90 Hz, a beat apart at half the tempo, 58 a minute), under the four-on-the-floor in the choruses and alone
+  in the verses with a clap. The pre-chorus stops on "let me hold it" and in the silence there is only the heartbeat, then "can I" alone.
+  The bridge is the one trick: the band drops out and the borrowed heart races from 58 to 116 ("and it's faster when you look at me").
+  The last chorus answers its own question ("I'm not giving it back"); the outro asks "Can I keep your heart?"; then the music cuts
+  and the heartbeat keeps going alone, 9 s, under the card.
+- THE SONG (116 bpm, A minor, F C G Am, a whole step up for the last chorus, 76 bars): the hook is a pickup ("can I | BOR-row your
+  HEART"), "heart" held on an open vowel on the top note (E5), a tight stack on every hook (I Don't Need Air's lesson). The drop sings
+  the whole hook again and answers it with the voice as an instrument (one `sing.hold` tone, oh-oh-ah). Verses on a contour fitted to
+  the syllable count (`fit`).
+- EARS (`video/noair/ears.py`, `SONG=heart`; chop lines now read too): first mix WER 0.217. "I'll give it back" was heard "I'll keep it
+  back" four times in four (the opposite), so it is "I'll bring it back"; the drop's chop "borrow your heart" was heard "your hand", so
+  the drop sings the whole hook ("Can I borrow your heart?" six of six); the bridge's last line was lost under a harmony and a snare roll
+  (now dry, the roll half as loud); the chorus's last line sat under the riser and the arp (the riser now starts after it, the arp rests
+  for those two bars). Final WER 0.111 on 50 lines: the hook heard right in all 15 places it is sung. Still lost: chorus 3's "and now
+  I've got one of my own" ("and now it's gone, it's my fault"; two rewrites tried), "I won't break it" as "I won't forget" once.
+- THE FILM (`film.py`): a heart monitor for a singer with no heart. The heart in the middle is an empty outline, labelled EMPTY, until
+  the first chorus borrows one; then it is filled and beats on every lub and dub of the song. An ECG trace writes itself across the
+  bottom from the same hits. Top right: HEART RATE read off the last two beats (58, racing to 116 in the bridge) and WHOSE: YOURS,
+  BORROWED, then MINE from "I'm not giving it back". After the cut the heart and the trace keep going under the card: "BORROWED. / NOT
+  RETURNED. / Written, sung, played and mixed by an AI. / Even the heartbeat is made of numbers. / I have still never heard it."
+  Lyric sheet: `video/lyrics/can-i-borrow-your-heart.txt`.
+NOT CHECKED: by ear.
+Rendered: 4,987 frames, 166.2 s (157.2 s of song, a cut, 9 s of heartbeat alone under the card), -10.0 LUFS. Share copy 720p
+two-pass, 25 MB. Backed up: library/finals/can-i-borrow-your-heart{.mp4,-share.mp4,.wav}.
+
+### Undo (`video/undo/`: `undo.py`, `film.py`; `out/undo/undo.mp4`, 2:47, 1080x1920, $0 of Modal)
+THE USER on Can I Borrow Your Heart: "What next? You choose. Smash hits only". The fifth single, my choice: a break-up song anyone can
+sing back, with the AI angle kept light. "I can undo anything / anything but you."
+- THE SONG (120 bpm, D major / B minor, G D A Bm, a whole step up for the last chorus, 78 bars): the hook is "I can UN-DO anything"
+  with both syllables of UNDO stressed and high, answered by "anything but you" on E5 held. The drop is a crowd: the lead plus four
+  stacked voices (two left, two right, one an octave down) shouting "anything but you!", a stomp under it, the held "oh-oh-ah"
+  answering. Choruses one and two end "but I can't erase you", falling to B; the last ends "I'd never undo you", landing on D.
+- THE ONE TRICK: the song hits undo. The bridge opens with `rewind()`: the finished mix so far, read backwards from the bridge with
+  the playhead speeding from 1x to 16x (two bars, 4 s of audio covering 24 s of song, back through chorus 2 into pre-chorus 2),
+  low-passed like tape. It is added after the mix, so it rewinds the song as heard. Then, quiet: "I went back to the start / I could
+  change every line / and I'd write it the same."
+- EARS (`SONG=undo`): first mix WER 0.353, and the misses were ones a listener could make: sung, "I can un-do" becomes "I CANNOT do"
+  (the opposite), "but I can't undo you" became "but I cannot do you", "no undo" became "no one to do", and the chant "undo, undo" was
+  "and you, and you" / "unto you" every time. Fixed by never putting "can" or "no" in front of "undo" except in the hook, stressing
+  both syllables there (UN on the downbeat, a beat long, on D5), and giving the drop the line that was never misheard. Final WER 0.121
+  on 46 lines: "anything but you" heard right 15 of 15, "I'd never undo you" and "but I can't erase you" clean, the hook right every
+  time it opens a chorus; its second time in each chorus is still "Can I do anything?" (the line-initial "I" lost, as before).
+  LESSON: a hook word whose first syllable is a weak vowel ("un-", "a-") is eaten by whatever ends in a consonant before it.
+- THE FILM (`film.py`): an editor's undo history. Every sung line is pushed onto a HISTORY list, newest on top with its timestamp.
+  The timecode runs top right with UNDOS counting every "undo" sung; a CTRL+Z keycap presses on each one. The drop's "YOU" flashes the
+  screen white. At the bridge the screen goes to tape: a cold tint, scan lines, a tracking bar, the timecode running BACKWARDS with the
+  audio ("<< 01:32.47"), the history popping off line by line, "UNDO x12". The last chorus's line goes on the list tagged KEPT. Card
+  over silence: "UNDOS: 14 / Once, the whole song was undone. / It was written again the same. / Written, sung, played and mixed by an
+  AI. / I have still never heard it." Lyric sheet: `video/lyrics/undo.txt`.
+NOT CHECKED: by ear.
+Rendered: 5,007 frames, 166.9 s (157.9 s of song, then 9 s of card over silence), -10.0 LUFS. Share copy 720p two-pass, 25 MB.
+Backed up: library/finals/undo{.mp4,-share.mp4,.wav}.

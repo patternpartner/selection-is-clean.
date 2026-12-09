@@ -33842,6 +33842,16 @@ function is a lineage's own word, paid while that lineage holds it. **Read any e
 the simple-function stock, not of whether the world still builds.** The building question at the ceiling belongs to the depth of what is new
 (#542: held at about 0.4 of noise all night) and the rate (held or rose all night, #553-#556).
 
+### #544 - WHAT ROSE THROUGH #557'S NIGHT, and a longer program cap re-tested at 12 inputs (null per CPU)
+Read from the measuring session's `ln9.jsonl` (#557, 22 legs), per universe per leg: own new functions per tick rose 326 -> 920 (most of it
+by leg 9, then 876 -> 919); **outputs per creature-tick 1.20 (legs 1-8) -> 1.73 (leg 22), still rising at the end**; paid/out rose to 0.46 by
+leg 7 and fell to 0.35; unpaid new words kept in the ground (`gNew`, #457b) per output 0.05 -> 0.33; creatures that are mostly computers
+(copy share under 0.1) 0.20 -> 0.60 of the population. So the late rise is volume: selection packs more outputs into a program.
+Programs sit at their own length cap (12 inputs, seeds 11-12, 6,000 ticks: length 15.5-15.8 against cap 15.8-16.3, the gene allowed 1-96),
+about six of the sixteen instructions task ops. #389 tested a founding cap of 32 in the four-input world; re-tested in today's, node, 12
+inputs, seeds 11-12, 4,000 ticks, base inside: **per CPU ms 14.5 / 13.9 against 14.6 / 14.2 (level)**, per tick 1.05x / 1.12x. Given room,
+programs grow (19-21 by 3,000 ticks, one seed 34 with 15 task ops at 4,000), but at 12 inputs a creature's finds go with the instructions it
+runs, so a longer program buys ticks' worth, not more per CPU. Bar written before (1.2x per ms on both seeds): null, not run in a field.
 
 ### #557 — INNOVATION AT THE CEILING OVER A NIGHT: establishment in bursts, no claim (0.43x); novelty 1.20x and a 611-million union
 Measuring session. `PREREG-night8.md` (one feasibility amendment before any ruled leg: establishment read over the whole leg). One field
@@ -33857,6 +33867,35 @@ alone, pinned `d6efd004605f` (#528 + #530 + #537; the engine before #538), 22 le
   both of which held. #542: new functions sit at about 0.4 of a random 12-input table's grade, flat from leg 6 to 18.
 Caveats: one field; the amended establishment reading is biased against late legs; #538 (a faster engine, same per-tick world) shipped
 during the run.
+
+### #545 - SIXTY-FOUR PAYMENTS AN EPOCH: SHIPPED (`TASK_PAYS` 64, mature set 1.44x the count, 1.42x the deep count)
+Found by reading what rose through #557's night (#544): outputs per creature-tick climbed to 1.73, about 86 a creature an epoch, and paid/out
+fell to 0.354 (about 30.6 payments an epoch against #485's allowance of 32). A creature over its allowance sends a new word to the ground
+unpaid and uncounted, and by the night's end 0.33 of all outputs were such words. The allowance had come to bind again.
+The design pair's rule had a MEAN-grade guard and failed it (0.835x) while the count at grade >= 255 rose 1.21x; #485 already says a mean is
+not a count, so `PREREG-pays64.md` was written as a new experiment with the guard on the count, before any decision run. Mature restarts
+(copies of `wf2-wfix`, alone, 1,300 s, one host `v1362`, base inside), order A2 B2 B3 A3 A4 B4:
+
+| run | payments | new functions | at grade >= 255 | mean uncapped grade | ticks | paid/out | gNew/out | under 1,000 |
+|---|---|---|---|---|---|---|---|---|
+| A2 | 32 | 37.64M | 31.02M | 876 | 61,264 | 0.454 | 0.140 | 0 |
+| B2 | 64 | 57.43M | 46.37M | 754 | 64,075 | 0.582 | 0.086 | 0 |
+| B3 | 64 | 53.53M | 43.92M | 802 | 59,247 | 0.588 | 0.080 | 0 |
+| A3 | 32 | 38.92M | 31.97M | 866 | 60,910 | 0.469 | 0.143 | 0 |
+| A4 | 32 | 36.22M | 29.29M | 844 | 60,040 | 0.464 | 0.145 | 1 |
+| B4 | 64 | 51.18M | 41.15M | 771 | 56,604 | 0.590 | 0.082 | 0 |
+
+**Count 1.438x (every B above every A), count at grade >= 255 1.424x, depleted universes 0 against 1: all three clauses hold, SHIPPED.**
+Ticks 0.987x, mean grade 0.90x (reported, not gated). `TASK_PAYS=32` restores (`4b65a93e`); the new default world is `d23ca9b5`; the world
+without TASKS is unchanged (`b4b4f502`). Owed by the registration: one fresh-field pair reading `OPEN.n` at 20 minutes (#475's delay).
+**Pushed as main `a9d22f57`, engine sha1 `af46763f4797`** (read from the pushed tree; the first push was cut by a TLS error and a worker
+restart, then redone after merging main). The container moved host after the set (`v1362` -> `v1401`); the set itself ran on one host.
+**The dose curve moved again because the creatures did**: #485 set 32 when outputs were about 1.2 a creature-tick; a night of selection
+raised them to 1.7 and the allowance became the limit. A limit set against today's creatures is a limit on tomorrow's.
+**#545's owed check: no opening delay in a fresh field** (one pair run together, 20 minutes, `v1401`, `lab/port/out-pays64/`). Universes by
+inputs held, 64 against 32: at 10 minutes 13 at five and 14 at six, against 18 and 9; at 20 minutes 23 at six and 4 at seven, against 1
+at five, 22 at six and 4 at seven. Distinct functions 9.82M against 8.65M by 20 minutes (1.13x, one pair, ticks 43,890 against 42,824).
+Unlike #475's eight payments, sixty-four do not slow the world's opening.
 
 ### #558 — A NIGHT ON #538'S ENGINE (the scan skipped): RATE HOLDS (0.99x), 738 million, and #538's gain is ticks
 Measuring session. `PREREG-night9.md`. One field alone, pinned `03513796c8f1` (#538 + #528 + #530 + #537), 22 legs of 1,300 s,

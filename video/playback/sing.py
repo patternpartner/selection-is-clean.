@@ -59,6 +59,10 @@ def speak(phon, voice='af_heart', speed=0.9):
     toks = ['^'] + [c for c in phon if c in m.vocab] + ['$']   # pred_dur includes the start and end pads
     assert len(toks) == len(dur), (len(toks), len(dur))
     edges = np.r_[0, np.cumsum(dur)] * hop
+    # the voice starts ~45 ms before the predicted end of the start pad, so every edge sits late by that much; a line-initial
+    # "I" lost the first half of its diphthong and was heard as "you" (sung WER 0.114 -> 0.079 on 22 lines when corrected)
+    env = np.sqrt(np.convolve(audio ** 2, np.ones(240) / 240, 'same')); on = np.nonzero(env > 0.05 * env.max())[0][0]
+    edges[1:-1] = np.maximum(edges[1:-1] + min(0.0, on - edges[1]), 0)
     return audio, toks, edges
 
 
@@ -67,9 +71,9 @@ def syllables(toks, edges):
     v = [i for i, t in enumerate(toks) if t in VOWELS or (t == 'ː' and i > 0 and toks[i - 1] in VOWELS)]
     groups = []
     for i in v:
-        if groups and groups[-1][-1] == i - 1:
-            groups[-1].append(i)
-        else:
+        if groups and groups[-1][-1] == i - 1 and (toks[i] == 'ː' or (toks[i] == 'ə' and toks[i - 1] == 'ː')):
+            groups[-1].append(i)          # a length mark belongs to its vowel, and so does a schwa after a long vowel (real);
+        else:                             # otherwise two vowels side by side are two syllables (go-ing, high-er)
             groups.append([i])
     syl = []
     for g_i, g in enumerate(groups):

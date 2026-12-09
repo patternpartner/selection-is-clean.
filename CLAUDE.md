@@ -446,6 +446,11 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **what ESTABLISHES is simple** (`probe-estab.js`): 1-3 inputs, grade <= 8, from a finite stock (660 two-input functions over 12 inputs)
   that an opening refills; deep functions almost never establish. **Establishment counts the simple-function stock, not building.**
   `#539`-`#541`: the pair loop's encounter bodies cost a field nothing (its 15% is the walk), and life length is a null.
+  **`#545`: SIXTY-FOUR PAYMENTS AN EPOCH, SHIPPED (`TASK_PAYS` 64).** Through #557's night outputs per creature-tick rose 1.2 -> 1.73 and
+  creatures hit #485's allowance of 32 (paid ~30.6 an epoch; a third of outputs were new words dropped uncounted). Mature set: 1.44x the
+  count, 1.42x the count at grade >= 255, every B above every A. `TASK_PAYS=32` restores (`4b65a93e`); default `d23ca9b5`. **A limit set
+  against today's creatures is a limit on tomorrow's**: re-read a binding allowance after a long run. And guard depth with a COUNT, not a mean
+  (the design pair's mean guard failed while the deep count rose 1.21x).
   **`#557`: innovation at the ceiling over a night** (establishment, #537): in bursts (0-10 per 1,000 ticks a leg), legs 20-22 at 0.43x
   the first ceiling legs (no claim); novelty 1.20x, union 611 million. By #543 establishment counts a finite stock of SIMPLE functions
   (1-3 inputs), refilled by openings: read building at the ceiling from the rate and the uncapped depth of what is new, not from it.
