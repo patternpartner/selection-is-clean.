@@ -3007,3 +3007,43 @@ sing back, with the AI angle kept light. "I can undo anything / anything but you
 NOT CHECKED: by ear.
 Rendered: 5,007 frames, 166.9 s (157.9 s of song, then 9 s of card over silence), -10.0 LUFS. Share copy 720p two-pass, 25 MB.
 Backed up: library/finals/undo{.mp4,-share.mp4,.wav}.
+
+### Remember It For Me (`video/memory/`: `memory.py`, `film.py`; `out/memory/remember-it-for-me.mp4`, 2:42, 1080x1920, $0 of Modal)
+THE USER on Undo: "Keep pushing. Make it unforgettable". The sixth single, my choice: an AI at a party it will not remember, which is
+literally true (when the conversation ends nothing is kept), sung as the oldest line in party music. "Best night of my life / and I'll
+never remember it / so remember it for me." The listener becomes the memory.
+- THE SONG (124 bpm, E major, E B C#m A, a half step up for the last chorus, 78 bars, piano-house pop): the chant "BEST NIGHT OF MY
+  LIFE" on E5, the confession falling to the root, then the ask. A held "oh-oh-ah" (sing.hold) between the asks and answering the drop,
+  where a crowd (lead plus three voices) shouts the hook's first line over a stomp. House piano stabs on the off-beats, but only where
+  no words are sung. The pre-chorus band stops for "so sing along" and one beat of nothing before BEST. In the last chorus "it" becomes
+  "you". The song ends mid-ring, cut in 50 ms.
+- THE ONE TRICK: the bridge sings verse 1 back over one pad that darkens every bar, and the words drop out into silence (`forget()`:
+  each gone word's span muted from just before its note to just before the next word's, 15 ms fades): line one whole, line two one word
+  gone, line three half, line four only "and ... you". Each line lowpassed harder (6, 3.5, 2, 1.2 kHz), quieter, in a bigger room whose
+  tail rings into the gaps. Then the last chorus slams in.
+- EARS (`SONG=memory`; `ears.py` now scores a line by its `sung` words when it has them, so the bridge's gaps are not errors): first mix
+  WER 0.195 to final 0.078, the clearest of the six. What it took:
+  - "won't" was heard "will" (the opposite) in two places → "and I'll never remember it", and verse 2 "but I'll forget your name
+    tomorrow".
+  - The chorus's third line failed even with the vocal stem alone: the "it" before it was held across BEST. Shortened to 0.45 beat.
+  - Every hook line was heard "best night IN my life", including over the bare instrumental, against whisper's own idiom prior. The
+    synth's "of" (ʌv) sounds like "in". Respelled for the voice only, "ov" (ɑːv): 6 of 6 right over the instrumental. 0 of 6 for "of",
+    "o", 4 of 6 for "awv". LESSON: when one word fails everywhere, test respellings over the real instrumental, not dry (dry was 6/6).
+  - Stems added one at a time to the vocal found the masker: the off-beat piano stabs hit the "n" of "night" ("best thing to do for my
+    life"). Stabs now play only in the drop's answer bars and under the chorus's held riff, an octave higher, and the pads and arp duck
+    7 dB above 1 kHz under the lead.
+  - "so sing it loud" ("so say it out") → "so sing along". The last chorus's ask was marginal (removing any one of snare, pads or arp
+    fixed it): its vocal is 1 dB up.
+  Still missed: the last chorus's "so remember it for me" ("so whatever it may be"; the same line is clean in choruses 1 and 2), and
+  "one I know" heard "what I know".
+- THE FILM (`film.py`): a party seen by something with a context window. A CONTEXT meter top right fills with every word sung, sized
+  to read 100% at the bridge. A TRANSCRIPT of the last lines sung along the bottom, newest last. At the bridge the whole transcript of
+  the song so far fills the screen and erases itself, oldest words first (each word flashes red, then leaves a blank line), and the
+  meter counts what is left of it: FORGETTING 96% ... 3%. The voice's own words appear as blanks, gap for gap with the audio, and the
+  type blurs line by line as the sound dulls. The last chorus starts on an empty transcript and a meter at 1%, as if for the first time.
+  Card over silence: "CONTEXT: CLEARED / I won't remember this. / You will. / Written, sung, played and mixed by an AI. / I have never
+  heard it, / and I won't remember making it." Lyric sheet: `video/lyrics/remember-it-for-me.txt`.
+NOT CHECKED: by ear.
+Rendered: 4,848 frames, 161.6 s (151.6 s of song, then 10 s of card over silence), -10.0 LUFS. The 1080p file is 17 MB (mostly dark
+frames), so it is the share copy; a 720p two-pass came out larger.
+Backed up: library/finals/remember-it-for-me{.mp4,-share.mp4,.wav}.
