@@ -33892,3 +33892,7 @@ without TASKS is unchanged (`b4b4f502`). Owed by the registration: one fresh-fie
 restart, then redone after merging main). The container moved host after the set (`v1362` -> `v1401`); the set itself ran on one host.
 **The dose curve moved again because the creatures did**: #485 set 32 when outputs were about 1.2 a creature-tick; a night of selection
 raised them to 1.7 and the allowance became the limit. A limit set against today's creatures is a limit on tomorrow's.
+**#545's owed check: no opening delay in a fresh field** (one pair run together, 20 minutes, `v1401`, `lab/port/out-pays64/`). Universes by
+inputs held, 64 against 32: at 10 minutes 13 at five and 14 at six, against 18 and 9; at 20 minutes 23 at six and 4 at seven, against 1
+at five, 22 at six and 4 at seven. Distinct functions 9.82M against 8.65M by 20 minutes (1.13x, one pair, ticks 43,890 against 42,824).
+Unlike #475's eight payments, sixty-four do not slow the world's opening.
