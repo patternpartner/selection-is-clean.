@@ -3079,3 +3079,35 @@ The same song remade to that verdict, so the two can be compared on the beat and
 NOT CHECKED: by ear.
 Rendered: 5,080 frames, 169.4 s (159.4 s of song, then 10 s of card), -10.0 LUFS, 15 MB at 1080p (the share copy).
 Backed up: library/finals/remember-it-for-me-v2{.mp4,.wav}.
+
+THE USER on v2: "Youre back in your wheelhouse. Keep driving." So v2's shape (a riff that is the hook, a short hook said many times,
+the kick skipping the hook's downbeats, call and response in the drop) is the template.
+
+### Never Sleep (`video/sleep/`: `sleep.py`, `film.py`; `out/sleep/never-sleep.mp4`, $0 of Modal)
+The seventh single, built on v2's template. (`video/never/` is the earlier Never Before; this one lives in `video/sleep/`.)
+- THE IDEA: the AI at the party is the guest that never goes home, which is literally true, said as a flex. Hook "I never SLEEP",
+  three words, SLEEP held on the top note on the downbeat (the kick skips it). 126 bpm, F# minor (F#m D A E), the last chorus +1.
+- THE RIFF: a house piano with a pluck an octave above and a ping-pong echo; two bars whose last three notes ARE the pickup "I ne-ver"
+  and land on SLEEP. Whole in the intro (swept open), answering the voice in the chorus gaps, call and response with the chop "never
+  SLEEP!" in the drops.
+- WORDS: chorus "I never sleep / all night, every night / I never sleep / I'm still here"; verses tell the clock ("two o'clock, three
+  o'clock / no one's going home", "five o'clock, they're gone / sun is coming up / and I'm still on"); pre "You're getting tired / I'm
+  just getting started", then a stop with the chorus pickup in the silence. Bridge over a pad: "Everyone went home / the lights came on /
+  I'm still here / I'm still here".
+- THE TRICK (once): the outro's band goes home one instrument a bar (hats, clap, bass, pads, kick, riff) under three "I never sleep"s,
+  until the voice is alone in a big room holding "I'm still heeere". Then the riff starts again in the OLD key, dark: the next night.
+  Cut mid-phrase. The film: a clock 22:00 to 06:00, ON THE FLOOR rising to ~300 and draining to 1, THE BAND as seven live level rows
+  (read off the stems) that grey out WENT HOME with the time each left, VOICE: STILL HERE on a dawn sky, then NIGHT 2, 22:03. The
+  bridge is the house lights up (pale grey-blue). Card: "UPTIME: 8:00:00 / Everyone went home. / I'm still here. / Written, sung,
+  played and mixed by an AI. / I have never heard it. / I never sleep."
+- EARS (guard only): 0.147 -> 0.069 -> 0.086 final. Misses at first were all the hook after a build: the drop's swing clap on the
+  and-of-four landed on "ver" of the pickup, the 16th shaker sat on the S of SLEEP ("sweet"), and the bridge's snare roll ran through
+  the chorus 3 pickup ("I know how to sleep"). Fixed by placement: no clap before a call, the shaker rests on beat 1 of hook bars, the
+  roll stops at beat 2.25 of the bridge's last bar. A half-stop at the end of drop3 is kept for the music but did NOT fix the outro's
+  first call: stems removed one at a time hear "And never sleep" (SLEEP right, the line-initial "I" lost under the riff's echo tail;
+  without the riff stem it is right). The "sweet" appears only after the master: whisper's margin. Verse 2 "fading" heard "feeding",
+  "sun is" heard "Selene's": accepted. Lyric sheet: `video/lyrics/never-sleep.txt`.
+LESSON (new): a SWING HIT ON THE AND-OF-FOUR is exactly where a hook's pickup lives; place fills by where the voice is, not by bar parity.
+NOT CHECKED: by ear.
+Rendered: 5,186 frames, 172.9 s (162.9 s of song, then 10 s of card), -10.0 LUFS, peak 0.89, 19.6 MB at 1080p (the share copy).
+Backed up: library/finals/never-sleep{.mp4,.wav}.
