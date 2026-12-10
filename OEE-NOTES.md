@@ -34113,3 +34113,32 @@ to pay more), D = refusals new to the universe go to the ground as over-allowanc
 named). Code: `tPN` is two bytes and `TASK_PAYS` clamps at 65,535, byte-identical at 255 (`3df45970`, `b4b4f502`, `ca7a0d24`);
 `TASK_GFULL` defaults off, byte-identical. No node world reaches 255 a creature an epoch by 2,000 ticks (`TASK_PAYS=1023` reads
 `3df45970` too), so only a night's end state can answer it.
+
+### #564 — PREREG-pays1023 (#600) RUN: C SHIPS (allowance 1023 + table 2^20: 1.21x count, 1.30x above 255, summed depth 1.27x); B passes, D fails
+Measuring session, running the engine session's `PREREG-pays1023.md` as registered. Mature restarts of #562's end state (the frozen copy used by
+#563), alone, port 8961, 1,300 s, all twelve on host v1478, order A1 B1 C1 D1 D2 C2 B2 A2 A3 B3 D3 C3. A = `dc2054ca97d2` (byte-identical
+to #562's engine for every world); B `36702556037d` (`TASK_PAYS` 1023), C `f6c02070b017` (1023 + `TASK_NFL` 20), D `0996aed1ca6d`
+(`TASK_GFULL` 1); one literal each (two for C), every diff otherwise empty. Rig `lab/port/mature600.sh`. A-arm ticks 27,906-30,117 (8%).
+D3 was cut by a container restart (same host) and rerun from the frozen state; the cut run is kept aside in `out-m600/cut/`, not counted.
+
+| arm | new functions (3 runs) | z255 vs A | zSum vs A | ticks vs A | paid/creature/epoch | gNew/outs | full/outs | under 1,000 | renderer peak |
+|---|---|---|---|---|---|---|---|---|---|
+| A | 63.6, 68.3, 66.7 M | 1 | 1 | 1 | 205-208 | 0.11 | 0.24-0.25 | 1 | 7.8-8.1 GB |
+| B | 74.0, 72.3, 77.0 M (**1.125x**) | 1.136 | 1.096 | 1.081 | 241-250 | 0.000 | 0.34 | 1 | 8.3-9.3 GB |
+| C | 82.1, 80.3, 77.4 M (**1.208x**) | 1.303 | 1.269 | 0.914 | 313-324 | 0.000 | 0.16-0.19 | 0 | 9.7-11.0 GB |
+| D | 58.3, 59.6, 52.6 M (**0.859x**) | 0.857 | 0.847 | 0.842 | 206-213 | 0.32-0.35 | 0.17-0.24 | 0 | 9.2-10.1 GB |
+
+- **B PASSES** all four clauses (count 1.125 >= 1.05; z255 1.136 >= 0.95; zSum 1.096 >= 1.00; under-1,000 1 vs 1). Not the predicted LEVEL:
+  the allowance's drops (gNew/outs 0.11) went to zero and mostly became full-table refusals (0.24 -> 0.34), but paid per creature-tick still
+  rose 4.1 -> 4.9, and B ran 1.08x the ticks.
+- **C PASSES** all five (count 1.208; z255 1.303; zSum 1.269; under 0; every universe at the last sample in every C run, peaks 9.7-11.0 GB).
+  Paid per creature-tick 6.3-6.5 (A 4.1), full/outs back to 0.16-0.19. Ticks 0.914x (grading more slots), so 1.32x per tick.
+- **Both pass: C ships only if C >= 1.05x B on count: C/B 1.074. C SHIPS** (`TASK_PAYS` 1023 and `TASK_NFL` 20; `TASK_PAYS=255 TASK_NFL=19` restore).
+- **D FAILS** (count 0.859, zSum 0.847): refused outputs written to the ground cost ticks (0.84x) and found nothing more per tick (1.02x).
+  D3 ran low (23,019 ticks, the rerun after the restart), but D1-D2 alone read 0.92x. The ground is not where the table's refusals belong.
+- **Live checks:** B and C paid creatures above 255 an epoch (means 241-250 and 313-324) and gNew/outs fell to 0.000 against A's 0.11.
+  D's `ev.gFull` reads 0 in every run because `sim.worker.js` whitelists `ev` keys (engine session's note); D fired, read from gNew/outs
+  0.32-0.35 against A's 0.11 (gNew counts D's ground writes) and full/outs falling.
+- **Two limits in series, confirmed:** relieving the allowance alone moved the drops to the table (B); relieving the table alone moved them to
+  the allowance (#563); relieving both paid 1.55x per creature-tick (C).
+Caveats: one saved state, one host, 1,300 s from a mature state. A drifted up across the set (63.6 -> 68.3 -> 66.7). A night on C is next.
