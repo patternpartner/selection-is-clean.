@@ -34148,4 +34148,6 @@ Caveats: one saved state, one host, 1,300 s from a mature state. A drifted up ac
 so my prediction that it would be level was WRONG: the table had some room (paid a creature-tick 4.1 -> 4.9 while full/outs rose 0.24 ->
 0.34). C/B 1.074 >= 1.05, so C ships. D (refusals to the ground) 0.859x, summed grade 0.847: removed (`TASK_GFULL`); it ran fewer ticks,
 most likely the grading each ground write pays at 12 inputs. Default digest `b892f279`; `TASK_PAYS=255 TASK_NFL=19` gives `3df45970`; the
-world without TASKS is unchanged (`b4b4f502`). Still owed: a fresh-field pair reading `OPEN.n` at 20 minutes, and a night (measuring session).
+world without TASKS is unchanged (`b4b4f502`). The fresh-field pair (one pair, alone, v1478, `lab/port/out-pays1023`): 10.03M against 9.50M at 20 minutes (1.06x; 5 minutes 1.01,
+10 minutes 0.95, 15 minutes 1.03); `OPEN.n` at 20 minutes 3/23/1 universes at five/six/seven inputs against 1/23/3 under the old defaults:
+opening about level, the same slight lag at seven `#548` showed. The night is `#565` (measuring session).
