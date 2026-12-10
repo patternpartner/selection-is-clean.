@@ -476,6 +476,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#564` (PREREG-pays1023, #600's set): both limits at once SHIPS** (allowance 1023 + table 2^20: 1.21x count, 1.30x above 255, summed depth
   1.27x, 1.07x over the allowance alone, which passed at 1.13x). Two limits in series: relieve one and the drops move to the other. +2-3 GB a
   field at the peak (9.7-11.0 GB). Refused outputs to the ground (D): 0.86x, not shipped.
+  **`#600`: SHIPPED as the default** (`TASK_PAYS` 1023, `TASK_NFL` 20; `TASK_PAYS=255 TASK_NFL=19` restores, `3df45970`; default `b892f279`).
+  `tPN` is two bytes now (clamp 65,535). D's knob (`TASK_GFULL`) is removed. **Two limits in series**: when relieving one moves the loss to
+  another, test both together before calling either a null (`#563` alone read 0.987x).
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
