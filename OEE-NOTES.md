@@ -34103,3 +34103,13 @@ Rig `lab/port/mature562.sh` (logs renderer memory every 5 s), reading `analyse-m
 - **A drifted upward across the set** (63.7 -> 66.4 -> 67.9 million, ticks +6%), inside the 15% void line; B did not show the same climb.
   The interleaved order is what keeps that out of the ratio.
 Caveats: one saved state, one host, 1,300 s. The prereg's named next arm (refusals to the ground, as over-allowance words go) stands.
+
+### #600 — TWO LIMITS IN SERIES: PRE-REGISTERED (`PREREG-pays1023.md`), for the measuring session to run on #562's end state
+
+`#563` read the payment ceiling as two limits in series: a table twice the size refused fewer outputs (0.25 -> 0.18 of outputs) and
+the busiest creatures' 255 allowance took them instead (`gNew/outs` 0.11 -> 0.16), with payments a creature-tick flat. So relieving
+one moves the loss to the other. Registered: B = allowance 1,023 alone (predicted level), C = 1,023 with the 2^20 table (predicted
+to pay more), D = refusals new to the universe go to the ground as over-allowance words do (`TASK_GFULL`, the arm `PREREG-nfl20.md`
+named). Code: `tPN` is two bytes and `TASK_PAYS` clamps at 65,535, byte-identical at 255 (`3df45970`, `b4b4f502`, `ca7a0d24`);
+`TASK_GFULL` defaults off, byte-identical. No node world reaches 255 a creature an epoch by 2,000 ticks (`TASK_PAYS=1023` reads
+`3df45970` too), so only a night's end state can answer it.
