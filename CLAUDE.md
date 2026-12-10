@@ -473,6 +473,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   128 was the cap binding, not a price of breadth. 255 never bound (dropped new words <= 0.11). Late establishment stopped (simple stock used up).
   **`#563` (#549 run): a payment table twice the size, from #562's end state: NOT shipped (count 0.987x).** It refused fewer (0.25 -> 0.18 of
   outputs) but paid no more (4.2 a creature-tick): the unrefused went over the busiest creatures' allowance instead. +1-2 GB a field, ticks 0.96x.
+  **`#564` (PREREG-pays1023, #600's set): both limits at once SHIPS** (allowance 1023 + table 2^20: 1.21x count, 1.30x above 255, summed depth
+  1.27x, 1.07x over the allowance alone, which passed at 1.13x). Two limits in series: relieve one and the drops move to the other. +2-3 GB a
+  field at the peak (9.7-11.0 GB). Refused outputs to the ground (D): 0.86x, not shipped.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
