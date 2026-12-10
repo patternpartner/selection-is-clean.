@@ -11020,7 +11020,7 @@ let tNin=TASK_OPEN?Math.max(5,Math.min(TASK_NMAX,__tk('__TASK_N0',5)|0)):5, oWD=
 let oW=TASK_OPEN?new Uint32Array(CAP*4*OWM):null, oJ=TASK_OPEN?new Uint32Array(CAP*4*OWM):null, oD=TASK_OPEN?new Uint32Array(CAP*4*OWM):null;
 let oL=TASK_OPEN?new Uint32Array(CAP*OWM):null, oLJ=TASK_OPEN?new Uint32Array(CAP*OWM):null, oLD=TASK_OPEN?new Uint32Array(CAP*OWM):null;   // the published word
 let oG=TASK_OPEN?new Uint32Array(FIELD_W*FIELD_H*OWM):null;   // the ground's tables, each repeated out to the widest word held
-/* #601: the variable in each input slot (TASK_SWAP) */ const tVid=TASK_OPEN?new Int32Array(16):null; if(tVid!==null)for(let j=0;j<16;j++)tVid[j]=j; let tVidNext=16, oSwapN=0;
+/* #601: the variable in each input slot (TASK_SWAP) */ const tVid=TASK_OPEN?new Int32Array(16):null; if(tVid!==null)for(let j=0;j<16;j++)tVid[j]=j; let tVidNext=16, oSwapN=0, oSwapAt=0;
 let oIn=TASK_OPEN?new Uint32Array(TASK_NMAX*OWM):null, oRow=TASK_OPEN?new Uint16Array(32*OWM):null, oRowI=TASK_OPEN?new Uint16Array(32*OWM):null, oRowIW=0, oCanOn=false, oInC=null, oF=TASK_OPEN?new Uint32Array(OWM):null;
 // rebuild every word array at M words a word (M a power of two, at least OWM). A word is repeated into its new upper part: it does
 // not depend on inputs that were not there. The ground's tables are repeated the same way.
@@ -11121,15 +11121,15 @@ function oHash(arr,off,neg){ let h=2166136261; for(let x=0;x<oWD;x++){ const v=n
    the ids of the swapped variables it depends on, so the world's space of variables is unbounded at constant width. Registers and ground
    cells that depended on the retired variable are cleared (nobody is paid for a relabelling). Inputs 0-4 never swap (a 5-input key is its
    own table). Off: oSwapN stays 0 and every key is the old key. */
-const TASK_SWAP=TASK_OPEN&&TASK_IN===5&&(__tk('__TASK_SWAP',0)|0)!==0;
+const TASK_SWAP=TASK_OPEN&&TASK_IN===5&&(__tk('__TASK_SWAP',0)|0)!==0, TASK_SWAPW=Math.max(0,__tk('__TASK_SWAPW',4000)|0);   /* SWAPW: ticks at least between swaps (design: a swap every window cleared ~40% of all registers each time and halved the count on 2 of 3 seeds) */
 function oDep(A,off,j,WD){ const st=1<<(j-5); for(let x=0;x<WD;x++){ if(x&st)continue; if(A[off+x]!==A[off+x+st])return true; } return false; }   // a canonical table depends on input j>=5
-function oSwap(){ const WD=oWD; let j=5; for(let q=6;q<tNin;q++) if(tVid[q]<tVid[j])j=q; tVid[j]=tVidNext++; oSwapN++; tEv.swaps=(tEv.swaps|0)+1;
+function oSwap(){ const WD=oWD; let j=5; for(let q=6;q<tNin;q++) if(tVid[q]<tVid[j])j=q; tVid[j]=tVidNext++; oSwapN++; oSwapAt=tick; tEv.swaps=(tEv.swaps|0)+1;
   let nr=0, ng=0; for(let q=0;q<CAP*4;q++){ const b=q*OWM; if(!oDep(oW,b,j,WD))continue; oW.fill(0,b,b+WD); if(!oLeanOn){ oJ.fill(0,b,b+WD); oD.fill(0,b,b+WD); } tK.fill(-1,q*4,q*4+4); nr++; }
   if(tG!==null) for(let c=0;c<tG.length;c++){ if(tG[c]===0||!oDep(oG,c*OWM,j,WD))continue; tG[c]=0; tGZ[c]=0; oG.fill(0,c*OWM,c*OWM+OWM); ng++; }   /* the table too: a reload rebuilds keys from it (swap-save-test) */
   tEv.swapRegs=(tEv.swapRegs|0)+nr; tEv.swapGround=(tEv.swapGround|0)+ng; }
 function oEpoch(){   // at an epoch boundary: perhaps open an input, then draw the rows, and last epoch's input bits become junk
   let _opened=false;
-  if(tick-oWin.at>=(TASK_OPENWFIX?TASK_OPENW:(TASK_OPENW<<(tNin-5)))){   /* #516: TASK_OPENWFIX=1 keeps the window constant */ if(TASK_SWAP&&tNin===TASK_NMAX&&oCanOn&&oWin.paid>=TASK_OPENMIN&&oWin.top>=TASK_OPENP*oWin.paid)oSwap(); else if(tNin<TASK_NMAX&&oWin.paid>=TASK_OPENMIN&&oWin.top>=TASK_OPENP*oWin.paid){ if(oCanOn)oToRaw(); const w=oWD; tNin++; oWD=w<<1; oOpenAt.push(tick); _opened=true;
+  if(tick-oWin.at>=(TASK_OPENWFIX?TASK_OPENW:(TASK_OPENW<<(tNin-5)))){   /* #516: TASK_OPENWFIX=1 keeps the window constant */ if(TASK_SWAP&&tNin===TASK_NMAX&&oCanOn&&tick-oSwapAt>=TASK_SWAPW&&oWin.paid>=TASK_OPENMIN&&oWin.top>=TASK_OPENP*oWin.paid)oSwap(); else if(tNin<TASK_NMAX&&oWin.paid>=TASK_OPENMIN&&oWin.top>=TASK_OPENP*oWin.paid){ if(oCanOn)oToRaw(); const w=oWD; tNin++; oWD=w<<1; oOpenAt.push(tick); _opened=true;
       if(oWD>OWM)oWiden(oWD); else for(let q=0;q<CAP*4;q++){ const b=q*OWM; for(let x=0;x<w;x++){ oW[b+w+x]=oW[b+x]; oJ[b+w+x]=oJ[b+x]; oD[b+w+x]=oD[b+x]; } } }   // a word does not depend on the new input
     oWin.paid=0; oWin.top=0; oWin.at=tick; }
   if(TASK_KEEPREG&&!_opened){ if(oCanOn){ oDrawInputs(); if(!oLeanOn){ for(let q=0;q<CAP*4;q++)oD.fill(0,q*OWM,q*OWM+oWD); oLeanCheck(); } return; } oKeepRegs(); oEnterCan(); return; }   /* #518: in the canonical store a kept register needs no permuting */
@@ -11266,11 +11266,11 @@ function bytesStr(u){ const p=[]; for(let q=0;q<u.length;q+=8192)p.push(String.f
 // its length (bin) and the worker stores copies of the three arrays beside it, as typed arrays. Under node, and anywhere else, the
 // strings as before (the snapshot is byte-identical there).
 function oSave(world){ const s=u=>btoa(bytesStr(u)), bin=(typeof __inst!=='undefined'&&__inst&&__inst.recBin===true);
-  world.open={ze:oZE, w:[oWin.paid,oWin.top,tick-oWin.at], n:tNin, at:oOpenAt.slice(), g:s(new Uint8Array(oG.buffer))}; if(oSwapN>0){ world.open.v=Array.from(tVid); world.open.vn=tVidNext; world.open.sw=oSwapN; }   /* #601 */
+  world.open={ze:oZE, w:[oWin.paid,oWin.top,tick-oWin.at], n:tNin, at:oOpenAt.slice(), g:s(new Uint8Array(oG.buffer))}; if(oSwapN>0){ world.open.v=Array.from(tVid); world.open.vn=tVidNext; world.open.sw=oSwapN; world.open.sa=tick-oSwapAt; }   /* #601 */
   if(bin){ world.open.bin=oLogN; __inst.recOut={k:oLogK.slice(0,oLogN), z:oLogZ.slice(0,oLogN), m:oLogM.slice(0,oLogN)}; }
   else { world.open.k=s(new Uint8Array(oLogK.buffer,0,oLogN*4)); world.open.z=s(oLogZ.subarray(0,oLogN)); world.open.m=s(oLogM.subarray(0,oLogN)); } }
 function oLoad(O){ try{ if(!O||typeof O!=='object')return; oLeanOn=false; if(oCanOn)oToRaw(); const n=O.n|0; if(n<5||n>TASK_NMAX)return; const ld=(str,u)=>{ const b=atob(str); if(b.length!==u.length)return false; for(let q=0;q<u.length;q++)u[q]=b.charCodeAt(q); return true; };
-    tNin=n; oWD=1<<(n-5); oWiden(oWD); if(Array.isArray(O.v)&&tVid!==null){ for(let j=0;j<O.v.length&&j<tVid.length;j++)tVid[j]=O.v[j]|0; tVidNext=Math.max(16,O.vn|0); oSwapN=O.sw|0; }   /* #601: before the ground's keys are rebuilt */ if(Number.isFinite(+O.ze))oZE=+O.ze; if(Array.isArray(O.w)){ oWin.paid=O.w[0]|0; oWin.top=O.w[1]|0; oWin.at=tick-(O.w[2]|0); } if(Array.isArray(O.at)){ oOpenAt.length=0; for(const t of O.at)oOpenAt.push(t|0); }
+    tNin=n; oWD=1<<(n-5); oWiden(oWD); if(Array.isArray(O.v)&&tVid!==null){ for(let j=0;j<O.v.length&&j<tVid.length;j++)tVid[j]=O.v[j]|0; tVidNext=Math.max(16,O.vn|0); oSwapN=O.sw|0; oSwapAt=tick-(O.sa|0); }   /* #601: before the ground's keys are rebuilt */ if(Number.isFinite(+O.ze))oZE=+O.ze; if(Array.isArray(O.w)){ oWin.paid=O.w[0]|0; oWin.top=O.w[1]|0; oWin.at=tick-(O.w[2]|0); } if(Array.isArray(O.at)){ oOpenAt.length=0; for(const t of O.at)oOpenAt.push(t|0); }
     const gb=(typeof O.g==='string')?atob(O.g):'', gw=gb.length/(FIELD_W*FIELD_H*4);   // a ground saved at any width at least this one: its tables are repeated, so the first OWM words are the table
     if(gw>=OWM&&Number.isInteger(gw)){ for(let c=0;c<FIELD_W*FIELD_H;c++) for(let x=0;x<OWM;x++){ const q=(c*gw+x)*4; oG[c*OWM+x]=(gb.charCodeAt(q)|(gb.charCodeAt(q+1)<<8)|(gb.charCodeAt(q+2)<<16)|(gb.charCodeAt(q+3)<<24))>>>0; }
       for(let c=0;c<FIELD_W*FIELD_H;c++){ let nz=0; for(let x=0;x<oWD;x++){ oF[x]=oG[c*OWM+x]; nz|=oF[x]; } if(!nz){ tG[c]=0; tGZ[c]=0; continue; }

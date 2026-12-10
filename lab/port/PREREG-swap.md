@@ -23,6 +23,11 @@ make new keys at every depth, as in `#392`); the count is a guard here, not the 
 
 **Design (node, already looked at, does not decide):** `lab/port/probe-swap.js`, seeds 11-13, 7,000 ticks, `TASK_N0=12 TASK_NMAX=12`,
 swap off and on: establishment per window, swaps, count. Outputs in `lab/port/out-swap/`.
+**Design round 1 (a swap allowed every window):** establishment in the last window, off -> on: 63 -> 235, 31 -> 203, 5 -> 289 (deep:
+38 -> 101, 21 -> 107, 2 -> 124), so it does what it is for. But the count at 7,000 ticks was 1.07x, 0.46x, 0.43x: it swapped every window
+and each swap cleared 2,500-3,000 of ~7,200 registers (at 12 inputs nearly every word depends on every variable). **Round 2:**
+`TASK_SWAPW` (ticks at least between swaps), default 4,000; seeds 11-13 to 10,000 ticks, `lab/port/out-swap2/`. The decision arm B
+uses whatever SWAPW round 2 supports, fixed here before the first decision run.
 
 **Decision (mature restarts, run by the measuring session on `#565`'s end state, which is at the ceiling with establishment at 0).**
 A = the engine at this commit (`TASK_SWAP` 0); B = A with the one literal `__tk('__TASK_SWAP',0)` -> `1`. Copies of the saved field,
