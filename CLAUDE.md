@@ -468,6 +468,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#560`: a night on #546's engine (128 payments) holds** (0.96x; 1,376 million) and carries against #559 on one host (1.26x the count,
   1.23x above 255), but depth sits ON the registered line: uncapped grade 0.852x (threshold 0.85; legs 20-22 0.81x). Paid per creature flat at
   ~101 of 128 while dropped new words rose to 0.25 of outputs: the cap binds for the busiest creatures. A fourth doubling would cross the depth line.
+  **`#561`-`#562`: it did not.** 255 payments (#548, run by the measuring session from #560's end state: 1.52x count, 1.57x above 255, summed
+  depth 1.52x) then a night on it: rate ROSE (1.16x), 1,756 million, 1.38x #560 per tick, and depth RECOVERED (1.09x #560's). The depth fall at
+  128 was the cap binding, not a price of breadth. 255 never bound (dropped new words <= 0.11). Late establishment stopped (simple stock used up).
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

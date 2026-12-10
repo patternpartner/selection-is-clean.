@@ -34056,3 +34056,25 @@ fresh-field pair (#546's: 1.00x at 20 minutes) cannot see it. Owed: the fresh-fi
 minutes 4 and 23, against 5 and 22; at 20 minutes 25 at six and 2 at seven, against 21 and 6. Distinct functions 10.03M against 9.74M
 by 20 minutes (1.03x, ticks 43,792 against 43,855). The first opening is level; the second runs a little later at 255 (2 universes at
 seven against 6), as #546's check saw at 15 minutes. The measuring session's #562 is the night on this engine (`4cf0028cd4b2`).
+
+
+### #562 — A NIGHT ON #548'S ENGINE (255 payments): RATE RISES (1.16x), 1.76 billion, CARRIES (1.38x per tick), and depth RECOVERS (1.09x)
+Measuring session. `PREREG-night12.md`. One field alone, pinned `4cf0028cd4b2` (#548 `TASK_PAYS` 255), 22 legs of 1,300 s, all on host v1478,
+no restart, 27 universes throughout. #560 ran on v1422, so the comparison is per tick, as registered.
+- **RATE HOLDS (rises): union new per tick, legs 20-22 against 4-6: 2,525 against 2,179, 1.159x.** Per leg 1,975 (4) rising to 2,600-2,840
+  from leg 10 on, 2,420 in leg 22. Ticks per leg fell 43,795 (4) -> 26,056 (22), so the per-leg count eased (92 -> 63 million) while the
+  rate per tick held.
+- **1,756.2 million distinct functions by leg 22** (#560: 1,376.2; #559: 1,079.5). One billion at leg 13 (#560: 16, #559: 21).
+- **Against #560, legs 4-22, per tick: CARRIES.** Union new per tick 2,502 against 1,808, **1.384x**; new above grade 255 per tick 2,315 against
+  1,674, **1.383x**. Neither under 0.9x.
+- **Depth RECOVERED: the uncapped grade of what is new, legs 4-22, is 1.086x #560's** (1,252 against 1,153; new-weighted 1.084x; legs 20-22
+  1.099x). Not DEEPER-COST. So the depth fall #559 -> #560 (0.852x, at 128 binding for the busiest creatures) was not a price of breadth
+  that grows with each doubling: with the allowance no longer binding, depth came back above #560 and toward #559's (1,352).
+- **The allowance:** payments per creature an epoch 50 (leg 1), 173 (4), 200-209 from leg 11 on; dropped new words (gNew/outs) 0.000 ->
+  0.11 at the end, never past 0.15 (#560 at 128: 0.255). 255 does not bind by eight hours.
+- **Opening FASTER, not slower:** first universe at 12 inputs at t = 2,320 (#560 2,960, #559 2,780), 20 of 27 at 12 by leg 3 (#560 11).
+- **No depletion:** one universe under 1,000 at the ends of legs 8-9 (two, not three); recovered.
+- **Establishment stopped late** (whole-leg, #537): legs 2-3 78.6, 6-8 41.3 per 1,000 ticks, then 0 in legs 11-14 and 18-22 (#560 had
+  bursts to the end: 1,378 established in leg 22). By #543 that is the stock of simple functions; with 2x the payments a creature, the
+  stock looks used up sooner. No rule; the rate and depth of what is new are the late rulers and both held.
+Caveats: one field each, #560 on another host (per-tick comparison only). The doubling line ends here (`tPN` is one byte).
