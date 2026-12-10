@@ -34172,3 +34172,12 @@ shipped world decays to 5-63, but the count fell to 0.46x and 0.43x on two seeds
 Spaced to 4,000 ticks: a pulse of 650-1,400 establishments (about half deep) in the window after each swap, windows 4-9 summed
 2.2-6.4x the shipped world's; count 0.86x, 1.18x, 1.00x; z255 0.91-1.00x. Innovation returns in pulses, the way openings gave it.
 **Not claimed:** creatures growing more complex; the decision is the measuring session's chained restarts of `#565`'s end state.
+**`#601b`: as first written, a swap could NEVER fire in a chained field.** A one-leg field smoke on a copy of the `wf2-wfix` field
+(swap on): 0 swaps in 27 universes, the oldest at 12 inputs for 3,934 ticks, while 75% of the field's new functions depended on all 12.
+The trigger was sound; the timer was not. The engine's `tick` restarts at 0 on every page load and is never restored, and an unswapped
+universe's `oSwapAt` was 0, so `tick-oSwapAt>=TASK_SWAPW` barred any swap for 4,000 ticks after each reload, and a mature chained leg runs
+about a thousand. Every B arm of the registered decision would have been a no-swap run, caught by clause (1) only after six hours. Fixed:
+`oSwapAt` starts at -1e9 (a saved swap still restores its spacing relative to the reloaded tick). Default byte-identical (`b892f279`),
+`swap-save-test` ok, node now swaps at the first qualifying window. **Any timer compared against `tick` must be saved relative and must not
+default to tick 0: in a field every reload is tick 0.** The same smoke, without a swap, saw the pulse an opening brings: establishment
+0 -> 7,149 (5,579 deep) as the last universes opened their twelfth input. That is what a swap is meant to bring back at the ceiling.
