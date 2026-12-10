@@ -34051,3 +34051,8 @@ now clamped to 255 (`tPN` is one byte and counts only below the allowance), so t
 **Four doublings (#485 32 -> #545 64 -> #546 128 -> #548 255), each found by a night on the shipped engine and each won in a mature set:
 1.44x, 1.21x, 1.52x.** The biggest of them came from the most mature state: an allowance's cost is paid late in a field, which is why a
 fresh-field pair (#546's: 1.00x at 20 minutes) cannot see it. Owed: the fresh-field `OPEN.n` check, and a night (the measuring session).
+**#548's owed check: level in a fresh field, a small lag at the second opening** (one fresh-field pair run together, 1,200 s, `v1478`,
+`lab/port/out-pays255/`). Universes by inputs held, 255 against 128: at 10 minutes 14 at five and 13 at six, against 15 and 12; at 15
+minutes 4 and 23, against 5 and 22; at 20 minutes 25 at six and 2 at seven, against 21 and 6. Distinct functions 10.03M against 9.74M
+by 20 minutes (1.03x, ticks 43,792 against 43,855). The first opening is level; the second runs a little later at 255 (2 universes at
+seven against 6), as #546's check saw at 15 minutes. The measuring session's #562 is the night on this engine (`4cf0028cd4b2`).
