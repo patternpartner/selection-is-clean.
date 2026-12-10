@@ -28,10 +28,19 @@ swap off and on: establishment per window, swaps, count. Outputs in `lab/port/ou
 and each swap cleared 2,500-3,000 of ~7,200 registers (at 12 inputs nearly every word depends on every variable). **Round 2:**
 `TASK_SWAPW` (ticks at least between swaps), default 4,000; seeds 11-13 to 10,000 ticks, `lab/port/out-swap2/`. The decision arm B
 uses whatever SWAPW round 2 supports, fixed here before the first decision run.
+**Design round 2 (`TASK_SWAPW` 4,000; first swap at 4,000, second at 8,000):** each swap is followed by a pulse of establishment in the
+next window (1,319 / 849 / 1,392 after the first, 916 / 648 / 843 after the second, about half of them deep), decaying to 3-27 between
+swaps; windows 4-9 summed, off -> on: 887 -> 3,136, 864 -> 1,940, 369 -> 2,371. Count at 10,000 ticks 0.86x, 1.18x, 1.00x; z255 0.91x,
+1.00x, 0.93x. **SWAPW stays 4,000 for the decision.**
+**AMENDED BEFORE ANY DECISION RUN: the 1,300 s mature restart cannot measure this.** A mature field universe runs about 1,000 ticks in
+1,300 s (#564's runs: 25-31 thousand ticks summed over 27 universes), and establishment needs a birth window and a later 1,000-tick window.
+So the decision runs are CHAINS of 4 legs of 1,300 s each (about 87 minutes; every leg reloads the field the last one left), restarted
+from `#565`'s end state, order A B B A (two runs an arm, about 6 hours). The clauses below are read over the whole chain (last sample of
+leg 4 minus first sample of leg 1). With two runs an arm the count guard resolves less than the 3-against-3 design: stated, accepted.
 
 **Decision (mature restarts, run by the measuring session on `#565`'s end state, which is at the ceiling with establishment at 0).**
 A = the engine at this commit (`TASK_SWAP` 0); B = A with the one literal `__tk('__TASK_SWAP',0)` -> `1`. Copies of the saved field,
-alone, 1,300 s, `UNION=bits`, one host, order A1 B1 B2 A2 A3 B3. Void rule as before (host change; A ticks moving more than 15%).
+alone, `UNION=bits`, one host, chained as amended above. Void rule as before (host change; A ticks moving more than 15%).
 B SHIPS (`TASK_SWAP` 1 under TASKS; `TASK_SWAP=0` restores) if ALL of:
 1. **executed**: swaps (`ev.swaps`) happen in at least 20 of 27 universes in every B run;
 2. **innovation**: B's establishment added over the run (`ev.est`, summed over universes, last sample minus first), mean over runs,
@@ -41,7 +50,6 @@ B SHIPS (`TASK_SWAP` 1 under TASKS; `TASK_SWAP=0` restores) if ALL of:
 5. **populations**: universes under 1,000 alive at the last sample, summed over B's runs, <= A's sum + 3.
 
 If (1) fails: the mechanism did not run; the design is wrong, not tested. If (2) fails: removed (swapping does not bring innovation
-back). If (2) holds and (3), (4) or (5) fails: not shipped; written up as innovation at a price, and the named next step is a night pair,
-because establishment's value is over hours and the restart is 22 minutes. Reported, not gated: `ev.estD` (deep establishment), swaps
+back). If (2) holds and (3), (4) or (5) fails: not shipped; written up as innovation at a price; the named next step is a night pair. Reported, not gated: `ev.estD` (deep establishment), swaps
 per universe, registers and ground cells cleared per swap, ticks.
 If shipped: a night on it (measuring session), read for establishment in every leg and `estD` over the night.
