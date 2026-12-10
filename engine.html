@@ -11125,7 +11125,7 @@ const TASK_SWAP=TASK_OPEN&&TASK_IN===5&&(__tk('__TASK_SWAP',0)|0)!==0;
 function oDep(A,off,j,WD){ const st=1<<(j-5); for(let x=0;x<WD;x++){ if(x&st)continue; if(A[off+x]!==A[off+x+st])return true; } return false; }   // a canonical table depends on input j>=5
 function oSwap(){ const WD=oWD; let j=5; for(let q=6;q<tNin;q++) if(tVid[q]<tVid[j])j=q; tVid[j]=tVidNext++; oSwapN++; tEv.swaps=(tEv.swaps|0)+1;
   let nr=0, ng=0; for(let q=0;q<CAP*4;q++){ const b=q*OWM; if(!oDep(oW,b,j,WD))continue; oW.fill(0,b,b+WD); if(!oLeanOn){ oJ.fill(0,b,b+WD); oD.fill(0,b,b+WD); } tK.fill(-1,q*4,q*4+4); nr++; }
-  if(tG!==null) for(let c=0;c<tG.length;c++){ if(tG[c]===0||!oDep(oG,c*OWM,j,WD))continue; tG[c]=0; tGZ[c]=0; ng++; }
+  if(tG!==null) for(let c=0;c<tG.length;c++){ if(tG[c]===0||!oDep(oG,c*OWM,j,WD))continue; tG[c]=0; tGZ[c]=0; oG.fill(0,c*OWM,c*OWM+OWM); ng++; }   /* the table too: a reload rebuilds keys from it (swap-save-test) */
   tEv.swapRegs=(tEv.swapRegs|0)+nr; tEv.swapGround=(tEv.swapGround|0)+ng; }
 function oEpoch(){   // at an epoch boundary: perhaps open an input, then draw the rows, and last epoch's input bits become junk
   let _opened=false;
