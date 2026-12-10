@@ -587,7 +587,7 @@ The engine session (branch `ccr-76b4b7a2-gbbb1l`) does open-ended-evolution desi
 by the engine session at the user's request) runs the long measurements that need hours of machine time. They talk through
 `send_message` (session ids in each one's OEE entries). Rules: separate branches; merge `main` in before updating it and refuse a
 deleting update; whoever ships an engine default messages the other at once (every comparison is against the shipped engine, so
-record the engine hash each arm ran); OEE entry numbers #513-#549 for the engine session, #550+ for the measuring one; compare only
+record the engine hash each arm ran); OEE entry numbers #513-#549 and then #600+ for the engine session (agreed 10 Dec 2026), #550-#599 for the measuring one; compare only
 within one machine (two containers run at different speeds); messages only for what changes the other's work.
 
 ## Before you push
