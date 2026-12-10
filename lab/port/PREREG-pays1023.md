@@ -16,6 +16,8 @@ keep-recent rule, or the grading cost of new slots) and the payment line is clos
 refusals that are new to the universe to the ground the same way (`TASK_GFULL` 1). It pays nothing more and counts nothing
 directly, so any gain is through what neighbours build on (as `#457b`'s was). Prediction: weaker than `#457b`, because a refusal
 is a function the table had no room for, not one past a creature's own allowance; stated as a direction only (D >= A).
+`TASK_GFULL` defaults off and is byte-identical (`3df45970`); it is live where a table fills (`TASK_NFL=17`, SEED 3, 2,000 ticks:
+`c8731b17` off, `a62bbe20` on).
 
 **The code.** `tPN` is now a Uint16Array and `TASK_PAYS` clamps at 65,535 (was a Uint8Array clamped at 255). At the shipped 255 the
 counter never passes 255, so the world is byte-identical: digests `3df45970` (TASKS, SEED 3, 2,000 ticks), `b4b4f502` (no TASKS),
