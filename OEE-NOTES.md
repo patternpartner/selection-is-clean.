@@ -34039,3 +34039,15 @@ reading `lab/port/analyse-m548.js`. A-arm ticks 33,367-34,759 (within 4%, the vo
   Mean grade 0.968x (reported, not gated): more found at a slightly lower mean, and MORE depth in total (zSum 1.52x). Ticks 0.970x.
 - Caveats: one saved field (the end of #560), one host, 1,300 s from a mature state; z255 and zSum are each universe's own finds summed
   (not the union), the same reading in both arms. The night on 255 is the next check (asked for by #548's rule if it ships).
+
+### #548 - 255 PAYMENTS AN EPOCH: SHIPPED (`TASK_PAYS` 255; run by the measuring session as #561)
+`PREREG-pays255.md`, registered by the engine session before any run; the set was run by the measuring session on restarts of #560's
+night end state, where 128 binds (`gNew/outs` 0.255). Six mature restarts, one host (`v1478`), A1 B1 B2 A2 A3 B3, A-arm ticks within 4%:
+**count 1.520x (A 55.0-57.8M, B 85.5-86.6M), count at grade >= 255 1.571x, summed uncapped grade 1.518x, universes under 1,000 0 against
+0; every B above every A on all three. All four clauses hold: SHIPPED.** Mean grade 0.968x and ticks 0.970x (reported). Payments a
+creature an epoch 104-106 -> 189-191; dropped new words 0.26 -> 0.07 of outputs. Details in the measuring session's #561.
+`TASK_PAYS=128` restores (`8e12e82c`); the new default world is `3df45970`; the world without TASKS is unchanged (`b4b4f502`). The knob is
+now clamped to 255 (`tPN` is one byte and counts only below the allowance), so this is the last doubling on this counter.
+**Four doublings (#485 32 -> #545 64 -> #546 128 -> #548 255), each found by a night on the shipped engine and each won in a mature set:
+1.44x, 1.21x, 1.52x.** The biggest of them came from the most mature state: an allowance's cost is paid late in a field, which is why a
+fresh-field pair (#546's: 1.00x at 20 minutes) cannot see it. Owed: the fresh-field `OPEN.n` check, and a night (the measuring session).

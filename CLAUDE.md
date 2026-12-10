@@ -454,6 +454,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#546`: 128 PAYMENTS AN EPOCH, SHIPPED (`TASK_PAYS` 128).** #559's night on 64 payments read 57-60 a creature an epoch from leg 11 on:
   the allowance bound again. Mature set: 1.21x the count, 1.19x the count at grade >= 255, every B above every A, same ticks.
   `TASK_PAYS=64` restores (`d23ca9b5`); default `8e12e82c`. Third doubling on the same evidence; `tPN` is one byte, so 255 is the last.
+  **`#548`: 255 PAYMENTS AN EPOCH, SHIPPED (`TASK_PAYS` 255, the byte's ceiling; run as #561).** #560's night at 128: a quarter of outputs
+  dropped late. Mature restarts of #560's end state: 1.52x the count, 1.57x above 255, 1.52x summed grade, every B above every A.
+  `TASK_PAYS=128` restores (`8e12e82c`); default `3df45970`. **A restart of an old mature field could not see it** (its creatures never reach
+  the allowance): test an allowance on the state where it binds, late in a night on the shipped engine.
   **`#557`: innovation at the ceiling over a night** (establishment, #537): in bursts (0-10 per 1,000 ticks a leg), legs 20-22 at 0.43x
   the first ceiling legs (no claim); novelty 1.20x, union 611 million. By #543 establishment counts a finite stock of SIMPLE functions
   (1-3 inputs), refilled by openings: read building at the ceiling from the rate and the uncapped depth of what is new, not from it.
