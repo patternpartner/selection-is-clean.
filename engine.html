@@ -10762,7 +10762,7 @@ const __tk=(n,d)=>{ const v=(typeof globalThis!=='undefined')?globalThis[n]:unde
 // Shannon split, sz4(lo)+sz4(hi)+4, an UPPER bound. Default 4: today's world, byte-identical.
 const TASK_IN=(TASKS_ON&&(__tk('__TASK_IN',4)|0)===5)?5:4;
 const TASK_EPOCH=Math.max(5,__tk('__TASK_EPOCHN',50)|0), TASK_F=0.2,   // #471: TASK_EPOCHN, the epoch in ticks (50, never varied before)
-  TASK_NFL=(TASK_IN===5)?Math.max(17,Math.min(20,__tk('__TASK_NFL',19)|0)):16, TASK_NF=1<<TASK_NFL, TASK_NFS=32-TASK_NFL,   /* #524 SHIPPED with TASK_LAZYR: log2 of the payment table's slots, 19 (524,288; was 17). Alone it was 1.030x (#523); with the lazy refill 1.115x in a mature field (PREREG-mature-lazy.md). ~23 MB a universe */
+  TASK_NFL=(TASK_IN===5)?Math.max(17,Math.min(20,__tk('__TASK_NFL',20)|0)):16,   /* #600 SHIPPED with TASK_PAYS 1023 (PREREG-pays1023.md, run as #564): 20; 19 restores */ TASK_NF=1<<TASK_NFL, TASK_NFS=32-TASK_NFL,   /* #524 SHIPPED with TASK_LAZYR: log2 of the payment table's slots, 19 (524,288; was 17). Alone it was 1.030x (#523); with the lazy refill 1.115x in a mature field (PREREG-mature-lazy.md). ~23 MB a universe */
   TASK_OP0=CORE_OPCODES+MAX_BOUND_OPCODES-5;
 const TASK_CAP=__tk('__TASK_CAPM',400)/1000, TASK_RATE=__tk('__TASK_RATEM',20)/1000, TASK_TROPH=__tk('__TASK_TROPHP',50)/100;
 const TASK_SUN=__tk('__TASK_SUNP',25)/100, TASK_DRAWP=__tk('__TASK_DRAWP',25)/100;
@@ -10837,7 +10837,7 @@ const tIc=TASKS_ON?new Uint8Array(CAP):null, tPE=TASKS_ON?new Int32Array(CAP).fi
 // median 1.93x distinct functions at 20 minutes, size 17+ 1.55x. #474 SHIPPED (PREREG-pays4.md): 4, against 2: 8 of 8 ahead, median 1.46x,
 // size 17+ 1.28x. #475 SHIPPED (PREREG-pays8.md): 8, against 4: 8 of 8 ahead, median 1.16x, size 17+ 1.22x. #473: no limit (255)
 // doubled the count against 2 and halved size 17+ (not shipped). TASK_PAYS=4, 2 or 1 restores. tPN counts them.
-const TASK_PAYS=Math.min(65535,Math.max(1,__tk('__TASK_PAYS',255)|0))   /* #548 SHIPPED (PREREG-pays255.md, run as #561 on restarts of #560's night): 255, 1.52x the count, 1.57x at grade >= 255, 1.52x summed grade; 128 restores (#546). tPN is a Uint8Array and counts only below the allowance, so 255 is the ceiling */, tPN=TASKS_ON?new Uint16Array(CAP):null /* #600: two bytes, so an allowance above 255 can be tested (PREREG-pays1023.md); identical at 255 */;
+const TASK_PAYS=Math.min(65535,Math.max(1,__tk('__TASK_PAYS',1023)|0))   /* #600 SHIPPED with TASK_NFL 20 (PREREG-pays1023.md, run as #564 on restarts of #562's night): 1.21x the count, 1.30x at grade >= 255, 1.27x summed grade; TASK_PAYS=255 TASK_NFL=19 restore. Before: #548 SHIPPED (PREREG-pays255.md, run as #561 on restarts of #560's night): 255, 1.52x the count, 1.57x at grade >= 255, 1.52x summed grade; 128 restores (#546). tPN is a Uint8Array and counts only below the allowance, so 255 is the ceiling */, tPN=TASKS_ON?new Uint16Array(CAP):null /* #600: two bytes, so an allowance above 255 can be tested (PREREG-pays1023.md); identical at 255 */;
 const iOut=new Uint32Array(CAP), iRef=new Uint32Array(CAP), iTriv=new Uint32Array(CAP), iPay=new Uint32Array(CAP), iKid=new Uint32Array(CAP), iT0=new Int32Array(CAP);
 const REPL_RANK=(__tkG('__REPL_RANK',TASKS_ON?1:0)|0)!==0,   /* #530 SHIPPED under TASKS (PREREG-rank.md): mature set 1.016x the count, mean size of what is new 216-222 against 116-118 in every base run; REPL_RANK=0 restores */
   REPL_RANKT=Math.max(1,__tkG('__REPL_RANKT',100)), REPL_RANKD=Math.exp(-1/REPL_RANKT);
@@ -11206,7 +11206,6 @@ function taskGlow(i,kD,D,e,WD){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.f
 // a word new to the universe, published after its creature's payment this epoch, is written into the ground of its cell, not paid
 // and not counted. #457: 5-13 such words for each recorded one; one design pair 1.06x, deeper at every mark.
 const TASK_GNEW=TASK_OPEN&&(__tk('__TASK_GNEW',0)|0)!==0;
-const TASK_GFULL=TASK_GNEW&&(__tk('__TASK_GFULL',0)|0)!==0;   /* #600 arm D (lab/port/PREREG-pays1023.md): an output a full payment table refuses, if new to the universe, goes to the ground as an over-allowance word does (was dropped). gNew counts them too; gFull counts them alone. 0 = the world before */
 function seen5Has(F){ return seen5HasIn(tSet5,F)||(tSet5Old!==null&&seen5HasIn(tSet5Old,F)); }   // #503: either generation
 function groundNew(i,key,m,WD,e){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=m===5?taskSz5(key):Math.max(1,Math.min(255,oSz(0,m,false))); for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gNew=(tEv.gNew|0)+1; }
 function oBirth(i){ if(oGl!==null)oGl.fill(0,i*4,i*4+4); const b=i*4*OWM; oW.fill(0,b,b+4*OWM); oJ.fill(0,b,b+4*OWM); oD.fill(0,b,b+4*OWM); }
@@ -11235,7 +11234,7 @@ function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o
   if(dirty!==0){ tEv.dirty++; return; }
   if(key===0||(m===5&&TASK_TRIV5.indexOf(key)>=0)){ tEv.trivial++; iTriv[i]++; return; }
   if(m>5){ const h=1<<(m-6); let lo=0, hi=0xFFFFFFFF; for(let x=0;x<h;x++){ lo|=oF[x]; hi&=oF[h+x]; } if(lo===0&&hi===0xFFFFFFFF){ tEv.trivial++; iTriv[i]++; return; } }   // a bare input past the fifth
-  if(tPE[i]===e&&(TASK_PAYS===1||tPN[i]>=TASK_PAYS)){ if(TASK_GNEW&&tG!==null&&!seen5Has(key))groundNew(i,key,m,WD,e); return; } const T=oSlot(key,m); if(T<0){ if(TASK_GFULL&&tG!==null&&!seen5Has(key)){ groundNew(i,key,m,WD,e); tEv.gFull=(tEv.gFull|0)+1; } return; } const _gl=oGl!==null&&oGl[kD]===1;
+  if(tPE[i]===e&&(TASK_PAYS===1||tPN[i]>=TASK_PAYS)){ if(TASK_GNEW&&tG!==null&&!seen5Has(key))groundNew(i,key,m,WD,e); return; } const T=oSlot(key,m); if(T<0)return; const _gl=oGl!==null&&oGl[kD]===1;
   if(tPE[i]!==e){ tPE[i]=e; tPN[i]=1; } else tPN[i]++; tLastK[i]=T; oZE+=(TASK_SZ[T]-oZE)/500; oWin.paid++; if(oC[T]===tNin)oWin.top++;
   if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor(tick/1000)+1; tSeenN++; oLog(key,Math.min(255,TASK_SZ[T]),oC[T]); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0V; tEv.zN=(tEv.zN|0)+1; if(oZ0V>255)tEv.z255=(tEv.z255|0)+1; } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
   if(tG!==null){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=TASK_SZ[T]; for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; }

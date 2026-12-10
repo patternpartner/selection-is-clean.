@@ -34142,3 +34142,10 @@ D3 was cut by a container restart (same host) and rerun from the frozen state; t
 - **Two limits in series, confirmed:** relieving the allowance alone moved the drops to the table (B); relieving the table alone moved them to
   the allowance (#563); relieving both paid 1.55x per creature-tick (C).
 Caveats: one saved state, one host, 1,300 s from a mature state. A drifted up across the set (63.6 -> 68.3 -> 66.7). A night on C is next.
+
+**#600 outcome (ruled by the measuring session as #564): C SHIPPED.** Allowance 1,023 with the 2^20 table: 1.208x the count, 1.303x at grade
+>= 255, 1.269x summed grade, 27/27 universes to the end, ticks 0.914x, renderer peaks 9.7-11.0 GB. B (allowance alone) also passed (1.125x),
+so my prediction that it would be level was WRONG: the table had some room (paid a creature-tick 4.1 -> 4.9 while full/outs rose 0.24 ->
+0.34). C/B 1.074 >= 1.05, so C ships. D (refusals to the ground) 0.859x, summed grade 0.847: removed (`TASK_GFULL`); it ran fewer ticks,
+most likely the grading each ground write pays at 12 inputs. Default digest `b892f279`; `TASK_PAYS=255 TASK_NFL=19` gives `3df45970`; the
+world without TASKS is unchanged (`b4b4f502`). Still owed: a fresh-field pair reading `OPEN.n` at 20 minutes, and a night (measuring session).
