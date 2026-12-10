@@ -34078,3 +34078,28 @@ no restart, 27 universes throughout. #560 ran on v1422, so the comparison is per
   bursts to the end: 1,378 established in leg 22). By #543 that is the stock of simple functions; with 2x the payments a creature, the
   stock looks used up sooner. No rule; the rate and depth of what is new are the late rulers and both held.
 Caveats: one field each, #560 on another host (per-tick comparison only). The doubling line ends here (`tPN` is one byte).
+
+### #563 — #549 RUN: A PAYMENT TABLE TWICE THE SIZE FROM #562'S END STATE: NOT SHIPPED (count 0.987x; the refusals moved, payments did not)
+Measuring session, running the engine session's `PREREG-nfl20.md` (#549) as registered. Mature restarts of #562's field as saved at the end of
+its leg 22 (frozen to `/home/user/m549`; its IndexedDB untouched after the union write), alone, port 8961, 1,300 s, all six on host v1478 (the
+host of #562), order A1 B1 B2 A2 A3 B3. A = `4cf0028cd4b2` (`TASK_NFL` 19); B = `8e12b5f22f6d`, the one literal 19 -> 20 (one match asserted).
+Rig `lab/port/mature562.sh` (logs renderer memory every 5 s), reading `analyse-m548.js` with `DIR=out-m549`. A-arm ticks 28,275-29,936 (6%).
+
+| run | new functions | z255 | zSum | mean grade | ticks | universes at end | renderer peak | paid/ct | full/outs | gNew/outs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A1 | 63,707,243 | 108,021,666 | 1.469e11 | 1,266 | 28,275 | 27 | 7.8 GB | 4.17 | 0.245 | 0.115 |
+| A2 | 66,366,200 | 112,638,412 | 1.587e11 | 1,322 | 29,033 | 27 | 8.8 GB | 4.16 | 0.273 | 0.097 |
+| A3 | 67,925,556 | 112,858,931 | 1.534e11 | 1,262 | 29,936 | 27 | 9.3 GB | 4.18 | 0.246 | 0.111 |
+| B1 | 65,859,883 | 108,731,587 | 1.533e11 | 1,308 | 27,752 | 27 | 9.8 GB | 4.20 | 0.188 | 0.153 |
+| B2 | 65,454,388 | 108,590,854 | 1.535e11 | 1,307 | 27,939 | 27 | 10.1 GB | 4.20 | 0.176 | 0.160 |
+| B3 | 64,201,969 | 109,158,854 | 1.501e11 | 1,270 | 27,866 | 27 | 9.3 GB | 4.25 | 0.187 | 0.156 |
+
+- **Rule:** (1) count **0.987x** (needs 1.05): **FAILS -> not shipped, `TASK_NFL` stays 19.** For the record: (2) z255 0.979x (passes 0.95),
+  (3) zSum 0.996x (fails 1.00), (4) under-1,000 A 0 B 0, (5) every B run sampled all 27 universes to the end (peaks 9.3-10.1 GB vs 7.8-9.3).
+- **Why, from the counters:** the bigger table refused fewer outputs (full/outs 0.25 -> 0.18) but paid NO more (4.17 -> 4.21 a creature-tick):
+  the outputs it no longer refused were dropped over the allowance instead (gNew/outs 0.11 -> 0.16). So a full-table refusal at the end of
+  #562 is not the limit it looks like: the same creatures hit their own allowance next (the busiest, as at #560; mean paid 208-212 an epoch of
+  255). And B ticks 0.958x (grading each new slot, as the engine session's node reading predicted), so per tick B found ~1.03x, per hour 0.987x.
+- **A drifted upward across the set** (63.7 -> 66.4 -> 67.9 million, ticks +6%), inside the 15% void line; B did not show the same climb.
+  The interleaved order is what keeps that out of the ratio.
+Caveats: one saved state, one host, 1,300 s. The prereg's named next arm (refusals to the ground, as over-allowance words go) stands.

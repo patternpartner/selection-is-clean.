@@ -471,6 +471,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#561`-`#562`: it did not.** 255 payments (#548, run by the measuring session from #560's end state: 1.52x count, 1.57x above 255, summed
   depth 1.52x) then a night on it: rate ROSE (1.16x), 1,756 million, 1.38x #560 per tick, and depth RECOVERED (1.09x #560's). The depth fall at
   128 was the cap binding, not a price of breadth. 255 never bound (dropped new words <= 0.11). Late establishment stopped (simple stock used up).
+  **`#563` (#549 run): a payment table twice the size, from #562's end state: NOT shipped (count 0.987x).** It refused fewer (0.25 -> 0.18 of
+  outputs) but paid no more (4.2 a creature-tick): the unrefused went over the busiest creatures' allowance instead. +1-2 GB a field, ticks 0.96x.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
