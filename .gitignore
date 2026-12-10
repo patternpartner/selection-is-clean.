@@ -123,3 +123,5 @@ lab/port/out-long/ln*.mem
 lab/port/out-long/ln*.done
 lab/port/out-m548/*.chain.json
 lab/port/out-m548/*.chain.json.bin
+lab/port/out-m549/*.chain.json
+lab/port/out-m549/*.chain.json.bin
