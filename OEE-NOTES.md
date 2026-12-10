@@ -34151,3 +34151,24 @@ most likely the grading each ground write pays at 12 inputs. Default digest `b89
 world without TASKS is unchanged (`b4b4f502`). The fresh-field pair (one pair, alone, v1478, `lab/port/out-pays1023`): 10.03M against 9.50M at 20 minutes (1.06x; 5 minutes 1.01,
 10 minutes 0.95, 15 minutes 1.03); `OPEN.n` at 20 minutes 3/23/1 universes at five/six/seven inputs against 1/23/3 under the old defaults:
 opening about level, the same slight lag at seven `#548` showed. The night is `#565` (measuring session).
+
+### #601 — AN INPUT IS REPLACED, NOT ADDED (`TASK_SWAP`, off; registered `PREREG-swap.md`, decision with the measuring session)
+
+**Why.** The user asked whether this session was in a testing cycle and whether it was any closer to OEE. Yes, it was: `#545`-`#600`
+lifted one allowance five times. And `#565`'s night shows what all of that left alone: every universe at 12 inputs by leg 5, then
+**establishment exactly 0 in every universe from leg 7 to 16** (2.5 billion payments; the counter was read and is sound: a function is
+tracked from its first find and counts once paid 50+ times in a later 1,000-tick window). Novelty without innovation. I first proposed a
+library of established functions as primitives and then found it was `#525` (restored establishment, count 1.043x, removed) and `#535`
+(under ranked births it no longer restored it): proposed twice from memory of the theory rather than the record. Not built a third time.
+**The change.** The wall is the representation: a function is its whole truth table, so an input doubles every word and 12 is the
+ceiling. Here the world keeps widening at constant width: at the ceiling, when its own opening rule fires, its longest-serving
+variable among inputs 5-11 is retired and a fresh one takes the slot. A key carries the ids of the swapped variables its function depends
+on (`oDep`), so the variables are unbounded. Registers and ground cells that depended on the retired variable are cleared (no pay for a
+relabelling). `TASK_SWAPW` (4,000) spaces swaps. Saved with the snapshot (`swap-save-test.js`: ids, spacing and all 554 ground keys round
+trip; its first run FAILED, 1,046 cells, because clearing a ground key left its table and a reload rebuilt the key: fixed). Off is
+byte-identical (`b892f279`, `b4b4f502`, 12-input `bb43ec7a` = the engine before). New instrument `ev.estD` (established, grade > 8).
+**Design (node, 12 inputs from the start, seeds 11-13).** Swap every window: establishment held at 200-290 per window where the
+shipped world decays to 5-63, but the count fell to 0.46x and 0.43x on two seeds: each swap cleared ~40% of all registers.
+Spaced to 4,000 ticks: a pulse of 650-1,400 establishments (about half deep) in the window after each swap, windows 4-9 summed
+2.2-6.4x the shipped world's; count 0.86x, 1.18x, 1.00x; z255 0.91-1.00x. Innovation returns in pulses, the way openings gave it.
+**Not claimed:** creatures growing more complex; the decision is the measuring session's chained restarts of `#565`'s end state.
