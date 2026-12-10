@@ -34015,3 +34015,27 @@ it was stopped before it sampled. 27 universes throughout.
 - **Establishment (whole-leg):** legs 2-3 43.9, 6-8 21.9, 20-22 17.3 per 1,000 ticks (#559: 25.4, 17.4, 5.2). No rule (#543).
 Caveats: one field each; the depth reading is 0.002 inside its threshold, so it is not evidence that depth is fine, only that the
 registered line was not crossed.
+
+### #561 — #548 RUN: 255 PAYMENTS FROM A NIGHT WHERE 128 BINDS: SHIP by its rule (1.52x the count, 1.57x above 255, summed depth 1.52x)
+Measuring session, running the engine session's `PREREG-pays255.md` (#548) as registered. Mature restarts of #560's field as saved at the
+end of its leg 22 (profile and union frozen to `/home/user/m548`; nothing in the profile was newer than the leg-22 union write), alone, port
+8961, 1,300 s each, all six on host v1478, order A1 B1 B2 A2 A3 B3. A = `67df2d178ddb` (`TASK_PAYS` 128); B = `0e1c633f570d`, the same
+engine with the one literal `__tk('__TASK_PAYS',128)` -> 255 (one match asserted; otherwise identical). Rig `lab/port/mature560.sh`,
+reading `lab/port/analyse-m548.js`. A-arm ticks 33,367-34,759 (within 4%, the void line is 15%).
+
+| run | new functions | new at grade >= 255 (z255) | summed uncapped grade (zSum) | mean grade | ticks | paid/creature/epoch | gNew/outs |
+|---|---|---|---|---|---|---|---|
+| A1 | 57,798,400 | 83,232,976 | 1.074e11 | 1,216 | 34,759 | 103.6 | 0.265 |
+| A2 | 54,999,582 | 79,618,914 | 1.028e11 | 1,219 | 33,367 | 106.3 | 0.259 |
+| A3 | 56,904,953 | 82,002,137 | 1.071e11 | 1,234 | 34,637 | 104.6 | 0.255 |
+| B1 | 86,583,957 | 127,951,606 | 1.598e11 | 1,184 | 33,117 | 189.0 | 0.076 |
+| B2 | 85,859,715 | 128,430,509 | 1.614e11 | 1,187 | 33,229 | 189.9 | 0.074 |
+| B3 | 85,514,956 | 128,385,484 | 1.604e11 | 1,181 | 33,291 | 191.0 | 0.073 |
+
+- **Rule:** (1) count 1.520x (needs 1.05); (2) z255 1.571x (needs 0.95); (3) zSum 1.518x (needs 1.00); (4) universes under 1,000 at the last
+  sample A 0, B 0. **All four hold: SHIP.** Every B above every A on count, z255 and zSum; the spread inside each arm is under 5%.
+- **What changed in the world:** creatures took 189-191 payments an epoch against 104-106, and the share of outputs that were new words
+  dropped unpaid fell 0.26 -> 0.07. So at the end of a night on 128 the busiest creatures were losing most of what the cap now pays.
+  Mean grade 0.968x (reported, not gated): more found at a slightly lower mean, and MORE depth in total (zSum 1.52x). Ticks 0.970x.
+- Caveats: one saved field (the end of #560), one host, 1,300 s from a mature state; z255 and zSum are each universe's own finds summed
+  (not the union), the same reading in both arms. The night on 255 is the next check (asked for by #548's rule if it ships).
