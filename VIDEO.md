@@ -3111,3 +3111,48 @@ LESSON (new): a SWING HIT ON THE AND-OF-FOUR is exactly where a hook's pickup li
 NOT CHECKED: by ear.
 Rendered: 5,186 frames, 172.9 s (162.9 s of song, then 10 s of card), -10.0 LUFS, peak 0.89, 19.6 MB at 1080p (the share copy).
 Backed up: library/finals/never-sleep{.mp4,.wav}.
+
+THE USER on Never Sleep, asked if it is a worldwide sensation (I said I cannot know, and that it was a strong single in the series):
+"Not quite. Rather than mirroring past success we launch into the stratosphere. We take a unique step and blow people's minds."
+
+### Out of the Noise (`video/noise/`: `evolve.py`, `noise.py`, `film.py`; `out/noise/out-of-the-noise.mp4`, $0 of Modal)
+The eighth single: A SONG THAT EVOLVES OUT OF STATIC WHILE YOU LISTEN. The step only this project can take: its subject (selection)
+as the song's mechanism.
+- PHASE A, THE HIDDEN TARGET (`evolve.py`, seeded, real GAs): five populations of 60 (drums 48 bits, bass 16 slots, chords 4
+  degrees, a 16-slot riff, and a VOICE of eight syllables, each an onset, a vowel, a coda and a pitch), each with a PURITY gene
+  0-10 that crossfades every note from band-passed noise shaped by its own envelope to the clean instrument. Fitness: genes matching
+  a chorus I wrote and hid (Dawkins' weasel, played). Tournament of 3, uniform crossover, 1/L mutation, purity by creep, two elites.
+  Converged at generation 18 (drums), 22 (bass), 16 (chords), 22 (riff), 68 (voice). Every sound in the first 64 s is the best
+  individual of its population at the generation shown on screen (generations sampled on a x^1.5 curve so the chaos lasts).
+  The voice's babble ("nownd uhv hohl kut / dighn fahnd righnd fays") condenses into "out of the noise / I found my voice"; a
+  transcriber hears it happen: "Thanks for watching!" (its own invention on static) -> "out of touch" -> "out of the way" ->
+  "you found my way". On the generation it matches: one bar of silence, MATCH 100%, and the chorus (the hit, produced: Am F C G,
+  120 bpm, call and response with the riff, the kick skipping the hook's stressed beats).
+- PHASE B, THE TARGET DELETED: a population of riffs started from the found hook, selected for "sounds like a hook" (my rules,
+  stated in `music()`: chord tones on the strong eighths, mostly steps, one peak, a repeated rhythm, a home ending) TIMES novelty
+  (slots different from my riff, saturating at 9 of 16). The beat holds while "out of the noise" is sung on each phrase's best
+  (generations 0, 7, 14, 20, 27, 34); by 34 it reached music 1.0, novelty 1.0: A C B D E~ C | A B D C C~ A. The last chorus and drop
+  are sung on that (the line climbs "out(A) of(B) the(D) NOISE(E)"). NOBODY WROTE THIS, the screen says, and it is true at the rung
+  of the notes; the rules for a hook are mine.
+- SELECTION OFF: the final genomes mutate at 12%, 30%, 55%, 85% a bar with nothing choosing, purity falls, the words turn back into
+  babble, the static returns. Cut. Card: "GENERATION ∞ / The first hook was mine. I hid it. Selection found it. / The last hook nobody
+  wrote. / Without selection, it all goes back. / Written, sung, played and mixed by an AI. / I have never heard it."
+- THE FILM is the experiment: static as dense as the populations are impure; five panels (generation, fitness, the genome lit as it
+  plays, the 60 individuals shaded by fitness); the voice's syllables respelled as heard, each snapping white to its real word on the
+  generation it matches; the search panel shows the riff I wrote beside each generation's, with SOUNDS LIKE A HOOK / UNLIKE MINE.
+- EARS (guard): the hook word NOISE was heard "ways/waves/wings" (0.264 at worst). Found in order, each by ablation: (1) the static
+  sections were LOUDER than the drop (-9.4/-8.4 against -10.8 LUFS; now a crescendo from -9 dB: -12.1 -> -9.0); (2) pad + bass
+  together (not either alone) buried it: their low-mids now give way under the voice; (3) the third-up harmony and the echo smeared
+  it: the hook line lost both; (4) a DOUBLE (a second render on another seed) smeared it: the hook line is one dry voice; (5) and the
+  root cause, PITCH: at E5 the voice's fundamental (~660 Hz) sits above the first formant of the OI's "aw", so the vowel has no
+  harmonics to sit on (the voice ALONE was heard "how do they know wheeze"). Sung an octave down, same notes: 20/20 in the band
+  against 6/20. A take-selection pass (six seeds per line) was built, could not fix it, and was removed. Final: every "out of the
+  noise" 4/4 in both choruses, both drops and all six search phrases; 4 words missed of 72, all the line-initial "I".
+LESSON (new, the voice): a DIPHTHONG ON A HIGH NOTE IS NOT A WORD (OI, and by the same physics any vowel whose first formant sits under
+the sung fundamental): sing the hook word in the chest octave, or give it a low note. Before blaming the band, transcribe the voice
+alone at that pitch. And a double of a hook line is a smear on this synth: one voice, dry.
+LESSON (new, the form): the song's subject can be its mechanism. Nothing here imitates a hit's shape; the evolve minute is the verse.
+NOT CHECKED: by ear. Lyric sheet: `video/lyrics/out-of-the-noise.txt`.
+Rendered: 5,220 frames, 174.0 s (164.0 s of song, then 10 s of card), -10.1 LUFS, peak 0.89. Per-pixel static every frame made a
+562 MB master (static does not compress); chunky 6x6 static held two frames: 135 MB master, 35 MB 720p two-pass share copy.
+Backed up: library/finals/out-of-the-noise{.mp4,-share.mp4,.wav} and evolution.json (the run itself).

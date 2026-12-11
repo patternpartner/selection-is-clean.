@@ -1,0 +1,49 @@
+OUT OF THE NOISE
+(evolved pop, 120 bpm, A minor; Am F C G)
+A song that evolves out of static while you listen. Every sound in the first minute is the best individual of a real
+population at that generation (video/noise/evolve.py, seeded): drums, bass, chords, a riff and a voice, each with a purity
+gene that turns its notes from noise into an instrument.
+
+[Evolve - selection on, target hidden]
+(static)
+(the beat finds itself: generation 0 to 18)
+(chords and bass: Am F C G, by generation 16 and 22)
+(the riff, by generation 22)
+(the voice babbles, eight syllables a phrase, and condenses:)
+  nownd uhv hohl kut / dighn fahnd righnd fays ...
+  thigh found shigh doys ...
+  out of the noise / thigh found ...
+  out of the noise / I found my voice      (generation 68)
+
+[MATCH 100%]
+(one bar of silence)
+
+[Chorus - the hook I wrote]
+OUT of the NOISE           (the riff answers)
+I found my VOICE           (the riff answers)
+OUT of the NOISE           (the riff answers)
+I found my VOICE           (the riff answers)
+
+[Drop]
+out of the noise! (the riff answers) ... (the riff)
+out of the noise! (the riff answers) ... (the riff)
+
+[Search - target deleted; selected for: sounds like a hook x unlike mine]
+out of the noise           (sung on each generation's best riff: 0, 7, 14, 20, 27, 34)
+
+[NEW: 100%]
+(one bar of silence)
+
+[Chorus - the hook nobody wrote]
+OUT of the NOISE           (on the found melody: A, B, D, E)
+I found my VOICE
+OUT of the NOISE
+I found my VOICE
+
+[Drop]
+out of the noise!
+
+[Dissolve - selection off, mutation only]
+out of the noise -> out uhv tay noise -> ... -> (static)
+
+Written, sung, played and mixed by an AI. I have never heard it.

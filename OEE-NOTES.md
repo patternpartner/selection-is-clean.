@@ -34182,6 +34182,30 @@ about a thousand. Every B arm of the registered decision would have been a no-sw
 default to tick 0: in a field every reload is tick 0.** The same smoke, without a swap, saw the pulse an opening brings: establishment
 0 -> 7,149 (5,579 deep) as the last universes opened their twelfth input. That is what a swap is meant to bring back at the ceiling.
 
+### #565 — A NIGHT ON #600'S ENGINE (allowance 1023 + table 2^20): RATE HOLDS (1.30x), 1.63 billion, CARRIES per tick (1.21x #562, 1.16x above 255), depth 0.87x near its line, the page held
+Measuring session. `PREREG-night13.md`. One field alone, pinned `204fd727ab56` (#600 C), 22 legs of 1,300 s, 27 universes reporting at every
+sample. **Three hosts:** legs 1-6 on v1478 (#562's host); a container restart cut leg 7 and the field came back on a machine running
+**0.7x the ticks a minute under the SAME kernel string v1478** (cut run ~1,800 summed ticks a minute, every run after ~1,250); a second
+restart cut leg 22 onto v1523 (2.30 GHz). So by the prereg's own clause legs 7-22 are compared with #562 **per tick only**; legs 4-6 are the
+same-host stretch. Cut runs' samples dropped (`dedupe-legs.js`); per-leg ticks are counted as the ticks a leg RAN (its last sample minus its
+first, scaled to its samples), because leg 8 reloaded autosaves 7,460 summed ticks behind leg 7's end (a raw leg-to-leg count read 15,457).
+Leg 22 is left out of the per-tick figures below (its rerun reloaded mid-leg state whose finds were not in the union: 3,655 a tick).
+- **RATE HOLDS: legs 20-21 against 4-6: 2,792 against 2,146 a tick, 1.30x** (1.44x with leg 22). Rule: falls under 0.5x.
+- **1,626.5 million distinct functions by leg 22** (#562: 1,756.2, on a faster machine for 16 more legs).
+- **Against #562: CARRIES.** Same host, legs 4-6: count 0.986x, 1.054x per tick. Per tick, legs 4-21: union new **1.212x**, new above 255
+  **1.162x** (legs 7-21: 1.269x, 1.213x). Neither under 0.9x.
+- **Depth near its line: the uncapped grade of what is new is 0.873x #562's (legs 4-21; 1,091 against 1,250; legs 7-21 0.862x)**, against
+  the registered DEEPER-COST threshold of 0.85. Not triggered. #560 sat at 0.852x and #562 recovered: the trade #473 named is back in part,
+  with the count of deep functions per tick still 1.16x.
+- **The page held:** renderer peak 8.4 GB (leg 1) to 11.3-11.6 GB from leg 7 on, flat after that; no universe lost, no renderer kill.
+- **The allowance:** payments a creature an epoch 36 (leg 1), 255 (6), 319 (7), then climbing all night to 487 (22), far under 1023;
+  dropped over the allowance (gNew/outs) 0.000 every leg; full-table refusals 0.003 -> 0.13 (#562: 0.25 by the end at 2^19).
+- **One universe depleted:** u1 under 1,000 at the ends of legs 17-21 (five), holding a cosmos birth price of 1.2 (a dearer birth) through
+  them; #528's fix reverts only UNJUDGED laws at reload, so this one was judged and kept. Reported, no rule.
+- **Establishment: zero from leg 7 to 22** (whole-leg, all 27 universes; 37.7-106.7 per 1,000 ticks in legs 1-6). #562 had bursts until
+  leg 17. This is what `PREREG-swap` (#566) was registered on.
+Caveats: one field each; three hosts; per tick only after leg 6.
+
 ### #601c — ESTABLISHMENT DID NOT SURVIVE A RELOAD, so "nothing establishes at the ceiling" was the instrument (counters fixed; world byte-identical)
 
 **Found by the measuring session** during `#566` (A1 complete, B1 three legs: `ev.est` 0 in both arms, swaps in 27 of 27 universes).
