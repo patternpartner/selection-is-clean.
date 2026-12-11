@@ -34273,3 +34273,11 @@ of `#566` carry the same bias, so the A/B clause still compares like with like; 
 and A1's 27,905) is an upper bound on fresh innovation, not a count of it. A re-find that establishes is still a real event (a
 function that fell out of use was selected back into common use), it is not a new one. Measuring it in a field needs a record of
 every function ever found, which is what `TASK_SEENMAX` was built to avoid (#503); not built.
+
+**`#601f`, swap on (`TASK_SWAP=1`, same seeds, same probe; `rcs1?-swap.txt`): SWAP'S LATE ESTABLISHMENT IS FRESH.** A swap gives the
+new variable a fresh id (`tVidNext++`, never reused), so functions on it are genuinely new keys. Windows 6-8 (ticks 5,000-8,000):
+seed 11 fresh 264, 1,168, 567 against re-found 18, 12, 17; seed 12 fresh 34, 472, 147 against 0, 7, 1. Re-finds are 2-6% of swap's
+late establishment, against 20-65% in the world without it. On FRESH establishment over those windows swap is 10x (1,999 vs 197)
+and 2.4x (653 vs 268) the swap-off world; the raw `ev.est` ratio understates that, because the swap-off arm's tail is padded with
+re-establishment. Two seeds, design only (node draw order swings severalfold, #397): no ruling. It bears on reading `#566`:
+clause 2 reads raw `ev.est`, which is biased TOWARD the null here, not away from it.
