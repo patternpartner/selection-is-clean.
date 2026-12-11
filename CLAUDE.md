@@ -489,8 +489,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   `#562`'s "stopped") is suspect the same way. Fixed (counters only): establishment at the ceiling in a field is UNMEASURED until a run on
   the `#601c` engine. Node (continuous ticks) still shows it decaying at 12 inputs (5-63 a window by tick 7,000). **`#601e`: and it is REAL
   in the field** (1,824 establishments, 1,219 deep, in three legs of a mature chain at 12 inputs, swap off): refuted, not just unmeasured. **`#601f`: but late establishment is 20-65% RE-establishment** of functions the bounded lifetime set (`TASK_SEENMAX`) forgot (node, 2 seeds, `probe-recycle.js`): a late raw `ev.est` is an upper bound on fresh innovation. `#545`-`#600` were five lifts of one allowance, a testing cycle; read this before lifting a sixth.
-  `TASK_SWAP` (off, registered `PREREG-swap.md`): at the ceiling a variable is REPLACED, not added, so the world keeps widening at constant
-  width. Node: pulses of establishment after each swap (2.2-6.4x), count about level when spaced (`TASK_SWAPW` 4,000). A library of
+  **`#566`/`#602`: `TASK_SWAP` (at the ceiling a variable REPLACED, not added) REMOVED.** Node: pulses of establishment after each swap
+  (2.2-6.4x), and what established was fresh (#601f). The registered field set (A B B A, four 1,300 s legs each, from #565's end state):
+  establishment 0.685x (needed 3x), count 0.983x, size >=255 0.960x. **Node said several-fold, the field said less: design in a field.** A library of
   established functions was proposed again and is `#525`/`#535`: read the record before proposing from theory.
   **`#601b`: `tick` restarts at 0 on every page load**, so a timer that defaults to tick 0 (the swap's spacing did) bars its event for that
   many ticks after EVERY reload, and a chained field reloads each leg: a field smoke caught 0 swaps in 27 universes before a six-hour decision.

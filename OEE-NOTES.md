@@ -34317,3 +34317,24 @@ legs of (last minus first sample); F is the chained union (`lab/port/analyse-m56
   then); `EST_SAVEMIN` 8 (`fb72a265be51`) held 16 legs at 10.8-12.5 GB. Kill rule: any crash stopped the set.
 - Counters not exported by the worker: `swapRegs`, `swapGround` read 0 (not whitelisted).
 Caveats: two runs an arm (the prereg accepted that), one saved state, one host, 87 minutes a run.
+
+### #602 — TASK_SWAP REMOVED, per `#566`'s ruling (byte-identical; the measuring session's write-up is `#566` above)
+
+`PREREG-swap.md` clause 2 failed: field establishment with swaps was 0.685x the world without (needed 3x), with swaps firing in 27 of
+27 universes in both B runs, count 0.983x, size >=255 0.960x. The registered consequence was removal, so the code is gone: `tVid`,
+`oSwap`, `oDep`, the key salt in `oKey`, the save and load fields, the two knobs and their rigs (`probe-swap.js`, `swap-save-test.js`).
+Digests unchanged: TASKS `SEED=3 TICKS=2000` b892f279, 12 inputs `SEED=11 TICKS=1500 TASK_N0=12 TASK_NMAX=12` bb43ec7a, no TASKS 19a9b957.
+`open-save-test` 6 ok, `est-save-test` ok. A save written by a swapping world (only the measuring session's #566 fields) now loads with
+its swapped variables read as the originals.
+
+What the miss says, as a reading and not a result. Node design was several-fold for (pulses of 2.2-6.4x, and #601f's FRESH
+establishment 2.4x and 10x), and the field went the other way, lagging most in the first window after the swaps took effect (B legs 3:
+2,259 and 0 against A's 10,272 and 4,257). A swap clears every register and ground cell that depends on the retired variable, and at
+12 inputs in a mature field that is most of them; #484 measured working memory surviving the epoch at about 2x. So the likeliest cost
+is the swap wiping the memory the world finds with, which a short node world from founders holds little of. Not tested, and not a
+reason for a variant: `#454`-`#455`'s pattern is a null followed by a hopeful readout and a new variant.
+
+Where this leaves the innovation question. Establishment at the ceiling is real in the field (#601e: A runs 20,827-27,905 over four
+legs), partly re-establishment of forgotten functions (#601f, node), and by #543 mostly simple functions from a finite stock. Two
+designs aimed at it (#525's library, #601's swap) both failed in the field. The rate of new functions and their depth hold through
+nights (#556-#565). I am not starting a third design for establishment from the same evidence.
