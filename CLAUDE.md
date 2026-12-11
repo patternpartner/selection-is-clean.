@@ -479,6 +479,13 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#600`: SHIPPED as the default** (`TASK_PAYS` 1023, `TASK_NFL` 20; `TASK_PAYS=255 TASK_NFL=19` restores, `3df45970`; default `b892f279`).
   `tPN` is two bytes now (clamp 65,535). D's knob (`TASK_GFULL`) is removed. **Two limits in series**: when relieving one moves the loss to
   another, test both together before calling either a null (`#563` alone read 0.987x).
+  **`#565`/`#601`: AT THE CEILING NOTHING NEW EVER ESTABLISHES** (0 in every universe from leg 7 to 16 of a night, through 2.5 billion
+  payments): novelty without innovation. `#545`-`#600` were five lifts of one allowance, a testing cycle; read this before lifting a sixth.
+  `TASK_SWAP` (off, registered `PREREG-swap.md`): at the ceiling a variable is REPLACED, not added, so the world keeps widening at constant
+  width. Node: pulses of establishment after each swap (2.2-6.4x), count about level when spaced (`TASK_SWAPW` 4,000). A library of
+  established functions was proposed again and is `#525`/`#535`: read the record before proposing from theory.
+  **`#601b`: `tick` restarts at 0 on every page load**, so a timer that defaults to tick 0 (the swap's spacing did) bars its event for that
+  many ticks after EVERY reload, and a chained field reloads each leg: a field smoke caught 0 swaps in 27 universes before a six-hour decision.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
