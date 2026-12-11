@@ -34249,3 +34249,39 @@ window. (Seen in an aborted run; `PREREG-swap`'s clause 2 is unchanged and now h
 B1, on the engine without the table, ran four legs at 12.1-12.9 GB; with the table at `EST_SAVEMIN` 3 two chains crashed. Default now 8
 (8,600 entries against 57,904 in the node test; misses 16-25% of later establishments, the same in both arms). `est-save-test` ok,
 `b892f279` unchanged. A mature field on a 16 GB box is near its limit with or without it.
+
+### #566 — PREREG-swap RUN: SWAP REMOVED (establishment 0.69x A, needed 3x); count and depth level; establishment at the ceiling is real once counted across reloads
+Measuring session, running the engine session's `PREREG-swap.md` (amended #601c-#601e before any completed run). Restarts of #565's end
+state (frozen in `/home/user/m566`), each run a CHAIN of 4 legs x 1,300 s (`lab/port/chain566.sh`; every leg reloads what the last left),
+alone, port 8961, order A B B A, all 16 legs on host v1523 (2.30 GHz), no crash. A = `fb72a265be51` (`TASK_SWAP` 0, `EST_SAVEMIN` 8);
+B = `8ba6b2d9ab72` (the one literal `__tk('__TASK_SWAP',0)` -> 1). Engine counters reset at every load, so each `ev` figure is the sum over
+legs of (last minus first sample); F is the chained union (`lab/port/analyse-m566.js`, `DIR=out-m566d`). A-arm ticks 93,130 and 87,724
+(5.8%; void line 15%).
+
+| run | est (deep) | est by leg | F added | z255 | ticks | universes swapped (swaps) | renderer peaks GB |
+|---|---|---|---|---|---|---|---|
+| A1 | 27,905 (20,817) | 0 / 0 / 10,272 / 17,633 | 270.6 M | 438.3 M | 93,130 | 0 | 11.4 11.1 11.3 12.2 |
+| B1 | 19,297 (13,801) | 0 / 0 / 2,259 / 17,038 | 264.7 M | 418.4 M | 89,695 | 27 (35) | 11.6 11.1 12.0 12.2 |
+| B2 | 14,084 (10,322) | 0 / 0 / 0 / 14,084 | 252.1 M | 394.9 M | 85,561 | 27 (41) | 12.1 11.4 12.5 11.7 |
+| A2 | 20,827 (15,513) | 0 / 0 / 4,257 / 16,570 | 255.2 M | 408.6 M | 87,724 | 0 | 12.0 11.2 10.8 11.9 |
+
+- **Rule:** (1) swaps in 27 of 27 universes in both B runs (22 of 27 within leg 1): passes. (2) B's mean establishment 16,691 against
+  A's 24,366: **0.685x, needed >= 3x (and >= 100): FAILS -> TASK_SWAP removed** (the engine session does the removal). (3) F 0.983x: passes.
+  (4) z255 0.960x: passes. (5) universes under 1,000: A 0, B 0: passes.
+- **Per tick** B established 0.71x A (0.190 against 0.269 a tick). B lagged most in leg 3, the first window that can count after the
+  restart (2,259 and 0 against 10,272 and 4,257); leg 4 was close (17,038 and 14,084 against 17,633 and 16,570). Leg 3 also tracks ticks
+  (the set slowed run by run, so later runs reached the second window boundary later): read the leg-3 gap as partly ticks, the
+  four-leg totals as the verdict.
+- **Establishment at the ceiling is REAL, and large, once it survives a reload:** a mature field with swap OFF established 20,827-27,905
+  functions in 87 minutes (about 74% deep, grade > 8). #565's "0 from leg 7" was the instrument (#601c), not the world. Per the engine
+  session's #601f these are an UPPER BOUND on fresh innovation (re-finds of functions the bounded lifetime set has forgotten count again;
+  in node 20-65% of a late tail without swap, 2-6% with it), so the raw count biases clause 2 toward the null; the rule is read as written.
+- Swapping cost nothing measurable in count or depth (0.98x, 0.96x) and did not bring establishment up: retiring a variable did not refill
+  the stock of things coming into lasting use faster than the world already refills it.
+- **On the way (instrument and memory, all before the decision set):** the first set (`out-m566`, engine `4c5537579135`) found the
+  instrument fault: no establishment can count unless a universe runs 2,000+ ticks inside one load, and late legs run ~930 (design readings
+  kept: B1/A1 F 1.030, z255 1.024). The fixed engine `d2f308a54506` crashed the page in A1's leg 2 (`out-m566b`, renderer 10.5 GB: the saved
+  pending table, 108 bytes an entry); `4bbc697bb02b` (typed arrays) crashed in A1's leg 3 (`out-m566c`, 12.3 GB; it had counted 1,824 by
+  then); `EST_SAVEMIN` 8 (`fb72a265be51`) held 16 legs at 10.8-12.5 GB. Kill rule: any crash stopped the set.
+- Counters not exported by the worker: `swapRegs`, `swapGround` read 0 (not whitelisted).
+Caveats: two runs an arm (the prereg accepted that), one saved state, one host, 87 minutes a run.
