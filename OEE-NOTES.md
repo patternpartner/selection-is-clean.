@@ -34204,3 +34204,7 @@ process boots at tick 0, loads the save, re-creates every saved function's pool 
 `bb43ec7a`; without TASKS the engine before and after agree). `PREREG-swap.md` is amended and the decision set restarts on this engine.
 **The lesson is `#601b`'s, the same day:** a measure on `tick` reads a chained field one load at a time. The swap's timer and the
 establishment counter both needed more ticks than one late leg runs, and both read as findings about the world.
+**Field check (`lab/port/out-est601c/`, three 300 s legs chained from a fresh copy of the `wf2-wfix` field, swap off):** legs 1-2 counted
+0 (about 500 ticks a universe a leg, too few windows yet); leg 3 counted **429 establishments (359 deep)** in a load where no universe ran
+more than about 900 ticks, which the old counter could not count at all (it needed 2,000 in one load). The saves carry it: `eb` summed over
+the three loads (1,137-1,848 ticks a universe), the tracked table 0.6-2.5 MB of base64 a universe, 27 of 27 fingerprints matching.
