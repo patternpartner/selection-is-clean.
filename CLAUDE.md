@@ -479,6 +479,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#600`: SHIPPED as the default** (`TASK_PAYS` 1023, `TASK_NFL` 20; `TASK_PAYS=255 TASK_NFL=19` restores, `3df45970`; default `b892f279`).
   `tPN` is two bytes now (clamp 65,535). D's knob (`TASK_GFULL`) is removed. **Two limits in series**: when relieving one moves the loss to
   another, test both together before calling either a null (`#563` alone read 0.987x).
+  **`#565`: a night on it holds (1.30x) and carries per tick** (1.21x #562, 1.16x above 255; 1,626 million), depth 0.87x (line 0.85), the
+  page held at 11.3-11.6 GB. Establishment exactly 0 from leg 7. **A container restart can move a field to a slower machine under the SAME
+  kernel string** (0.7x ticks a minute): log `lscpu` and ticks a minute per leg, and count a leg's ticks as the ticks it ran.
   **`#565`/`#601`: AT THE CEILING NOTHING NEW EVER ESTABLISHES** (0 in every universe from leg 7 to 16 of a night, through 2.5 billion
   payments): novelty without innovation. `#545`-`#600` were five lifts of one allowance, a testing cycle; read this before lifting a sixth.
   `TASK_SWAP` (off, registered `PREREG-swap.md`): at the ceiling a variable is REPLACED, not added, so the world keeps widening at constant
