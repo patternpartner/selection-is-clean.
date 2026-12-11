@@ -34181,3 +34181,26 @@ about a thousand. Every B arm of the registered decision would have been a no-sw
 `swap-save-test` ok, node now swaps at the first qualifying window. **Any timer compared against `tick` must be saved relative and must not
 default to tick 0: in a field every reload is tick 0.** The same smoke, without a swap, saw the pulse an opening brings: establishment
 0 -> 7,149 (5,579 deep) as the last universes opened their twelfth input. That is what a swap is meant to bring back at the ceiling.
+
+### #601c — ESTABLISHMENT DID NOT SURVIVE A RELOAD, so "nothing establishes at the ceiling" was the instrument (counters fixed; world byte-identical)
+
+**Found by the measuring session** during `#566` (A1 complete, B1 three legs: `ev.est` 0 in both arms, swaps in 27 of 27 universes).
+`estRoll` ran at `tick%1000===0` with window `floor(tick/1000)-1`, a function's birth window was set on `tick`, and neither the pools nor
+the tracking arrays (`tBW`, `tNW`) are saved: after a reload an already-found function gets a fresh pool with `tBW=0`, untracked. `tick`
+restarts at 0 on every page load. So a function could be counted as established only if its universe ran 2,000+ ticks inside ONE load.
+`#565`'s night ran 1,365-3,000 ticks a universe a leg in legs 1-6 and under 1,000 from leg 7, exactly where its establishment went to 0
+and stayed. **The headline of `#565`/`#601` ("at the ceiling nothing new ever establishes") is withdrawn**; `#557`'s late decline and
+`#562`'s "late establishment stopped" are suspect for the same reason. What remains: node, which runs continuously, still shows
+establishment at 12 inputs decaying to 5-63 a window by 7,000 ticks without a swap (`#601`'s design), and `#510`'s pattern (establishment
+follows openings) was measured in node. In a field late at the ceiling, establishment is UNMEASURED.
+**The fix (`EST_SAVEMIN`, default 3).** Windows run on `tick+estBase`, where `estBase` is saved with the snapshot (`world.open.eb`).
+Functions still tracked and paid at least `EST_SAVEMIN` times are saved with their birth window and this window's count
+(`world.open.et`) and restored when their pool is re-created by the function's next payment (one lookup at pool creation, none per
+payment). `lab/port/probe-esttrack.js` sized it: a 12-input node universe tracks ~800 thousand pools; most functions that later establish
+were paid 8+ times by then; paid >= 2 is 400-570 thousand entries (5-7 MB) and misses 1.5-7% of later establishments, paid >= 3 is
+58-95 thousand (about 1 MB) and misses 4-13%. 3 is the default; the miss is the same in every arm. `lab/port/est-save-test.js`: a second
+process boots at tick 0, loads the save, re-creates every saved function's pool and gets its birth window and count back (57,904 of
+57,904; 406,261 of 406,261 at `EST_SAVEMIN=2`), and the absolute tick carries. A running world is byte-identical (`b892f279`, 12-input
+`bb43ec7a`; without TASKS the engine before and after agree). `PREREG-swap.md` is amended and the decision set restarts on this engine.
+**The lesson is `#601b`'s, the same day:** a measure on `tick` reads a chained field one load at a time. The swap's timer and the
+establishment counter both needed more ticks than one late leg runs, and both read as findings about the world.
