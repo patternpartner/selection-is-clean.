@@ -14,13 +14,13 @@ globalThis.__p1=function(S,f){ __run(S); const w={}; oSave(w); const L=[]; for(l
   let tracked=0; for(let n=0;n<tSlotN;n++)if(tBW[tSlots[n]]>0)tracked++;
   require('fs').writeFileSync(f,JSON.stringify({open:w.open,L,tick,est:tEv.est|0,tracked})); };
 globalThis.__p2=function(f){ __run(1); const D=JSON.parse(require('fs').readFileSync(f,'utf8')); const t0=tick; oLoad(D.open);
-  const pend=estPend?estPend.size:-1; let ok=0, bad=0, ex=[]; const wNow=Math.floor((tick+estBase)/1000);
+  const pend=estPend?estPK.length:-1; const w2={}; oSave(w2); const resaved=w2.open.et?atob(w2.open.et).length/12:-1; let ok=0, bad=0, ex=[]; const wNow=Math.floor((tick+estBase)/1000);
   for(const [k,mm,b,nw] of D.L){ const T=oSlot(k>>>0,mm); if(T<0){ bad++; continue; } const nwOk=(wNow===Math.floor(D.open.eb/1000))?nw:0; if(tBW[T]===b&&tNW[T]===nwOk)ok++; else { bad++; if(ex.length<3)ex.push([k,b,tBW[T],nw,tNW[T]]); } }
-  return {savedTick:D.tick, loadTick:t0, estBase, absOk:estBase+t0===D.tick, savedTracked:D.tracked, saved:D.L.length, pend, restored:ok, bad, ex, pendLeft:estPend?estPend.size:-1}; };`, '/tmp/est-save-sim.js');
+  return {savedTick:D.tick, loadTick:t0, estBase, absOk:estBase+t0===D.tick, savedTracked:D.tracked, saved:D.L.length, pend, restored:ok, bad, ex, pendLeft:estPend?estPB.filter(x=>x>0).length:-1, resaved}; };`, '/tmp/est-save-sim.js');
   if(process.env.PHASE==='1')globalThis.__p1(S,TMP); else console.log(JSON.stringify(globalThis.__p2(TMP)));
 } else {
   const env=Object.assign({},process.env,{SEED:process.env.SEED||'11',TASKS:'1',TASK_N0:'12',TASK_NMAX:'12'});
   execFileSync('node',[__filename],{env:Object.assign({},env,{PHASE:'1'}),stdio:'inherit'});
   const r=JSON.parse(execFileSync('node',[__filename],{env:Object.assign({},env,{PHASE:'2'})}).toString().trim().split('\n').pop());
-  r.ok=r.absOk&&r.saved>0&&r.bad===0&&r.restored===r.saved&&r.pendLeft===0&&r.pend===r.saved; console.log(JSON.stringify(r)); process.exit(r.ok?0:1);
+  r.ok=r.absOk&&r.saved>0&&r.bad===0&&r.restored===r.saved&&r.pendLeft===0&&r.pend===r.saved&&r.resaved>=r.saved; console.log(JSON.stringify(r)); process.exit(r.ok?0:1);
 }
