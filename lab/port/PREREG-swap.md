@@ -67,3 +67,9 @@ establishments, the same in both arms; a running world is byte-identical, `b892f
   legs of (last sample minus first sample of that leg). `F` is the chained union as before.
 - **A's establishment at the ceiling is now UNKNOWN, not 0.** Clause (2)'s numbers stand as registered (B's mean at least 100 and at
   least 3x A's); "A is expected near 0" is withdrawn. If A establishes plenty, B has to triple it.
+
+**AMENDED (#601e), before any completed decision run: `EST_SAVEMIN` 8.** The set on `4bbc697bb02b` was stopped by its kill rule (A1's page
+crashed in leg 3; the engine without the saved table had fitted). The new default saves fewer tracked functions (misses 16-25% of later
+establishments, the same in both arms). A NEW set of four, A B B A, on the `#601e` engine; same clauses, same kill rule (a page crash
+stops the set). Seen before this amendment, in the aborted A1: 1,824 establishments over three legs with swap off. Clause 2 is NOT
+changed by that number: B still needs a mean of at least 100 and at least 3x A's.
