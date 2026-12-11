@@ -10,3 +10,4 @@ MAXS=1700 OUT=$OUT/$NAME.leg$L.mem lab/port/memwatch.sh & mw=$!
 UNION=bits PORT=8961 PROFILE=$P/profile-ln14 CHAIN=$OUT/$NAME.chain.json ENGINE=$M/e$ARM.html SECS=1300 EVERY=60 OUT=$OUT/$NAME.jsonl node lab/port/field-rate.js > $OUT/$NAME.leg$L.log 2>&1
 kill $mw 2>/dev/null; echo done > $OUT/$NAME.leg$L.done
 [ $L = 4 ] && rm -rf $P $OUT/$NAME.chain.json $OUT/$NAME.chain.json.bin
+exit 0
