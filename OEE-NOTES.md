@@ -34232,3 +34232,9 @@ establishment counter both needed more ticks than one late leg runs, and both re
 0 (about 500 ticks a universe a leg, too few windows yet); leg 3 counted **429 establishments (359 deep)** in a load where no universe ran
 more than about 900 ticks, which the old counter could not count at all (it needed 2,000 in one load). The saves carry it: `eb` summed over
 the three loads (1,137-1,848 ticks a universe), the tracked table 0.6-2.5 MB of base64 a universe, 27 of 27 fingerprints matching.
+**`#601d`: the restore was too heavy for a mature page, now sorted typed arrays.** `#566`'s new set crashed the field's page 568 s into
+A1's leg 2 (renderer 10.5 GB on a 16 GB box), the first load that restored `world.open.et`; `#565` on the engine before never passed
+~11.6 GB in 22 legs. The pending table was a Map of two-element arrays: 108 bytes an entry measured, about 584 MB for 27 universes at 200
+thousand entries, inside the renderer (dedicated workers live there). Now three sorted typed arrays (10 bytes an entry, ~54 MB) with a
+binary search at pool creation; a restored entry is zeroed, not deleted, and unrestored entries within 16 windows are written into the next
+save. `est-save-test` ok (57,904 restored; 57,913 re-saved), `b892f279` unchanged. One crash, so the cause is likely, not shown.
