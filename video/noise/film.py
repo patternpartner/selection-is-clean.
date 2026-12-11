@@ -106,8 +106,9 @@ def background(t):
         img = img * (0.85 + 0.25 * pulse)
     p = purity(t)
     if p < 1:                                              # the static: as dense as the populations are impure
-        nz = G['srng'].integers(0, 255, (H // 3, W // 3)).astype(np.float32)
-        nz = np.kron(nz, np.ones((3, 3)))[:H, :W][:, :, None]
+        # chunky analogue static, each pattern held two frames (per-pixel static every frame made a 562 MB file)
+        nz = np.random.default_rng(int(round(t * FPS)) // 2).integers(0, 255, (H // 6 + 1, W // 6 + 1)).astype(np.float32)
+        nz = np.kron(nz, np.ones((6, 6)))[:H, :W][:, :, None]
         a = 0.85 * (1 - p) ** 1.2
         img = img * (1 - a) + nz * a
     return img, sec, k

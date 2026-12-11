@@ -174,6 +174,8 @@ RHY = [(0, 1), (1, .5), (1.5, .5), (2, 2)]                # OUT, of, the, NOISE:
 def voice_line(syls, line, t0, seed, gain=1.0, purity=1.0, pitches=None, part='lead', tag=''):
     ph = phon_of(syls, line); key = f'#{tag}{seed}{ph}'; PH[key] = ph
     ms = pitches or [m for o, v, c, m in syls]
+    if line == 0:          # "out of the noise" is sung an octave down: at E5 the OI of NOISE has no harmonics to sit on (heard
+        ms = [m - 12 for m in ms]   # "ways" 14/20 in the band); an octave down it is heard 20/20. Same notes, the voice's chest octave.
     notes = [(s, d, m) for (s, d), m in zip(RHY, ms)]
     try:
         y, off = sing.sing_line(key, notes, voice='af_heart', speed=0.9, bpm=BPM, seed=seed, vib=1.0 if part == 'lead' else 0.6)
@@ -335,7 +337,8 @@ def vocals():
         for b in (0, 2, 4, 6):
             line = (b // 2) % 2; syls = syl_of(T, line)
             pit = None if mel is None else mel[line]
-            y, t, nt = voice_line(syls, line, bt(sec, b), seed=200 + b + (50 if mel else 0), gain=1.25, pitches=pit, tag=sec)
+            sd = 200 + b + (50 if mel else 0)
+            y, t, nt = voice_line(syls, line, bt(sec, b), seed=sd, gain=1.25, pitches=pit, tag=sec)
             trk = 'dry' if line == 0 else 'vox'             # "out of the noise": no harmony, no echo (they turned NOISE into "ways")
             put(trk, y, t)
             if line == 1:                                   # the hook line is ONE voice: a double (another render) smears NOISE
