@@ -34241,3 +34241,11 @@ A1's leg 2 (renderer 10.5 GB on a 16 GB box), the first load that restored `worl
 thousand entries, inside the renderer (dedicated workers live there). Now three sorted typed arrays (10 bytes an entry, ~54 MB) with a
 binary search at pool creation; a restored entry is zeroed, not deleted, and unrestored entries within 16 windows are written into the next
 save. `est-save-test` ok (57,904 restored; 57,913 re-saved), `b892f279` unchanged. One crash, so the cause is likely, not shown.
+**`#601e`: ESTABLISHMENT AT THE CEILING IS REAL, and the table is cut to fit the page.** The restarted set's A1 (swap off, `4bbc697bb02b`)
+crashed the page 795 s into leg 3 (renderer 12.3 GB; leg peaks 12.5, 13.5, 13.3+ GB of browser), the kill rule stopped the set, and in
+those three legs the field counted **1,824 establishments (1,219 deep, grade > 8)** at 12 inputs, where `#565` had read 0 from leg 7.
+So the withdrawn headline is now refuted, not just unmeasured: functions keep becoming established at the ceiling, about 20 a universe a
+window. (Seen in an aborted run; `PREREG-swap`'s clause 2 is unchanged and now has a large baseline to triple.) Memory: the first A1 and
+B1, on the engine without the table, ran four legs at 12.1-12.9 GB; with the table at `EST_SAVEMIN` 3 two chains crashed. Default now 8
+(8,600 entries against 57,904 in the node test; misses 16-25% of later establishments, the same in both arms). `est-save-test` ok,
+`b892f279` unchanged. A mature field on a 16 GB box is near its limit with or without it.
