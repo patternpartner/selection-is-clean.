@@ -121,3 +121,10 @@ lab/port/out-long/tax/*.chain.json*
 lab/port/out-long/tax/*.done
 lab/port/out-long/ln*.mem
 lab/port/out-long/ln*.done
+lab/port/out-m548/*.chain.json
+lab/port/out-m548/*.chain.json.bin
+lab/port/out-m549/*.chain.json
+lab/port/out-m549/*.chain.json.bin
+lab/port/out-m600/*.chain.json
+lab/port/out-m600/*.chain.json.bin
+lab/port/out-sw601/*.chain.json*

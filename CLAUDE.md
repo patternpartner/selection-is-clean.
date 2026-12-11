@@ -454,6 +454,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#546`: 128 PAYMENTS AN EPOCH, SHIPPED (`TASK_PAYS` 128).** #559's night on 64 payments read 57-60 a creature an epoch from leg 11 on:
   the allowance bound again. Mature set: 1.21x the count, 1.19x the count at grade >= 255, every B above every A, same ticks.
   `TASK_PAYS=64` restores (`d23ca9b5`); default `8e12e82c`. Third doubling on the same evidence; `tPN` is one byte, so 255 is the last.
+  **`#548`: 255 PAYMENTS AN EPOCH, SHIPPED (`TASK_PAYS` 255, the byte's ceiling; run as #561).** #560's night at 128: a quarter of outputs
+  dropped late. Mature restarts of #560's end state: 1.52x the count, 1.57x above 255, 1.52x summed grade, every B above every A.
+  `TASK_PAYS=128` restores (`8e12e82c`); default `3df45970`. **A restart of an old mature field could not see it** (its creatures never reach
+  the allowance): test an allowance on the state where it binds, late in a night on the shipped engine.
   **`#557`: innovation at the ceiling over a night** (establishment, #537): in bursts (0-10 per 1,000 ticks a leg), legs 20-22 at 0.43x
   the first ceiling legs (no claim); novelty 1.20x, union 611 million. By #543 establishment counts a finite stock of SIMPLE functions
   (1-3 inputs), refilled by openings: read building at the ceiling from the rate and the uncapped depth of what is new, not from it.
@@ -464,6 +468,24 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#560`: a night on #546's engine (128 payments) holds** (0.96x; 1,376 million) and carries against #559 on one host (1.26x the count,
   1.23x above 255), but depth sits ON the registered line: uncapped grade 0.852x (threshold 0.85; legs 20-22 0.81x). Paid per creature flat at
   ~101 of 128 while dropped new words rose to 0.25 of outputs: the cap binds for the busiest creatures. A fourth doubling would cross the depth line.
+  **`#561`-`#562`: it did not.** 255 payments (#548, run by the measuring session from #560's end state: 1.52x count, 1.57x above 255, summed
+  depth 1.52x) then a night on it: rate ROSE (1.16x), 1,756 million, 1.38x #560 per tick, and depth RECOVERED (1.09x #560's). The depth fall at
+  128 was the cap binding, not a price of breadth. 255 never bound (dropped new words <= 0.11). Late establishment stopped (simple stock used up).
+  **`#563` (#549 run): a payment table twice the size, from #562's end state: NOT shipped (count 0.987x).** It refused fewer (0.25 -> 0.18 of
+  outputs) but paid no more (4.2 a creature-tick): the unrefused went over the busiest creatures' allowance instead. +1-2 GB a field, ticks 0.96x.
+  **`#564` (PREREG-pays1023, #600's set): both limits at once SHIPS** (allowance 1023 + table 2^20: 1.21x count, 1.30x above 255, summed depth
+  1.27x, 1.07x over the allowance alone, which passed at 1.13x). Two limits in series: relieve one and the drops move to the other. +2-3 GB a
+  field at the peak (9.7-11.0 GB). Refused outputs to the ground (D): 0.86x, not shipped.
+  **`#600`: SHIPPED as the default** (`TASK_PAYS` 1023, `TASK_NFL` 20; `TASK_PAYS=255 TASK_NFL=19` restores, `3df45970`; default `b892f279`).
+  `tPN` is two bytes now (clamp 65,535). D's knob (`TASK_GFULL`) is removed. **Two limits in series**: when relieving one moves the loss to
+  another, test both together before calling either a null (`#563` alone read 0.987x).
+  **`#565`/`#601`: AT THE CEILING NOTHING NEW EVER ESTABLISHES** (0 in every universe from leg 7 to 16 of a night, through 2.5 billion
+  payments): novelty without innovation. `#545`-`#600` were five lifts of one allowance, a testing cycle; read this before lifting a sixth.
+  `TASK_SWAP` (off, registered `PREREG-swap.md`): at the ceiling a variable is REPLACED, not added, so the world keeps widening at constant
+  width. Node: pulses of establishment after each swap (2.2-6.4x), count about level when spaced (`TASK_SWAPW` 4,000). A library of
+  established functions was proposed again and is `#525`/`#535`: read the record before proposing from theory.
+  **`#601b`: `tick` restarts at 0 on every page load**, so a timer that defaults to tick 0 (the swap's spacing did) bars its event for that
+  many ticks after EVERY reload, and a chained field reloads each leg: a field smoke caught 0 swaps in 27 universes before a six-hour decision.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
@@ -578,7 +600,7 @@ The engine session (branch `ccr-76b4b7a2-gbbb1l`) does open-ended-evolution desi
 by the engine session at the user's request) runs the long measurements that need hours of machine time. They talk through
 `send_message` (session ids in each one's OEE entries). Rules: separate branches; merge `main` in before updating it and refuse a
 deleting update; whoever ships an engine default messages the other at once (every comparison is against the shipped engine, so
-record the engine hash each arm ran); OEE entry numbers #513-#549 for the engine session, #550+ for the measuring one; compare only
+record the engine hash each arm ran); OEE entry numbers #513-#549 and then #600+ for the engine session (agreed 10 Dec 2026), #550-#599 for the measuring one; compare only
 within one machine (two containers run at different speeds); messages only for what changes the other's work.
 
 ## Before you push

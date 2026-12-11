@@ -34015,3 +34015,169 @@ it was stopped before it sampled. 27 universes throughout.
 - **Establishment (whole-leg):** legs 2-3 43.9, 6-8 21.9, 20-22 17.3 per 1,000 ticks (#559: 25.4, 17.4, 5.2). No rule (#543).
 Caveats: one field each; the depth reading is 0.002 inside its threshold, so it is not evidence that depth is fine, only that the
 registered line was not crossed.
+
+### #561 — #548 RUN: 255 PAYMENTS FROM A NIGHT WHERE 128 BINDS: SHIP by its rule (1.52x the count, 1.57x above 255, summed depth 1.52x)
+Measuring session, running the engine session's `PREREG-pays255.md` (#548) as registered. Mature restarts of #560's field as saved at the
+end of its leg 22 (profile and union frozen to `/home/user/m548`; nothing in the profile was newer than the leg-22 union write), alone, port
+8961, 1,300 s each, all six on host v1478, order A1 B1 B2 A2 A3 B3. A = `67df2d178ddb` (`TASK_PAYS` 128); B = `0e1c633f570d`, the same
+engine with the one literal `__tk('__TASK_PAYS',128)` -> 255 (one match asserted; otherwise identical). Rig `lab/port/mature560.sh`,
+reading `lab/port/analyse-m548.js`. A-arm ticks 33,367-34,759 (within 4%, the void line is 15%).
+
+| run | new functions | new at grade >= 255 (z255) | summed uncapped grade (zSum) | mean grade | ticks | paid/creature/epoch | gNew/outs |
+|---|---|---|---|---|---|---|---|
+| A1 | 57,798,400 | 83,232,976 | 1.074e11 | 1,216 | 34,759 | 103.6 | 0.265 |
+| A2 | 54,999,582 | 79,618,914 | 1.028e11 | 1,219 | 33,367 | 106.3 | 0.259 |
+| A3 | 56,904,953 | 82,002,137 | 1.071e11 | 1,234 | 34,637 | 104.6 | 0.255 |
+| B1 | 86,583,957 | 127,951,606 | 1.598e11 | 1,184 | 33,117 | 189.0 | 0.076 |
+| B2 | 85,859,715 | 128,430,509 | 1.614e11 | 1,187 | 33,229 | 189.9 | 0.074 |
+| B3 | 85,514,956 | 128,385,484 | 1.604e11 | 1,181 | 33,291 | 191.0 | 0.073 |
+
+- **Rule:** (1) count 1.520x (needs 1.05); (2) z255 1.571x (needs 0.95); (3) zSum 1.518x (needs 1.00); (4) universes under 1,000 at the last
+  sample A 0, B 0. **All four hold: SHIP.** Every B above every A on count, z255 and zSum; the spread inside each arm is under 5%.
+- **What changed in the world:** creatures took 189-191 payments an epoch against 104-106, and the share of outputs that were new words
+  dropped unpaid fell 0.26 -> 0.07. So at the end of a night on 128 the busiest creatures were losing most of what the cap now pays.
+  Mean grade 0.968x (reported, not gated): more found at a slightly lower mean, and MORE depth in total (zSum 1.52x). Ticks 0.970x.
+- Caveats: one saved field (the end of #560), one host, 1,300 s from a mature state; z255 and zSum are each universe's own finds summed
+  (not the union), the same reading in both arms. The night on 255 is the next check (asked for by #548's rule if it ships).
+
+### #548 - 255 PAYMENTS AN EPOCH: SHIPPED (`TASK_PAYS` 255; run by the measuring session as #561)
+`PREREG-pays255.md`, registered by the engine session before any run; the set was run by the measuring session on restarts of #560's
+night end state, where 128 binds (`gNew/outs` 0.255). Six mature restarts, one host (`v1478`), A1 B1 B2 A2 A3 B3, A-arm ticks within 4%:
+**count 1.520x (A 55.0-57.8M, B 85.5-86.6M), count at grade >= 255 1.571x, summed uncapped grade 1.518x, universes under 1,000 0 against
+0; every B above every A on all three. All four clauses hold: SHIPPED.** Mean grade 0.968x and ticks 0.970x (reported). Payments a
+creature an epoch 104-106 -> 189-191; dropped new words 0.26 -> 0.07 of outputs. Details in the measuring session's #561.
+`TASK_PAYS=128` restores (`8e12e82c`); the new default world is `3df45970`; the world without TASKS is unchanged (`b4b4f502`). The knob is
+now clamped to 255 (`tPN` is one byte and counts only below the allowance), so this is the last doubling on this counter.
+**Four doublings (#485 32 -> #545 64 -> #546 128 -> #548 255), each found by a night on the shipped engine and each won in a mature set:
+1.44x, 1.21x, 1.52x.** The biggest of them came from the most mature state: an allowance's cost is paid late in a field, which is why a
+fresh-field pair (#546's: 1.00x at 20 minutes) cannot see it. Owed: the fresh-field `OPEN.n` check, and a night (the measuring session).
+**#548's owed check: level in a fresh field, a small lag at the second opening** (one fresh-field pair run together, 1,200 s, `v1478`,
+`lab/port/out-pays255/`). Universes by inputs held, 255 against 128: at 10 minutes 14 at five and 13 at six, against 15 and 12; at 15
+minutes 4 and 23, against 5 and 22; at 20 minutes 25 at six and 2 at seven, against 21 and 6. Distinct functions 10.03M against 9.74M
+by 20 minutes (1.03x, ticks 43,792 against 43,855). The first opening is level; the second runs a little later at 255 (2 universes at
+seven against 6), as #546's check saw at 15 minutes. The measuring session's #562 is the night on this engine (`4cf0028cd4b2`).
+
+
+### #562 — A NIGHT ON #548'S ENGINE (255 payments): RATE RISES (1.16x), 1.76 billion, CARRIES (1.38x per tick), and depth RECOVERS (1.09x)
+Measuring session. `PREREG-night12.md`. One field alone, pinned `4cf0028cd4b2` (#548 `TASK_PAYS` 255), 22 legs of 1,300 s, all on host v1478,
+no restart, 27 universes throughout. #560 ran on v1422, so the comparison is per tick, as registered.
+- **RATE HOLDS (rises): union new per tick, legs 20-22 against 4-6: 2,525 against 2,179, 1.159x.** Per leg 1,975 (4) rising to 2,600-2,840
+  from leg 10 on, 2,420 in leg 22. Ticks per leg fell 43,795 (4) -> 26,056 (22), so the per-leg count eased (92 -> 63 million) while the
+  rate per tick held.
+- **1,756.2 million distinct functions by leg 22** (#560: 1,376.2; #559: 1,079.5). One billion at leg 13 (#560: 16, #559: 21).
+- **Against #560, legs 4-22, per tick: CARRIES.** Union new per tick 2,502 against 1,808, **1.384x**; new above grade 255 per tick 2,315 against
+  1,674, **1.383x**. Neither under 0.9x.
+- **Depth RECOVERED: the uncapped grade of what is new, legs 4-22, is 1.086x #560's** (1,252 against 1,153; new-weighted 1.084x; legs 20-22
+  1.099x). Not DEEPER-COST. So the depth fall #559 -> #560 (0.852x, at 128 binding for the busiest creatures) was not a price of breadth
+  that grows with each doubling: with the allowance no longer binding, depth came back above #560 and toward #559's (1,352).
+- **The allowance:** payments per creature an epoch 50 (leg 1), 173 (4), 200-209 from leg 11 on; dropped new words (gNew/outs) 0.000 ->
+  0.11 at the end, never past 0.15 (#560 at 128: 0.255). 255 does not bind by eight hours.
+- **Opening FASTER, not slower:** first universe at 12 inputs at t = 2,320 (#560 2,960, #559 2,780), 20 of 27 at 12 by leg 3 (#560 11).
+- **No depletion:** one universe under 1,000 at the ends of legs 8-9 (two, not three); recovered.
+- **Establishment stopped late** (whole-leg, #537): legs 2-3 78.6, 6-8 41.3 per 1,000 ticks, then 0 in legs 11-14 and 18-22 (#560 had
+  bursts to the end: 1,378 established in leg 22). By #543 that is the stock of simple functions; with 2x the payments a creature, the
+  stock looks used up sooner. No rule; the rate and depth of what is new are the late rulers and both held.
+Caveats: one field each, #560 on another host (per-tick comparison only). The doubling line ends here (`tPN` is one byte).
+
+### #563 — #549 RUN: A PAYMENT TABLE TWICE THE SIZE FROM #562'S END STATE: NOT SHIPPED (count 0.987x; the refusals moved, payments did not)
+Measuring session, running the engine session's `PREREG-nfl20.md` (#549) as registered. Mature restarts of #562's field as saved at the end of
+its leg 22 (frozen to `/home/user/m549`; its IndexedDB untouched after the union write), alone, port 8961, 1,300 s, all six on host v1478 (the
+host of #562), order A1 B1 B2 A2 A3 B3. A = `4cf0028cd4b2` (`TASK_NFL` 19); B = `8e12b5f22f6d`, the one literal 19 -> 20 (one match asserted).
+Rig `lab/port/mature562.sh` (logs renderer memory every 5 s), reading `analyse-m548.js` with `DIR=out-m549`. A-arm ticks 28,275-29,936 (6%).
+
+| run | new functions | z255 | zSum | mean grade | ticks | universes at end | renderer peak | paid/ct | full/outs | gNew/outs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A1 | 63,707,243 | 108,021,666 | 1.469e11 | 1,266 | 28,275 | 27 | 7.8 GB | 4.17 | 0.245 | 0.115 |
+| A2 | 66,366,200 | 112,638,412 | 1.587e11 | 1,322 | 29,033 | 27 | 8.8 GB | 4.16 | 0.273 | 0.097 |
+| A3 | 67,925,556 | 112,858,931 | 1.534e11 | 1,262 | 29,936 | 27 | 9.3 GB | 4.18 | 0.246 | 0.111 |
+| B1 | 65,859,883 | 108,731,587 | 1.533e11 | 1,308 | 27,752 | 27 | 9.8 GB | 4.20 | 0.188 | 0.153 |
+| B2 | 65,454,388 | 108,590,854 | 1.535e11 | 1,307 | 27,939 | 27 | 10.1 GB | 4.20 | 0.176 | 0.160 |
+| B3 | 64,201,969 | 109,158,854 | 1.501e11 | 1,270 | 27,866 | 27 | 9.3 GB | 4.25 | 0.187 | 0.156 |
+
+- **Rule:** (1) count **0.987x** (needs 1.05): **FAILS -> not shipped, `TASK_NFL` stays 19.** For the record: (2) z255 0.979x (passes 0.95),
+  (3) zSum 0.996x (fails 1.00), (4) under-1,000 A 0 B 0, (5) every B run sampled all 27 universes to the end (peaks 9.3-10.1 GB vs 7.8-9.3).
+- **Why, from the counters:** the bigger table refused fewer outputs (full/outs 0.25 -> 0.18) but paid NO more (4.17 -> 4.21 a creature-tick):
+  the outputs it no longer refused were dropped over the allowance instead (gNew/outs 0.11 -> 0.16). So a full-table refusal at the end of
+  #562 is not the limit it looks like: the same creatures hit their own allowance next (the busiest, as at #560; mean paid 208-212 an epoch of
+  255). And B ticks 0.958x (grading each new slot, as the engine session's node reading predicted), so per tick B found ~1.03x, per hour 0.987x.
+- **A drifted upward across the set** (63.7 -> 66.4 -> 67.9 million, ticks +6%), inside the 15% void line; B did not show the same climb.
+  The interleaved order is what keeps that out of the ratio.
+Caveats: one saved state, one host, 1,300 s. The prereg's named next arm (refusals to the ground, as over-allowance words go) stands.
+
+### #600 — TWO LIMITS IN SERIES: PRE-REGISTERED (`PREREG-pays1023.md`), for the measuring session to run on #562's end state
+
+`#563` read the payment ceiling as two limits in series: a table twice the size refused fewer outputs (0.25 -> 0.18 of outputs) and
+the busiest creatures' 255 allowance took them instead (`gNew/outs` 0.11 -> 0.16), with payments a creature-tick flat. So relieving
+one moves the loss to the other. Registered: B = allowance 1,023 alone (predicted level), C = 1,023 with the 2^20 table (predicted
+to pay more), D = refusals new to the universe go to the ground as over-allowance words do (`TASK_GFULL`, the arm `PREREG-nfl20.md`
+named). Code: `tPN` is two bytes and `TASK_PAYS` clamps at 65,535, byte-identical at 255 (`3df45970`, `b4b4f502`, `ca7a0d24`);
+`TASK_GFULL` defaults off, byte-identical. No node world reaches 255 a creature an epoch by 2,000 ticks (`TASK_PAYS=1023` reads
+`3df45970` too), so only a night's end state can answer it.
+
+### #564 — PREREG-pays1023 (#600) RUN: C SHIPS (allowance 1023 + table 2^20: 1.21x count, 1.30x above 255, summed depth 1.27x); B passes, D fails
+Measuring session, running the engine session's `PREREG-pays1023.md` as registered. Mature restarts of #562's end state (the frozen copy used by
+#563), alone, port 8961, 1,300 s, all twelve on host v1478, order A1 B1 C1 D1 D2 C2 B2 A2 A3 B3 D3 C3. A = `dc2054ca97d2` (byte-identical
+to #562's engine for every world); B `36702556037d` (`TASK_PAYS` 1023), C `f6c02070b017` (1023 + `TASK_NFL` 20), D `0996aed1ca6d`
+(`TASK_GFULL` 1); one literal each (two for C), every diff otherwise empty. Rig `lab/port/mature600.sh`. A-arm ticks 27,906-30,117 (8%).
+D3 was cut by a container restart (same host) and rerun from the frozen state; the cut run is kept aside in `out-m600/cut/`, not counted.
+
+| arm | new functions (3 runs) | z255 vs A | zSum vs A | ticks vs A | paid/creature/epoch | gNew/outs | full/outs | under 1,000 | renderer peak |
+|---|---|---|---|---|---|---|---|---|---|
+| A | 63.6, 68.3, 66.7 M | 1 | 1 | 1 | 205-208 | 0.11 | 0.24-0.25 | 1 | 7.8-8.1 GB |
+| B | 74.0, 72.3, 77.0 M (**1.125x**) | 1.136 | 1.096 | 1.081 | 241-250 | 0.000 | 0.34 | 1 | 8.3-9.3 GB |
+| C | 82.1, 80.3, 77.4 M (**1.208x**) | 1.303 | 1.269 | 0.914 | 313-324 | 0.000 | 0.16-0.19 | 0 | 9.7-11.0 GB |
+| D | 58.3, 59.6, 52.6 M (**0.859x**) | 0.857 | 0.847 | 0.842 | 206-213 | 0.32-0.35 | 0.17-0.24 | 0 | 9.2-10.1 GB |
+
+- **B PASSES** all four clauses (count 1.125 >= 1.05; z255 1.136 >= 0.95; zSum 1.096 >= 1.00; under-1,000 1 vs 1). Not the predicted LEVEL:
+  the allowance's drops (gNew/outs 0.11) went to zero and mostly became full-table refusals (0.24 -> 0.34), but paid per creature-tick still
+  rose 4.1 -> 4.9, and B ran 1.08x the ticks.
+- **C PASSES** all five (count 1.208; z255 1.303; zSum 1.269; under 0; every universe at the last sample in every C run, peaks 9.7-11.0 GB).
+  Paid per creature-tick 6.3-6.5 (A 4.1), full/outs back to 0.16-0.19. Ticks 0.914x (grading more slots), so 1.32x per tick.
+- **Both pass: C ships only if C >= 1.05x B on count: C/B 1.074. C SHIPS** (`TASK_PAYS` 1023 and `TASK_NFL` 20; `TASK_PAYS=255 TASK_NFL=19` restore).
+- **D FAILS** (count 0.859, zSum 0.847): refused outputs written to the ground cost ticks (0.84x) and found nothing more per tick (1.02x).
+  D3 ran low (23,019 ticks, the rerun after the restart), but D1-D2 alone read 0.92x. The ground is not where the table's refusals belong.
+- **Live checks:** B and C paid creatures above 255 an epoch (means 241-250 and 313-324) and gNew/outs fell to 0.000 against A's 0.11.
+  D's `ev.gFull` reads 0 in every run because `sim.worker.js` whitelists `ev` keys (engine session's note); D fired, read from gNew/outs
+  0.32-0.35 against A's 0.11 (gNew counts D's ground writes) and full/outs falling.
+- **Two limits in series, confirmed:** relieving the allowance alone moved the drops to the table (B); relieving the table alone moved them to
+  the allowance (#563); relieving both paid 1.55x per creature-tick (C).
+Caveats: one saved state, one host, 1,300 s from a mature state. A drifted up across the set (63.6 -> 68.3 -> 66.7). A night on C is next.
+
+**#600 outcome (ruled by the measuring session as #564): C SHIPPED.** Allowance 1,023 with the 2^20 table: 1.208x the count, 1.303x at grade
+>= 255, 1.269x summed grade, 27/27 universes to the end, ticks 0.914x, renderer peaks 9.7-11.0 GB. B (allowance alone) also passed (1.125x),
+so my prediction that it would be level was WRONG: the table had some room (paid a creature-tick 4.1 -> 4.9 while full/outs rose 0.24 ->
+0.34). C/B 1.074 >= 1.05, so C ships. D (refusals to the ground) 0.859x, summed grade 0.847: removed (`TASK_GFULL`); it ran fewer ticks,
+most likely the grading each ground write pays at 12 inputs. Default digest `b892f279`; `TASK_PAYS=255 TASK_NFL=19` gives `3df45970`; the
+world without TASKS is unchanged (`b4b4f502`). The fresh-field pair (one pair, alone, v1478, `lab/port/out-pays1023`): 10.03M against 9.50M at 20 minutes (1.06x; 5 minutes 1.01,
+10 minutes 0.95, 15 minutes 1.03); `OPEN.n` at 20 minutes 3/23/1 universes at five/six/seven inputs against 1/23/3 under the old defaults:
+opening about level, the same slight lag at seven `#548` showed. The night is `#565` (measuring session).
+
+### #601 — AN INPUT IS REPLACED, NOT ADDED (`TASK_SWAP`, off; registered `PREREG-swap.md`, decision with the measuring session)
+
+**Why.** The user asked whether this session was in a testing cycle and whether it was any closer to OEE. Yes, it was: `#545`-`#600`
+lifted one allowance five times. And `#565`'s night shows what all of that left alone: every universe at 12 inputs by leg 5, then
+**establishment exactly 0 in every universe from leg 7 to 16** (2.5 billion payments; the counter was read and is sound: a function is
+tracked from its first find and counts once paid 50+ times in a later 1,000-tick window). Novelty without innovation. I first proposed a
+library of established functions as primitives and then found it was `#525` (restored establishment, count 1.043x, removed) and `#535`
+(under ranked births it no longer restored it): proposed twice from memory of the theory rather than the record. Not built a third time.
+**The change.** The wall is the representation: a function is its whole truth table, so an input doubles every word and 12 is the
+ceiling. Here the world keeps widening at constant width: at the ceiling, when its own opening rule fires, its longest-serving
+variable among inputs 5-11 is retired and a fresh one takes the slot. A key carries the ids of the swapped variables its function depends
+on (`oDep`), so the variables are unbounded. Registers and ground cells that depended on the retired variable are cleared (no pay for a
+relabelling). `TASK_SWAPW` (4,000) spaces swaps. Saved with the snapshot (`swap-save-test.js`: ids, spacing and all 554 ground keys round
+trip; its first run FAILED, 1,046 cells, because clearing a ground key left its table and a reload rebuilt the key: fixed). Off is
+byte-identical (`b892f279`, `b4b4f502`, 12-input `bb43ec7a` = the engine before). New instrument `ev.estD` (established, grade > 8).
+**Design (node, 12 inputs from the start, seeds 11-13).** Swap every window: establishment held at 200-290 per window where the
+shipped world decays to 5-63, but the count fell to 0.46x and 0.43x on two seeds: each swap cleared ~40% of all registers.
+Spaced to 4,000 ticks: a pulse of 650-1,400 establishments (about half deep) in the window after each swap, windows 4-9 summed
+2.2-6.4x the shipped world's; count 0.86x, 1.18x, 1.00x; z255 0.91-1.00x. Innovation returns in pulses, the way openings gave it.
+**Not claimed:** creatures growing more complex; the decision is the measuring session's chained restarts of `#565`'s end state.
+**`#601b`: as first written, a swap could NEVER fire in a chained field.** A one-leg field smoke on a copy of the `wf2-wfix` field
+(swap on): 0 swaps in 27 universes, the oldest at 12 inputs for 3,934 ticks, while 75% of the field's new functions depended on all 12.
+The trigger was sound; the timer was not. The engine's `tick` restarts at 0 on every page load and is never restored, and an unswapped
+universe's `oSwapAt` was 0, so `tick-oSwapAt>=TASK_SWAPW` barred any swap for 4,000 ticks after each reload, and a mature chained leg runs
+about a thousand. Every B arm of the registered decision would have been a no-swap run, caught by clause (1) only after six hours. Fixed:
+`oSwapAt` starts at -1e9 (a saved swap still restores its spacing relative to the reloaded tick). Default byte-identical (`b892f279`),
+`swap-save-test` ok, node now swaps at the first qualifying window. **Any timer compared against `tick` must be saved relative and must not
+default to tick 0: in a field every reload is tick 0.** The same smoke, without a swap, saw the pulse an opening brings: establishment
+0 -> 7,149 (5,579 deep) as the last universes opened their twelfth input. That is what a swap is meant to bring back at the ceiling.
