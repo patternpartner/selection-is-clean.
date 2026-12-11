@@ -34204,6 +34204,9 @@ Leg 22 is left out of the per-tick figures below (its rerun reloaded mid-leg sta
   them; #528's fix reverts only UNJUDGED laws at reload, so this one was judged and kept. Reported, no rule.
 - **Establishment: zero from leg 7 to 22** (whole-leg, all 27 universes; 37.7-106.7 per 1,000 ticks in legs 1-6). #562 had bursts until
   leg 17. This is what `PREREG-swap` (#566) was registered on.
+  **CORRECTED (#566 run, engine session's #601c): that zero is the INSTRUMENT.** `estRoll` windowed on `tick`, which restarts at every
+  load, and the pools were not saved, so nothing could establish unless a universe ran 2,000+ ticks inside one load; from leg 7 each ran
+  ~900-1,000. Late-night establishment in #565 (and #562's late zeros) is UNMEASURED, not 0.
 Caveats: one field each; three hosts; per tick only after leg 6.
 
 ### #601c — ESTABLISHMENT DID NOT SURVIVE A RELOAD, so "nothing establishes at the ceiling" was the instrument (counters fixed; world byte-identical)

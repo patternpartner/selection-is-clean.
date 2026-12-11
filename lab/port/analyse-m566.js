@@ -1,7 +1,7 @@
 // #566: per chain run, summed over its 4 legs (engine counters restart at every reload, so each leg is its last sample minus its first):
 // F added (union, last of leg 4 minus first of leg 1, the union carries across legs), ev.est / estD / swaps / swapRegs / swapGround added,
 // z255 added, universes under 1,000 and universes reporting at the last sample of leg 4, ticks run.   node analyse-m566.js a1 b1 b2 a2
-const fs=require('fs'),D=__dirname+'/out-m566/';const R={};
+const fs=require('fs'),D=__dirname+'/'+(process.env.DIR||'out-m566')+'/';const R={};
 for(const n of process.argv.slice(2)){if(!fs.existsSync(D+n+'.jsonl'))continue;
  const rows=fs.readFileSync(D+n+'.jsonl','utf8').trim().split('\n').map(l=>{try{return JSON.parse(l)}catch(e){return{}}}).filter(r=>r.F!==undefined&&r.slots);
  const by={};for(const r of rows)(by[r.leg]=by[r.leg]||[]).push(r);const legs=Object.keys(by).map(Number).sort((a,b)=>a-b);if(!legs.length)continue;

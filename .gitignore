@@ -130,3 +130,5 @@ lab/port/out-m600/*.chain.json.bin
 lab/port/out-sw601/*.chain.json*
 lab/port/out-m566/*.chain.json
 lab/port/out-m566/*.chain.json.bin
+lab/port/out-m566b/*.chain.json
+lab/port/out-m566b/*.chain.json.bin
