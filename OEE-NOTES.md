@@ -34249,3 +34249,27 @@ window. (Seen in an aborted run; `PREREG-swap`'s clause 2 is unchanged and now h
 B1, on the engine without the table, ran four legs at 12.1-12.9 GB; with the table at `EST_SAVEMIN` 3 two chains crashed. Default now 8
 (8,600 entries against 57,904 in the node test; misses 16-25% of later establishments, the same in both arms). `est-save-test` ok,
 `b892f279` unchanged. A mature field on a 16 GB box is near its limit with or without it.
+
+### #601f — LATE ESTABLISHMENT AT THE CEILING IS PARTLY RE-ESTABLISHMENT of functions the bounded lifetime set forgot (node, 2 seeds; probe only, world untouched)
+
+The lifetime set is two generations bounded by `TASK_SEENMAX` (#503), so a function unpaid for about two generations is
+forgotten; found again, it counts as first found and can establish a second time. `lab/port/probe-recycle.js` keeps an unbounded
+shadow of every function's first payment and splits each establishment into fresh and re-found. Same world as the design run
+(its `est` matches `out-swap2/s11-w0` window for window), draws nothing. 12 inputs from the start, 8,000 ticks
+(`out-recycle601f/`):
+
+| window ending | seed 11 fresh / re-found | seed 12 fresh / re-found |
+|---|---|---|
+| 2,001-4,001 | 595, 689, 676 / 0 | 582, 568, 1,798 / 0 |
+| 5,001 | 454 / 5 | 252 / 3 |
+| 6,001 | 114 / 12 | 63 / 17 |
+| 7,001 | 41 / 22 (35%) | 11 / 20 (65%) |
+| 8,001 | 42 / 33 (44%) | 194 / 49 (20%) |
+
+Early establishment is all fresh. The decaying tail (`#601`'s "5-63 a window by tick 7,000", which the design runs confirm:
+windows 6-7 read 63/76, 31/244, 5/9 on seeds 11-13) is 20-65% re-establishment, mostly deep (size > 8 in 70-80% of re-finds). So
+**`ev.est` overstates innovation exactly where the ceiling question lives**, and by more as fresh establishment decays. Both arms
+of `#566` carry the same bias, so the A/B clause still compares like with like; but a raw late `ev.est` (including `#601e`'s 1,824
+and A1's 27,905) is an upper bound on fresh innovation, not a count of it. A re-find that establishes is still a real event (a
+function that fell out of use was selected back into common use), it is not a new one. Measuring it in a field needs a record of
+every function ever found, which is what `TASK_SEENMAX` was built to avoid (#503); not built.
