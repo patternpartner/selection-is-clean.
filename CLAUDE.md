@@ -494,6 +494,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   established functions was proposed again and is `#525`/`#535`: read the record before proposing from theory.
   **`#601b`: `tick` restarts at 0 on every page load**, so a timer that defaults to tick 0 (the swap's spacing did) bars its event for that
   many ticks after EVERY reload, and a chained field reloads each leg: a field smoke caught 0 swaps in 27 universes before a six-hour decision.
+  **`#566`: SWAP REMOVED.** Chains of four legs from #565's end state, A B B A: swaps fired in 27/27 universes, but B established 0.69x A
+  (needed 3x); count 0.98x, depth 0.96x. **And establishment at the ceiling is real: 20,827-27,905 in 87 minutes with swap OFF** once counted
+  across reloads (an upper bound on fresh innovation, #601f). Three engines on the way: an instrument that could not count, then two page crashes.
   **The same trap, twice in a day: any counter or timer on `tick` reads a chained field one load at a time.** Ask of every in-run measure:
   does its state survive the save, and does it need more ticks than one leg runs?
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
