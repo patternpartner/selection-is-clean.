@@ -488,7 +488,7 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   ticks; leg 7 is where a universe's ticks per leg fell under that. Every chained field's late `ev.est` (`#557`'s bursts and decline,
   `#562`'s "stopped") is suspect the same way. Fixed (counters only): establishment at the ceiling in a field is UNMEASURED until a run on
   the `#601c` engine. Node (continuous ticks) still shows it decaying at 12 inputs (5-63 a window by tick 7,000). **`#601e`: and it is REAL
-  in the field** (1,824 establishments, 1,219 deep, in three legs of a mature chain at 12 inputs, swap off): refuted, not just unmeasured. `#545`-`#600` were five lifts of one allowance, a testing cycle; read this before lifting a sixth.
+  in the field** (1,824 establishments, 1,219 deep, in three legs of a mature chain at 12 inputs, swap off): refuted, not just unmeasured. **`#601f`: but late establishment is 20-65% RE-establishment** of functions the bounded lifetime set (`TASK_SEENMAX`) forgot (node, 2 seeds, `probe-recycle.js`): a late raw `ev.est` is an upper bound on fresh innovation. `#545`-`#600` were five lifts of one allowance, a testing cycle; read this before lifting a sixth.
   `TASK_SWAP` (off, registered `PREREG-swap.md`): at the ceiling a variable is REPLACED, not added, so the world keeps widening at constant
   width. Node: pulses of establishment after each swap (2.2-6.4x), count about level when spaced (`TASK_SWAPW` 4,000). A library of
   established functions was proposed again and is `#525`/`#535`: read the record before proposing from theory.
