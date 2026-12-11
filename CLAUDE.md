@@ -483,12 +483,18 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   page held at 11.3-11.6 GB. Establishment exactly 0 from leg 7. **A container restart can move a field to a slower machine under the SAME
   kernel string** (0.7x ticks a minute): log `lscpu` and ticks a minute per leg, and count a leg's ticks as the ticks it ran.
   **`#565`/`#601`: AT THE CEILING NOTHING NEW EVER ESTABLISHES** (0 in every universe from leg 7 to 16 of a night, through 2.5 billion
-  payments): novelty without innovation. `#545`-`#600` were five lifts of one allowance, a testing cycle; read this before lifting a sixth.
+  payments): novelty without innovation. **FALSE, the INSTRUMENT (`#601c`, found by the measuring session):** `estRoll` counted windows on
+  `tick`, which restarts at every page load, and the pools were not saved, so a function could establish only inside ONE load of 2,000+
+  ticks; leg 7 is where a universe's ticks per leg fell under that. Every chained field's late `ev.est` (`#557`'s bursts and decline,
+  `#562`'s "stopped") is suspect the same way. Fixed (counters only): establishment at the ceiling in a field is UNMEASURED until a run on
+  the `#601c` engine. Node (continuous ticks) still shows it decaying at 12 inputs (5-63 a window by tick 7,000). `#545`-`#600` were five lifts of one allowance, a testing cycle; read this before lifting a sixth.
   `TASK_SWAP` (off, registered `PREREG-swap.md`): at the ceiling a variable is REPLACED, not added, so the world keeps widening at constant
   width. Node: pulses of establishment after each swap (2.2-6.4x), count about level when spaced (`TASK_SWAPW` 4,000). A library of
   established functions was proposed again and is `#525`/`#535`: read the record before proposing from theory.
   **`#601b`: `tick` restarts at 0 on every page load**, so a timer that defaults to tick 0 (the swap's spacing did) bars its event for that
   many ticks after EVERY reload, and a chained field reloads each leg: a field smoke caught 0 swaps in 27 universes before a six-hour decision.
+  **The same trap, twice in a day: any counter or timer on `tick` reads a chained field one load at a time.** Ask of every in-run measure:
+  does its state survive the save, and does it need more ticks than one leg runs?
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
