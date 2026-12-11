@@ -484,6 +484,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   `TASK_SWAP` (off, registered `PREREG-swap.md`): at the ceiling a variable is REPLACED, not added, so the world keeps widening at constant
   width. Node: pulses of establishment after each swap (2.2-6.4x), count about level when spaced (`TASK_SWAPW` 4,000). A library of
   established functions was proposed again and is `#525`/`#535`: read the record before proposing from theory.
+  **`#601b`: `tick` restarts at 0 on every page load**, so a timer that defaults to tick 0 (the swap's spacing did) bars its event for that
+  many ticks after EVERY reload, and a chained field reloads each leg: a field smoke caught 0 swaps in 27 universes before a six-hour decision.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

@@ -11020,7 +11020,7 @@ let tNin=TASK_OPEN?Math.max(5,Math.min(TASK_NMAX,__tk('__TASK_N0',5)|0)):5, oWD=
 let oW=TASK_OPEN?new Uint32Array(CAP*4*OWM):null, oJ=TASK_OPEN?new Uint32Array(CAP*4*OWM):null, oD=TASK_OPEN?new Uint32Array(CAP*4*OWM):null;
 let oL=TASK_OPEN?new Uint32Array(CAP*OWM):null, oLJ=TASK_OPEN?new Uint32Array(CAP*OWM):null, oLD=TASK_OPEN?new Uint32Array(CAP*OWM):null;   // the published word
 let oG=TASK_OPEN?new Uint32Array(FIELD_W*FIELD_H*OWM):null;   // the ground's tables, each repeated out to the widest word held
-/* #601: the variable in each input slot (TASK_SWAP) */ const tVid=TASK_OPEN?new Int32Array(16):null; if(tVid!==null)for(let j=0;j<16;j++)tVid[j]=j; let tVidNext=16, oSwapN=0, oSwapAt=0;
+/* #601: the variable in each input slot (TASK_SWAP) */ const tVid=TASK_OPEN?new Int32Array(16):null; if(tVid!==null)for(let j=0;j<16;j++)tVid[j]=j; let tVidNext=16, oSwapN=0, oSwapAt=-1e9;   /* #601b: not 0. tick restarts at 0 on every page load, so oSwapAt=0 barred any swap for TASK_SWAPW ticks after each reload, and a mature chained field runs fewer than that a leg: no universe could ever swap (field smoke, 0 swaps in 27 universes, up to 3,934 ticks at 12). */
 let oIn=TASK_OPEN?new Uint32Array(TASK_NMAX*OWM):null, oRow=TASK_OPEN?new Uint16Array(32*OWM):null, oRowI=TASK_OPEN?new Uint16Array(32*OWM):null, oRowIW=0, oCanOn=false, oInC=null, oF=TASK_OPEN?new Uint32Array(OWM):null;
 // rebuild every word array at M words a word (M a power of two, at least OWM). A word is repeated into its new upper part: it does
 // not depend on inputs that were not there. The ground's tables are repeated the same way.
