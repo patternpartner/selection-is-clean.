@@ -1,0 +1,2 @@
+5 total=2820 2019:--type=renderer 218:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 114:--type=utility 98:--type=renderer 88:--type=gpu-process 70:--type=renderer 
+10 total=3152 2368:--type=renderer 212:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 114:--type=utility 98:--type=renderer 86:--type=gpu-process 70:--type=renderer 
