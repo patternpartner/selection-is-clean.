@@ -10863,7 +10863,12 @@ const tEv={reads:0,readHits:0,outs:0,paid:0,dirty:0,refused:0,trivial:0,spent:0,
    for a function this universe had already found, as after a reload; negated once established), tNW payments this window.
    tEv.est counts establishments, split by age in windows (estA1: the next window, estA2: 2-3 later, estA4: 4 or more). */
 const tBW=(TASKS_ON&&TASK_IN===5)?new Int32Array(TASK_NF):null, tNW=(TASKS_ON&&TASK_IN===5)?new Uint16Array(TASK_NF):null;
-function estRoll(){ const w=Math.floor(tick/1000)-1; for(let n=0;n<tSlotN;n++){ const T=tSlots[n], b=tBW[T]; if(b>0&&b-1<w&&tNW[T]>=50){ const a=w-(b-1); tBW[T]=-b; tEv.est=(tEv.est|0)+1; if(TASK_SZ[T]>8)tEv.estD=(tEv.estD|0)+1; if(a<=1)tEv.estA1=(tEv.estA1|0)+1; else if(a<=3)tEv.estA2=(tEv.estA2|0)+1; else tEv.estA4=(tEv.estA4|0)+1; } tNW[T]=0; } }   // counters only, never read by the world
+/* #601c: establishment survives a reload. tick restarts at 0 on every page load and the pools are not saved, so a function could establish only
+   inside one load of at least 2,000 ticks, and a late chained leg runs about 1,000 (the measuring session found it: #565's late zeros were this).
+   Windows are now counted on tick+estBase (saved), and the functions still being tracked are saved with their birth window and this window's
+   count (estPend), restored when the function's pool is re-created by its next payment. Counters only: a running world is byte-identical. */
+let estBase=0, estPend=null, estPendW=-1; const EST_SAVEMIN=Math.max(1,__tk('__EST_SAVEMIN',3)|0);   /* paid at least 3 times: 60-95 thousand functions a 12-input universe (about 1 MB); misses 4-13% of later establishments (node, probe-esttrack.js), the same in every arm */
+function estRoll(){ const w=Math.floor((tick+estBase)/1000)-1; for(let n=0;n<tSlotN;n++){ const T=tSlots[n], b=tBW[T]; if(b>0&&b-1<w&&tNW[T]>=50){ const a=w-(b-1); tBW[T]=-b; tEv.est=(tEv.est|0)+1; if(TASK_SZ[T]>8)tEv.estD=(tEv.estD|0)+1; if(a<=1)tEv.estA1=(tEv.estA1|0)+1; else if(a<=3)tEv.estA2=(tEv.estA2|0)+1; else tEv.estA4=(tEv.estA4|0)+1; } tNW[T]=0; } }   // counters only, never read by the world
 if(TASKS_ON&&TASK_IN!==5){ for(let T=0;T<TASK_NF;T++)tCap[T]=TASK_CAP*TASK_SZ4[T]; tRes.set(tCap); }
 let tEpoch=-1;
 let __taskOnPay=null;
@@ -10930,7 +10935,7 @@ function taskFn(v){ if(TASK_IN===5)return taskSlot5(taskTT5(v)); const I=tWin; l
 function taskTick(){   // once per tick, before the solo programs run: the epoch, then every pool regrows toward its cap
   const e=Math.floor(tick/TASK_EPOCH);
   if(e!==tEpoch){ tEpoch=e; if(TASK_IN===5&&tSlotN>=TASK_NF*0.85)taskRebuild5(); if(TASK_OPEN)oEpoch(); else { taskDrawInputs(); for(let q=0;q<CAP*4;q++){ tJ[q]=(tJ[q]|tDm[q])>>>0; tDm[q]=0; } } tK.fill(-1); }   // last epoch's input bits are junk now; read keys do not outlive it
-  if(TASK_IN===5&&tick>0&&tick%1000===0)estRoll();
+  if(TASK_IN===5&&tick+estBase>0&&(tick+estBase)%1000===0)estRoll();
   if(TASK_IN===5){ if(TASK_LAZYR)tRefillN++; else for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); } if(TASK_GAME&&oRowInv)gameTick(); return; }   // #513
   for(let T=0;T<TASK_NF;T++)tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); }
 function taskBirth(i){ const o=i*4; tW.fill(0,o,o+4); tJ.fill(0,o,o+4); tDm.fill(0,o,o+4); tK.fill(-1,o*4,o*4+16); tLast[i]=0; tLastE[i]=-1; tLastJ[i]=0xFFFFFFFF; tLastDm[i]=0; tLastK[i]=-1;
@@ -11112,7 +11117,7 @@ function oSz(off,m,neg){ if(m===5){ let x=oF[off]; if(neg)x=~x; x>>>=0; return x
   if(a===-1)return b+4; if(b===-1)return a+5; if(a===-2)return 1+oSz(off+h,m-1,!neg); if(b===-2)return 2+oSz(off,m-1,!neg); return a+b+4; }
 function oSlot(key,m){ let h=Math.imul(key,2654435761)>>>TASK_NFS;
   for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===key)return h; if(k===0){ if(tSlotN>=TASK_NF*0.9){ tEv.full=(tEv.full|0)+1; return -1; }
-      const z0=m===5?taskSz5(key):oSz(0,m,false), z=m===5?z0:Math.max(1,Math.min(255,z0)); oZ0Key=key; oZ0V=z0; tKey[h]=key; TASK_SZ[h]=z; oM[h]=m; oC[h]=oDeps(m); tCap[h]=TASK_CAP*z*(oZE>TASK_ZREF?TASK_ZREF/oZE:1); tRes[h]=tCap[h]; if(TASK_LAZYR)tResAt[h]=tRefillN; tSlots[tSlotN++]=h; return h; } } return -1; }
+      const z0=m===5?taskSz5(key):oSz(0,m,false), z=m===5?z0:Math.max(1,Math.min(255,z0)); oZ0Key=key; oZ0V=z0; tKey[h]=key; TASK_SZ[h]=z; oM[h]=m; oC[h]=oDeps(m); tCap[h]=TASK_CAP*z*(oZE>TASK_ZREF?TASK_ZREF/oZE:1); tRes[h]=tCap[h]; if(TASK_LAZYR)tResAt[h]=tRefillN; tSlots[tSlotN++]=h; if(estPend!==null){ const r=estPend.get(key); if(r!==undefined){ tBW[h]=r[0]; tNW[h]=Math.floor((tick+estBase)/1000)===estPendW?r[1]:0; estPend.delete(key); } } return h; } } return -1; }
 function oHash(arr,off,neg){ let h=2166136261; for(let x=0;x<oWD;x++){ const v=neg?~arr[off+x]:arr[off+x]; h=Math.imul(h^v,16777619); h^=h>>>13; } return h>>>0; }
 /* #601 TASK_SWAP (off by default; lab/port/PREREG-swap.md): AN INPUT IS REPLACED, NOT ADDED. At the 12-input ceiling nothing new ever
    establishes (#565's night: 0 in every universe from leg 7, ten legs, ~2.5 billion payments), because establishment follows openings (#510)
@@ -11250,7 +11255,7 @@ function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o
   if(m>5){ const h=1<<(m-6); let lo=0, hi=0xFFFFFFFF; for(let x=0;x<h;x++){ lo|=oF[x]; hi&=oF[h+x]; } if(lo===0&&hi===0xFFFFFFFF){ tEv.trivial++; iTriv[i]++; return; } }   // a bare input past the fifth
   if(tPE[i]===e&&(TASK_PAYS===1||tPN[i]>=TASK_PAYS)){ if(TASK_GNEW&&tG!==null&&!seen5Has(key))groundNew(i,key,m,WD,e); return; } const T=oSlot(key,m); if(T<0)return; const _gl=oGl!==null&&oGl[kD]===1;
   if(tPE[i]!==e){ tPE[i]=e; tPN[i]=1; } else tPN[i]++; tLastK[i]=T; oZE+=(TASK_SZ[T]-oZE)/500; oWin.paid++; if(oC[T]===tNin)oWin.top++;
-  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor(tick/1000)+1; tSeenN++; oLog(key,Math.min(255,TASK_SZ[T]),oC[T]); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0V; tEv.zN=(tEv.zN|0)+1; if(oZ0V>255)tEv.z255=(tEv.z255|0)+1; } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
+  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,Math.min(255,TASK_SZ[T]),oC[T]); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0V; tEv.zN=(tEv.zN|0)+1; if(oZ0V>255)tEv.z255=(tEv.z255|0)+1; } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
   if(tG!==null){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=TASK_SZ[T]; for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; }
   if(__taskOnPay!==null)__taskOnPay(i,T,kD); tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; if(REPL_RANK)rPay(P,g); const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
   if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let n=0; for(let q=0;q<4;q++) if(tK[kD*4+q]>=0)n++; if(n){ const tx=TASK_TROPH*g/n; for(let q=0;q<4;q++){ const k=tK[kD*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
@@ -11267,10 +11272,15 @@ function bytesStr(u){ const p=[]; for(let q=0;q<u.length;q+=8192)p.push(String.f
 // strings as before (the snapshot is byte-identical there).
 function oSave(world){ const s=u=>btoa(bytesStr(u)), bin=(typeof __inst!=='undefined'&&__inst&&__inst.recBin===true);
   world.open={ze:oZE, w:[oWin.paid,oWin.top,tick-oWin.at], n:tNin, at:oOpenAt.slice(), g:s(new Uint8Array(oG.buffer))}; if(oSwapN>0){ world.open.v=Array.from(tVid); world.open.vn=tVidNext; world.open.sw=oSwapN; world.open.sa=tick-oSwapAt; }   /* #601 */
+  if(tBW!==null){ let c=0; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T]>0&&tN[T]>=EST_SAVEMIN)c++; } const E=new Uint32Array(c*3); let q=0;   /* #601c: tracked functions paid at least EST_SAVEMIN times, plus any left pending from the last load (16 windows) */
+    for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T]>0&&tN[T]>=EST_SAVEMIN){ E[q++]=tKey[T]; E[q++]=tBW[T]; E[q++]=tNW[T]; } }
+    const P=[]; if(estPend!==null){ const wNow=Math.floor((tick+estBase)/1000); for(const [k,r] of estPend) if(wNow-(r[0]-1)<=16)P.push(k,r[0],0); }
+    const A=new Uint32Array(E.length+P.length); A.set(E); A.set(P,E.length); world.open.eb=tick+estBase; world.open.et=s(new Uint8Array(A.buffer)); }
   if(bin){ world.open.bin=oLogN; __inst.recOut={k:oLogK.slice(0,oLogN), z:oLogZ.slice(0,oLogN), m:oLogM.slice(0,oLogN)}; }
   else { world.open.k=s(new Uint8Array(oLogK.buffer,0,oLogN*4)); world.open.z=s(oLogZ.subarray(0,oLogN)); world.open.m=s(oLogM.subarray(0,oLogN)); } }
 function oLoad(O){ try{ if(!O||typeof O!=='object')return; oLeanOn=false; if(oCanOn)oToRaw(); const n=O.n|0; if(n<5||n>TASK_NMAX)return; const ld=(str,u)=>{ const b=atob(str); if(b.length!==u.length)return false; for(let q=0;q<u.length;q++)u[q]=b.charCodeAt(q); return true; };
     tNin=n; oWD=1<<(n-5); oWiden(oWD); if(Array.isArray(O.v)&&tVid!==null){ for(let j=0;j<O.v.length&&j<tVid.length;j++)tVid[j]=O.v[j]|0; tVidNext=Math.max(16,O.vn|0); oSwapN=O.sw|0; oSwapAt=tick-(O.sa|0); }   /* #601: before the ground's keys are rebuilt */ if(Number.isFinite(+O.ze))oZE=+O.ze; if(Array.isArray(O.w)){ oWin.paid=O.w[0]|0; oWin.top=O.w[1]|0; oWin.at=tick-(O.w[2]|0); } if(Array.isArray(O.at)){ oOpenAt.length=0; for(const t of O.at)oOpenAt.push(t|0); }
+    if(tBW!==null&&Number.isFinite(+O.eb)){ estBase=Math.max(0,(+O.eb|0)-tick); estPendW=Math.floor((+O.eb|0)/1000); if(typeof O.et==='string'){ const b=atob(O.et); if(b.length%12===0){ estPend=new Map(); for(let q=0;q<b.length;q+=12){ const u=o=>(b.charCodeAt(q+o)|(b.charCodeAt(q+o+1)<<8)|(b.charCodeAt(q+o+2)<<16)|(b.charCodeAt(q+o+3)<<24))>>>0; estPend.set(u(0),[u(4)|0,Math.min(65535,u(8))]); } } } }   /* #601c */
     const gb=(typeof O.g==='string')?atob(O.g):'', gw=gb.length/(FIELD_W*FIELD_H*4);   // a ground saved at any width at least this one: its tables are repeated, so the first OWM words are the table
     if(gw>=OWM&&Number.isInteger(gw)){ for(let c=0;c<FIELD_W*FIELD_H;c++) for(let x=0;x<OWM;x++){ const q=(c*gw+x)*4; oG[c*OWM+x]=(gb.charCodeAt(q)|(gb.charCodeAt(q+1)<<8)|(gb.charCodeAt(q+2)<<16)|(gb.charCodeAt(q+3)<<24))>>>0; }
       for(let c=0;c<FIELD_W*FIELD_H;c++){ let nz=0; for(let x=0;x<oWD;x++){ oF[x]=oG[c*OWM+x]; nz|=oF[x]; } if(!nz){ tG[c]=0; tGZ[c]=0; continue; }
