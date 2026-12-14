@@ -148,6 +148,12 @@ const BRIDGE =
     'WR("updateParticles",function(){return updateParticles;},function(w){updateParticles=w;});' +
     'WR("applyNicheEconomy",function(){return applyNicheEconomy;},function(w){applyNicheEconomy=w;});' +
     // #421: the rest of loop's direct calls, so 'other' is no longer 44% of the tick. A name the engine lacks is skipped.
+    // #605: the art renderer and the dashboard are drawn instead of render() whenever the art is wanted (every visible universe by default)
+    'try{WR("renderArt",function(){return renderArt;},function(w){renderArt=w;});}catch(_e){}' +
+    'try{WR("renderDashboard",function(){return renderDashboard;},function(w){renderDashboard=w;});}catch(_e){}' +
+    'try{WR("replenish",function(){return replenish;},function(w){replenish=w;});}catch(_e){}' +
+    'try{WR("compact",function(){return compact;},function(w){compact=w;});}catch(_e){}' +
+    'try{WR("computeVisuals",function(){return computeVisuals;},function(w){computeVisuals=w;});}catch(_e){}' +
     'try{WR("executeSoloVM",function(){return executeSoloVM;},function(w){executeSoloVM=w;});}catch(_e){}' +
     'try{WR("taskTick",function(){return taskTick;},function(w){taskTick=w;});}catch(_e){}' +
     // #498: inside the solo VM, the open world's task functions (nested: their time is also in executeSoloVM's; oSz is recursive, so
@@ -186,7 +192,7 @@ const BRIDGE =
     'try{WR("clusterDiversity",function(){return clusterDiversity;},function(w){clusterDiversity=w;});}catch(_e){}' +
     'var L=loop;loop=function(){var a=performance.now();if(P.last)P.gap+=a-P.last;try{return L.apply(this,arguments);}finally{var b=performance.now();P.loop+=b-a;P.n++;P.last=b;}};' +
     'return {installed:true,tick:tick};}' +
-    'var P=__inst.ph,al=0;for(var i=0;i<N;i++)if(palive[i])al++;var o={ms:performance.now()-P.t0,n:P.n,loop:P.loop,gap:P.gap,alive:al,tick:tick,W:W,H:H,pace:(typeof __paceMs!=="undefined")?__paceMs:null,f:{}};for(var k in P.f)o.f[k]=P.f[k];return o;' +
+    'var P=__inst.ph,al=0;for(var i=0;i<N;i++)if(palive[i])al++;var o={ms:performance.now()-P.t0,n:P.n,loop:P.loop,gap:P.gap,alive:al,tick:tick,W:W,H:H,pace:(typeof __paceMs!=="undefined")?__paceMs:null,f:{}};for(var k in P.f)o.f[k]=P.f[k];if(typeof __artT!=="undefined"&&__artT)for(var k2 in __artT)o.f["art."+k2]=__artT[k2];return o;' +
   '}catch(e){return {err:String(e&&e.message)};}};' +
   '__inst.api.census=function(){var o={};try{' +
     'o.N=N;o.CAP=CAP;' +

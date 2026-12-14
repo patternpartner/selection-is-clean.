@@ -27035,6 +27035,10 @@ function __artDrawProgram(i,sp,aw,r,g,b){
 }
 // #401: how the ground is drawn. tGZ is the formula size of what each cell holds, written with the ground and read only by the renderer.
 const GROUND_GLOW=__tk('__GROUND_GLOWP',100)/100, GROUND_DEEP=24;   // GROUND_GLOWP=0 hides it; a function of size 24 or more glows fully
+/* #606: the bonds drawn one path per colour-and-alpha bucket (colour to 32 levels a channel, alpha to 1/32), not one stroke each: a phone
+   field's art was 38-48% of a universe's loop and the bonds about half of it (lab/port/out-phone605/). Drawing only; ART_BONDQ=0 restores
+   one stroke a bond. Where two bonds of one bucket cross, the crossing is lit once, not twice. */
+const ART_BONDQ=(__tk('__ART_BONDQ',1)|0)!==0;
 function renderArt(){
   if(!__artS||__artS.w!==W||__artS.h!==H)__artS=__artInit();
   const s=__artS;
@@ -27070,7 +27074,7 @@ function renderArt(){
   clearGrid();
   if(!s.occ||s.occ.length!==gW*gH)s.occ=new Uint16Array(gW*gH); else s.occ.fill(0);
   for(let i=0;i<N;i++){if(!palive[i])continue;const k=gKey(px[i],py[i]);pnext[i]=grid[k];grid[k]=i;s.occ[k]++}
-  X.lineWidth=0.6;
+  X.lineWidth=0.6; const bk=ART_BONDQ?new Map():null, bL=[];
   for(let i=0;i<N;i++){
     if(!palive[i])continue;
     const gx=(px[i]/CELL)|0,gy=(py[i]/CELL)|0;
@@ -27082,9 +27086,13 @@ function renderArt(){
           if(d2<2200&&d2>0){ const sim=tendSim(i,j),pa=Math.cos(phase[i]-phase[j]),bond=sim*Math.max(0,pa);
             if(bond>0.2){ const d=Math.sqrt(d2),al=bond*(1-d/47)*0.06*dens*(visAmp(i)+visAmp(j));
               const r=(pR[i]+pR[j])>>1,g=(pG[i]+pG[j])>>1,b=(pB[i]+pB[j])>>1, mx=(px[i]+px[j])/2, my=(py[i]+py[j])/2, bend=Math.sin(phase[i]-phase[j])*d*0.35;
-              X.beginPath();X.moveTo(px[i],py[i]);X.quadraticCurveTo(mx-ddy/d*bend,my+ddx/d*bend,px[j],py[j]);X.strokeStyle=`rgba(${r},${g},${b},${al>0.5?0.5:al})`;X.stroke(); } } }
+              if(ART_BONDQ){ const aq=Math.max(1,Math.round((al>0.5?0.5:al)*32)), key=(((r>>3)<<10)|((g>>3)<<5)|(b>>3))*17+aq; let q=bk.get(key); if(q===undefined){ q=bL.length; bk.set(key,q); bL.push([]); }
+                bL[q].push(px[i],py[i],mx-ddy/d*bend,my+ddx/d*bend,px[j],py[j]); }
+              else { X.beginPath();X.moveTo(px[i],py[i]);X.quadraticCurveTo(mx-ddy/d*bend,my+ddx/d*bend,px[j],py[j]);X.strokeStyle=`rgba(${r},${g},${b},${al>0.5?0.5:al})`;X.stroke(); } } } }
         j=pnext[j]; } }
   }
+  if(ART_BONDQ){ for(const [key,q] of bk){ const a=bL[q], aq=key%17, c=(key-aq)/17, r=((c>>10)<<3)+4, g=(((c>>5)&31)<<3)+4, b=((c&31)<<3)+4;
+      X.beginPath(); for(let k=0;k<a.length;k+=6){ X.moveTo(a[k],a[k+1]); X.quadraticCurveTo(a[k+2],a[k+3],a[k+4],a[k+5]); } X.strokeStyle='rgba('+r+','+g+','+b+','+(aq/32)+')'; X.stroke(); } }
   // #357: THE READS. What decides who lives here is what each creature computes, and most of that is built from what its neighbours
   // published (#353-#356). So every creature that read a neighbour this epoch draws a thread to where that neighbour stood, coloured by
   // the function that flowed along it (a hash of its truth table; grey if the word was not clean). A world computing alone shows dots;
