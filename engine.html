@@ -10883,7 +10883,11 @@ function taskDrawInputs5(){ const rows=new Uint8Array(32); for(let q=0;q<32;q++)
 function taskTT5(v){ const I=tWin; let F=0; for(let q=0;q<32;q++){ if(!((v>>>q)&1))continue; const k=(((I[0]>>>q)&1)<<4)|(((I[1]>>>q)&1)<<3)|(((I[2]>>>q)&1)<<2)|(((I[3]>>>q)&1)<<1)|((I[4]>>>q)&1); F|=1<<k; } return F>>>0; }
 const __SZM=[0x55555555,0x33333333,0x0F0F0F0F,0x00FF00FF,0x0000FFFF];
 function __szCmp(x,p){ x&=__SZM[p]; for(let s=p;s<4;s++)x=(x|(x>>>(1<<s)))&__SZM[s+1]; return x>>>0; }   // #519: the 16 rows whose bit p is 0, in order
-function taskSz5(F){ let best=255; for(let v=0;v<5;v++){ const p=4-v;
+/* #603: taskSz5 is a pure function of one 32-bit word, and a 12-input grade asks it for up to 128 leaves that related functions share:
+   a direct-mapped memo (65,536 entries; a value of 0 marks empty) returns the same number without the five splits. */
+const __SZ5K=new Int32Array(65536), __SZ5V=new Uint16Array(65536); let __sz5Hit=0, __sz5Miss=0;
+function taskSz5(F){ const h=Math.imul(F|0,0x9E3779B1)>>>16; if(__SZ5V[h]!==0&&__SZ5K[h]===(F|0)){ __sz5Hit++; return __SZ5V[h]-1; } __sz5Miss++; const z=taskSz5Raw(F); __SZ5K[h]=F|0; __SZ5V[h]=z+1; return z; }
+function taskSz5Raw(F){ let best=255; for(let v=0;v<5;v++){ const p=4-v;
     const lo=__szCmp(F,p), hi=__szCmp(F>>>(1<<p),p);   /* #519: bit-compress, the same halves as the bit-by-bit split it replaces */
     let z; if(lo===hi)z=TASK_SZ4[lo]; else { z=TASK_SZ4[lo]+TASK_SZ4[hi]+4;   // the mux; a constant half has a direct form
       if(lo===0)z=Math.min(z,TASK_SZ4[hi]+4); else if(hi===0)z=Math.min(z,TASK_SZ4[lo]+5); else if(lo===0xFFFF)z=Math.min(z,1+TASK_SZ4[(~hi)&0xFFFF]); else if(hi===0xFFFF)z=Math.min(z,2+TASK_SZ4[(~lo)&0xFFFF]); }
