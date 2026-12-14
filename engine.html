@@ -10952,8 +10952,12 @@ function taskMove(w,r){ const a=w*4, b=r*4; for(let q=0;q<4;q++){ tW[a+q]=tW[b+q
 function taskNeighbour(i,s){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.floor(px[i]/fw),0,FIELD_W-1), cy=__cl(Math.floor(py[i]/fh),0,FIELD_H-1); let best=-1, bd=CELL*CELL;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){ const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=FIELD_W||y>=FIELD_H)continue;
     for(let j=sunHead[y*FIELD_W+x];j>=0;j=sunNext[j]){ if(j===i||j>=N||!palive[j])continue; const ex=px[j]-px[i], ey=py[j]-py[i], d2=ex*ex+ey*ey; if(d2>=bd||d2===0)continue;
-      if((Math.floor((Math.atan2(ey,ex)+Math.PI)*4/Math.PI)&7)!==s)continue; bd=d2; best=j; } }
+      if(taskSect(ex,ey)!==s)continue; bd=d2; best=j; } }
   return best; }
+/* #603: floor((atan2(ey,ex)+PI)*4/PI)&7 without atan2 wherever the point is clearly inside an octant (both offsets nonzero, and away from
+   the axes and the diagonals by a relative 1e-9, far beyond atan2's rounding); near a boundary, atan2 itself. */
+function taskSect(ex,ey){ const ax=Math.abs(ex), ay=Math.abs(ey), t=1e-9*(ax+ay); if(ax>t&&ay>t){ const d=ax-ay; if(d>t||-d>t) return ey<0?(ex<0?(d>0?0:1):(d>0?3:2)):(ex>0?(d>0?4:5):(d>0?7:6)); }
+  return Math.floor((Math.atan2(ey,ex)+Math.PI)*4/Math.PI)&7; }
 // #397 - TASK_GROUND=1 (five inputs only; 0 is byte-identical to the engine before): THE GROUND REMEMBERS. Every word a creature publishes lasts one
 // epoch and every program dies with its lineage, so nothing a world finds outlives the creatures that carry it. With the knob, a PAID
 // function is written (as its canonical truth table) into the field cell its computer stands in, and stays until another payment there
