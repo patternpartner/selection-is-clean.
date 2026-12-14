@@ -34399,3 +34399,36 @@ And `#long` as `phone-run.sh` runs it (2 cores, `DEVMEM=4`, the whole browser's 
 - **In node a universe's live JS heap is about 37 MB after a collection** (`lab/port/heap-node.js`, 12 inputs, 1,500 ticks), its typed
   arrays about 115 MB (`mem-node.js`); node's RSS (about 1 GB) is mostly collected garbage not returned, so it says little about a phone.
 - Not measured: a real phone. The 820-pixel line puts small tablets with the phones and large ones with desktops.
+
+### #603 — A MATURE FIELD'S TICK, CHEAPER (byte-identical): the grade only as far as it pays, a memo, a hash cache, a sector without atan2
+
+The user: keep pushing, waiting is not an option. The record says what has moved this universe without a judge: byte-identical
+speed-ups at width (#517-#523, about 1.9x per hour), because a mature field is CPU-bound (workers 3.89 of 4 cores busy). The
+measuring session profiled #565's end state on the shipped engine (`#567`, `lab/port/field-phase.js`): taskOpN 74.5% of the loop, of
+it `oSlot` 22.8% (the grade of every new function) and `oHash` 10.0% (every word read hashed for the refusal check).
+- **The world's grade stops at 255.** Only `min(255, grade)` ever reached the world (pool size, ground); the uncapped grade fed
+  only the `zSum`/`zN`/`z255` instrument. `oSzB` grades each half only as far as the budget the other half leaves (exact below 255,
+  constant halves read directly), and the uncapped grade is computed for one key in eight (`TASK_ZSAMP` 8, by key, weighted by 8;
+  `TASK_ZSAMP=1` restores the exact instrument: same zSum to the unit). Node: the sampled zSum within 0.07%, z255 within 0.17%.
+  **My first early exit was wrong**: a half at 255 does not bound the whole when the other half is constant 1 (the original then
+  grades this half's COMPLEMENT, which can be smaller). A random-word check passed it (0 of 172,788) and a world diverged
+  (`paid` 2,146,069 against 2,215,870). `lab/port/szb-test.js` builds words with constant, copied and complemented halves at every
+  level and catches that version 375 times; the shipped one passes 1.08M cases at caps 1-255.
+- **taskSz5 memo** (a direct-mapped table of 65,536 words): 92% hits at 12 inputs, because related functions share leaves.
+- **A published word's hash is computed once, by its first reader** (lazy; reset at output, birth and move), and the two refusal
+  hashes are fused and skipped when nothing was read this epoch. 9.45M cached reads asserted equal.
+- **The reading sector without atan2** wherever the point is clearly inside an octant (relative 1e-9 from the axes and diagonals);
+  atan2 at the boundaries. 20M cases with the edges asserted equal (`lab/port/sect-test.js`).
+All byte-identical: TASKS `SEED=3 TICKS=2000` b892f279, 12 inputs `SEED=11 TICKS=1500` bb43ec7a, no TASKS 19a9b957; 4.6M pools
+asserted (capped grade = min(255, oSz)); `open-save-test` 6/6. **A missing function inside the task ops raises nothing**: the engine
+catches it and the world collapses quietly (`errs` 0, 332 alive, 13 functions). An edit deleted `oSzB` with the block it replaced;
+what caught it was the assertion counting its own executions (`chk` 0). Count your assertion's executions, not only its failures.
+Node, 12 inputs, alternating pairs (`out-prof603/`): about 9% a tick. **The field (measuring session, #565's end state, alone, 480 s):
+the first three gave 1.213x the ticks** (10,397 against 8,573; loop 180.8 ms against 222.3; oHash 10.0% -> 0.1%, oSlot 22.8% -> 13.5%).
+**SHIPPED on timing (the measuring session's `#568`):** mature restarts of #565's end state, alone, one host, 1,300 s, A B B A B A,
+A = 582899ec3ef0, B = 3a56f626dd42 (the first three parts, before the grade budget): ticks 1.279x, new functions in the union 1.169x,
+every B above every A on both; 0 universes under 1,000; z255 1.309x and zSum 1.304x (B's are the 1-in-8 estimate), mean grade 1.000.
+A universe's own finds follow its ticks; the union gains less. The engine on main is 10a7c70958f4, which adds `oSzB` (the grade with a
+budget) and the memo to what was timed; both are byte-identical on the three worlds, and on #long's (8 inputs, `SEED=11 TICKS=2500`,
+db5ca28d), and in node about 1-7% faster there (two pairs, noise-sized). No knob restores the old engine and none is needed: no
+world changed. `TASK_ZSAMP=1` makes the depth instrument exact again.

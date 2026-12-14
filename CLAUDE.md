@@ -500,6 +500,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   across reloads (an upper bound on fresh innovation, #601f). Three engines on the way: an instrument that could not count, then two page crashes.
   **The same trap, twice in a day: any counter or timer on `tick` reads a chained field one load at a time.** Ask of every in-run measure:
   does its state survive the save, and does it need more ticks than one leg runs?
+  **`#603`: a mature field's tick 1.28x cheaper, byte-identical, SHIPPED on timing** (`#568`: ticks 1.279x, union 1.169x, every B above
+  every A): the grade stops where it stops paying (255; `oSzB`), a memo for five-input leaves, a published word hashed once, the sector
+  without atan2. **The engine swallows errors inside task ops**: a deleted function collapsed a world with `errs` 0. An assertion build
+  must count its own executions. The uncapped grade (`zSum`, `z255`) is now sampled 1 in 8 (`TASK_ZSAMP=1` exact).
   **`#604`: a phone opening the bare link gets `#long`** (small touch screen or under 4 GB reported; `#full` restores the bare default):
   an 18-universe field's page went 3.2 -> 5.6 GB in 24 minutes and still rising; `#long` held 2.2-2.4 GB. `phone-default-test.js`.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
