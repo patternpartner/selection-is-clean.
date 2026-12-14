@@ -10927,9 +10927,11 @@ const tLastPaid=(TASK_IN===5)?new Int32Array(TASK_NF):null;
 function taskRebuild5(){ const keep=[]; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tick-tLastPaid[T]<1000)keep.push(T); }
   keep.sort((a,b)=>tLastPaid[b]-tLastPaid[a]); if(keep.length>(TASK_NF>>1))keep.length=TASK_NF>>1;
   if(TASK_LAZYR)for(const T of keep)tResUp(T);
-  const K=keep.map(T=>[tKey[T],TASK_SZ[T],tCap[T],tRes[T],tE[T],tN[T],tSeen[T],tLastPaid[T],TASK_OPEN?oM[T]:0,TASK_OPEN?oC[T]:0,tBW[T],tNW[T]]);
+  /* #605: the kept pools are staged in typed columns of their own types, not one small array each (up to half a million); the same values */
+  const n=keep.length, kK=new Uint32Array(n), kZ=new Uint8Array(n), kC=new Float64Array(n), kR=new Float64Array(n), kE=new Float64Array(n), kN=new Uint32Array(n), kS=new Uint8Array(n), kL=new Int32Array(n), kM=new Uint8Array(n), kO=new Uint8Array(n), kB=new Int32Array(n), kW=new Uint16Array(n);
+  for(let q=0;q<n;q++){ const T=keep[q]; kK[q]=tKey[T]; kZ[q]=TASK_SZ[T]; kC[q]=tCap[T]; kR[q]=tRes[T]; kE[q]=tE[T]; kN[q]=tN[T]; kS[q]=tSeen[T]; kL[q]=tLastPaid[T]; if(TASK_OPEN){ kM[q]=oM[T]; kO[q]=oC[T]; } kB[q]=tBW[T]; kW[q]=tNW[T]; }
   tBW.fill(0); tNW.fill(0); tKey.fill(0); TASK_SZ.fill(0); tCap.fill(0); tRes.fill(0); tE.fill(0); tN.fill(0); tSeen.fill(0); tLastPaid.fill(0); tSlotN=0; if(TASK_OPEN){ oM.fill(0); oC.fill(0); }
-  for(const r of K){ let h=Math.imul(r[0],2654435761)>>>TASK_NFS; while(tKey[h]!==0)h=(h+1)&(TASK_NF-1); tKey[h]=r[0]; TASK_SZ[h]=r[1]; tCap[h]=r[2]; tRes[h]=r[3]; if(TASK_LAZYR)tResAt[h]=tRefillN; tE[h]=r[4]; tN[h]=r[5]; tSeen[h]=r[6]; tLastPaid[h]=r[7]; if(TASK_OPEN){ oM[h]=r[8]; oC[h]=r[9]; } tBW[h]=r[10]; tNW[h]=r[11]; tSlots[tSlotN++]=h; }
+  for(let q=0;q<n;q++){ const key=kK[q]; let h=Math.imul(key,2654435761)>>>TASK_NFS; while(tKey[h]!==0)h=(h+1)&(TASK_NF-1); tKey[h]=key; TASK_SZ[h]=kZ[q]; tCap[h]=kC[q]; tRes[h]=kR[q]; if(TASK_LAZYR)tResAt[h]=tRefillN; tE[h]=kE[q]; tN[h]=kN[q]; tSeen[h]=kS[q]; tLastPaid[h]=kL[q]; if(TASK_OPEN){ oM[h]=kM[q]; oC[h]=kO[q]; } tBW[h]=kB[q]; tNW[h]=kW[q]; tSlots[tSlotN++]=h; }
   tLastK.fill(-1); tRT.fill(-1); tEv.rebuilds=(tEv.rebuilds|0)+1; }
 function taskFind5(F){ if(F===0||F===0xFFFFFFFF)return -1; let h=Math.imul(F,2654435761)>>>TASK_NFS; for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===F)return h; if(k===0)return -1; } return -1; }
 function taskDrawInputs(){ if(TASK_IN===5)return taskDrawInputs5(); const rows=new Uint8Array(32); for(let q=0;q<32;q++)rows[q]=q&15;
