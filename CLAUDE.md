@@ -479,13 +479,27 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#600`: SHIPPED as the default** (`TASK_PAYS` 1023, `TASK_NFL` 20; `TASK_PAYS=255 TASK_NFL=19` restores, `3df45970`; default `b892f279`).
   `tPN` is two bytes now (clamp 65,535). D's knob (`TASK_GFULL`) is removed. **Two limits in series**: when relieving one moves the loss to
   another, test both together before calling either a null (`#563` alone read 0.987x).
+  **`#565`: a night on it holds (1.30x) and carries per tick** (1.21x #562, 1.16x above 255; 1,626 million), depth 0.87x (line 0.85), the
+  page held at 11.3-11.6 GB. Establishment exactly 0 from leg 7. **A container restart can move a field to a slower machine under the SAME
+  kernel string** (0.7x ticks a minute): log `lscpu` and ticks a minute per leg, and count a leg's ticks as the ticks it ran.
   **`#565`/`#601`: AT THE CEILING NOTHING NEW EVER ESTABLISHES** (0 in every universe from leg 7 to 16 of a night, through 2.5 billion
-  payments): novelty without innovation. `#545`-`#600` were five lifts of one allowance, a testing cycle; read this before lifting a sixth.
-  `TASK_SWAP` (off, registered `PREREG-swap.md`): at the ceiling a variable is REPLACED, not added, so the world keeps widening at constant
-  width. Node: pulses of establishment after each swap (2.2-6.4x), count about level when spaced (`TASK_SWAPW` 4,000). A library of
+  payments): novelty without innovation. **FALSE, the INSTRUMENT (`#601c`, found by the measuring session):** `estRoll` counted windows on
+  `tick`, which restarts at every page load, and the pools were not saved, so a function could establish only inside ONE load of 2,000+
+  ticks; leg 7 is where a universe's ticks per leg fell under that. Every chained field's late `ev.est` (`#557`'s bursts and decline,
+  `#562`'s "stopped") is suspect the same way. Fixed (counters only): establishment at the ceiling in a field is UNMEASURED until a run on
+  the `#601c` engine. Node (continuous ticks) still shows it decaying at 12 inputs (5-63 a window by tick 7,000). **`#601e`: and it is REAL
+  in the field** (1,824 establishments, 1,219 deep, in three legs of a mature chain at 12 inputs, swap off): refuted, not just unmeasured. **`#601f`: but late establishment is 20-65% RE-establishment** of functions the bounded lifetime set (`TASK_SEENMAX`) forgot (node, 2 seeds, `probe-recycle.js`): a late raw `ev.est` is an upper bound on fresh innovation. `#545`-`#600` were five lifts of one allowance, a testing cycle; read this before lifting a sixth.
+  **`#566`/`#602`: `TASK_SWAP` (at the ceiling a variable REPLACED, not added) REMOVED.** Node: pulses of establishment after each swap
+  (2.2-6.4x), and what established was fresh (#601f). The registered field set (A B B A, four 1,300 s legs each, from #565's end state):
+  establishment 0.685x (needed 3x), count 0.983x, size >=255 0.960x. **Node said several-fold, the field said less: design in a field.** A library of
   established functions was proposed again and is `#525`/`#535`: read the record before proposing from theory.
   **`#601b`: `tick` restarts at 0 on every page load**, so a timer that defaults to tick 0 (the swap's spacing did) bars its event for that
   many ticks after EVERY reload, and a chained field reloads each leg: a field smoke caught 0 swaps in 27 universes before a six-hour decision.
+  **`#566`: SWAP REMOVED.** Chains of four legs from #565's end state, A B B A: swaps fired in 27/27 universes, but B established 0.69x A
+  (needed 3x); count 0.98x, depth 0.96x. **And establishment at the ceiling is real: 20,827-27,905 in 87 minutes with swap OFF** once counted
+  across reloads (an upper bound on fresh innovation, #601f). Three engines on the way: an instrument that could not count, then two page crashes.
+  **The same trap, twice in a day: any counter or timer on `tick` reads a chained field one load at a time.** Ask of every in-run measure:
+  does its state survive the save, and does it need more ticks than one leg runs?
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

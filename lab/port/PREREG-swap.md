@@ -53,3 +53,23 @@ If (1) fails: the mechanism did not run; the design is wrong, not tested. If (2)
 back). If (2) holds and (3), (4) or (5) fails: not shipped; written up as innovation at a price; the named next step is a night pair. Reported, not gated: `ev.estD` (deep establishment), swaps
 per universe, registers and ground cells cleared per swap, ticks.
 If shipped: a night on it (measuring session), read for establishment in every leg and `estD` over the night.
+
+**AMENDED (#601c), BEFORE ANY VALID DECISION RUN: the establishment instrument did not survive a reload, so the set restarts.** Found by
+the measuring session after A1 and B1's first three legs. `estRoll` counted 1,000-tick windows on `tick`, which restarts at 0 on every page
+load, and the pools are not saved (after a reload an already-found function's pool is untracked). So a function could establish only within
+one load of at least 2,000 ticks, and a late chained leg runs about 1,000: `ev.est` was 0 in both arms by construction, and `#565`'s "0 from
+leg 7" was the instrument, not the world. Fixed in `#601c` (windows on `tick+estBase`, saved; tracked functions paid 3+ times saved with
+their birth window and this window's count and restored when their pool is re-created: `lab/port/est-save-test.js`; misses 4-13% of later
+establishments, the same in both arms; a running world is byte-identical, `b892f279`, `bb43ec7a`). Consequences:
+- **A new set of four runs, A B B A, on the `#601c` engine** (A = that engine; B = the same one literal flipped). A1 and B1 are kept as
+  design readings of F, z255 and ticks only (their worlds are byte-identical to the new engine's); their `ev.est` is void.
+- **Every `ev` clause is a sum over legs**: the field's `ev` counters reset at each page load, so a chain's figure is the sum over its four
+  legs of (last sample minus first sample of that leg). `F` is the chained union as before.
+- **A's establishment at the ceiling is now UNKNOWN, not 0.** Clause (2)'s numbers stand as registered (B's mean at least 100 and at
+  least 3x A's); "A is expected near 0" is withdrawn. If A establishes plenty, B has to triple it.
+
+**AMENDED (#601e), before any completed decision run: `EST_SAVEMIN` 8.** The set on `4bbc697bb02b` was stopped by its kill rule (A1's page
+crashed in leg 3; the engine without the saved table had fitted). The new default saves fewer tracked functions (misses 16-25% of later
+establishments, the same in both arms). A NEW set of four, A B B A, on the `#601e` engine; same clauses, same kill rule (a page crash
+stops the set). Seen before this amendment, in the aborted A1: 1,824 establishments over three legs with swap off. Clause 2 is NOT
+changed by that number: B still needs a mean of at least 100 and at least 3x A's.

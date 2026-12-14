@@ -1,0 +1,8 @@
+{"t":1001,"est":0,"fresh":0,"re":0,"freshD":0,"reD":0,"winFresh":0,"winRe":0,"seen":891604,"rotated":false,"shadow":891604,"errs":0}
+{"t":2001,"est":595,"fresh":595,"re":0,"freshD":205,"reD":0,"winFresh":595,"winRe":0,"seen":2016501,"rotated":true,"shadow":2016501,"errs":0}
+{"t":3001,"est":1284,"fresh":1284,"re":0,"freshD":686,"reD":0,"winFresh":689,"winRe":0,"seen":3596971,"rotated":true,"shadow":3596971,"errs":0}
+{"t":4001,"est":1960,"fresh":1960,"re":0,"freshD":1037,"reD":0,"winFresh":676,"winRe":0,"seen":5183791,"rotated":true,"shadow":5177151,"errs":0}
+{"t":5001,"est":2419,"fresh":2414,"re":5,"freshD":1334,"reD":1,"winFresh":454,"winRe":5,"seen":6949113,"rotated":true,"shadow":6925255,"errs":0}
+{"t":6001,"est":2545,"fresh":2528,"re":17,"freshD":1409,"reD":12,"winFresh":114,"winRe":12,"seen":8446255,"rotated":true,"shadow":8402756,"errs":0}
+{"t":7001,"est":2608,"fresh":2569,"re":39,"freshD":1431,"reD":28,"winFresh":41,"winRe":22,"seen":10229220,"rotated":true,"shadow":10160006,"errs":0}
+{"t":8001,"est":2684,"fresh":2611,"re":72,"freshD":1458,"reD":49,"winFresh":42,"winRe":33,"seen":12271699,"rotated":true,"shadow":12164783,"errs":0}

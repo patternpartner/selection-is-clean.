@@ -34181,3 +34181,176 @@ about a thousand. Every B arm of the registered decision would have been a no-sw
 `swap-save-test` ok, node now swaps at the first qualifying window. **Any timer compared against `tick` must be saved relative and must not
 default to tick 0: in a field every reload is tick 0.** The same smoke, without a swap, saw the pulse an opening brings: establishment
 0 -> 7,149 (5,579 deep) as the last universes opened their twelfth input. That is what a swap is meant to bring back at the ceiling.
+
+### #565 — A NIGHT ON #600'S ENGINE (allowance 1023 + table 2^20): RATE HOLDS (1.30x), 1.63 billion, CARRIES per tick (1.21x #562, 1.16x above 255), depth 0.87x near its line, the page held
+Measuring session. `PREREG-night13.md`. One field alone, pinned `204fd727ab56` (#600 C), 22 legs of 1,300 s, 27 universes reporting at every
+sample. **Three hosts:** legs 1-6 on v1478 (#562's host); a container restart cut leg 7 and the field came back on a machine running
+**0.7x the ticks a minute under the SAME kernel string v1478** (cut run ~1,800 summed ticks a minute, every run after ~1,250); a second
+restart cut leg 22 onto v1523 (2.30 GHz). So by the prereg's own clause legs 7-22 are compared with #562 **per tick only**; legs 4-6 are the
+same-host stretch. Cut runs' samples dropped (`dedupe-legs.js`); per-leg ticks are counted as the ticks a leg RAN (its last sample minus its
+first, scaled to its samples), because leg 8 reloaded autosaves 7,460 summed ticks behind leg 7's end (a raw leg-to-leg count read 15,457).
+Leg 22 is left out of the per-tick figures below (its rerun reloaded mid-leg state whose finds were not in the union: 3,655 a tick).
+- **RATE HOLDS: legs 20-21 against 4-6: 2,792 against 2,146 a tick, 1.30x** (1.44x with leg 22). Rule: falls under 0.5x.
+- **1,626.5 million distinct functions by leg 22** (#562: 1,756.2, on a faster machine for 16 more legs).
+- **Against #562: CARRIES.** Same host, legs 4-6: count 0.986x, 1.054x per tick. Per tick, legs 4-21: union new **1.212x**, new above 255
+  **1.162x** (legs 7-21: 1.269x, 1.213x). Neither under 0.9x.
+- **Depth near its line: the uncapped grade of what is new is 0.873x #562's (legs 4-21; 1,091 against 1,250; legs 7-21 0.862x)**, against
+  the registered DEEPER-COST threshold of 0.85. Not triggered. #560 sat at 0.852x and #562 recovered: the trade #473 named is back in part,
+  with the count of deep functions per tick still 1.16x.
+- **The page held:** renderer peak 8.4 GB (leg 1) to 11.3-11.6 GB from leg 7 on, flat after that; no universe lost, no renderer kill.
+- **The allowance:** payments a creature an epoch 36 (leg 1), 255 (6), 319 (7), then climbing all night to 487 (22), far under 1023;
+  dropped over the allowance (gNew/outs) 0.000 every leg; full-table refusals 0.003 -> 0.13 (#562: 0.25 by the end at 2^19).
+- **One universe depleted:** u1 under 1,000 at the ends of legs 17-21 (five), holding a cosmos birth price of 1.2 (a dearer birth) through
+  them; #528's fix reverts only UNJUDGED laws at reload, so this one was judged and kept. Reported, no rule.
+- **Establishment: zero from leg 7 to 22** (whole-leg, all 27 universes; 37.7-106.7 per 1,000 ticks in legs 1-6). #562 had bursts until
+  leg 17. This is what `PREREG-swap` (#566) was registered on.
+  **CORRECTED (#566 run, engine session's #601c): that zero is the INSTRUMENT.** `estRoll` windowed on `tick`, which restarts at every
+  load, and the pools were not saved, so nothing could establish unless a universe ran 2,000+ ticks inside one load; from leg 7 each ran
+  ~900-1,000. Late-night establishment in #565 (and #562's late zeros) is UNMEASURED, not 0.
+Caveats: one field each; three hosts; per tick only after leg 6.
+
+### #601c — ESTABLISHMENT DID NOT SURVIVE A RELOAD, so "nothing establishes at the ceiling" was the instrument (counters fixed; world byte-identical)
+
+**Found by the measuring session** during `#566` (A1 complete, B1 three legs: `ev.est` 0 in both arms, swaps in 27 of 27 universes).
+`estRoll` ran at `tick%1000===0` with window `floor(tick/1000)-1`, a function's birth window was set on `tick`, and neither the pools nor
+the tracking arrays (`tBW`, `tNW`) are saved: after a reload an already-found function gets a fresh pool with `tBW=0`, untracked. `tick`
+restarts at 0 on every page load. So a function could be counted as established only if its universe ran 2,000+ ticks inside ONE load.
+`#565`'s night ran 1,365-3,000 ticks a universe a leg in legs 1-6 and under 1,000 from leg 7, exactly where its establishment went to 0
+and stayed. **The headline of `#565`/`#601` ("at the ceiling nothing new ever establishes") is withdrawn**; `#557`'s late decline and
+`#562`'s "late establishment stopped" are suspect for the same reason. What remains: node, which runs continuously, still shows
+establishment at 12 inputs decaying to 5-63 a window by 7,000 ticks without a swap (`#601`'s design), and `#510`'s pattern (establishment
+follows openings) was measured in node. In a field late at the ceiling, establishment is UNMEASURED.
+**The fix (`EST_SAVEMIN`, default 3).** Windows run on `tick+estBase`, where `estBase` is saved with the snapshot (`world.open.eb`).
+Functions still tracked and paid at least `EST_SAVEMIN` times are saved with their birth window and this window's count
+(`world.open.et`) and restored when their pool is re-created by the function's next payment (one lookup at pool creation, none per
+payment). `lab/port/probe-esttrack.js` sized it: a 12-input node universe tracks ~800 thousand pools; most functions that later establish
+were paid 8+ times by then; paid >= 2 is 400-570 thousand entries (5-7 MB) and misses 1.5-7% of later establishments, paid >= 3 is
+58-95 thousand (about 1 MB) and misses 4-13%. 3 is the default; the miss is the same in every arm. `lab/port/est-save-test.js`: a second
+process boots at tick 0, loads the save, re-creates every saved function's pool and gets its birth window and count back (57,904 of
+57,904; 406,261 of 406,261 at `EST_SAVEMIN=2`), and the absolute tick carries. A running world is byte-identical (`b892f279`, 12-input
+`bb43ec7a`; without TASKS the engine before and after agree). `PREREG-swap.md` is amended and the decision set restarts on this engine.
+**The lesson is `#601b`'s, the same day:** a measure on `tick` reads a chained field one load at a time. The swap's timer and the
+establishment counter both needed more ticks than one late leg runs, and both read as findings about the world.
+**Field check (`lab/port/out-est601c/`, three 300 s legs chained from a fresh copy of the `wf2-wfix` field, swap off):** legs 1-2 counted
+0 (about 500 ticks a universe a leg, too few windows yet); leg 3 counted **429 establishments (359 deep)** in a load where no universe ran
+more than about 900 ticks, which the old counter could not count at all (it needed 2,000 in one load). The saves carry it: `eb` summed over
+the three loads (1,137-1,848 ticks a universe), the tracked table 0.6-2.5 MB of base64 a universe, 27 of 27 fingerprints matching.
+**`#601d`: the restore was too heavy for a mature page, now sorted typed arrays.** `#566`'s new set crashed the field's page 568 s into
+A1's leg 2 (renderer 10.5 GB on a 16 GB box), the first load that restored `world.open.et`; `#565` on the engine before never passed
+~11.6 GB in 22 legs. The pending table was a Map of two-element arrays: 108 bytes an entry measured, about 584 MB for 27 universes at 200
+thousand entries, inside the renderer (dedicated workers live there). Now three sorted typed arrays (10 bytes an entry, ~54 MB) with a
+binary search at pool creation; a restored entry is zeroed, not deleted, and unrestored entries within 16 windows are written into the next
+save. `est-save-test` ok (57,904 restored; 57,913 re-saved), `b892f279` unchanged. One crash, so the cause is likely, not shown.
+**`#601e`: ESTABLISHMENT AT THE CEILING IS REAL, and the table is cut to fit the page.** The restarted set's A1 (swap off, `4bbc697bb02b`)
+crashed the page 795 s into leg 3 (renderer 12.3 GB; leg peaks 12.5, 13.5, 13.3+ GB of browser), the kill rule stopped the set, and in
+those three legs the field counted **1,824 establishments (1,219 deep, grade > 8)** at 12 inputs, where `#565` had read 0 from leg 7.
+So the withdrawn headline is now refuted, not just unmeasured: functions keep becoming established at the ceiling, about 20 a universe a
+window. (Seen in an aborted run; `PREREG-swap`'s clause 2 is unchanged and now has a large baseline to triple.) Memory: the first A1 and
+B1, on the engine without the table, ran four legs at 12.1-12.9 GB; with the table at `EST_SAVEMIN` 3 two chains crashed. Default now 8
+(8,600 entries against 57,904 in the node test; misses 16-25% of later establishments, the same in both arms). `est-save-test` ok,
+`b892f279` unchanged. A mature field on a 16 GB box is near its limit with or without it.
+
+### #601f — LATE ESTABLISHMENT AT THE CEILING IS PARTLY RE-ESTABLISHMENT of functions the bounded lifetime set forgot (node, 2 seeds; probe only, world untouched)
+
+The lifetime set is two generations bounded by `TASK_SEENMAX` (#503), so a function unpaid for about two generations is
+forgotten; found again, it counts as first found and can establish a second time. `lab/port/probe-recycle.js` keeps an unbounded
+shadow of every function's first payment and splits each establishment into fresh and re-found. Same world as the design run
+(its `est` matches `out-swap2/s11-w0` window for window), draws nothing. 12 inputs from the start, 8,000 ticks
+(`out-recycle601f/`):
+
+| window ending | seed 11 fresh / re-found | seed 12 fresh / re-found |
+|---|---|---|
+| 2,001-4,001 | 595, 689, 676 / 0 | 582, 568, 1,798 / 0 |
+| 5,001 | 454 / 5 | 252 / 3 |
+| 6,001 | 114 / 12 | 63 / 17 |
+| 7,001 | 41 / 22 (35%) | 11 / 20 (65%) |
+| 8,001 | 42 / 33 (44%) | 194 / 49 (20%) |
+
+Early establishment is all fresh. The decaying tail (`#601`'s "5-63 a window by tick 7,000", which the design runs confirm:
+windows 6-7 read 63/76, 31/244, 5/9 on seeds 11-13) is 20-65% re-establishment, mostly deep (size > 8 in 70-80% of re-finds). So
+**`ev.est` overstates innovation exactly where the ceiling question lives**, and by more as fresh establishment decays. Both arms
+of `#566` carry the same bias, so the A/B clause still compares like with like; but a raw late `ev.est` (including `#601e`'s 1,824
+and A1's 27,905) is an upper bound on fresh innovation, not a count of it. A re-find that establishes is still a real event (a
+function that fell out of use was selected back into common use), it is not a new one. Measuring it in a field needs a record of
+every function ever found, which is what `TASK_SEENMAX` was built to avoid (#503); not built.
+
+**`#601f`, swap on (`TASK_SWAP=1`, same seeds, same probe; `rcs1?-swap.txt`): SWAP'S LATE ESTABLISHMENT IS FRESH.** A swap gives the
+new variable a fresh id (`tVidNext++`, never reused), so functions on it are genuinely new keys. Windows 6-8 (ticks 5,000-8,000):
+seed 11 fresh 264, 1,168, 567 against re-found 18, 12, 17; seed 12 fresh 34, 472, 147 against 0, 7, 1. Re-finds are 2-6% of swap's
+late establishment, against 20-65% in the world without it. On FRESH establishment over those windows swap is 10x (1,999 vs 197)
+and 2.4x (653 vs 268) the swap-off world; the raw `ev.est` ratio understates that, because the swap-off arm's tail is padded with
+re-establishment. Two seeds, design only (node draw order swings severalfold, #397): no ruling. It bears on reading `#566`:
+clause 2 reads raw `ev.est`, which is biased TOWARD the null here, not away from it.
+
+### #566 — PREREG-swap RUN: SWAP REMOVED (establishment 0.69x A, needed 3x); count and depth level; establishment at the ceiling is real once counted across reloads
+Measuring session, running the engine session's `PREREG-swap.md` (amended #601c-#601e before any completed run). Restarts of #565's end
+state (frozen in `/home/user/m566`), each run a CHAIN of 4 legs x 1,300 s (`lab/port/chain566.sh`; every leg reloads what the last left),
+alone, port 8961, order A B B A, all 16 legs on host v1523 (2.30 GHz), no crash. A = `fb72a265be51` (`TASK_SWAP` 0, `EST_SAVEMIN` 8);
+B = `8ba6b2d9ab72` (the one literal `__tk('__TASK_SWAP',0)` -> 1). Engine counters reset at every load, so each `ev` figure is the sum over
+legs of (last minus first sample); F is the chained union (`lab/port/analyse-m566.js`, `DIR=out-m566d`). A-arm ticks 93,130 and 87,724
+(5.8%; void line 15%).
+
+| run | est (deep) | est by leg | F added | z255 | ticks | universes swapped (swaps) | renderer peaks GB |
+|---|---|---|---|---|---|---|---|
+| A1 | 27,905 (20,817) | 0 / 0 / 10,272 / 17,633 | 270.6 M | 438.3 M | 93,130 | 0 | 11.4 11.1 11.3 12.2 |
+| B1 | 19,297 (13,801) | 0 / 0 / 2,259 / 17,038 | 264.7 M | 418.4 M | 89,695 | 27 (35) | 11.6 11.1 12.0 12.2 |
+| B2 | 14,084 (10,322) | 0 / 0 / 0 / 14,084 | 252.1 M | 394.9 M | 85,561 | 27 (41) | 12.1 11.4 12.5 11.7 |
+| A2 | 20,827 (15,513) | 0 / 0 / 4,257 / 16,570 | 255.2 M | 408.6 M | 87,724 | 0 | 12.0 11.2 10.8 11.9 |
+
+- **Rule:** (1) swaps in 27 of 27 universes in both B runs (22 of 27 within leg 1): passes. (2) B's mean establishment 16,691 against
+  A's 24,366: **0.685x, needed >= 3x (and >= 100): FAILS -> TASK_SWAP removed** (the engine session does the removal). (3) F 0.983x: passes.
+  (4) z255 0.960x: passes. (5) universes under 1,000: A 0, B 0: passes.
+- **Per tick** B established 0.71x A (0.190 against 0.269 a tick). B lagged most in leg 3, the first window that can count after the
+  restart (2,259 and 0 against 10,272 and 4,257); leg 4 was close (17,038 and 14,084 against 17,633 and 16,570). Leg 3 also tracks ticks
+  (the set slowed run by run, so later runs reached the second window boundary later): read the leg-3 gap as partly ticks, the
+  four-leg totals as the verdict.
+- **Establishment at the ceiling is REAL, and large, once it survives a reload:** a mature field with swap OFF established 20,827-27,905
+  functions in 87 minutes (about 74% deep, grade > 8). #565's "0 from leg 7" was the instrument (#601c), not the world. Per the engine
+  session's #601f these are an UPPER BOUND on fresh innovation (re-finds of functions the bounded lifetime set has forgotten count again;
+  in node 20-65% of a late tail without swap, 2-6% with it), so the raw count biases clause 2 toward the null; the rule is read as written.
+- Swapping cost nothing measurable in count or depth (0.98x, 0.96x) and did not bring establishment up: retiring a variable did not refill
+  the stock of things coming into lasting use faster than the world already refills it.
+- **On the way (instrument and memory, all before the decision set):** the first set (`out-m566`, engine `4c5537579135`) found the
+  instrument fault: no establishment can count unless a universe runs 2,000+ ticks inside one load, and late legs run ~930 (design readings
+  kept: B1/A1 F 1.030, z255 1.024). The fixed engine `d2f308a54506` crashed the page in A1's leg 2 (`out-m566b`, renderer 10.5 GB: the saved
+  pending table, 108 bytes an entry); `4bbc697bb02b` (typed arrays) crashed in A1's leg 3 (`out-m566c`, 12.3 GB; it had counted 1,824 by
+  then); `EST_SAVEMIN` 8 (`fb72a265be51`) held 16 legs at 10.8-12.5 GB. Kill rule: any crash stopped the set.
+- Counters not exported by the worker: `swapRegs`, `swapGround` read 0 (not whitelisted).
+Caveats: two runs an arm (the prereg accepted that), one saved state, one host, 87 minutes a run.
+
+### #602 — TASK_SWAP REMOVED, per `#566`'s ruling (byte-identical; the measuring session's write-up is `#566` above)
+
+`PREREG-swap.md` clause 2 failed: field establishment with swaps was 0.685x the world without (needed 3x), with swaps firing in 27 of
+27 universes in both B runs, count 0.983x, size >=255 0.960x. The registered consequence was removal, so the code is gone: `tVid`,
+`oSwap`, `oDep`, the key salt in `oKey`, the save and load fields, the two knobs and their rigs (`probe-swap.js`, `swap-save-test.js`).
+Digests unchanged: TASKS `SEED=3 TICKS=2000` b892f279, 12 inputs `SEED=11 TICKS=1500 TASK_N0=12 TASK_NMAX=12` bb43ec7a, no TASKS 19a9b957.
+`open-save-test` 6 ok, `est-save-test` ok. A save written by a swapping world (only the measuring session's #566 fields) now loads with
+its swapped variables read as the originals.
+
+What the miss says, as a reading and not a result. Node design was several-fold for (pulses of 2.2-6.4x, and #601f's FRESH
+establishment 2.4x and 10x), and the field went the other way, lagging most in the first window after the swaps took effect (B legs 3:
+2,259 and 0 against A's 10,272 and 4,257). A swap clears every register and ground cell that depends on the retired variable, and at
+12 inputs in a mature field that is most of them; #484 measured working memory surviving the epoch at about 2x. So the likeliest cost
+is the swap wiping the memory the world finds with, which a short node world from founders holds little of. Not tested, and not a
+reason for a variant: `#454`-`#455`'s pattern is a null followed by a hopeful readout and a new variant.
+
+Where this leaves the innovation question. Establishment at the ceiling is real in the field (#601e: A runs 20,827-27,905 over four
+legs), partly re-establishment of forgotten functions (#601f, node), and by #543 mostly simple functions from a finite stock. Two
+designs aimed at it (#525's library, #601's swap) both failed in the field. The rate of new functions and their depth hold through
+nights (#556-#565). I am not starting a third design for establishment from the same evidence.
+
+### #567 — WHERE A MATURE FIELD'S TICK GOES ON 582899ec3ef0 (after #600's 1023 payments and 2^20 table): the task VM is 83%, the payment table a quarter of it
+Measuring session, for the engine session's next byte-identical speed-up. `lab/port/field-phase.js` on a copy of #565's end state
+(`/home/user/night12/profile-ln14` copied to `/home/user/fp602`; the frozen `/home/user/m566` had been freed, it was a copy of the same
+profile), main's engine `582899ec3ef0`, alone, port 8961, WARM 120 s, SECS 480 s, host v1607 (2.30 GHz, 4 cores). Output
+`lab/port/out-phase602/fp602.json`, renderer memory `fp602.mem` (peak 8.3 GB total).
+- **Rate:** 8,573 ticks summed in 480 s = 1,072 a minute for the field, 39.7 per universe a minute (range 193-466 ticks per universe in
+  480 s). 1,671 creatures per universe (median; 1,586-1,778), 45,348 in all. Mean loop 222 ms a tick (median 209, 80-330); the worker
+  thread is busy 3.89 of 4 cores, so a universe waits 1.4 s between ticks (gap median 1,417 ms): the field is CPU-bound, and a cheaper
+  tick is a faster field one for one.
+- **Shares of the loop (nested; `taskOpN` is inside `executeSoloVM`, the o* and taskNeighbour inside `taskOpN`):** executeSoloVM 0.833,
+  of which taskOpN 0.745, of which **oSlot 0.228** (the payment-table lookup/insert, a third of taskOpN, median 0.327), taskNeighbour 0.101,
+  oHash 0.100, oCanon 0.037, oKey 0.033 (the rest of taskOpN, ~0.25 of the loop, is the word ops themselves). Outside the VM: processGrid
+  0.067, taskTick 0.017, updateParticles 0.009, applyEntropy 0.007, updateChannels 0.004; everything else under 0.003.
+- So the candidates are oSlot (the 2^20 table, #600) and oHash, together about a third of the tick, then taskNeighbour. Not measured: the
+  same profile on 4cf0028cd4b2 (the 2^19 table) to say how much of oSlot #600 added. One host, one 8-minute window, one saved state.
