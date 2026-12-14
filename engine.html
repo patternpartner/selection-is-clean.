@@ -10986,6 +10986,7 @@ function taskNeighbour(i,s){ if(TNB_T===0)return taskNeighbour0(i,s);
         if(tnbBox[q]>xi)gx=tnbBox[q]-xi; else if(xi>tnbBox[q+1])gx=xi-tnbBox[q+1];
         if(tnbBox[q+2]>yi)gy=tnbBox[q+2]-yi; else if(yi>tnbBox[q+3])gy=yi-tnbBox[q+3];
         const lb=gx*gx+gy*gy; if(lb>bd||(best<0&&lb>=bd))continue;
+        if(TNB_PRUNE&&!(((TNB_RM[tnbBox[q+2]>yi?2:tnbBox[q+3]<yi?0:1]&TNB_CM[tnbBox[q]>xi?2:tnbBox[q+1]<xi?0:1])>>s)&1))continue;   /* a sub-cell wholly on one side holds only that side's sectors (#607's masks) */
         for(let j=tnbHead[k];j>=0;j=tnbNext[j]){ if(j===i||j>=N||!palive[j])continue; const ex=px[j]-xi, ey=py[j]-yi, d2=ex*ex+ey*ey; if(d2>bd||d2===0)continue;
           const key=ord+(1048575-j); if(d2===bd&&(best<0||key>=bk))continue;
           if(taskSect(ex,ey)!==s)continue; bd=d2; best=j; bk=key; } } }
