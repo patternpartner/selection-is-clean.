@@ -34514,22 +34514,22 @@ Per tick it found about 1.15x (850 against 741 a tick), on 0.72x the ticks: the 
 and 0.955x per hour). Selecting harder on finders makes a tick dearer, and the pre-registered rule (below 1.0 at 20 minutes: removed) removed
 it. The first attempt (`out-609/first-broken`) read 1.02x and 1.06x at 5 and 9 minutes before the rig stopped sampling; one pair swings by a
 sixth on nothing (#466's A/A), so neither pair is a direction alone, but no reading here suggests a gain per hour.
-**Why a finder's tick is dearer is the open question both results point at**: a new function costs a slot, a seen-set insert, a log entry
-and a ground write that a re-pay does not, and a population of finders makes more of them.
+~~**Why a finder's tick is dearer is the open question both results point at**~~ **CORRECTED the same hour: the pair's tick deficit was not
+the engine.** Node, same seed and engine, 5,000 ticks at 8 inputs: RANKNEW 121.8 s against 142.7 s (CHEAPER ticks), 4.76M functions
+against 5.09M, so 1.10x per CPU-second; it pays half as many payments (6.0M against 11.7M) and its creatures run fewer task ops (5.8 against
+7.3 a program). Each arm's `#long` field profiled ALONE, one after the other (`field-phase.js`, 300 s after 300 s warm, `out-609/phase-rk*.json`):
+RANKNEW 9,313 ticks, shipped 8,763 (1.06x). One RANKNEW universe had crowded (`taskNeighbour` 0.38 of its loop against 0.05-0.15 elsewhere),
+which is a cost of the READ's nine-cell scan in a crowd, not of finding. So the removal rests on one pair whose two browsers did not share
+the machine evenly (u0 ran 6,960 ticks against 13,169). **A pair of fields launched together is not a fair tick comparison when one arm's
+universes crowd**; #611 takes the crowd's cost out of the READ, and the knob is retested after it.
 
-### #570 — WHERE A MATURE FIELD'S TICK GOES ON THE SHIPPED ENGINE ada734d61502 (after #603, #605-#608): no named phase over 15%
-Measuring session, at the engine session's request (its rule: a phase over 15% of the loop is the next speed-up; none, and the speed work
-stops). `field-phase.js` on a fresh copy of #565's end state (`/home/user/fp610`), alone, port 8961, WARM 300 s, SECS 300 s, same host
-model as #567/#568 (Xeon 2.30 GHz, up 2:13, no restart since #568). Output `lab/port/out-phase610/`.
-- **Rate:** 7,195 ticks in 300 s = 1,439 a minute for the field (582899: 1,072; 5fa1e49a: 1,300; different warm-ups, so roughly 1.34x and
-  1.11x). Mean loop 161 ms (222, 181). 44,911 creatures. Workers 95-96% busy in the loop: still CPU-bound.
-- **Shares of the loop** (582899 / 5fa1e49a / ada734d6; nested as in #567): executeSoloVM 0.833 / 0.771 / **0.733**; taskOpN 0.745 / 0.657 /
-  **0.599**; oSlot 0.228 / 0.135 / **0.143**; renderArt - / - / **0.088**; processGrid 0.067 / 0.085 / **0.085**; taskNeighbour 0.101 / 0.127 /
-  **0.064**; oKey 0.033 / 0.042 / 0.048; oCanon 0.037 / 0.047 / 0.037; oHash 0.100 / 0.001 / 0.000; taskTick 0.027; updateParticles 0.018;
-  applyEntropy 0.012; computeVisuals 0.007; the rest under 0.007.
-- **The largest named leaf is oSlot at 14.3%, under the 15% line.** But two remainders are larger and have no name: taskOpN less its named
-  sub-phases is **0.31** of the loop (the word operations themselves), and executeSoloVM less taskOpN is 0.13 (the VM's own interpretation).
-  Either could hold a hot spot the phase list cannot see; a split of taskOpN's remainder by op is the instrument that would say.
-- **renderArt (8.8% of the field) is all in the L1 layer**: its 9 universes spend 14.6% of their loop drawing (up to 24.6% in one); the 8
-  top-row universes, the 9 in L2 and the collective spend ~0. Drawing only, so a viewer pays it, not the world's rules; L1 also ran the
-  most ticks (3,524 of 7,195).
+### #610-#611 — THE DEPTH INSTRUMENT SAMPLED 1 IN 64 (shipped); A CROWD-PROOF READ (tried, removed)
+**#610:** `TASK_ZSAMP` 64 (was 8), agreed with the measuring session (#570's profile put `oSlot`, which includes grading every new function
+and the uncapped grade of the sampled ones, at 14.3% of a mature field's loop). The uncapped grade feeds only `zSum` and `z255`, now x64
+estimates keyed on the function (deterministic, no draws): ~2.5M samples a mature run, 30-60x under run-to-run noise; a small universe's
+per-window `z255` is not exact. Node at 12 inputs: `oSz` 1.1% of a tick at 8, absent at 64. Digests unchanged.
+**#611 (removed):** #609's crowded universe spent 0.38 of its loop in `taskNeighbour`, so a READ in a coarse cell of more than 24 creatures
+searched 4x4 sub-cells with bounding boxes (and #607's masks per sub-cell), ties broken in the plain scan's order. Exact: 0 disagreements
+in 11.2 million READs on three worlds (4.6 million through sub-cells), six digests unchanged. But no gain in node at 8 inputs
+(`taskNeighbour` 8.3-8.4% of a tick plain, 7.6-9.1% with it): the best distance starts at a whole cell and only an eighth of directions
+qualify, so the boxes prune little. Removed; the shipped world's crowding costs 3-15% of a phone universe's loop.
