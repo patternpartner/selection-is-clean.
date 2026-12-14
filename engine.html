@@ -26607,6 +26607,10 @@ function executeSoloVM0(){
 // reuses a slot gives it a new one), and otherwise calls the function as before. Draws nothing. Its test: byte-identical digests,
 // and a verifying build that recomputed every cached lookup counted 0 mismatches.
 const __PG_NONE={};
+/* #608: under REPL a pair acts only while both have fewer than INTERACTION_CAP encounters this tick (1 since #466), and
+   interferenceCreate returns at once, so a partner already at its cap is inert for the rest of the sweep: its distance, reach and the
+   rest are computed and thrown away. It is skipped now. Byte-identical; PG_SKIPSAT=0 restores the full candidate body. */
+const PG_SKIPSAT=(__tk('__PG_SKIPSAT',1)|0)!==0;
 let __pgReach=new Float64Array(0), __pgAct=new Uint8Array(0), __pgRef=[];
 function processGrid(){
   clearGrid();
@@ -26650,6 +26654,7 @@ function processGrid(){
         // allocated first. Each particle sweeps its own radius, so each pays for its own reach and
         // no lineage can impose its sweep cost on the world.
         if(j!==i&&palive[j]&&palive[i]&&(!__STIME||((j<_pgN&&__pgRef[j]===pGenome[j])?__pgAct[j]===1:particleActive(j)))){
+          if(PG_SKIPSAT&&REPL_ON&&pIntCount[j]>=_capK){ j=pnext[j]; continue; }   /* #608: a partner already at its cap can do nothing here (see the note above processGrid) */
           const ddx=px[i]-px[j],ddy=py[i]-py[j],d2=ddx*ddx+ddy*ddy,d=Math.sqrt(d2),minD=pSz[i]+pSz[j];
           const _rJ=(j<_pgN&&__pgRef[j]===pGenome[j])?__pgReach[j]:reachOf(j);
           const iR=_rI;
