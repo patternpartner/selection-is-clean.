@@ -21,6 +21,9 @@ s.post('Profiler.enable',()=>s.post('Profiler.setSamplingInterval',{interval:200
       self.set(key,(self.get(key)||0)+d); }
     const top=[...self.entries()].sort((a,b)=>b[1]-a[1]).slice(0,30).map(([k,v])=>[k,+(100*v/tot).toFixed(1)]);
     if(process.env.OUT)fs.writeFileSync(process.env.OUT,JSON.stringify(profile));
+    if(process.env.LINES){ const want=process.env.LINES.split(','), lt=new Map(); let lsum=0;   /* LINES=taskOpN,oSlot: ticks per source line inside those functions (positionTicks) */
+      for(const n of profile.nodes){ if(!want.includes(n.callFrame.functionName)||!n.positionTicks)continue; for(const p of n.positionTicks){ const k=n.callFrame.functionName+':'+p.line; lt.set(k,(lt.get(k)||0)+p.ticks); lsum+=p.ticks; } }
+      console.log(JSON.stringify([...lt.entries()].sort((a,b)=>b[1]-a[1]).slice(0,25).map(([k,v])=>[k,+(100*v/Math.max(1,lsum)).toFixed(1)]))); }
     console.log(JSON.stringify({warmMsPerTick:+(warmMs/WARM).toFixed(2),profMsPerTick:+(profMs/PROF).toFixed(2),alive:globalThis.__ALIVE(),top},null,0));
   });
 })));

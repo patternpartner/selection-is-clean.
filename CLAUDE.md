@@ -506,6 +506,11 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   must count its own executions. The uncapped grade (`zSum`, `z255`) is now sampled 1 in 8 (`TASK_ZSAMP=1` exact).
   **`#604`: a phone opening the bare link gets `#long`** (small touch screen or under 4 GB reported; `#full` restores the bare default):
   an 18-universe field's page went 3.2 -> 5.6 GB in 24 minutes and still rising; `#long` held 2.2-2.4 GB. `phone-default-test.js`.
+  **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
+  with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
+  skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
+  the bonds are batched per colour (`ART_BONDQ`). **`field-rate.js` could not measure a `#long` field past 2^24 functions (about 10 minutes
+  on a 4-core box)**: the per-arm union was a JS Set, and `#long` is one arm. Fixed (`#609`).
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
