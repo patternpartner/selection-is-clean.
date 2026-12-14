@@ -34367,7 +34367,7 @@ measured filling memory: 18 universes on a Note 8 (it reports 4 GB) and on an iP
 | 9, each with `TASK_NFL 18`, `TASK_SEENMAX 500,000` | 1.78 | 2.20 | 2.45 | 16.6M |
 
 And `#long` as `phone-run.sh` runs it (2 cores, `DEVMEM=4`, the whole browser's memory, `out-phone/long604.*`): 1.6 GB at the start,
-2.2-2.4 GB from minute 12 to 24 and flat; November's run of the same field on that engine was 1.16-1.46 GB. 3.0 million functions.
+2.2-2.4 GB from minute 12 to 24 and flat; November's run of the same field on that day's engine was 1.16-1.46 GB. 3.0 million functions.
 - **Shipped:** a bare link (no hash at all) on a touch screen whose short side is at most 820 CSS pixels, or on any device reporting under
   4 GB, is read as `#long`. Any hash is taken as written; `#full` is the bare default anywhere. `phone-default-test.js` (6/0; 2/4 on the
   page before) checks a phone, an iPhone, a desktop, a small-memory desktop, `#full` and `#layers=0`, and runs in `smoke.sh`.
