@@ -34451,3 +34451,50 @@ B/A: ticks 1.053, **count 1.015**, z255 1.057, zSum 1.066, mean grade 1.007; 0 u
   the gain in distinct functions is not resolved** (B's range 93.4-96.9M overlaps A's 92.4-95.1M). As in #568, own finds (zSum) follow
   ticks more closely than the union does. Main's engine finds about 1.06x what #568's B did on this state (93.7M against 88.3M mean, a
   later hour of the same host; #603's two additions shipped after #568 timed it).
+
+### #605-#608 — WIDE WORDS COPIED NATIVELY, THE PHONE'S BONDS BATCHED, TWO SCANS PRUNED (byte-identical worlds; SHIPPED on #569's ticks 1.053x)
+### #605-#606 — WIDE WORDS COPIED NATIVELY; A PHONE'S TICK IS HALF DRAWING, AND THE BONDS ARE BATCHED (byte-identical worlds)
+**#605: the line profile.** `prof-node.js LINES=` (ticks per source line, `positionTicks`) on #603's engine at 12 inputs: inside the task
+functions the largest lines are word COPIES, 128 u32 each: publishing an output (9.5% of those lines), a READ (8.3%), `oCanon`'s copy
+(6.7%), the ground write (6.1%), INPUT (5.9%), COPY (5.1%). `TypedArray.set(subarray)` measured 38 ns against a loop's 136 at 128 words
+and loses below about 24 (`lab/port/` microbenchmark in the notes' numbers: 1 word 31 against 5). So `oCpy` copies natively from 32 words
+(ten inputs) up and loops below: seven sites on the lean path and the three-array path at 10-11 inputs. Byte-identical on six worlds
+(b892f279, bb43ec7a, 19a9b957, db5ca28d at 8 inputs, and 10 and 11 inputs against #603's engine: 9d4f209c, 24671070). Node: about 6% a run
+at 12 inputs, 2% at 10. **#605b:** the payment table's rebuild staged up to half a million kept pools as small arrays; typed columns now,
+same values (checked with 2 and 3 rebuilds inside the digests; `digest.js` prints `rebuilds`).
+**#606: the phone.** `field-phase.js` timed `render` but a visible universe draws `renderArt` (the art) instead, so on a `#long` field half
+of every loop was unaccounted. Timed (`sim.worker.js` phase list, plus `art.*` sections from an instrumented copy), two cores:
+`renderArt` 0.38-0.48 of a phone universe's loop against the task VM's 0.32; inside it bonds about 46%, bodies 48%, bloom 6%. The bonds were
+one stroke each (several thousand a frame, a colour string each). They are drawn now as one path per bucket (colour to 32 levels a channel,
+alpha to 1/32), as #357b did for the reads. Paired in the same universes, alternate frames: 43 -> 12, 191 -> 35, 17 -> 12 ms a frame.
+Screenshots before and after (`out-phone605/bonds-old.png`, `bonds-new.png`) show the same picture; where two bonds of one bucket cross the
+crossing is lit once. `ART_BONDQ=0` restores. The bodies are mostly the world's own draw program (38-178 ms a frame): not touched, it is the
+selected form. **Caveat:** this browser rasterises in software (swiftshader); a phone's GPU may make drawing cheaper than measured here, so
+the phone's share is an upper bound. Fewer strokes are cheaper either way.
+**#607: a READ scans only the neighbour cells that can hold its sector.** `taskNeighbour` walked all nine cells around a reader and
+kept the nearest creature in the sector it asked for. The cell lists are built in `sunStep` before the VM, and nothing moves a creature
+between there and the end of `executeSoloVM` (every position write in the file was checked: births append past the lists, the pushes and
+overlaps are in `processGrid` and later), so a creature listed a row up has `ey < 0` strictly and one a column left `ex < 0`. `taskSect`'s
+atan2 path rounds at the axes, so each side carries one extra sector; 30 million random offsets (`secttest.js` in the scratch) hit every
+such extra and nothing outside the masks. An assertion build re-scanned every skipped cell over 2,000 ticks: 15.3 million cells skipped,
+113.5 million creatures in them, 0 in the asked sector. Five cells of nine on average. Byte-identical on six worlds. `TNB_PRUNE=0` restores.
+Node, 8 inputs, three pairs: 36.7 against 37.5 ms a tick (about 2%); `taskNeighbour`'s share 9.7% -> 8.1%. Less than five cells of nine
+suggests: the per-call setup and the reader's own cell are most of its cost.
+**#608: the pair loop skips a partner already at its cap.** The line profile (`prof-node.js LINES=loop,processGrid`) put the pair loop's
+candidate test and distance line at 36% of `processGrid`'s ticks. Under REPL a pair acts only while both have fewer than `INTERACTION_CAP`
+encounters (1 since #466) and `interferenceCreate` returns at once, so a partner at its cap is inert for the rest of the sweep: 70% of all
+candidates (41.9 million skipped against 17.8 million evaluated in 1,500 ticks at 8 inputs). Skipped after the existing test, so
+`particleActive` runs as before. Six digests unchanged. Node, three pairs (pinned to different cores, a phone field running beside):
+`processGrid` 12.2% -> 9.2% of a tick, ticks 45.3 -> 43.6 ms. `PG_SKIPSAT=0` restores.
+**The phone after #606-#608** (`out-phone605/phase-607.json`): the art is still 0.33-0.50 of a universe's loop, now mostly the bodies
+(the world's own draw program, a few thousand sprite draws a frame), which are not touched. On a real phone's GPU it may be less.
+**Shipped** on `#569` (measuring session, mature restarts of #565's end state, A B B A B A, one host): ticks 1.053x with each B above the
+A beside it (1.060, 1.053, 1.044), distinct functions 1.015x, inside the design's ~4%. #605 alone was timed; #605b, #606 (drawing only),
+#607 and #608 ship on their digests and node timings, as #603's last two parts did. No world changed, so no knob is needed to restore one;
+`ART_BONDQ=0`, `TNB_PRUNE=0` and `PG_SKIPSAT=0` restore the old code paths for timing.
+**#609 (knob only, default 0): who is paid for re-computing.** At the 8-input ceiling (a phone's world) the share of income that comes
+from functions new to the universe falls from 0.72 (first 1,000 ticks) to about 0.40 and holds through tick 10,000 on two seeds, while new
+functions per window keep rising; at 12 inputs early it is 0.85. Births go by recent income (#530), so at a phone's ceiling 60% of what
+allots a birth is pay for re-computing known functions. `TASK_RANKNEW=1` counts only new-function pay toward that rank (the store still
+gets everything). Its design pair in a `#long` field is the next entry; its first try stopped sampling at 10 minutes because the rig's
+per-arm union was a JS Set, which stops at 2^24 keys, and `#long` puts every universe in one arm (fixed in `field-rate.js`).
