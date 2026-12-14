@@ -34522,3 +34522,14 @@ RANKNEW 9,313 ticks, shipped 8,763 (1.06x). One RANKNEW universe had crowded (`t
 which is a cost of the READ's nine-cell scan in a crowd, not of finding. So the removal rests on one pair whose two browsers did not share
 the machine evenly (u0 ran 6,960 ticks against 13,169). **A pair of fields launched together is not a fair tick comparison when one arm's
 universes crowd**; #611 takes the crowd's cost out of the READ, and the knob is retested after it.
+
+### #610-#611 — THE DEPTH INSTRUMENT SAMPLED 1 IN 64 (shipped); A CROWD-PROOF READ (tried, removed)
+**#610:** `TASK_ZSAMP` 64 (was 8), agreed with the measuring session (#570's profile put `oSlot`, which includes grading every new function
+and the uncapped grade of the sampled ones, at 14.3% of a mature field's loop). The uncapped grade feeds only `zSum` and `z255`, now x64
+estimates keyed on the function (deterministic, no draws): ~2.5M samples a mature run, 30-60x under run-to-run noise; a small universe's
+per-window `z255` is not exact. Node at 12 inputs: `oSz` 1.1% of a tick at 8, absent at 64. Digests unchanged.
+**#611 (removed):** #609's crowded universe spent 0.38 of its loop in `taskNeighbour`, so a READ in a coarse cell of more than 24 creatures
+searched 4x4 sub-cells with bounding boxes (and #607's masks per sub-cell), ties broken in the plain scan's order. Exact: 0 disagreements
+in 11.2 million READs on three worlds (4.6 million through sub-cells), six digests unchanged. But no gain in node at 8 inputs
+(`taskNeighbour` 8.3-8.4% of a tick plain, 7.6-9.1% with it): the best distance starts at a whole cell and only an eighth of directions
+qualify, so the boxes prune little. Removed; the shipped world's crowding costs 3-15% of a phone universe's loop.

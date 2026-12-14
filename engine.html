@@ -10671,7 +10671,7 @@ function sunStep(season){
   for(let y=0;y<FIELD_H;y++)for(let x=0;x<FIELD_W;x++){ const c=y*FIELD_W+x, v=sunField[c];
     sunScratch[c]=v*(1-4*D)+D*((x>0?sunField[c-1]:v)+(x<FIELD_W-1?sunField[c+1]:v)+(y>0?sunField[c-FIELD_W]:v)+(y<FIELD_H-1?sunField[c+FIELD_W]:v)); }
   sunField.set(sunScratch);
-  sunGen++; sunCnt.fill(0); sunHead.fill(-1); for(let i=0;i<N;i++) if(palive[i]){ const c=sunCell(i); sunCnt[c]++; sunNext[i]=sunHead[c]; sunHead[c]=i; }
+  sunCnt.fill(0); sunHead.fill(-1); for(let i=0;i<N;i++) if(palive[i]){ const c=sunCell(i); sunCnt[c]++; sunNext[i]=sunHead[c]; sunHead[c]=i; }
   for(let c=0;c<C;c++){ const n=sunCnt[c]; if(!n)continue; const t=sunField[c]*Math.min(1,SUN_TAKE*n); sunScratch[c]=t/n; sunField[c]-=t; }
   let dem=0, paid=0, tot=0;
   for(let i=0;i<N;i++){ if(!palive[i])continue; const c=sunCell(i); let e=pE[i]+sunScratch[c]; if(TASKS_ON)tEv.sun+=sunScratch[c];
@@ -10960,41 +10960,10 @@ function taskMove(w,r){ const a=w*4, b=r*4; for(let q=0;q<4;q++){ tW[a+q]=tW[b+q
    column right: 2-5 and 6), every one of them seen in 30 million random offsets and none outside. Same winner, same order: byte-identical.
    TNB_PRUNE=0 restores the nine-cell scan. */
 const TNB_PRUNE=(__tk('__TNB_PRUNE',1)|0)!==0, TNB_RM=[0x1F,0xFF,0xF1], TNB_CM=[0xC7,0xFF,0x7C];
-/* #611: A READ IN A CROWD. A coarse cell holding more than TNB_FINE creatures (24) is re-bucketed, once per rebuild of the cell lists, into
-   4x4 sub-cells with bounding boxes, and a sub-cell whose box cannot beat the best distance so far is skipped. The box bound never exceeds
-   a member's own distance (float subtraction and squaring are monotone), and ties are broken in the nine-cell scan's order (coarse cell,
-   then descending index), so the same creature wins: byte-identical. A field universe whose creatures crowd spent up to 38% of its loop
-   here (#609's arm, lab/port/out-609/phase-rk1.json); the shipped world 3-14%. TNB_FINE=0 restores the plain scan. */
-let sunGen=0, tnbGen=-1, tnbHead=null, tnbNext=null, tnbBox=null; const TNB_F=4, TNB_T=Math.max(0,__tk('__TNB_FINE',24)|0);
-function tnbBuild(){ tnbGen=sunGen; const FF=TNB_F*TNB_F, nC=FIELD_W*FIELD_H;
-  if(tnbHead===null||tnbHead.length!==nC*FF){ tnbHead=new Int32Array(nC*FF); tnbBox=new Float64Array(nC*FF*4); }
-  if(tnbNext===null||tnbNext.length<sunNext.length)tnbNext=new Int32Array(sunNext.length);
-  const fw=W/FIELD_W, fh=H/FIELD_H, sw=fw/TNB_F, sh=fh/TNB_F;
-  for(let c=0;c<nC;c++){ if(sunCnt[c]<=TNB_T)continue; const b=c*FF; tnbHead.fill(-1,b,b+FF);
-    for(let k=b;k<b+FF;k++){ const q=k*4; tnbBox[q]=Infinity; tnbBox[q+1]=-Infinity; tnbBox[q+2]=Infinity; tnbBox[q+3]=-Infinity; }
-    const x0=(c%FIELD_W)*fw, y0=((c/FIELD_W)|0)*fh;
-    for(let j=sunHead[c];j>=0;j=sunNext[j]){ const x=px[j], y=py[j], sx=__cl(Math.floor((x-x0)/sw),0,TNB_F-1), sy=__cl(Math.floor((y-y0)/sh),0,TNB_F-1), k=b+sy*TNB_F+sx, q=k*4;
-      tnbNext[j]=tnbHead[k]; tnbHead[k]=j; if(x<tnbBox[q])tnbBox[q]=x; if(x>tnbBox[q+1])tnbBox[q+1]=x; if(y<tnbBox[q+2])tnbBox[q+2]=y; if(y>tnbBox[q+3])tnbBox[q+3]=y; } } }
-function taskNeighbour(i,s){ if(TNB_T===0)return taskNeighbour0(i,s);
-  const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.floor(px[i]/fw),0,FIELD_W-1), cy=__cl(Math.floor(py[i]/fh),0,FIELD_H-1), xi=px[i], yi=py[i], FF=TNB_F*TNB_F;
-  if(tnbGen!==sunGen)tnbBuild();
-  let best=-1, bd=CELL*CELL, bk=0;
-  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){ const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=FIELD_W||y>=FIELD_H)continue; if(TNB_PRUNE&&!(((TNB_RM[dy+1]&TNB_CM[dx+1])>>s)&1))continue;
-    const c=y*FIELD_W+x, ord=((dy+1)*3+(dx+1))*1048576;
-    if(sunCnt[c]>TNB_T){ const b=c*FF;
-      for(let k=b;k<b+FF;k++){ if(tnbHead[k]<0)continue; const q=k*4; let gx=0, gy=0;
-        if(tnbBox[q]>xi)gx=tnbBox[q]-xi; else if(xi>tnbBox[q+1])gx=xi-tnbBox[q+1];
-        if(tnbBox[q+2]>yi)gy=tnbBox[q+2]-yi; else if(yi>tnbBox[q+3])gy=yi-tnbBox[q+3];
-        const lb=gx*gx+gy*gy; if(lb>bd||(best<0&&lb>=bd))continue;
-        if(TNB_PRUNE&&!(((TNB_RM[tnbBox[q+2]>yi?2:tnbBox[q+3]<yi?0:1]&TNB_CM[tnbBox[q]>xi?2:tnbBox[q+1]<xi?0:1])>>s)&1))continue;   /* a sub-cell wholly on one side holds only that side's sectors (#607's masks) */
-        for(let j=tnbHead[k];j>=0;j=tnbNext[j]){ if(j===i||j>=N||!palive[j])continue; const ex=px[j]-xi, ey=py[j]-yi, d2=ex*ex+ey*ey; if(d2>bd||d2===0)continue;
-          const key=ord+(1048575-j); if(d2===bd&&(best<0||key>=bk))continue;
-          if(taskSect(ex,ey)!==s)continue; bd=d2; best=j; bk=key; } } }
-    else for(let j=sunHead[c];j>=0;j=sunNext[j]){ if(j===i||j>=N||!palive[j])continue; const ex=px[j]-xi, ey=py[j]-yi, d2=ex*ex+ey*ey; if(d2>bd||d2===0)continue;
-        const key=ord+(1048575-j); if(d2===bd&&(best<0||key>=bk))continue;
-        if(taskSect(ex,ey)!==s)continue; bd=d2; best=j; bk=key; } }
-  return best; }
-function taskNeighbour0(i,s){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.floor(px[i]/fw),0,FIELD_W-1), cy=__cl(Math.floor(py[i]/fh),0,FIELD_H-1); let best=-1, bd=CELL*CELL;
+/* #611 (tried, removed): a READ in a crowd searching 4x4 sub-cells with bounding boxes and #607's sector masks per sub-cell. Exact
+   (0 disagreements with this scan in 4.1M READs, 1.8M through sub-cells; six digests unchanged), but in node at 8 inputs taskNeighbour went
+   8.3% -> 7.6-9.1% of a tick: the best distance starts at a whole cell and the asked sector is an eighth of directions, so boxes prune little. */
+function taskNeighbour(i,s){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.floor(px[i]/fw),0,FIELD_W-1), cy=__cl(Math.floor(py[i]/fh),0,FIELD_H-1); let best=-1, bd=CELL*CELL;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){ const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=FIELD_W||y>=FIELD_H)continue; if(TNB_PRUNE&&!(((TNB_RM[dy+1]&TNB_CM[dx+1])>>s)&1))continue;
     for(let j=sunHead[y*FIELD_W+x];j>=0;j=sunNext[j]){ if(j===i||j>=N||!palive[j])continue; const ex=px[j]-px[i], ey=py[j]-py[i], d2=ex*ex+ey*ey; if(d2>=bd||d2===0)continue;
       if(taskSect(ex,ey)!==s)continue; bd=d2; best=j; } }
