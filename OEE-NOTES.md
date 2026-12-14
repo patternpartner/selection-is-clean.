@@ -34432,3 +34432,22 @@ A universe's own finds follow its ticks; the union gains less. The engine on mai
 budget) and the memo to what was timed; both are byte-identical on the three worlds, and on #long's (8 inputs, `SEED=11 TICKS=2500`,
 db5ca28d), and in node about 1-7% faster there (two pairs, noise-sized). No knob restores the old engine and none is needed: no
 world changed. `TASK_ZSAMP=1` makes the depth instrument exact again.
+
+### #569 — #605's TYPED-ARRAY COPIES IN A MATURE FIELD: ticks 1.053x (each B above its neighbouring A), distinct functions 1.015x (inside the design's ~4%)
+Measuring session, the engine session's #605 (words of 32+ u32 copied with `TypedArray.set(subarray)`). `lab/port/mature605.sh`, #568's design:
+copies of #565's end state, alone, port 8961, 1,300 s, A B B A B A, all six on one host (v1607, Xeon 2.30 GHz, no restart: up 1:47 at A3).
+A = `10a7c70958f4` (main, #603 shipped), B = `b9e7b2bbe71e`; each run's `.host` logs the sha1 of the engine it served.
+| run | new functions (union) | ticks | z255 (sampled) | zSum (sampled) |
+|---|---|---|---|---|
+| a1 | 93,523,483 | 35,149 | 169.3M | 208.2G |
+| b1 | 96,860,530 | 37,254 | 180.8M | 227.1G |
+| b2 | 95,032,679 | 37,619 | 184.1M | 235.5G |
+| a2 | 95,100,844 | 35,710 | 171.1M | 212.4G |
+| b3 | 93,365,638 | 35,045 | 162.5M | 206.2G |
+| a3 | 92,442,687 | 33,575 | 158.3M | 206.5G |
+B/A: ticks 1.053, **count 1.015**, z255 1.057, zSum 1.066, mean grade 1.007; 0 under 1,000 in all six; memory peak 10.6-11.5 GB.
+- The machine slowed through the set (both arms' last runs are their slowest; A's ticks span 6%), so read B against the A beside it:
+  ticks 1.060, 1.053, 1.044 (B above its neighbour all three times); count 1.036, 0.999, 1.010. **The tick gain is real and about 5%;
+  the gain in distinct functions is not resolved** (B's range 93.4-96.9M overlaps A's 92.4-95.1M). As in #568, own finds (zSum) follow
+  ticks more closely than the union does. Main's engine finds about 1.06x what #568's B did on this state (93.7M against 88.3M mean, a
+  later hour of the same host; #603's two additions shipped after #568 timed it).
