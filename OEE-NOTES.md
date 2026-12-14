@@ -34449,5 +34449,5 @@ B/A: ticks 1.053, **count 1.015**, z255 1.057, zSum 1.066, mean grade 1.007; 0 u
 - The machine slowed through the set (both arms' last runs are their slowest; A's ticks span 6%), so read B against the A beside it:
   ticks 1.060, 1.053, 1.044 (B above its neighbour all three times); count 1.036, 0.999, 1.010. **The tick gain is real and about 5%;
   the gain in distinct functions is not resolved** (B's range 93.4-96.9M overlaps A's 92.4-95.1M). As in #568, own finds (zSum) follow
-  ticks more closely than the union does. Main's engine finds about 1.23x what #568's B did on this state (93.7M against 88.3M mean, a
+  ticks more closely than the union does. Main's engine finds about 1.06x what #568's B did on this state (93.7M against 88.3M mean, a
   later hour of the same host; #603's two additions shipped after #568 timed it).
