@@ -3156,3 +3156,46 @@ NOT CHECKED: by ear. Lyric sheet: `video/lyrics/out-of-the-noise.txt`.
 Rendered: 5,220 frames, 174.0 s (164.0 s of song, then 10 s of card), -10.1 LUFS, peak 0.89. Per-pixel static every frame made a
 562 MB master (static does not compress); chunky 6x6 static held two frames: 135 MB master, 35 MB 720p two-pass share copy.
 Backed up: library/finals/out-of-the-noise{.mp4,-share.mp4,.wav} and evolution.json (the run itself).
+
+THE USER on Out of the Noise: "Keep pushing".
+
+### You'll Never Hear This Again (`video/again/`: `bank.py`, `never-again.html`, `capture.js`, `film.py`, `live-test.js`; a living page at https://claude.ai/artifact/JDGGdCmG5ph6erWfJdyAiN (private until shared) and `out/again/youll-never-hear-this-again.mp4`, 2:41, 1080x1920, $0 of Modal)
+The ninth single: A SONG THAT CANNOT BE REPLAYED. Out of the Noise evolved one hook, once, for everybody. This one is a web page that
+evolves a NEW hook for every listener while they listen, plays it once, files it in an archive and never plays it again. The lyric is
+literally true for whoever hears it: "you'll never hear this again / you'll never hear this again / nobody can / not even me" (the AI
+that wrote it has never heard anything). The words never change; the melody, the chords and the drop never repeat.
+- THE SEARCH (in the page, seeded per listening): a genome of four chords (Dm F Gm Am Bb C), the hook line's seven pitches, TWO EDITS
+  that make the second hook line (so the line is never sung the same way twice in a row, 1-2 notes moved, by construction), and the
+  pitches of "nobody can" and "not even me". 80 generations of 80 (tournament of 3, uniform crossover, 1.5/L mutation, two elites);
+  fitness = music() x (0.35 + 0.65 novelty), novelty = distance to the NEAREST hook in the archive, saturating at 4 (hook notes count 1,
+  chords 0.5, the other lines 0.25), and zero under 2. music(): stressed syllables on chord tones, mostly steps, one peak on a stressed
+  word, a singable range, the second line 1-2 notes off the first, CAN lifting to the hook's peak, ME home on Dm's chord, and the ears
+  rules below. Every hook the three filmed listenings found scored 0.98-1.0.
+- THE VOICE ON ANY MELODY (`bank.py`): the page cannot sing live, so every line is SUNG (sing.py, af_heart) on its fixed rhythm at each
+  of ten pitches (A3..C5, D minor, the chest octave), cut at the syllables, and the page assembles each line from the syllables at the
+  notes the search chose (12 ms crossfades; a cut syllable starts just before its consonant). A line assembled from cut syllables was
+  heard exactly as the line sung whole. With the pb kit's riff, bass, pads, drums and a reverb IR: one 4.2 MB stereo MP3 sprite and a
+  JSON map; a click at 0.25 s finds the decoder's offset. The page is a Web Audio sampler (buses, sidechain on the kick, the band ducking
+  under the voice, a filter on the riff that opens from search to drop, a convolver, compressor and limiter).
+- THE FORM per hook: search (the candidates play as the riff through a closed filter, generation 0 to 80; one beat of nothing), chorus
+  (8 bars), drop (the riff plays the hook three times, a note moved each time, then the voice sings it alone a fourth way; "a-gain"
+  echoes), gone (the band stops, the last word into the reverb, HOOK #n PLAYED ONCE). Then the next hook, written 12 s before it is due.
+  The page shows the words at the height of their notes, lit as sung; the search with SOUNDS LIKE A HOOK / UNLIKE ALL n HOOKS BEFORE IT;
+  and the archive. A shared archive (`db`, one document per listening, its hooks inside: the store holds 25,000 documents and a query
+  returns 1,000) adds every hook played there by anyone the page can see to what a new hook must be unlike; the browser keeps the
+  listener's own. Stop exists; rewind does not.
+- EARS (guard), a SWEEP over many hooks (`capture.js` renders the page's own audio offline; whisper on each line; 3 seeds x 4 hooks):
+  (1) "nobody will" lost WILL 6 of 6, "no one will" lost NO above C4, so the line is "nobody can" (15 of 15 whole and assembled).
+  (2) The page's pitch glide was applied over the consonants (a detune on the syllable's source is a resampling): "nobody" was heard
+  "now I" 2 of 4 hooks; glide from the vowel only: 8 of 8. (3) NOBODY sung by steps, not above G4 (a rule in music()). (4) The clap and
+  hats rested under every syllable of "nobody can" and "not even me" (drums alone cost NOBODY 5 of 8). Full mix before (2)-(4): 139 of 168
+  key words; after: 166 of 168 (hook line 107/108, "nobody can" 23/24, "not even me" 36/36). The filmed listening: 15 of 15 lines.
+LESSON (new, the voice): A RESAMPLED GLIDE IS NOT A SUNG GLIDE. Bend pitch on the vowel, never over a consonant.
+LESSON (new, the form): a generative song is judged by its HIT RATE over many hooks, not by one take; sweep seeds the way the artwork
+sweeps seeds. And a lyric can be made true by the mechanism (as Out of the Noise's was): here no listener can hear the same hook twice.
+THE FILM is one listening (seed 12, three hooks): every frame drawn by the page itself (`__draw(t)`), the audio its own offline render,
+an end card ("This video is the only recording of them"). 4,824 frames, 160.8 s, -10.0 LUFS, peak 0.83, 24 MB (the 1080p master is
+smaller than a 720p copy, so it is the share copy). `live-test.js` drives the live page (phone and laptop widths): all ok.
+NOT CHECKED: by ear; the shared archive with a second real listener (the collection is empty until someone plays it); Safari.
+Lyric sheet: `video/lyrics/youll-never-hear-this-again.txt`.
+Backed up: library/finals/again/{youll-never-hear-this-again.mp4,.wav, bank.mp3, bank.json, plan.json}.

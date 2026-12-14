@@ -21,7 +21,7 @@ function wav(L, R, sr) {
   try {
     const pg = await br.newPage({viewport: {width: 1080, height: 1920}});
     pg.on('pageerror', e => console.error('PAGE', e.message));
-    await pg.goto(`http://127.0.0.1:${PORT}/index.html#render,seed=${SEED}`);
+    await pg.goto(`http://127.0.0.1:${PORT}/index.html#render,seed=${SEED}${process.env.HASHX || ''}`);
     await pg.waitForFunction(() => window.__ready, null, {timeout: 120000});
     const plan = await pg.evaluate(n => window.__plan(n), N);
     const dur = plan.end + 0.5;

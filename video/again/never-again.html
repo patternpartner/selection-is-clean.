@@ -12,6 +12,7 @@
    LAYOUT one screen: stage fills it; on a phone the words take the middle, the archive the bottom third */
 :root{color-scheme:dark;--bg:#0c0a16;--ink:#f4f1ff;--hook:#ff4d6d;--arch:#b9b3ff;--dim:#8a84a8}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
 #stage{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -44,7 +45,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-
 {
 const BPM = 112, BEAT = 60 / BPM, BAR = 4 * BEAT, XF = 0.012;
 const HASH = location.hash.slice(1);
-const RENDER = /render/.test(HASH);
+const RENDER = /render/.test(HASH), NODET = /nodet/.test(HASH);
 const SEED0 = (HASH.match(/seed=(\d+)/) || [])[1];
 const VP = [57, 58, 60, 62, 64, 65, 67, 69, 70, 72];
 const NAMES = ['A', 'B♭', 'C', 'D', 'E', 'F', 'G', 'A', 'B♭', 'C'];
@@ -185,6 +186,9 @@ function buildCycle(k, t0, res) {
     if (i === 0 || x.d >= 2.5) skipK.add(x.b);          // the kick steps out from under the line's first stress and its held word
     skipC.add(x.b);
   });
+  // the clap and hats rest under every syllable of "nobody can" and "not even me": with them, NOBODY was heard 3 of 8 (drums alone)
+  const skipH = new Set();
+  for (const L of ['B', 'C']) for (const x of lineNotes(G, L)) { skipC.add(x.b); skipH.add(x.b); }
   E(tb(C0), 'impact', {bus: 'fx', g: 0.7});
   for (let b = 0; b < 8; b++) {
     const d = G.ch[b % 4];
@@ -194,7 +198,7 @@ function buildCycle(k, t0, res) {
       const beat = b * 4 + q;
       if (!skipK.has(beat)) E(tb(C0 + b, q), 'kick', {g: 0.9, duck: 1});
       if ((q === 1 || q === 3) && !skipC.has(beat)) E(tb(C0 + b, q), 'clap', {g: 0.55});
-      E(tb(C0 + b, q + .5), 'hatc', {g: 0.55, pan: .25});
+      if (!skipH.has(beat + .5)) E(tb(C0 + b, q + .5), 'hatc', {g: 0.55, pan: .25});
       E(tb(C0 + b, q + .5), 'bs' + META.roots[d], {bus: 'bass', g: 0.75});
     }
   }
@@ -284,7 +288,9 @@ function play(c, B, e) {
   const fi = e.fi || 0, fo = e.fo || 0.01;
   g.gain.setValueAtTime(fi ? 0 : e.g, t); if (fi) g.gain.linearRampToValueAtTime(e.g, t + fi);
   g.gain.setValueAtTime(e.g, t + Math.max(fi, dur - fo)); g.gain.linearRampToValueAtTime(0, t + dur);
-  if (e.det) { src.detune.setValueAtTime(e.det, t); src.detune.setValueAtTime(e.det, Math.max(t, e.at)); src.detune.setTargetAtTime(0, Math.max(t, e.at), 0.025); }
+  // the glide from the last note starts at the vowel: a glide over the consonants (a resampling) blurred them, and "nobody"
+  // was heard "now I" on 2 of 4 hooks with it, 0 of 4 without
+  if (e.det && !NODET) { const a = Math.max(t, e.at); src.detune.setValueAtTime(0, t); src.detune.setValueAtTime(e.det * 0.6, a); src.detune.setTargetAtTime(0, a, 0.02); }
   let out = g;
   if (e.pan) { const p = c.createStereoPanner(); p.pan.value = e.pan; g.connect(p); out = p; }
   out.connect(B[e.bus]);
@@ -332,27 +338,41 @@ function tick() {
 }
 
 /* ---------- the archive: this listener's, and everyone's this page can see ---------- */
-let DB = null;
+let DB = null, SHARED = null;
+const SESSION = {id: 'l' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), t: Date.now(), v: []};
 function key(G) { return flat(G).join(''); }
 function loadLocal() { try { const a = JSON.parse(localStorage.getItem('nhta-archive') || '[]'); for (const h of a) ARCHIVE.push({G: unflat(h.v), t: h.t, who: 'you'}); } catch (e) {} }
+function saveShared() {
+  // one document per listening, holding its hooks: the store keeps 25,000 documents and a query returns 1,000
+  if (DB && SESSION.v.length) DB.collection('listenings').doc(SESSION.id).set({t: SESSION.t, v: SESSION.v.slice(-200)}).catch(() => {});
+}
 function remember(cyc) {
   const h = {G: cyc.G, t: Date.now(), who: 'you'}; ARCHIVE.push(h); cyc.n = ARCHIVE.length;
   if (RENDER) return;
   try { const a = JSON.parse(localStorage.getItem('nhta-archive') || '[]'); a.push({v: flat(cyc.G), t: h.t}); localStorage.setItem('nhta-archive', JSON.stringify(a.slice(-3000))); } catch (e) {}
-  if (DB) DB.collection('hooks').doc(key(cyc.G) + '-' + h.t).set({v: key(cyc.G), t: h.t}).catch(() => {});
+  SESSION.v.push(key(cyc.G)); if (SHARED !== null) SHARED++;
+  saveShared();
 }
 async function connectDB() {
-  if (RENDER || !window.claude || !claude.use) return;
+  if (RENDER || !window.claude || !window.claude.use) return;
   try {
-    const db = await claude.use('db'); if (!db) return;
-    const snap = await db.collection('hooks').orderBy('t', 'desc').limit(5000).get();
+    const db = await window.claude.use('db'); if (!db) return;
+    const snap = await db.collection('listenings').orderBy('t', 'desc').limit(1000).get();
     const mine = new Set(ARCHIVE.map(h => key(h.G)));
-    let others = 0;
-    for (const d of snap.docs) { const x = d.data(); if (typeof x.v !== 'string' || x.v.length !== 23 || mine.has(x.v)) continue; ARCHIVE.unshift({G: unflat([...x.v].map(Number)), t: +x.t || 0, who: 'someone'}); mine.add(x.v); others++; }
-    DB = db; SHARED = snap.docs.length;
+    let n = 0;
+    for (const d of snap.docs) {
+      if (d.id === SESSION.id) continue;
+      const x = d.data() || {}; if (!Array.isArray(x.v)) continue;
+      for (const v of x.v) {
+        if (typeof v !== 'string' || !/^\d{23}$/.test(v)) continue;
+        n++; if (mine.has(v)) continue;
+        const g = [...v].map(Number); if (g.slice(0, 4).some(c => !CHORDS.includes(c))) continue;
+        ARCHIVE.unshift({G: unflat(g), t: +x.t || 0, who: 'someone'}); mine.add(v);
+      }
+    }
+    DB = db; SHARED = n + SESSION.v.length; saveShared();
   } catch (e) {}
 }
-let SHARED = null;
 
 /* ---------- the picture ---------- */
 const cv = document.getElementById('stage'), cx = cv.getContext('2d');
@@ -381,7 +401,7 @@ function drawAt(t) {
   cx.fillText(`HOOK #${cyc.n}  ·  ${st}`, pad, pad + hs * 1.25);
   // the stage box
   const top = pad + hs * 2.8, bot = port ? H * 0.72 : H * 0.72, left = pad, right = W - pad;
-  const row = (bot - top) / 11.5, yOf = p => bot - row * (p + 1);
+  const row = (bot - top) / (port ? 13.4 : 11.5), yOf = p => bot - row * (p + 1);
   // pitch rows
   cx.strokeStyle = 'rgba(185,179,255,.08)'; cx.lineWidth = 1;
   for (let p = 0; p < 10; p++) { cx.beginPath(); cx.moveTo(left, yOf(p)); cx.lineTo(right, yOf(p)); cx.stroke(); }
@@ -407,14 +427,14 @@ function drawSearch(cyc, t, x0, x1, yOf, row) {
   for (let j = 0; j < i; j++) contour(sn[j].G, x0, x1, yOf, 0.12, '#b9b3ff', row * 0.18);
   contour(s.G, x0, x1, yOf, 0.95, '#ff4d6d', row * 0.42);
   font(row * 0.5, 600, 'A'); cx.fillStyle = '#f4f1ff'; cx.textBaseline = 'alphabetic';
-  const hy = yOf(9.6);
+  const hy = (x1 - x0) < 700 || H > W * 1.15 ? yOf(11.5) : yOf(9.6);
   cx.fillText(`generation ${s.g}`, x0, hy);
-  const bw = (x1 - x0) * 0.42, by = hy + row * 0.35;
+  const narrow = (x1 - x0) < 700, bw = (x1 - x0) * (narrow ? 0.9 : 0.42), by = hy + row * 0.35;
   [['sounds like a hook', s.m], [`unlike all ${Math.max(0, cyc.n - 1)} hooks before it`, s.n]].forEach(([lab, v], k) => {
-    const xx = x0 + k * (x1 - x0) * 0.5;
-    cx.fillStyle = 'rgba(255,255,255,.12)'; cx.fillRect(xx, by, bw, row * 0.16);
-    cx.fillStyle = k ? '#b9b3ff' : '#ff4d6d'; cx.fillRect(xx, by, bw * v, row * 0.16);
-    font(row * 0.34, 600, 'A'); cx.fillStyle = '#d9d4f2'; cx.fillText(`${lab}  ${Math.round(v * 100)}%`, xx, by + row * 0.55);
+    const xx = narrow ? x0 : x0 + k * (x1 - x0) * 0.5, yy = narrow ? by + k * row * 0.95 : by;
+    cx.fillStyle = 'rgba(255,255,255,.12)'; cx.fillRect(xx, yy, bw, row * 0.16);
+    cx.fillStyle = k ? '#b9b3ff' : '#ff4d6d'; cx.fillRect(xx, yy, bw * v, row * 0.16);
+    font(Math.max(13, row * 0.34), 600, 'A'); cx.fillStyle = '#d9d4f2'; cx.fillText(`${lab}  ${Math.round(v * 100)}%`, xx, yy + row * 0.55);
   });
 }
 function drawWords(cyc, t, sec, x0, x1, yOf, row, port) {
@@ -465,7 +485,17 @@ function drawWords(cyc, t, sec, x0, x1, yOf, row, port) {
     cx.globalAlpha = 1;
     x += ww + g;
   });
-  if (ln.tag === 'A2' || ln.tag === 'A3') {
+  if (gone) {                     // the hook retires: its number, once
+    const u = ease((t - cyc.sec.gone[0] - BAR * 0.7) / (BAR * 0.5));
+    if (u > 0) {
+      cx.globalAlpha = u; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      const f = Math.min((x1 - x0) * 0.2, row * 2.6), cxm = (x0 + x1) / 2, cym = yOf(5);
+      font(f); cx.fillStyle = '#f4f1ff'; cx.fillText(`HOOK #${cyc.n}`, cxm, cym - f * 0.62);
+      font(f * 0.62); cx.fillStyle = '#ff4d6d'; cx.fillText('PLAYED ONCE.', cxm, cym + f * 0.42);
+      cx.globalAlpha = 1; cx.textAlign = 'left';
+    }
+  }
+  if (!gone && (ln.tag === 'A2' || ln.tag === 'A3')) {
     font(row * 0.36, 600, 'A'); cx.fillStyle = '#b9b3ff'; cx.textBaseline = 'alphabetic'; cx.textAlign = 'left';
     const base = ln.tag === 'A2' ? cyc.G.A : cyc.G.A2, cur = ln.syl.map(s => s.p), dn = cur.filter((p, k) => p !== base[k]).length;
     cx.fillText(`not the same as the last time: ${dn} note${dn === 1 ? '' : 's'} moved`, x0, yOf(-0.9));
@@ -478,13 +508,13 @@ function drawArchive(cyc, t, x0, y0, x1, y1, port) {
   font(Math.max(13, (y1 - y0) * 0.075), 600, 'A'); cx.fillStyle = '#d9d4f2'; cx.textBaseline = 'top'; cx.textAlign = 'left';
   const n = list.length;
   cx.fillText(n ? `${n} hook${n === 1 ? '' : 's'} played once and never again` + (SHARED ? ` · ${SHARED} by everyone here` : '') : 'no hooks played yet', x0, y0);
-  const cols = port ? 3 : 8, rows = port ? 2 : 3, gx = (x1 - x0) / cols, gy = (y1 - y0 - (y1 - y0) * 0.16) / rows;
+  const cols = port ? 3 : 8, rows = port ? 1 : 3, gx = (x1 - x0) / cols, gy = (y1 - y0 - (y1 - y0) * 0.16) / rows;
   list.slice(0, cols * rows).forEach((h, i) => {
     const cx0 = x0 + (i % cols) * gx, cy0 = y0 + (y1 - y0) * 0.16 + Math.floor(i / cols) * gy;
     const fresh = i === 0 && goneNow ? ease((t - cyc.sec.gone[0]) / BAR) : 1;
     cx.fillStyle = 'rgba(185,179,255,.06)'; cx.fillRect(cx0 + 2, cy0 + 2, gx - 8, gy - 8);
     const yO = p => cy0 + gy * 0.78 - (gy * 0.62) * p / 9;
-    contour(h.G, cx0 + gx * 0.1, cx0 + gx * 0.86, yO, 0.25 + 0.55 * fresh, i === 0 && goneNow ? '#ff4d6d' : '#b9b3ff', 2.5);
+    contour(h.G, cx0 + gx * 0.1, cx0 + gx * 0.86, yO, 0.25 + 0.55 * fresh, i === 0 && goneNow ? '#ff4d6d' : '#b9b3ff', Math.max(2.5, gy * 0.03));
     font(Math.max(11, gy * 0.13), 600, 'A'); cx.fillStyle = 'rgba(217,212,242,.65)'; cx.fillText(h.who === 'you' ? `#${ARCHIVE.indexOf(h) + 1}` : 'someone', cx0 + gx * 0.1, cy0 + gy * 0.08);
   });
 }
@@ -534,6 +564,7 @@ async function bootLive() {
     ld.textContent = `${CYC.length} hook${CYC.length === 1 ? '' : 's'} played for you and gone. You can stop it; you cannot rewind it.`;
   });
   size(); addEventListener('resize', size); poster();
+  try { ['400 60px Anton', '600 20px Archivo', '800 20px Archivo'].forEach(f => document.fonts.load(f)); } catch (e) {}
 }
 function poster() {
   // before anything plays: the empty stage
@@ -547,7 +578,7 @@ async function bootRender() {
   const raw = await loadBank(() => {});
   const oc = new OfflineAudioContext(2, 48000, 48000);
   SPRITE = await oc.decodeAudioData(raw); calibrate();
-  size(); await document.fonts.ready;
+  size(); await Promise.all(['400 60px Anton', '600 20px Archivo', '800 20px Archivo'].map(f => document.fonts.load(f))); await document.fonts.ready;
   window.__plan = n => { CYC.length = 0; ARCHIVE.length = 0; for (let i = 0; i < n; i++) nextCycle(); return {end: CYC[CYC.length - 1].end, cycles: CYC.map(c => ({t0: c.t0, end: c.end, sec: c.sec, G: c.G, A3: c.A3, A4: c.A4, n: c.n, m: c.res.m, nov: c.res.n, lines: c.lines, snaps: c.res.snaps}))}; };
   window.__audio = async (sec, solo) => {
     const c = new OfflineAudioContext(2, Math.ceil(sec * 48000), 48000);
