@@ -214,6 +214,14 @@
   // took the browser from 1.8 to 3.3 GB in ten minutes, still rising, and each universe ran about 1,800 ticks; this field (2 universes and
   // the collective, no layer underneath, no learning in the collective's mind, every universe capped at 8 inputs) held 1.2-1.5 GB, ran
   // about 10,500 ticks a universe and found 3.6x the functions. A single token, expanded here, so the rest of the page reads it as usual.
+  // #604: A PHONE OPENING THE BARE LINK GETS #long. The default field on a phone is the one #462 measured filling memory (18 universes on
+  // a Note 8, which reports 4 GB; 18 on an iPhone, which reports nothing), and today's universes are heavier: an 18-universe field's page
+  // went 3.2 GB at one minute to 5.6 GB at 24 and was still rising, a 9-universe one 2.3 to 3.8 (lab/port/out-phone603/). A bare link
+  // (no hash) on a touch screen whose short side is at most 820 CSS pixels, or on a device reporting under 4 GB, is read as #long, the
+  // field the user has been running on their phone by hand. Any hash at all is taken as written; #full is the bare default anywhere.
+  if(raw==='') { try{ var _gb=navigator.deviceMemory, _side=Math.min(screen.width|0,screen.height|0);
+    if(((navigator.maxTouchPoints|0)>0&&_side>0&&_side<=820)||(_gb!==undefined&&_gb!==null&&(+_gb)<4)) raw='long'; }catch(_e){} }
+  if(raw==='full') raw='';
   if(/(^|,)long(,|$)/.test(raw)) raw=raw.replace(/(^|,)long(?=,|$)/,'$1n=2,layers=0,nocollearn,arms=TASK_NMAX:8');
   // A saved lineage is a long opaque blob. Anything that is not one of our own options is treated as
   // a genome and gets a single universe, so every link anyone has ever saved still opens its world.
