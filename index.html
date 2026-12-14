@@ -214,6 +214,14 @@
   // took the browser from 1.8 to 3.3 GB in ten minutes, still rising, and each universe ran about 1,800 ticks; this field (2 universes and
   // the collective, no layer underneath, no learning in the collective's mind, every universe capped at 8 inputs) held 1.2-1.5 GB, ran
   // about 10,500 ticks a universe and found 3.6x the functions. A single token, expanded here, so the rest of the page reads it as usual.
+  // #604: A PHONE OPENING THE BARE LINK GETS #long. The default field on a phone is the one #462 measured filling memory (18 universes on
+  // a Note 8, which reports 4 GB; 18 on an iPhone, which reports nothing), and today's universes are heavier: an 18-universe field's page
+  // went 3.2 GB at one minute to 5.6 GB at 24 and was still rising, a 9-universe one 2.3 to 3.8 (lab/port/out-phone603/). A bare link
+  // (no hash) on a touch screen whose short side is at most 820 CSS pixels, or on a device reporting under 4 GB, is read as #long, the
+  // field the user has been running on their phone by hand. Any hash at all is taken as written; #full is the bare default anywhere.
+  if(raw==='') { try{ var _gb=navigator.deviceMemory, _side=Math.min(screen.width|0,screen.height|0);
+    if(((navigator.maxTouchPoints|0)>0&&_side>0&&_side<=820)||(_gb!==undefined&&_gb!==null&&(+_gb)<4)) raw='long'; }catch(_e){} }
+  if(raw==='full') raw='';
   if(/(^|,)long(,|$)/.test(raw)) raw=raw.replace(/(^|,)long(?=,|$)/,'$1n=2,layers=0,nocollearn,arms=TASK_NMAX:8');
   // A saved lineage is a long opaque blob. Anything that is not one of our own options is treated as
   // a genome and gets a single universe, so every link anyone has ever saved still opens its world.
@@ -259,7 +267,7 @@
       try{ sessionStorage.setItem('fieldLoadedMsg','loaded '+_put+' universes'); }catch(_x){}
     }
   }catch(_x){}
-  var OPT = '(n=\\d+|pool=\\d+|nopool|bgpace=\\d+|layers=\\d+|deeppace=\\d+|turn=\\d+|foundcap=\\d+|world=\\d+|arms=[A-Z_0-9:/|]+|armoff=\\d+|nofound|clean|cleanart|hud|solo|reset|prune|collearn|nocollearn|glow|light|dilate(?:=\\d+)?|relativity|tourney|tourp=\\d+|tourv=\\d|factorial=\\d+|core|lite|nolite|mind|nomind|mind=\\d+|mindmode=learn|mindmode=frozen|mindmode=uniform|mindmode=draw|notasks)';
+  var OPT = '(n=\\d+|pool=\\d+|nopool|bgpace=\\d+|layers=\\d+|deeppace=\\d+|turn=\\d+|foundcap=\\d+|world=\\d+|arms=[A-Z_0-9:/|]+|armoff=\\d+|nofound|clean|cleanart|hud|solo|reset|prune|collearn|nocollearn|glow|light|dilate(?:=\\d+)?|relativity|tourney|tourp=\\d+|tourv=\\d|factorial=\\d+|core|mind|nomind|mind=\\d+|mindmode=learn|mindmode=frozen|mindmode=uniform|mindmode=draw|notasks)';
   var isOptions = raw==='' || new RegExp('^'+OPT+'(,'+OPT+')*$').test(raw);
   if(isOptions && /(^|,)reset(,|$)/.test(raw)){
     // #170: every universe has its own slot now, so a reset that only cleared two keys would leave
@@ -393,8 +401,7 @@
   // #430's list less the three parts of the core with a measured effect (MIND #431, REPL_PREY #366, TASK_TROPHP #454), plus the cosmos.
   var CORE = /(?:^|,)core(?:,|$)/.test(raw);
   var CORE_OFF = FACT_LIST.filter(function(n){ return n!=='MIND'&&n!=='REPL_PREY'&&n!=='TASK_TROPHP'; }).concat(['COSMOS','COSMOS_LAW']);
-  function armQ(){ var q=armQ0(); if(!LITE) return q; return q ? q+','+LITE_KNOBS.join(',') : '&knob='+LITE_KNOBS.join(','); }   /* #604 */
-  function armQ0(){ if(CORE) return '&knob='+CORE_OFF.map(function(n){ return n+':0'; }).join(','); if(FACT) return factQ(); if(!ARMS) return ''; return '&knob='+ARMS.list[ARMS.n++ % ARMS.list.length]; }
+  function armQ(){ if(CORE) return '&knob='+CORE_OFF.map(function(n){ return n+':0'; }).join(','); if(FACT) return factQ(); if(!ARMS) return ''; return '&knob='+ARMS.list[ARMS.n++ % ARMS.list.length]; }
   // #424: #tourney gives every universe (surface, layers, grown) the tournament (universe.html); #tourp=N sets its period in seconds.
   var TOURQ = (function(){ if(!/(?:^|,)tourney(?:,|$)/.test(raw)) return ''; var m=raw.match(/(?:^|,)tourp=(\d+)/), v=raw.match(/(?:^|,)tourv=(\d)/); return '&tourney=1'+(m?('&tourp='+m[1]):'')+(v?('&tourv='+v[1]):''); })();
   var BGPACE = (function(){ var m=raw.match(/(?:^|,)bgpace=(\d+)/); var v=m?parseInt(m[1],10):1000;
@@ -432,19 +439,6 @@
   // The cost, so it is written down rather than discovered: measured, twenty-seven universes plateau
   // around 1,750 MB against ~895 for nine. #layers=1 is eighteen and #layers=0 is the old nine, both
   // one edit away if a device will not hold it.
-  // #604: A LITE FIELD FOR A PHONE. A field universe holds about 230 MB from its first minutes and about 310 MB by 24 (an 18-universe
-  // field's page: 3.2 GB at one minute, 5.6 GB at 24, still rising; lab/port/out-phone603/), and a phone's browser kills a page far
-  // below that, so a phone was given a field it could not hold (18 universes on an iPhone, which does not report its memory). A small
-  // touch screen, a device reporting under 4 GB, or #lite: nine universes, no grown ones, and each universe's payment table and
-  // lifetime set a quarter and an eighth the size (TASK_NFL 18, TASK_SEENMAX 500,000). #nolite turns it off; #layers= still wins.
-  var LITE = (function(){
-    if(/(?:^|,)nolite(?:,|$)/.test(raw)) return false;
-    if(/(?:^|,)lite(?:,|$)/.test(raw)) return true;
-    try{ var gb=navigator.deviceMemory; if(gb!==undefined&&gb!==null&&(+gb)<4) return true;
-      var touch=(navigator.maxTouchPoints|0)>0, side=Math.min(screen.width|0,screen.height|0);
-      return touch&&side>0&&side<=820; }catch(_e){ return false; }
-  })();
-  var LITE_KNOBS = ['TASK_NFL:18','TASK_SEENMAX:500000'];
   var LAYERS = (function(){
     var m=raw.match(/(?:^|,)layers=(\d+)/);
     if(m){ var v=parseInt(m[1],10); return Math.max(0,Math.min(8,isFinite(v)?v:2)); }
@@ -454,7 +448,6 @@
     // one layer, because the machines that withhold it are mostly desktops. Only a device that
     // explicitly reports under 4GB gets nothing underneath — at that size eighteen universes would
     // not survive, and half a cube that dies is worse than nine that live.
-    if(LITE) return 0;
     var gb=navigator.deviceMemory;
     if(gb===undefined||gb===null) return 1;
     return (+gb)>=8?2:((+gb)>=4?1:0);
@@ -578,7 +571,6 @@
     var m = raw.match(/(?:^|,)foundcap=(\d+)/);
     if (/(^|,)nofound(,|$)/.test(raw)) return 0;
     if (m) return Math.max(0, Math.min(24, parseInt(m[1],10)||0));
-    if (LITE) return 0;
     // Same reading as LAYERS: a device that explicitly reports little memory gets none, one that
     // withholds the figure is treated as capable-but-unknown.
     var gb = navigator.deviceMemory;
