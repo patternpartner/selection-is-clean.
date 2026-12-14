@@ -34514,8 +34514,14 @@ Per tick it found about 1.15x (850 against 741 a tick), on 0.72x the ticks: the 
 and 0.955x per hour). Selecting harder on finders makes a tick dearer, and the pre-registered rule (below 1.0 at 20 minutes: removed) removed
 it. The first attempt (`out-609/first-broken`) read 1.02x and 1.06x at 5 and 9 minutes before the rig stopped sampling; one pair swings by a
 sixth on nothing (#466's A/A), so neither pair is a direction alone, but no reading here suggests a gain per hour.
-**Why a finder's tick is dearer is the open question both results point at**: a new function costs a slot, a seen-set insert, a log entry
-and a ground write that a re-pay does not, and a population of finders makes more of them.
+~~**Why a finder's tick is dearer is the open question both results point at**~~ **CORRECTED the same hour: the pair's tick deficit was not
+the engine.** Node, same seed and engine, 5,000 ticks at 8 inputs: RANKNEW 121.8 s against 142.7 s (CHEAPER ticks), 4.76M functions
+against 5.09M, so 1.10x per CPU-second; it pays half as many payments (6.0M against 11.7M) and its creatures run fewer task ops (5.8 against
+7.3 a program). Each arm's `#long` field profiled ALONE, one after the other (`field-phase.js`, 300 s after 300 s warm, `out-609/phase-rk*.json`):
+RANKNEW 9,313 ticks, shipped 8,763 (1.06x). One RANKNEW universe had crowded (`taskNeighbour` 0.38 of its loop against 0.05-0.15 elsewhere),
+which is a cost of the READ's nine-cell scan in a crowd, not of finding. So the removal rests on one pair whose two browsers did not share
+the machine evenly (u0 ran 6,960 ticks against 13,169). **A pair of fields launched together is not a fair tick comparison when one arm's
+universes crowd**; #611 takes the crowd's cost out of the READ, and the knob is retested after it.
 
 ### #570 — WHERE A MATURE FIELD'S TICK GOES ON THE SHIPPED ENGINE ada734d61502 (after #603, #605-#608): no named phase over 15%
 Measuring session, at the engine session's request (its rule: a phase over 15% of the loop is the next speed-up; none, and the speed work
@@ -34533,15 +34539,6 @@ model as #567/#568 (Xeon 2.30 GHz, up 2:13, no restart since #568). Output `lab/
 - **renderArt (8.8% of the field) is all in the L1 layer**: its 9 universes spend 14.6% of their loop drawing (up to 24.6% in one); the 8
   top-row universes, the 9 in L2 and the collective spend ~0. Drawing only, so a viewer pays it, not the world's rules; L1 also ran the
   most ticks (3,524 of 7,195).
-
-~~**Why a finder's tick is dearer is the open question both results point at**~~ **CORRECTED the same hour: the pair's tick deficit was not
-the engine.** Node, same seed and engine, 5,000 ticks at 8 inputs: RANKNEW 121.8 s against 142.7 s (CHEAPER ticks), 4.76M functions
-against 5.09M, so 1.10x per CPU-second; it pays half as many payments (6.0M against 11.7M) and its creatures run fewer task ops (5.8 against
-7.3 a program). Each arm's `#long` field profiled ALONE, one after the other (`field-phase.js`, 300 s after 300 s warm, `out-609/phase-rk*.json`):
-RANKNEW 9,313 ticks, shipped 8,763 (1.06x). One RANKNEW universe had crowded (`taskNeighbour` 0.38 of its loop against 0.05-0.15 elsewhere),
-which is a cost of the READ's nine-cell scan in a crowd, not of finding. So the removal rests on one pair whose two browsers did not share
-the machine evenly (u0 ran 6,960 ticks against 13,169). **A pair of fields launched together is not a fair tick comparison when one arm's
-universes crowd**; #611 takes the crowd's cost out of the READ, and the knob is retested after it.
 
 ### #610-#611 — THE DEPTH INSTRUMENT SAMPLED 1 IN 64 (shipped); A CROWD-PROOF READ (tried, removed)
 **#610:** `TASK_ZSAMP` 64 (was 8), agreed with the measuring session (#570's profile put `oSlot`, which includes grading every new function
