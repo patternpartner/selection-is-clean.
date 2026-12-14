@@ -34355,6 +34355,28 @@ profile), main's engine `582899ec3ef0`, alone, port 8961, WARM 120 s, SECS 480 s
 - So the candidates are oSlot (the 2^20 table, #600) and oHash, together about a third of the tick, then taskNeighbour. Not measured: the
   same profile on 4cf0028cd4b2 (the 2^19 table) to say how much of oSlot #600 added. One host, one 8-minute window, one saved state.
 
+### #568 — #603's BYTE-IDENTICAL SPEED-UPS IN A MATURE FIELD: 1.28x the ticks, 1.17x the distinct functions, every B above every A
+Measuring session, the engine session's #603 (grade early exit at 255 with a sampled depth instrument, a `taskSz5` memo, a published
+word's hash computed once, fused refusal hashes; then `taskNeighbour`'s sector without atan2 inside an octant).
+- **(a) Design read** (`field-phase.js`, same state, settings and host model as #567; engine `5fa1e49afa0f`, before the atan2 change):
+  ticks in 480 s 10,397 against 8,573 = **1.213x**, mean loop 181 ms against 222. Shares: oHash 0.100 -> 0.001, oSlot 0.228 -> 0.135,
+  taskOpN 0.745 -> 0.657, taskNeighbour 0.101 -> 0.127 (now the largest single phase in taskOpN after oSlot). `lab/port/out-phase603/`.
+- **(b) Timing check** (`lab/port/mature603.sh`, #505's design): copies of #565's end state (`night12/profile-ln14` + the ln14 union),
+  alone, port 8961, 1,300 s, order A B B A B A, all six on one host (v1607, Xeon 2.30 GHz). A = `582899ec3ef0` (main), B = `3a56f626dd42`.
+  | run | new functions (union) | ticks | z255 | zSum |
+  |---|---|---|---|---|
+  | a1 | 76,444,333 | 26,632 | 122.6M | 155.7G |
+  | a2 | 75,966,748 | 25,897 | 122.8M | 158.0G |
+  | a3 | 74,320,982 | 25,701 | 123.0M | 155.6G |
+  | b1 | 90,240,265 | 33,422 | 159.7M | 198.4G |
+  | b2 | 86,787,890 | 33,169 | 161.7M | 205.6G |
+  | b3 | 87,925,268 | 33,435 | 160.6M | 208.1G |
+  B/A: **count 1.169**, ticks 1.279, z255 1.309 (B's is the 1-in-8 sampled estimate), zSum 1.304, mean grade 1.000. Every B above every A
+  on count and ticks; A's ticks within 3.5% across the set (void rule 15%); 0 universes under 1,000 in all six; memory peak 9.4-11.4 GB.
+- The world is byte-identical, so a universe's own finds should follow its ticks, and they do (z255, zSum ~1.30 on 1.28x the ticks). The
+  field's union count gains less (1.17x): more ticks in the same wall time find more of what other universes, or the union, already hold.
+  The count a viewer gets is the union, so 1.17x is the number. One saved state, one host, 22 minutes a run.
+
 ### #604 — A PHONE OPENING THE BARE LINK GETS `#long` (index.html only; the engine untouched)
 The user runs the field on a phone (#462: a Samsung Note 8; #463: `#long`, by hand). The bare link on a phone still built the field #462
 measured filling memory: 18 universes on a Note 8 (it reports 4 GB) and on an iPhone (it reports nothing). Today's universes are heavier.
