@@ -10951,8 +10951,15 @@ function taskBirth(i){ const o=i*4; tW.fill(0,o,o+4); tJ.fill(0,o,o+4); tDm.fill
 function taskMove(w,r){ const a=w*4, b=r*4; for(let q=0;q<4;q++){ tW[a+q]=tW[b+q]; tJ[a+q]=tJ[b+q]; tDm[a+q]=tDm[b+q]; tRd[a+q]=tRd[b+q]; tRdE[a+q]=tRdE[b+q]; } for(let q=0;q<16;q++)tK[a*4+q]=tK[b*4+q];
   tLast[w]=tLast[r]; tLastE[w]=tLastE[r]; tLastH[w]=tLastH[r]; tLastHv[w]=tLastHv[r]; tLastJ[w]=tLastJ[r]; tLastDm[w]=tLastDm[r]; tLastK[w]=tLastK[r]; tIc[w]=tIc[r]; tPE[w]=tPE[r]; tPN[w]=tPN[r]; if(TASK_GAME){ gHist[w]=gHist[r]; gStrat[w]=gStrat[r]; } tRdI[w]=tRdI[r]; tRx[w]=tRx[r]; tRy[w]=tRy[r]; tRE[w]=tRE[r]; tRT[w]=tRT[r]; iOut[w]=iOut[r]; iRef[w]=iRef[r]; iTriv[w]=iTriv[r]; iPay[w]=iPay[r]; iKid[w]=iKid[r]; iT0[w]=iT0[r]; rInc[w]=rInc[r]; rIncT[w]=rIncT[r]; if(TASK_OPEN)oMove(w,r); }
 // the nearest living particle in sector s (of 8, world axes) within one interaction radius, from the cells sunStep listed this tick
+/* #607: a READ in sector s skips the neighbour cells that cannot hold a creature in that sector. The cell lists are built in sunStep from
+   the positions the VM sees (nothing moves a creature between sunStep and the end of executeSoloVM; births append past the lists), so a
+   creature listed one row up has ey strictly below zero and one a column left has ex strictly below zero. taskSect's atan2 path rounds
+   at the axes, so each side's mask carries one extra sector (row above: 0-3 and 4; row below: 4-7 and 0; column left: 0,1,6,7 and 2;
+   column right: 2-5 and 6), every one of them seen in 30 million random offsets and none outside. Same winner, same order: byte-identical.
+   TNB_PRUNE=0 restores the nine-cell scan. */
+const TNB_PRUNE=(__tk('__TNB_PRUNE',1)|0)!==0, TNB_RM=[0x1F,0xFF,0xF1], TNB_CM=[0xC7,0xFF,0x7C];
 function taskNeighbour(i,s){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.floor(px[i]/fw),0,FIELD_W-1), cy=__cl(Math.floor(py[i]/fh),0,FIELD_H-1); let best=-1, bd=CELL*CELL;
-  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){ const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=FIELD_W||y>=FIELD_H)continue;
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){ const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=FIELD_W||y>=FIELD_H)continue; if(TNB_PRUNE&&!(((TNB_RM[dy+1]&TNB_CM[dx+1])>>s)&1))continue;
     for(let j=sunHead[y*FIELD_W+x];j>=0;j=sunNext[j]){ if(j===i||j>=N||!palive[j])continue; const ex=px[j]-px[i], ey=py[j]-py[i], d2=ex*ex+ey*ey; if(d2>=bd||d2===0)continue;
       if(taskSect(ex,ey)!==s)continue; bd=d2; best=j; } }
   return best; }
