@@ -34354,3 +34354,26 @@ profile), main's engine `582899ec3ef0`, alone, port 8961, WARM 120 s, SECS 480 s
   0.067, taskTick 0.017, updateParticles 0.009, applyEntropy 0.007, updateChannels 0.004; everything else under 0.003.
 - So the candidates are oSlot (the 2^20 table, #600) and oHash, together about a third of the tick, then taskNeighbour. Not measured: the
   same profile on 4cf0028cd4b2 (the 2^19 table) to say how much of oSlot #600 added. One host, one 8-minute window, one saved state.
+
+### #604 — A PHONE OPENING THE BARE LINK GETS `#long` (index.html only; the engine untouched)
+The user runs the field on a phone (#462: a Samsung Note 8; #463: `#long`, by hand). The bare link on a phone still built the field #462
+measured filling memory: 18 universes on a Note 8 (it reports 4 GB) and on an iPhone (it reports nothing). Today's universes are heavier.
+`lab/port/mem-field.sh` (largest renderer, every minute, 24 minutes, this 4-core box, phone viewport, no core pinning; `out-phone603/`):
+
+| Field | 1 min | 12 min | 24 min | Union at 24 min |
+|---|---|---|---|---|
+| 18 universes (what a phone got) | 3.16 GB | 5.20 | 5.60, still rising | 57.1M |
+| 9 universes (`#layers=0`) | 2.32 | 3.23 | 3.77 | 44.3M |
+| 9, each with `TASK_NFL 18`, `TASK_SEENMAX 500,000` | 1.78 | 2.20 | 2.45 | 16.6M |
+
+And `#long` as `phone-run.sh` runs it (2 cores, `DEVMEM=4`, the whole browser's memory, `out-phone/long604.*`): 1.6 GB at the start,
+2.2-2.4 GB from minute 12 to 24 and flat; November's run of the same field on that engine was 1.16-1.46 GB. 3.0 million functions.
+- **Shipped:** a bare link (no hash at all) on a touch screen whose short side is at most 820 CSS pixels, or on any device reporting under
+  4 GB, is read as `#long`. Any hash is taken as written; `#full` is the bare default anywhere. `phone-default-test.js` (6/0; 2/4 on the
+  page before) checks a phone, an iPhone, a desktop, a small-memory desktop, `#full` and `#layers=0`, and runs in `smoke.sh`.
+- **Not shipped: smaller tables a universe.** They save about 150 MB a universe and the union fell to 0.37x, partly the rig (a lifetime
+  record cut at 250 thousand loses what a universe found between two reads a minute apart). The phone gets fewer universes instead,
+  which #462 measured as finding MORE on a constrained machine.
+- **In node a universe's live JS heap is about 37 MB after a collection** (`lab/port/heap-node.js`, 12 inputs, 1,500 ticks), its typed
+  arrays about 115 MB (`mem-node.js`); node's RSS (about 1 GB) is mostly collected garbage not returned, so it says little about a phone.
+- Not measured: a real phone. The 820-pixel line puts small tablets with the phones and large ones with desktops.
