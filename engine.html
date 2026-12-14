@@ -10831,7 +10831,8 @@ const tKey=(TASK_IN===5)?new Uint32Array(TASK_NF):null, tSlots=(TASK_IN===5)?new
 const tWin=new Uint32Array(TASK_IN===5?5:4);
 const tW=TASKS_ON?new Uint32Array(CAP*4):null, tJ=TASKS_ON?new Uint32Array(CAP*4):null, tDm=TASKS_ON?new Uint32Array(CAP*4):null;
 const tK=TASKS_ON?new Int32Array(CAP*16).fill(-1):null;   // per word, the keys of up to 4 clean read functions that fed it
-const tLast=TASKS_ON?new Uint32Array(CAP):null, tLastE=TASKS_ON?new Int32Array(CAP).fill(-1):null, tLastJ=TASKS_ON?new Uint32Array(CAP):null, tLastDm=TASKS_ON?new Uint32Array(CAP):null, tLastK=TASKS_ON?new Int32Array(CAP).fill(-1):null;
+const tLast=TASKS_ON?new Uint32Array(CAP):null, tLastE=TASKS_ON?new Int32Array(CAP).fill(-1):null, tLastH=TASKS_ON?new Uint32Array(CAP):null, tLastHv=TASKS_ON?new Uint8Array(CAP):null,   /* #603: the hash of a published word, filled by its first reader */
+   tLastJ=TASKS_ON?new Uint32Array(CAP):null, tLastDm=TASKS_ON?new Uint32Array(CAP):null, tLastK=TASKS_ON?new Int32Array(CAP).fill(-1):null;
 const tIc=TASKS_ON?new Uint8Array(CAP):null, tPE=TASKS_ON?new Int32Array(CAP).fill(-1):null;
 // #472 SHIPPED (lab/port/PREREG-pays.md): TASK_PAYS, payments a creature may take an epoch (was 1). 8 of 8 field pairs ahead,
 // median 1.93x distinct functions at 20 minutes, size 17+ 1.55x. #474 SHIPPED (PREREG-pays4.md): 4, against 2: 8 of 8 ahead, median 1.46x,
@@ -10943,10 +10944,10 @@ function taskTick(){   // once per tick, before the solo programs run: the epoch
   if(TASK_IN===5&&tick+estBase>0&&(tick+estBase)%1000===0)estRoll();
   if(TASK_IN===5){ if(TASK_LAZYR)tRefillN++; else for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); } if(TASK_GAME&&oRowInv)gameTick(); return; }   // #513
   for(let T=0;T<TASK_NF;T++)tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); }
-function taskBirth(i){ const o=i*4; tW.fill(0,o,o+4); tJ.fill(0,o,o+4); tDm.fill(0,o,o+4); tK.fill(-1,o*4,o*4+16); tLast[i]=0; tLastE[i]=-1; tLastJ[i]=0xFFFFFFFF; tLastDm[i]=0; tLastK[i]=-1;
+function taskBirth(i){ const o=i*4; tW.fill(0,o,o+4); tJ.fill(0,o,o+4); tDm.fill(0,o,o+4); tK.fill(-1,o*4,o*4+16); tLast[i]=0; tLastE[i]=-1; tLastHv[i]=0; tLastJ[i]=0xFFFFFFFF; tLastDm[i]=0; tLastK[i]=-1;
   tIc[i]=0; tPE[i]=-1; tRdE.fill(-1,o,o+4); tRdI[i]=0; tRE[i]=-1; if(TASK_OPEN)oBirth(i); if(TASK_GAME){ gHist[i]=0; gStrat[i]=0xFFFF; } }
 function taskMove(w,r){ const a=w*4, b=r*4; for(let q=0;q<4;q++){ tW[a+q]=tW[b+q]; tJ[a+q]=tJ[b+q]; tDm[a+q]=tDm[b+q]; tRd[a+q]=tRd[b+q]; tRdE[a+q]=tRdE[b+q]; } for(let q=0;q<16;q++)tK[a*4+q]=tK[b*4+q];
-  tLast[w]=tLast[r]; tLastE[w]=tLastE[r]; tLastJ[w]=tLastJ[r]; tLastDm[w]=tLastDm[r]; tLastK[w]=tLastK[r]; tIc[w]=tIc[r]; tPE[w]=tPE[r]; tPN[w]=tPN[r]; if(TASK_GAME){ gHist[w]=gHist[r]; gStrat[w]=gStrat[r]; } tRdI[w]=tRdI[r]; tRx[w]=tRx[r]; tRy[w]=tRy[r]; tRE[w]=tRE[r]; tRT[w]=tRT[r]; iOut[w]=iOut[r]; iRef[w]=iRef[r]; iTriv[w]=iTriv[r]; iPay[w]=iPay[r]; iKid[w]=iKid[r]; iT0[w]=iT0[r]; rInc[w]=rInc[r]; rIncT[w]=rIncT[r]; if(TASK_OPEN)oMove(w,r); }
+  tLast[w]=tLast[r]; tLastE[w]=tLastE[r]; tLastH[w]=tLastH[r]; tLastHv[w]=tLastHv[r]; tLastJ[w]=tLastJ[r]; tLastDm[w]=tLastDm[r]; tLastK[w]=tLastK[r]; tIc[w]=tIc[r]; tPE[w]=tPE[r]; tPN[w]=tPN[r]; if(TASK_GAME){ gHist[w]=gHist[r]; gStrat[w]=gStrat[r]; } tRdI[w]=tRdI[r]; tRx[w]=tRx[r]; tRy[w]=tRy[r]; tRE[w]=tRE[r]; tRT[w]=tRT[r]; iOut[w]=iOut[r]; iRef[w]=iRef[r]; iTriv[w]=iTriv[r]; iPay[w]=iPay[r]; iKid[w]=iKid[r]; iT0[w]=iT0[r]; rInc[w]=rInc[r]; rIncT[w]=rIncT[r]; if(TASK_OPEN)oMove(w,r); }
 // the nearest living particle in sector s (of 8, world axes) within one interaction radius, from the cells sunStep listed this tick
 function taskNeighbour(i,s){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.floor(px[i]/fw),0,FIELD_W-1), cy=__cl(Math.floor(py[i]/fh),0,FIELD_H-1); let best=-1, bd=CELL*CELL;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){ const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=FIELD_W||y>=FIELD_H)continue;
@@ -11247,12 +11248,12 @@ function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o
     const b=a*OWM; let nz=0; for(let x=0;x<WD;x++){ oW[D+x]=oL[b+x]; nz|=oL[b+x]; } if(nz)tEv.readHits++;
     tRx[i]=px[a]; tRy[i]=py[a]; tRE[i]=e; tRT[i]=tLastK[a];
     if(!oLeanOn)for(let x=0;x<WD;x++){ oJ[D+x]=nz?oLJ[b+x]:0; oD[D+x]=nz?oLD[b+x]:0; } tK.fill(-1,kD*4,kD*4+4); if(nz&&tLastK[a]>=0)tK[kD*4]=tLastK[a];
-    const q=o+tRdI[i]; tRd[q]=oHash(oW,D,false); tRdE[q]=e; tRdI[i]=(tRdI[i]+1)&3; return; }
+    const q=o+tRdI[i]; if(tLastHv[a]===0){ tLastH[a]=oHash(oL,b,false); tLastHv[a]=1; } tRd[q]=tLastH[a];   /* #603: oW holds exactly oL's word here */ tRdE[q]=e; tRdI[i]=(tRdI[i]+1)&3; return; }
   // T_OUTPUT: published first, then judged
-  tEv.outs++; iOut[i]++; let dirty=0; { const b=i*OWM; if(oLeanOn){ for(let x=0;x<WD;x++)oL[b+x]=oW[D+x]; } else for(let x=0;x<WD;x++){ oL[b+x]=oW[D+x]; oLJ[b+x]=oJ[D+x]; oLD[b+x]=oD[D+x]; dirty|=oJ[D+x]; } } tLastE[i]=e; if(oCanOn){ let v=0; for(let q=0;q<32;q++){ const k=oRow[q]; v|=((oW[D+(k>>>5)]>>>(k&31))&1)<<q; } tLast[i]=v>>>0; } else tLast[i]=oW[D]; if(TASK_GLOW===2)lightEmit(i,D,WD,tLastK[i]);   // the first 32 rows, for the sound and the display only: the open world never reads tLast
+  tEv.outs++; iOut[i]++; let dirty=0; { const b=i*OWM; if(oLeanOn){ for(let x=0;x<WD;x++)oL[b+x]=oW[D+x]; } else for(let x=0;x<WD;x++){ oL[b+x]=oW[D+x]; oLJ[b+x]=oJ[D+x]; oLD[b+x]=oD[D+x]; dirty|=oJ[D+x]; } } tLastE[i]=e; tLastHv[i]=0; if(oCanOn){ let v=0; for(let q=0;q<32;q++){ const k=oRow[q]; v|=((oW[D+(k>>>5)]>>>(k&31))&1)<<q; } tLast[i]=v>>>0; } else tLast[i]=oW[D]; if(TASK_GLOW===2)lightEmit(i,D,WD,tLastK[i]);   // the first 32 rows, for the sound and the display only: the open world never reads tLast
   let m=0, key=0; if(dirty===0){ m=oCanon(oW,D); key=(m===5&&(oF[0]===0||oF[0]===0xFFFFFFFF))?0:oKey(m); } tLastK[i]=key!==0?taskFind5(key):-1;
   { let rd=false; for(let q=o;q<o+4;q++) if(tRdE[q]===e){ rd=true; break; }   /* #603: the two hashes only when a word was read this epoch, in one pass (oHash's arithmetic) */
-    if(rd){ let hv=2166136261, hn=2166136261; for(let x=0;x<WD;x++){ const v=oW[D+x]; hv=Math.imul(hv^v,16777619); hv^=hv>>>13; hn=Math.imul(hn^~v,16777619); hn^=hn>>>13; } hv>>>=0; hn>>>=0;
+    if(rd){ let hv=2166136261, hn=2166136261; for(let x=0;x<WD;x++){ const v=oW[D+x]; hv=Math.imul(hv^v,16777619); hv^=hv>>>13; hn=Math.imul(hn^~v,16777619); hn^=hn>>>13; } hv>>>=0; hn>>>=0; tLastH[i]=hv; tLastHv[i]=1;
       for(let q=o;q<o+4;q++){ if(tRdE[q]!==e)continue; const w=tRd[q]; if(hv===w||hn===w){ tEv.refused++; iRef[i]++; return; } } } }   // a copy or a complement of a word read this epoch
   if(dirty!==0){ tEv.dirty++; return; }
   if(key===0||(m===5&&TASK_TRIV5.indexOf(key)>=0)){ tEv.trivial++; iTriv[i]++; return; }
