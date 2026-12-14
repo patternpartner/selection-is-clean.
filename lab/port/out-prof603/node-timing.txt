@@ -1,0 +1,6 @@
+old 34.81 51.62 [["taskOpN:11200",26.4],["oSz:11093",14.5],["render:26701",6.8],["processGrid:26554",6.5],["taskNeighbour:10927",6.3],["executeSoloVM0:26487",4.8],["vmStep:25456",3.6],["loop:28022",3.2],["oSlot:11098",2.9],["executeVM:25510",2.5],["taskRebuild5:10902",2.2],["oHash:11101",2]]
+new 32.83 48.68 [["taskOpN:11219",27.3],["processGrid:26575",7.5],["render:26722",7.4],["oSzC:11109",6.6],["executeSoloVM0:26508",6.5],["taskNeighbour:10932",4.7],["vmStep:25477",4.1],["loop:28043",3.7],["executeVM:25531",3.3],["oSlot:11116",3.1],["taskRebuild5:10907",3.1],["(garbage collector):0",1.6]]
+old 36.11 56.8 [["taskOpN:11200",25.2],["oSz:11093",13.4],["processGrid:26554",6.8],["render:26701",6.4],["executeSoloVM0:26487",6.2],["taskNeighbour:10927",5.7],["loop:28022",3.7],["vmStep:25456",3.5],["executeVM:25510",3],["oSlot:11098",2.8],["taskRebuild5:10902",2.1],["oHash:11101",1.9]]
+new 33.7 49.48 [["taskOpN:11219",27.1],["processGrid:26575",7.5],["render:26722",7.4],["oSzC:11109",6.6],["executeSoloVM0:26508",6.4],["taskNeighbour:10932",4.7],["vmStep:25477",4.1],["loop:28043",4],["executeVM:25531",3.2],["oSlot:11116",3.1],["taskRebuild5:10907",2.4],["(garbage collector):0",1.7]]
+
+[exited with code 0]

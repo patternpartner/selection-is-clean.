@@ -11124,18 +11124,22 @@ function oSz(off,m,neg){ if(m===5){ let x=oF[off]; if(neg)x=~x; x>>>=0; return x
   const a=oSz(off,m-1,neg), b=oSz(off+h,m-1,neg);
   if(a<0&&b<0)return a===-1?0:1;   // the bare input, or its complement
   if(a===-1)return b+4; if(b===-1)return a+5; if(a===-2)return 1+oSz(off+h,m-1,!neg); if(b===-2)return 2+oSz(off,m-1,!neg); return a+b+4; }
-/* #603: min(cap, oSz) exactly, stopping as soon as a half reaches cap (a grade is at least each non-constant half's grade), for the two
-   callers that keep only the clamped grade (a new word written to the ground, and the ground's rebuild). oSlot stays uncapped: zSum reads it. */
-function oSzC(off,m,neg,cap){ if(m===5){ let x=oF[off]; if(neg)x=~x; x>>>=0; if(x===0)return -1; if(x===0xFFFFFFFF)return -2; const z=taskSz5(x); return z<cap?z:cap; }
-  const h=1<<(m-6); let eq=true; for(let x=0;x<h;x++) if(oF[off+x]!==oF[off+h+x]){ eq=false; break; } if(eq)return oSzC(off,m-1,neg,cap);
-  const a=oSzC(off,m-1,neg,cap); if(a>=cap){ const one=neg?0:0xFFFFFFFF; let c1=true; for(let x=0;x<h;x++) if((oF[off+h+x]>>>0)!==one){ c1=false; break; }   /* a constant-1 sibling means the complement of this half is graded instead */
-    if(!c1)return cap; const r=2+oSzC(off,m-1,!neg,cap); return r<cap?r:cap; }
-  const b=oSzC(off+h,m-1,neg,cap); if(b>=cap){ if(a!==-2)return cap; const r=1+oSzC(off+h,m-1,!neg,cap); return r<cap?r:cap; }
-  let r; if(a<0&&b<0)r=a===-1?0:1; else if(a===-1)r=b+4; else if(b===-1)r=a+5; else if(a===-2)r=1+oSzC(off+h,m-1,!neg,cap); else if(b===-2)r=2+oSzC(off,m-1,!neg,cap); else r=a+b+4;
-  return r<cap?r:cap; }
+/* #603b: the clamped grade with a budget: below cap the value is exact, at or above cap any value >= cap (callers clamp). Each half is
+   graded only as far as the budget the other half leaves; a constant half (read directly, never inferred from a budget) takes the
+   original's branch. lab/port/szb-test.js checks it against oSz at caps 1-255 on words with constant, copied and complemented halves. */
+function oCst(off,h,neg){ const v0=oF[off]>>>0; if(v0!==0&&v0!==0xFFFFFFFF)return 0; for(let x=1;x<h;x++) if((oF[off+x]>>>0)!==v0)return 0; return ((v0===0)!==neg)?-1:-2; }   // -1 constant 0, -2 constant 1 (under neg), 0 not constant
+function oSzB(off,m,neg,cap){ if(m===5){ let x=oF[off]; if(neg)x=~x; x>>>=0; return x===0?-1:x===0xFFFFFFFF?-2:taskSz5(x); }
+  const h=1<<(m-6); let eq=true; for(let x=0;x<h;x++) if(oF[off+x]!==oF[off+h+x]){ eq=false; break; } if(eq)return oSzB(off,m-1,neg,cap);
+  const a=oSzB(off,m-1,neg,cap);
+  if(a>=cap){ if(oCst(off+h,h,neg)!==-2)return cap; return cap-2<1?cap:2+oSzB(off,m-1,!neg,cap-2); }
+  const cb=oCst(off+h,h,neg);
+  if(a===-2){ if(cb!==0)return 1; return cap-1<1?cap:1+oSzB(off+h,m-1,!neg,cap-1); }
+  if(a===-1){ if(cb!==0)return 0; return cap-4<1?cap:4+oSzB(off+h,m-1,neg,cap-4); }
+  if(cb===-1)return a+5; if(cb===-2)return cap-2<1?cap:2+oSzB(off,m-1,!neg,cap-2);
+  const r=cap-a-4; if(r<1)return cap; return a+4+oSzB(off+h,m-1,neg,r); }
 function oSlot(key,m){ let h=Math.imul(key,2654435761)>>>TASK_NFS;
   for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===key)return h; if(k===0){ if(tSlotN>=TASK_NF*0.9){ tEv.full=(tEv.full|0)+1; return -1; }
-      let z, z0; if(m===5){ z0=taskSz5(key); z=z0; oZ0Key=key; oZ0V=z0; oZ0W=1; } else { z=Math.max(1,oSzC(0,m,false,255));   /* #603: the world's grade stops at 255; the uncapped one (zSum only) for 1 key in TASK_ZSAMP, weighted */
+      let z, z0; if(m===5){ z0=taskSz5(key); z=z0; oZ0Key=key; oZ0V=z0; oZ0W=1; } else { z=Math.max(1,Math.min(255,oSzB(0,m,false,255)));   /* #603: the world's grade stops at 255; the uncapped one (zSum only) for 1 key in TASK_ZSAMP, weighted */
         if(TASK_ZSAMP<=1||((key>>>0)%TASK_ZSAMP)===0){ z0=oSz(0,m,false); oZ0Key=key; oZ0V=z0; oZ0W=TASK_ZSAMP>1?TASK_ZSAMP:1; } } tKey[h]=key; TASK_SZ[h]=z; oM[h]=m; oC[h]=oDeps(m); tCap[h]=TASK_CAP*z*(oZE>TASK_ZREF?TASK_ZREF/oZE:1); tRes[h]=tCap[h]; if(TASK_LAZYR)tResAt[h]=tRefillN; tSlots[tSlotN++]=h; if(estPend!==null){ const i=estPendFind(key); if(i>=0&&estPB[i]>0){ tBW[h]=estPB[i]; tNW[h]=Math.floor((tick+estBase)/1000)===estPendW?estPN[i]:0; estPB[i]=0; } } return h; } } return -1; }
 function oHash(arr,off,neg){ let h=2166136261; for(let x=0;x<oWD;x++){ const v=neg?~arr[off+x]:arr[off+x]; h=Math.imul(h^v,16777619); h^=h>>>13; } return h>>>0; }
 /* #601 TASK_SWAP (an input replaced at the 12-input ceiling) was REMOVED by #602 after #566's field set: 0.685x the establishments (needed 3x). */
@@ -11233,7 +11237,7 @@ function taskGlow(i,kD,D,e,WD){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.f
 // and not counted. #457: 5-13 such words for each recorded one; one design pair 1.06x, deeper at every mark.
 const TASK_GNEW=TASK_OPEN&&(__tk('__TASK_GNEW',0)|0)!==0;
 function seen5Has(F){ return seen5HasIn(tSet5,F)||(tSet5Old!==null&&seen5HasIn(tSet5Old,F)); }   // #503: either generation
-function groundNew(i,key,m,WD,e){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=m===5?taskSz5(key):Math.max(1,oSzC(0,m,false,255)); for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gNew=(tEv.gNew|0)+1; }
+function groundNew(i,key,m,WD,e){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=m===5?taskSz5(key):Math.max(1,Math.min(255,oSzB(0,m,false,255))); for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gNew=(tEv.gNew|0)+1; }
 function oBirth(i){ if(oGl!==null)oGl.fill(0,i*4,i*4+4); const b=i*4*OWM; oW.fill(0,b,b+4*OWM); oJ.fill(0,b,b+4*OWM); oD.fill(0,b,b+4*OWM); }
 function oMove(w,r){ if(oGl!==null)for(let q=0;q<4;q++)oGl[w*4+q]=oGl[r*4+q]; const a=w*4*OWM, b=r*4*OWM; for(let x=0;x<4*OWM;x++){ oW[a+x]=oW[b+x]; oJ[a+x]=oJ[b+x]; oD[a+x]=oD[b+x]; } const c=w*OWM, d=r*OWM; for(let x=0;x<OWM;x++){ oL[c+x]=oL[d+x]; oLJ[c+x]=oLJ[d+x]; oLD[c+x]=oLD[d+x]; } }
 function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o=i*4, kD=o+d, kS=o+s, D=kD*OWM, S=kS*OWM, e=tEpoch, WD=oWD;
@@ -11295,7 +11299,7 @@ function oLoad(O){ try{ if(!O||typeof O!=='object')return; oLeanOn=false; if(oCa
     const gb=(typeof O.g==='string')?atob(O.g):'', gw=gb.length/(FIELD_W*FIELD_H*4);   // a ground saved at any width at least this one: its tables are repeated, so the first OWM words are the table
     if(gw>=OWM&&Number.isInteger(gw)){ for(let c=0;c<FIELD_W*FIELD_H;c++) for(let x=0;x<OWM;x++){ const q=(c*gw+x)*4; oG[c*OWM+x]=(gb.charCodeAt(q)|(gb.charCodeAt(q+1)<<8)|(gb.charCodeAt(q+2)<<16)|(gb.charCodeAt(q+3)<<24))>>>0; }
       for(let c=0;c<FIELD_W*FIELD_H;c++){ let nz=0; for(let x=0;x<oWD;x++){ oF[x]=oG[c*OWM+x]; nz|=oF[x]; } if(!nz){ tG[c]=0; tGZ[c]=0; continue; }
-        let m=tNin, w=oWD; while(m>5){ const h=w>>1; let eq=true; for(let x=0;x<h;x++) if(oF[x]!==oF[x+h]){ eq=false; break; } if(!eq)break; m--; w=h; } tG[c]=oKey(m); tGZ[c]=m===5?taskSz5(oF[0]):Math.max(1,oSzC(0,m,false,255)); } }
+        let m=tNin, w=oWD; while(m>5){ const h=w>>1; let eq=true; for(let x=0;x<h;x++) if(oF[x]!==oF[x+h]){ eq=false; break; } if(!eq)break; m--; w=h; } tG[c]=oKey(m); tGZ[c]=m===5?taskSz5(oF[0]):Math.max(1,Math.min(255,oSzB(0,m,false,255))); } }
     if(typeof O.k==='string'&&typeof O.z==='string'&&typeof O.m==='string'){ const bk=atob(O.k), bz=atob(O.z), bm=atob(O.m), L=bz.length; if(bk.length===L*4&&bm.length===L){ oLogN=0;
         for(let q=0;q<L;q++){ const k=(bk.charCodeAt(q*4)|(bk.charCodeAt(q*4+1)<<8)|(bk.charCodeAt(q*4+2)<<16)|(bk.charCodeAt(q*4+3)<<24))>>>0; oLog(k,bz.charCodeAt(q),bm.charCodeAt(q)); if(seen5Add(k))tSeenN++; }
         tSeenBoot=tSeenN; } }   // #442: the lifetime set is rebuilt from the record (a save from before #442 also carries seen5, read above; the two agree)
