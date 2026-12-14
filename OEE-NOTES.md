@@ -34338,3 +34338,19 @@ Where this leaves the innovation question. Establishment at the ceiling is real 
 legs), partly re-establishment of forgotten functions (#601f, node), and by #543 mostly simple functions from a finite stock. Two
 designs aimed at it (#525's library, #601's swap) both failed in the field. The rate of new functions and their depth hold through
 nights (#556-#565). I am not starting a third design for establishment from the same evidence.
+
+### #567 — WHERE A MATURE FIELD'S TICK GOES ON 582899ec3ef0 (after #600's 1023 payments and 2^20 table): the task VM is 83%, the payment table a quarter of it
+Measuring session, for the engine session's next byte-identical speed-up. `lab/port/field-phase.js` on a copy of #565's end state
+(`/home/user/night12/profile-ln14` copied to `/home/user/fp602`; the frozen `/home/user/m566` had been freed, it was a copy of the same
+profile), main's engine `582899ec3ef0`, alone, port 8961, WARM 120 s, SECS 480 s, host v1607 (2.30 GHz, 4 cores). Output
+`lab/port/out-phase602/fp602.json`, renderer memory `fp602.mem` (peak 8.3 GB total).
+- **Rate:** 8,573 ticks summed in 480 s = 1,072 a minute for the field, 39.7 per universe a minute (range 193-466 ticks per universe in
+  480 s). 1,671 creatures per universe (median; 1,586-1,778), 45,348 in all. Mean loop 222 ms a tick (median 209, 80-330); the worker
+  thread is busy 3.89 of 4 cores, so a universe waits 1.4 s between ticks (gap median 1,417 ms): the field is CPU-bound, and a cheaper
+  tick is a faster field one for one.
+- **Shares of the loop (nested; `taskOpN` is inside `executeSoloVM`, the o* and taskNeighbour inside `taskOpN`):** executeSoloVM 0.833,
+  of which taskOpN 0.745, of which **oSlot 0.228** (the payment-table lookup/insert, a third of taskOpN, median 0.327), taskNeighbour 0.101,
+  oHash 0.100, oCanon 0.037, oKey 0.033 (the rest of taskOpN, ~0.25 of the loop, is the word ops themselves). Outside the VM: processGrid
+  0.067, taskTick 0.017, updateParticles 0.009, applyEntropy 0.007, updateChannels 0.004; everything else under 0.003.
+- So the candidates are oSlot (the 2^20 table, #600) and oHash, together about a third of the tick, then taskNeighbour. Not measured: the
+  same profile on 4cf0028cd4b2 (the 2^19 table) to say how much of oSlot #600 added. One host, one 8-minute window, one saved state.

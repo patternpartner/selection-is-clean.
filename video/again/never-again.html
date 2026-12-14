@@ -1,0 +1,597 @@
+<title>You'll Never Hear This Again</title>
+<meta name="claude:search" content="A living pop song that writes a new hook for every listener while it plays and never plays the same hook twice. The words stay the same and the melody is evolved by a genetic search for something that sounds like a hook and is unlike every hook played before. A dark full-screen stage shows the sung words at the height of their notes, the search, and an archive of every hook already played once.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a pop single at night, hushed and then loud
+   IDEA a song that cannot be replayed: the hook is written for you, played once, and filed away for good
+   PICTURE the lyric drawn at the height of its notes, lit as it is sung; below it, every hook already gone
+   COLOUR near-black violet ground, hot coral for the hook playing now, pale lilac for the archive
+   TYPE Anton for the words + Archivo for everything else
+   LAYOUT one screen: stage fills it; on a phone the words take the middle, the archive the bottom third */
+:root{color-scheme:dark;--bg:#0c0a16;--ink:#f4f1ff;--hook:#ff4d6d;--arch:#b9b3ff;--dim:#8a84a8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+#gate{position:fixed;inset:0;display:grid;place-items:center;padding:24px max(5vw,16px);background:rgba(12,10,22,.72)}
+#gate .box{max-width:30em;text-align:left}
+#gate h1{font:400 clamp(40px,8vw,84px)/1.02 Anton,Impact,sans-serif;letter-spacing:.005em;margin:0 0 18px;color:var(--ink)}
+#gate p{margin:0 0 14px;color:#d9d4f2;font-size:17px}
+#go{font:800 18px Archivo,sans-serif;background:var(--hook);color:#14060b;border:0;border-radius:999px;padding:16px 30px;min-height:52px;cursor:pointer;margin-top:10px}
+#go:hover{filter:brightness(1.08)}#go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#go[disabled]{opacity:.55;cursor:wait}
+#load{font-size:14px;color:var(--dim);margin-top:12px;min-height:1.5em}
+#bar{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;gap:10px}
+#bar button{font:600 14px Archivo,sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+#bar button:hover{background:rgba(255,255,255,.16)}
+</style>
+
+<canvas id="stage" aria-label="The song's stage: the words at the height of their notes, and the archive of hooks already played"></canvas>
+<div id="gate" role="dialog" aria-labelledby="gt">
+  <div class="box">
+    <h1 id="gt">You'll Never Hear This Again</h1>
+    <p>A song that writes its hook while you listen. The words never change. The melody is found by a search for something that sounds like a hook and is unlike every hook played here before, and once it has been played it is never played again.</p>
+    <p>Nobody will hear this one again, including the AI that wrote it, which has never heard anything.</p>
+    <button id="go" disabled>Loading…</button>
+    <div id="load" aria-live="polite"></div>
+  </div>
+</div>
+<div id="bar" hidden><button id="stop" type="button">Stop</button></div>
+
+<script>
+{
+const BPM = 112, BEAT = 60 / BPM, BAR = 4 * BEAT, XF = 0.012;
+const HASH = location.hash.slice(1);
+const RENDER = /render/.test(HASH), NODET = /nodet/.test(HASH);
+const SEED0 = (HASH.match(/seed=(\d+)/) || [])[1];
+const VP = [57, 58, 60, 62, 64, 65, 67, 69, 70, 72];
+const NAMES = ['A', 'B♭', 'C', 'D', 'E', 'F', 'G', 'A', 'B♭', 'C'];
+const TRI = {0: [2, 5, 9], 2: [5, 9, 0], 3: [7, 10, 2], 4: [9, 0, 4], 5: [10, 2, 5], 6: [0, 4, 7]};
+const CHN = {0: 'Dm', 2: 'F', 3: 'Gm', 4: 'Am', 5: 'B♭', 6: 'C'};
+const CHORDS = [0, 2, 3, 4, 5, 6];
+const HUE = {0: 330, 2: 25, 3: 280, 4: 200, 5: 300, 6: 45};
+let META = null, SPRITE = null, SHIFT = 0;
+
+/* ---------- seeded random ---------- */
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let rnd = mulberry(SEED0 ? +SEED0 : (Date.now() ^ (Math.random() * 1e9)) >>> 0);
+const ri = n => Math.floor(rnd() * n);
+
+/* ---------- the hook: genome, rules, novelty ---------- */
+// genome: ch[4] chord degrees, A[7], two edits that make A2, B[4] C[4]: indices into VP
+const LEN = {A: 7, A2: 7, B: 4, C: 4};
+const RHY = {A: [[0, .5], [.5, .5], [1, .5], [1.5, 1], [2.5, .5], [3, .5], [3.5, 3]], B: [[0, 1], [1, .5], [1.5, .5], [2, 2.5]], C: [[0, 1], [1, .5], [1.5, .5], [2, 3.5]]};
+const STRESS = {A: [1, 3, 6], B: [0, 3], C: [0, 3]};
+const ORIGIN = {A: -0.5, A2: 7.5, B: 16, C: 24};       // beats from the chorus's first downbeat
+const pc = i => VP[i] % 12;
+const tone = (i, d) => TRI[d].includes(pc(i));
+function chordAt(G, beat) { return G.ch[((Math.floor(beat / 4) % 4) + 4) % 4]; }
+function lineNotes(G, L) {
+  const R = RHY[L === 'A2' ? 'A' : L], o = ORIGIN[L];
+  return G[L].map((p, k) => ({p, b: o + R[k][0], d: R[k][1], s: STRESS[L === 'A2' ? 'A' : L].includes(k)}));
+}
+function music(G) {
+  let sc = 0, tot = 0;
+  const add = (v, w = 1) => { sc += v * w; tot += w; };
+  // chords: start home or on the sixth, no chord twice in a row (round the loop too), at least three different
+  add([0, 5].includes(G.ch[0]) ? 1 : 0);
+  add(G.ch.every((c, i) => c !== G.ch[(i + 1) % 4]) ? 1 : 0, 2);
+  add(new Set(G.ch).size >= 3 ? 1 : 0);
+  for (const L of ['A', 'A2', 'B', 'C']) {
+    const n = lineNotes(G, L);
+    // stressed syllables on a tone of the chord they start on (and of the next one if held across it)
+    for (const x of n) if (x.s) {
+      add(tone(x.p, chordAt(G, Math.max(0, x.b))) ? 1 : 0, 2);
+      if (x.d >= 2.5) add(tone(x.p, chordAt(G, x.b + x.d - .5)) ? 1 : 0);
+    }
+    const iv = n.slice(1).map((x, k) => Math.abs(x.p - n[k].p));
+    add(iv.filter(v => v <= 2).length / iv.length, 2);                 // mostly steps
+    add(Math.max(...iv) <= 4 ? 1 : 0);                                     // no wild leap
+    const ps = n.map(x => x.p);
+    add(Math.max(...ps) - Math.min(...ps) <= 5 ? 1 : 0);                  // a singable range
+  }
+  const A = lineNotes(G, 'A'), ap = A.map(x => x.p), top = Math.max(...ap);
+  add(Math.max(...A.slice(1).map((x, k) => Math.abs(x.p - A[k].p))) >= 2 ? 1 : 0);   // the hook has one real leap
+  add(ap.filter(p => p === top).length === 1 && A.find(x => x.p === top).s ? 1 : 0, 2);  // one peak, on a stressed word
+  add(new Set(ap).size >= 4 ? 1 : 0);                                     // a tune, not a drone
+  // the second "you'll never hear this again" is never the same as the first: one or two notes differ
+  const dA = G.A.filter((p, k) => p !== G.A2[k]).length;
+  add(dA >= 1 && dA <= 2 ? 1 : dA === 3 ? 0.4 : 0, 3);
+  // "nobody can" lifts on CAN, to the hook's peak or a step under it; NO (a diphthong) stays at or under G4
+  add(G.B[3] >= top - 1 ? 1 : 0); add(G.B[0] <= 6 ? 1 : 0);
+  // and NOBODY is sung as it is said, on one note or by steps, not above G4: alone it was heard "now I can" or "no, I can't"
+  // on 5 of 12 hooks, every one with a leap inside the word or BO/DY above G4
+  add(Math.abs(G.B[1] - G.B[0]) <= 1 && Math.abs(G.B[2] - G.B[1]) <= 1 && Math.max(G.B[1], G.B[2]) <= 6 ? 1 : 0, 3);
+  // "not even me" comes home: ME is a note of D minor's own chord
+  add([2, 5, 9].includes(pc(G.C[3])) ? 1 : 0, 2);
+  add(G.C[3] !== G.B[3] ? 1 : 0);
+  return sc / tot * (dA ? 1 : 0.3);           // the same line twice is not allowed here
+}
+function dist(G, H) {
+  let d = 0;
+  for (let k = 0; k < 7; k++) d += G.A[k] !== H.A[k];
+  for (let k = 0; k < 4; k++) d += 0.5 * (G.ch[k] !== H.ch[k]);
+  for (let k = 0; k < 4; k++) d += 0.25 * ((G.B[k] !== H.B[k]) + (G.C[k] !== H.C[k]));
+  return d;
+}
+let ARCHIVE = [];     // every hook this page knows was played: {G, t, n, who}
+function nearest(G) { let m = 99; for (const h of ARCHIVE) { const d = dist(G, h.G); if (d < m) m = d; } return m; }
+function novelty(G) { const m = nearest(G); return m < 2 ? 0 : Math.min(1, m / 4); }
+// the second line is the first with up to two notes moved: edits (position 0-6, or 7 for none; new pitch)
+const flat = G => [...G.ch, ...G.A, ...G.ed, ...G.B, ...G.C];
+function unflat(v) {
+  const A = v.slice(4, 11), ed = v.slice(11, 15), A2 = A.slice();
+  if (ed[0] < 7) A2[ed[0]] = ed[1]; if (ed[2] < 7) A2[ed[2]] = ed[3];
+  return {ch: v.slice(0, 4), A, ed, A2, B: v.slice(15, 19), C: v.slice(19, 23)};
+}
+const SIZE = [...Array(4).fill('c'), ...Array(7).fill('p'), 'e', 'p', 'e', 'p', ...Array(8).fill('p')];
+const rgene = k => SIZE[k] === 'c' ? CHORDS[ri(6)] : SIZE[k] === 'e' ? ri(8) : ri(10);
+function search(gens = 80, pop = 80) {
+  let P = Array.from({length: pop}, () => SIZE.map((_, k) => rgene(k)));
+  const snaps = []; const want = new Set([0, 2, 5, 9, 14, 20, 28, 38, 50, 64, 80]);
+  let best = null;
+  for (let g = 0; g <= gens; g++) {
+    const f = P.map(v => { const G = unflat(v), m = music(G), n = novelty(G); return {v, m, n, f: m * (0.35 + 0.65 * n) * (n > 0 ? 1 : 0)}; });
+    f.sort((a, b) => b.f - a.f); best = f[0];
+    if (want.has(g)) snaps.push({g, G: unflat(best.v), m: best.m, n: best.n});
+    const next = [f[0].v.slice(), f[1].v.slice()];
+    const pick = () => { let w = f[ri(pop)]; for (let i = 0; i < 2; i++) { const c = f[ri(pop)]; if (c.f > w.f) w = c; } return w.v; };
+    while (next.length < pop) {
+      const a = pick(), b = pick();
+      next.push(a.map((x, k) => (rnd() < .5 ? x : b[k])).map((x, k) => (rnd() < 1.5 / 23 ? rgene(k) : x)));
+    }
+    P = next;
+  }
+  return {G: unflat(best.v), m: best.m, n: best.n, snaps};
+}
+// a drop variation: one unstressed note of the hook moved by a step, never landing on A or A2 exactly
+function vary(G) {
+  for (let tries = 0; tries < 40; tries++) {
+    const A = G.A.slice(), k = [0, 2, 4, 5][ri(4)];
+    A[k] = Math.max(0, Math.min(9, A[k] + (rnd() < .5 ? -1 : 1)));
+    if (A.join() !== G.A.join() && A.join() !== G.A2.join()) return A;
+  }
+  return G.A2.slice();
+}
+
+/* ---------- the score: one cycle = search, chorus, drop, gone ---------- */
+const CYC = [];
+function itemOf(k) { return META.items[k]; }
+function buildCycle(k, t0, res) {
+  const G = res.G, first = k === 0, S = first ? 8 : 4;
+  const ev = [], tb = (bar, beat = 0) => t0 + bar * BAR + beat * BEAT;
+  const E = (t, name, o = {}) => ev.push(Object.assign({t, name, bus: 'drums', g: 1, pan: 0}, o));
+  const sec = {search: [0, S], chorus: [S, S + 8], drop: [S + 8, S + 16], gone: [S + 16, S + 18]};
+  const lines = [], riff = [];
+  // search: the candidates play as the riff, through a closed filter; the band stops for one beat before the hook
+  const sn = res.snaps.slice(-4);
+  for (let b = 0; b < S; b++) {
+    const d = G.ch[b % 4], last = b === S - 1;
+    E(tb(b), 'cd' + d, {bus: 'pads', g: first && b < 2 ? 0.5 : 0.75, dur: last ? 3 * BEAT : null});
+    if (!first || b >= 4) for (let q = 0; q < 4; q++) {
+      if (last && q === 3) break;
+      E(tb(b, q), 'kick', {g: first && b < 6 ? 0.55 : 0.8, duck: 1}); E(tb(b, q + .5), 'hatc', {g: 0.5, pan: .2});
+    }
+    const ib = b - (S - 4);
+    if (ib >= 0) { const s = sn[ib]; riffLine(ev, riff, s.G.A, tb(b, -0.5), 0.32 + 0.1 * ib, 'search', s.g); }
+  }
+  E(tb(S - 4), 'riser', {bus: 'fx', g: 0.45});
+  // chorus
+  const C0 = S, skipK = new Set(), skipC = new Set();
+  for (const L of ['A', 'A2', 'B', 'C']) lineNotes(G, L).filter(x => x.s).forEach((x, i) => {
+    if (!Number.isInteger(x.b) || x.b < 0) return;
+    if (i === 0 || x.d >= 2.5) skipK.add(x.b);          // the kick steps out from under the line's first stress and its held word
+    skipC.add(x.b);
+  });
+  // the clap and hats rest under every syllable of "nobody can" and "not even me": with them, NOBODY was heard 3 of 8 (drums alone)
+  const skipH = new Set();
+  for (const L of ['B', 'C']) for (const x of lineNotes(G, L)) { skipC.add(x.b); skipH.add(x.b); }
+  E(tb(C0), 'impact', {bus: 'fx', g: 0.7});
+  for (let b = 0; b < 8; b++) {
+    const d = G.ch[b % 4];
+    E(tb(C0 + b), 'c' + d, {bus: 'pads', g: 0.62});
+    E(tb(C0 + b), 'bl' + META.roots[d], {bus: 'bass', g: 0.9, duck: 0});
+    for (let q = 0; q < 4; q++) {
+      const beat = b * 4 + q;
+      if (!skipK.has(beat)) E(tb(C0 + b, q), 'kick', {g: 0.9, duck: 1});
+      if ((q === 1 || q === 3) && !skipC.has(beat)) E(tb(C0 + b, q), 'clap', {g: 0.55});
+      if (!skipH.has(beat + .5)) E(tb(C0 + b, q + .5), 'hatc', {g: 0.55, pan: .25});
+      E(tb(C0 + b, q + .5), 'bs' + META.roots[d], {bus: 'bass', g: 0.75});
+    }
+  }
+  for (const L of ['A', 'A2', 'B', 'C']) lines.push(singLine(ev, G[L], L === 'A2' ? 'A' : L, tb(C0, ORIGIN[L]), L));
+  // drop: the hook played, a note different every time it comes round, and sung once more at the end
+  const D0 = S + 8, A3 = vary(G), A4 = vary({A: G.A, A2: A3});
+  const plays = [G.A, G.A2, A4, A3];
+  for (let i = 0; i < 3; i++) riffLine(ev, riff, plays[i], tb(D0 + 2 * i, -0.5), 0.95, 'drop');   // the fourth time the voice answers alone: a riff doubling the voice buried it
+  lines.push(singLine(ev, A3, 'A', tb(D0 + 6, -0.5), 'A3'));
+  E(tb(D0), 'impact', {bus: 'fx', g: 0.8});
+  for (let b = 0; b < 8; b++) {
+    const d = G.ch[b % 4];
+    E(tb(D0 + b), 'c' + d, {bus: 'pads', g: 0.7});
+    for (let q = 0; q < 4; q++) {
+      E(tb(D0 + b, q), 'kick', {g: 1, duck: 1});
+      if (q === 1 || q === 3) { E(tb(D0 + b, q), 'clap', {g: 0.75}); E(tb(D0 + b, q), 'snare', {g: 0.35}); }
+      E(tb(D0 + b, q + .5), 'hato', {g: 0.5, pan: .3});
+      for (const s of [.25, .75]) E(tb(D0 + b, q + s), 'shaker', {g: 0.32, pan: -.3});
+      E(tb(D0 + b, q + .5), 'bs' + (q === 3 ? META.roots[d] + 12 : META.roots[d]), {bus: 'bass', g: 0.85});
+    }
+    if (b % 2 === 1 && b < 7) {             // "a-gain" echoes the held note
+      const p = plays[(b - 1) / 2][6];
+      chop(ev, p, tb(D0 + b, 2));
+    }
+  }
+  // gone: everything stops but the last chord; the last word, once more, into the reverb
+  E(tb(S + 16), 'cd' + G.ch[0], {bus: 'pads', g: 0.8}); E(tb(S + 17), 'cd' + G.ch[0], {bus: 'pads', g: 0.5});
+  chop(ev, A3[6], tb(S + 16, 0), 0.8, 1.0);
+  E(tb(S + 16), 'impact', {bus: 'fx', g: 0.5});
+  ev.sort((a, b) => a.t - b.t);
+  const cyc = {k, t0, S, end: tb(S + 18), G, res, A3, A4, sec: Object.fromEntries(Object.entries(sec).map(([n, [a, b]]) => [n, [tb(a), tb(b)]])), ev, lines, riff, n: ARCHIVE.length + 1};
+  return cyc;
+}
+function riffLine(ev, riff, A, o, g, part, gen) {
+  RHY.A.forEach(([b, d], k) => {
+    const t = o + b * BEAT, m = VP[A[k]];
+    ev.push({t, name: 'r' + m, bus: 'riff', g: g * (STRESS.A.includes(k) ? 1 : 0.82), pan: 0, dur: Math.min(d * BEAT + 0.15, 0.9)});
+    riff.push({t, d: d * BEAT, p: A[k], part, gen});
+  });
+}
+function singLine(ev, mel, L, o, tag) {
+  const ln = META.lines[L], syl = [];
+  mel.forEach((p, k) => {
+    const m = VP[p], it = 'v' + L + m, t0 = ln.t0[m], c = ln.cuts[k], cn = k + 1 < mel.length ? ln.cuts[k + 1] : null;
+    const off = c - t0 - (k ? XF : 0), dur = cn === null ? itemOf(it)[1] - (c - t0) : cn - c + (k ? XF : 0) + XF;
+    const prev = k ? VP[mel[k - 1]] : m;
+    ev.push({t: o + c - (k ? XF : 0), name: it, off, dur, bus: 'vox', g: 1, pan: 0, fi: k ? XF : 0.003, fo: cn === null ? 0.06 : XF,
+      det: Math.max(-500, Math.min(500, (prev - m) * 100)), at: o + ln.rhy[k][0] * BEAT});
+    syl.push({t: o + ln.rhy[k][0] * BEAT, d: ln.rhy[k][1] * BEAT, p, w: ln.syl[k], s: ln.stress.includes(k)});
+  });
+  return {tag, L, syl};
+}
+function chop(ev, p, t, g = 0.55, send = 0.6) {
+  const ln = META.lines.A, m = VP[p], it = 'vA' + m, t0 = ln.t0[m];
+  const c = ln.cuts[5] - t0, start = t - (ln.rhy[5][0] * BEAT - ln.cuts[5]);
+  ev.push({t: start, name: it, off: c, dur: itemOf(it)[1] - c, bus: 'vox', g, pan: 0, fi: 0.004, fo: 0.08, send});
+}
+
+/* ---------- audio ---------- */
+let ctx = null, BUS = null, start0 = 0, playing = false, timer = null, schedIx = 0, schedCyc = 0;
+function makeGraph(c) {
+  const g = n => { const x = c.createGain(); x.gain.value = n; return x; };
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.2; comp.knee.value = 6;
+  const lim = c.createDynamicsCompressor(); lim.threshold.value = -4; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.08; lim.knee.value = 0;
+  const master = g(META.gain * 0.95);
+  master.connect(comp); comp.connect(lim); lim.connect(c.destination);
+  const rev = c.createConvolver(); const ir = itemOf('ir');
+  const n = Math.floor(ir[1] * SPRITE.sampleRate), b = c.createBuffer(2, n, SPRITE.sampleRate), s0 = Math.floor((ir[0] + SHIFT) * SPRITE.sampleRate);
+  for (let ch = 0; ch < 2; ch++) b.getChannelData(ch).set(SPRITE.getChannelData(ch).subarray(s0, s0 + n));
+  rev.buffer = b; rev.normalize = true; const revOut = g(0.9); rev.connect(revOut); revOut.connect(master);
+  const lvl = {drums: 0.62, bass: 0.5, pads: 0.24, riff: 0.42, vox: 1.1, fx: 0.25}, sendL = {pads: 0.25, riff: 0.35, vox: 0.16, fx: 0.4};
+  const B = {master, rev};
+  for (const [k, v] of Object.entries(lvl)) {
+    const bus = g(v), duck = g(1); bus.connect(duck); duck.connect(master);
+    if (sendL[k]) { const s = g(sendL[k]); duck.connect(s); s.connect(rev); }
+    B[k] = bus; B[k + 'Duck'] = duck;
+  }
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.Q.value = 0.7;
+  B.riff.disconnect(); B.riff.connect(lp); lp.connect(B.riffDuck); B.riffLP = lp;
+  return B;
+}
+function play(c, B, e) {
+  const it = itemOf(e.name); if (!it) return;
+  const src = c.createBufferSource(); src.buffer = SPRITE;
+  const g = c.createGain(), t = Math.max(e.t, 0);
+  const off = it[0] + SHIFT + (e.off || 0), dur = e.dur || it[1];
+  const fi = e.fi || 0, fo = e.fo || 0.01;
+  g.gain.setValueAtTime(fi ? 0 : e.g, t); if (fi) g.gain.linearRampToValueAtTime(e.g, t + fi);
+  g.gain.setValueAtTime(e.g, t + Math.max(fi, dur - fo)); g.gain.linearRampToValueAtTime(0, t + dur);
+  // the glide from the last note starts at the vowel: a glide over the consonants (a resampling) blurred them, and "nobody"
+  // was heard "now I" on 2 of 4 hooks with it, 0 of 4 without
+  if (e.det && !NODET) { const a = Math.max(t, e.at); src.detune.setValueAtTime(0, t); src.detune.setValueAtTime(e.det * 0.6, a); src.detune.setTargetAtTime(0, a, 0.02); }
+  let out = g;
+  if (e.pan) { const p = c.createStereoPanner(); p.pan.value = e.pan; g.connect(p); out = p; }
+  out.connect(B[e.bus]);
+  if (e.send) { const s = c.createGain(); s.gain.value = e.send; out.connect(s); s.connect(B.rev); }
+  src.connect(g); src.start(t, off, dur + 0.02);
+  if (e.duck) for (const k of ['bassDuck', 'padsDuck', 'riffDuck']) {
+    const p = B[k].gain; p.setValueAtTime(k === 'riffDuck' ? 0.7 : 0.45, t); p.setTargetAtTime(1, t + 0.02, 0.07);
+  }
+}
+function automate(c, B, cyc, o) {
+  const f = B.riffLP.frequency, [s0] = cyc.sec.search, [c0] = cyc.sec.chorus, [d0, d1] = cyc.sec.drop;
+  f.setValueAtTime(700, o + s0); f.exponentialRampToValueAtTime(2600, o + c0 - 0.01);
+  f.setValueAtTime(7000, o + d0); f.setValueAtTime(7000, o + d1); f.exponentialRampToValueAtTime(1200, o + d1 + BAR);
+  // the band gives way under the voice
+  for (const ln of cyc.lines) {
+    const a = ln.syl[0].t - 0.1, z = ln.syl[ln.syl.length - 1].t + ln.syl[ln.syl.length - 1].d;
+    const p = B.pads.gain, base = 0.24;
+    p.setValueAtTime(base, o + a); p.linearRampToValueAtTime(base * 0.4, o + a + 0.08); p.setValueAtTime(base * 0.4, o + z); p.linearRampToValueAtTime(base, o + z + 0.2);
+  }
+}
+function scheduleUntil(tEnd) {
+  while (schedCyc < CYC.length) {
+    const cyc = CYC[schedCyc];
+    if (schedIx === 0) automate(ctx, BUS, cyc, start0);
+    while (schedIx < cyc.ev.length && cyc.ev[schedIx].t + start0 < tEnd) {
+      const e = cyc.ev[schedIx++]; play(ctx, BUS, Object.assign({}, e, {t: e.t + start0, at: e.at !== undefined ? e.at + start0 : undefined}));
+    }
+    if (schedIx < cyc.ev.length) return;
+    schedCyc++; schedIx = 0;
+  }
+}
+function nextCycle() {
+  const k = CYC.length, t0 = k ? CYC[k - 1].end : 0.3;
+  const res = search();
+  const cyc = buildCycle(k, t0, res);
+  CYC.push(cyc);
+  remember(cyc);
+  return cyc;
+}
+function tick() {
+  if (!playing) return;
+  const now = ctx.currentTime - start0, last = CYC[CYC.length - 1];
+  if (last.end - now < 12) nextCycle();
+  scheduleUntil(ctx.currentTime + 0.6);
+}
+
+/* ---------- the archive: this listener's, and everyone's this page can see ---------- */
+let DB = null, SHARED = null;
+const SESSION = {id: 'l' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), t: Date.now(), v: []};
+function key(G) { return flat(G).join(''); }
+function loadLocal() { try { const a = JSON.parse(localStorage.getItem('nhta-archive') || '[]'); for (const h of a) ARCHIVE.push({G: unflat(h.v), t: h.t, who: 'you'}); } catch (e) {} }
+function saveShared() {
+  // one document per listening, holding its hooks: the store keeps 25,000 documents and a query returns 1,000
+  if (DB && SESSION.v.length) DB.collection('listenings').doc(SESSION.id).set({t: SESSION.t, v: SESSION.v.slice(-200)}).catch(() => {});
+}
+function remember(cyc) {
+  const h = {G: cyc.G, t: Date.now(), who: 'you'}; ARCHIVE.push(h); cyc.n = ARCHIVE.length;
+  if (RENDER) return;
+  try { const a = JSON.parse(localStorage.getItem('nhta-archive') || '[]'); a.push({v: flat(cyc.G), t: h.t}); localStorage.setItem('nhta-archive', JSON.stringify(a.slice(-3000))); } catch (e) {}
+  SESSION.v.push(key(cyc.G)); if (SHARED !== null) SHARED++;
+  saveShared();
+}
+async function connectDB() {
+  if (RENDER || !window.claude || !window.claude.use) return;
+  try {
+    const db = await window.claude.use('db'); if (!db) return;
+    const snap = await db.collection('listenings').orderBy('t', 'desc').limit(1000).get();
+    const mine = new Set(ARCHIVE.map(h => key(h.G)));
+    let n = 0;
+    for (const d of snap.docs) {
+      if (d.id === SESSION.id) continue;
+      const x = d.data() || {}; if (!Array.isArray(x.v)) continue;
+      for (const v of x.v) {
+        if (typeof v !== 'string' || !/^\d{23}$/.test(v)) continue;
+        n++; if (mine.has(v)) continue;
+        const g = [...v].map(Number); if (g.slice(0, 4).some(c => !CHORDS.includes(c))) continue;
+        ARCHIVE.unshift({G: unflat(g), t: +x.t || 0, who: 'someone'}); mine.add(v);
+      }
+    }
+    DB = db; SHARED = n + SESSION.v.length; saveShared();
+  } catch (e) {}
+}
+
+/* ---------- the picture ---------- */
+const cv = document.getElementById('stage'), cx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function size() { DPR = RENDER ? 1 : Math.min(2, window.devicePixelRatio || 1); W = RENDER ? 1080 : innerWidth; H = RENDER ? 1920 : innerHeight; cv.width = W * DPR; cv.height = H * DPR; if (RENDER) { cv.style.width = '1080px'; cv.style.height = '1920px'; } cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+function sectionAt(cyc, t) { for (const [n, [a, b]] of Object.entries(cyc.sec)) if (t >= a && t < b) return n; return null; }
+function font(px, w = 400, fam = 'Anton') { cx.font = `${w} ${Math.round(px)}px ${fam === 'Anton' ? 'Anton, Impact, sans-serif' : 'Archivo, system-ui, sans-serif'}`; }
+function drawAt(t) {
+  cx.fillStyle = '#0c0a16'; cx.fillRect(0, 0, W, H);
+  const port = H > W * 1.15, pad = Math.max(16, W * 0.05);
+  const cyc = CYC.find(c => t >= c.t0 && t < c.end) || CYC[CYC.length - 1];
+  if (!cyc) return;
+  const sec = sectionAt(cyc, t) || 'gone', bar = Math.floor((t - cyc.t0) / BAR), ch = cyc.G.ch[((bar - cyc.S) % 4 + 4) % 4];
+  // glow of the chord
+  const gl = cx.createRadialGradient(W * .5, H * (port ? .42 : .45), 0, W * .5, H * .45, Math.max(W, H) * .7);
+  const beatPh = ((t - cyc.t0) / BEAT) % 1, pump = sec === 'drop' || sec === 'chorus' ? 0.10 * Math.exp(-beatPh * 5) : 0;
+  gl.addColorStop(0, `hsla(${HUE[ch]},70%,${22 + pump * 60}%,${sec === 'search' ? .35 : .6})`); gl.addColorStop(1, 'rgba(12,10,22,0)');
+  cx.fillStyle = gl; cx.fillRect(0, 0, W, H);
+  // header
+  const hs = port ? W * 0.05 : Math.min(W * 0.03, 36);
+  font(hs * 0.95); cx.fillStyle = '#f4f1ff'; cx.textBaseline = 'top'; cx.textAlign = 'left';
+  cx.fillText("YOU'LL NEVER HEAR THIS AGAIN", pad, pad);
+  font(hs * 0.55, 600, 'A'); cx.fillStyle = '#b9b3ff';
+  const st = {search: 'searching for a hook unlike every hook before it', chorus: 'playing for the first and last time', drop: 'playing for the first and last time', gone: 'gone. It will not be played again'}[sec];
+  cx.fillText(`HOOK #${cyc.n}  ·  ${st}`, pad, pad + hs * 1.25);
+  // the stage box
+  const top = pad + hs * 2.8, bot = port ? H * 0.72 : H * 0.72, left = pad, right = W - pad;
+  const row = (bot - top) / (port ? 13.4 : 11.5), yOf = p => bot - row * (p + 1);
+  // pitch rows
+  cx.strokeStyle = 'rgba(185,179,255,.08)'; cx.lineWidth = 1;
+  for (let p = 0; p < 10; p++) { cx.beginPath(); cx.moveTo(left, yOf(p)); cx.lineTo(right, yOf(p)); cx.stroke(); }
+  font(Math.max(12, row * 0.32), 600, 'A'); cx.fillStyle = 'rgba(185,179,255,.4)'; cx.textBaseline = 'middle';
+  for (let p = 0; p < 10; p += 1) cx.fillText(NAMES[p], left, yOf(p));
+  const x0 = left + row * 0.9;
+  if (sec === 'search') drawSearch(cyc, t, x0, right, yOf, row);
+  else drawWords(cyc, t, sec, x0, right, yOf, row, port);
+  // chord
+  if (sec !== 'gone') { font(hs * 0.6, 800, 'A'); cx.textAlign = 'right'; cx.textBaseline = 'top'; cx.fillStyle = `hsl(${HUE[ch]},80%,75%)`; cx.fillText(CHN[ch], right, pad + hs * 0.2); cx.textAlign = 'left'; }
+  drawArchive(cyc, t, pad, bot + row * 0.9, W - pad, H - pad * (RENDER ? 2.4 : 1.6), port);
+}
+function contour(G, x0, x1, yOf, alpha, col, lw, notes) {
+  const A = notes || G.A, R = RHY.A, tot = 6.5;
+  cx.strokeStyle = col; cx.globalAlpha = alpha; cx.lineWidth = lw; cx.lineCap = 'round'; cx.beginPath();
+  A.forEach((p, k) => { const xa = x0 + (x1 - x0) * R[k][0] / tot, xb = x0 + (x1 - x0) * (R[k][0] + R[k][1] * .85) / tot; cx.moveTo(xa, yOf(p)); cx.lineTo(xb, yOf(p)); });
+  cx.stroke(); cx.globalAlpha = 1;
+}
+function drawSearch(cyc, t, x0, x1, yOf, row) {
+  const [a, b] = cyc.sec.search, sn = cyc.res.snaps, u = (t - a) / (b - a);
+  const i = Math.min(sn.length - 1, Math.floor(ease(u) * sn.length));
+  const s = sn[i];
+  for (let j = 0; j < i; j++) contour(sn[j].G, x0, x1, yOf, 0.12, '#b9b3ff', row * 0.18);
+  contour(s.G, x0, x1, yOf, 0.95, '#ff4d6d', row * 0.42);
+  font(row * 0.5, 600, 'A'); cx.fillStyle = '#f4f1ff'; cx.textBaseline = 'alphabetic';
+  const hy = (x1 - x0) < 700 || H > W * 1.15 ? yOf(11.5) : yOf(9.6);
+  cx.fillText(`generation ${s.g}`, x0, hy);
+  const narrow = (x1 - x0) < 700, bw = (x1 - x0) * (narrow ? 0.9 : 0.42), by = hy + row * 0.35;
+  [['sounds like a hook', s.m], [`unlike all ${Math.max(0, cyc.n - 1)} hooks before it`, s.n]].forEach(([lab, v], k) => {
+    const xx = narrow ? x0 : x0 + k * (x1 - x0) * 0.5, yy = narrow ? by + k * row * 0.95 : by;
+    cx.fillStyle = 'rgba(255,255,255,.12)'; cx.fillRect(xx, yy, bw, row * 0.16);
+    cx.fillStyle = k ? '#b9b3ff' : '#ff4d6d'; cx.fillRect(xx, yy, bw * v, row * 0.16);
+    font(Math.max(13, row * 0.34), 600, 'A'); cx.fillStyle = '#d9d4f2'; cx.fillText(`${lab}  ${Math.round(v * 100)}%`, xx, yy + row * 0.55);
+  });
+}
+function drawWords(cyc, t, sec, x0, x1, yOf, row, port) {
+  const gone = sec === 'gone';
+  // which line is up: the last one whose first syllable has started, else the next
+  let ln = null;
+  for (const L of cyc.lines) { const e = L.syl[L.syl.length - 1]; if (t >= L.syl[0].t - BAR * 0.6 && t < e.t + e.d + BAR * 0.9) ln = L; }
+  if (gone) ln = cyc.lines[cyc.lines.length - 1];
+
+  const rf = cyc.riff.filter(n => n.part === 'drop');
+  // the riff, as a roll behind the words in the drop
+  if (sec === 'drop' || gone) {
+    const [d0] = cyc.sec.drop, span = 2 * BAR, ph = Math.floor((t - d0 + 0.5 * BEAT) / span), o = d0 - 0.5 * BEAT + ph * span;
+    for (const n of rf) if (n.t >= o - 0.01 && n.t < o + span) {
+      const xa = x0 + (x1 - x0) * (n.t - o) / span, xb = x0 + (x1 - x0) * (n.t + n.d * .9 - o) / span;
+      const on = t >= n.t && t < n.t + n.d, done = t >= n.t + n.d;
+      cx.fillStyle = on ? '#ff4d6d' : done ? 'rgba(255,77,109,.45)' : 'rgba(185,179,255,.18)';
+      const h = row * 0.8; cx.fillRect(xa, yOf(n.p) - h / 2, Math.max(4, xb - xa), h);
+    }
+  }
+  if (!ln) return;
+  // the words, left to right in the order sung, each at the height of its note; sized so the line fits
+  const lw = x1 - x0, base = row * (port ? 1.45 : 1.15);
+  const sz = ln.syl.map(s => base * (s.s ? 1 : 0.78));
+  const wd = ln.syl.map((s, k) => { font(sz[k]); return cx.measureText(s.w.toUpperCase()).width; });
+  const gapOf = k => base * (0.12 + 0.22 * Math.min(1.5, ln.syl[k].d / BEAT));
+  let tot = wd.reduce((a, b) => a + b, 0) + ln.syl.slice(0, -1).reduce((a, s, k) => a + gapOf(k), 0) + base * 1.2;
+  const sc = Math.min(1, lw / tot);
+  const fade = gone ? 1 - ease((t - cyc.sec.gone[0]) / (BAR * 1.6)) : 1;
+  let x = x0 + (lw - tot * sc) / 2;
+  ln.syl.forEach((s, k) => {
+    const y = yOf(s.p), on = t >= s.t - 0.03, live = on && t < s.t + s.d, f = sz[k] * sc * (live ? 1.06 : 1);
+    font(f); cx.textBaseline = 'middle'; cx.textAlign = 'left';
+    const col = on ? (live ? '#ffffff' : '#ff4d6d') : 'rgba(244,241,255,.2)', w = s.w.toUpperCase(), ww = cx.measureText(w).width;
+    cx.globalAlpha = fade;
+    if (gone) {
+      const q = (t - cyc.sec.gone[0]) / BAR, r = mulberry(k * 97 + 5);
+      cx.fillStyle = 'rgba(255,77,109,.7)';
+      for (let i = 0; i < 40; i++) cx.fillRect(x + r() * ww, y + (r() - .5) * f * .6 + q * row * (2 + 4 * r()), 3, 3);
+    }
+    if (live) { cx.shadowColor = '#ff4d6d'; cx.shadowBlur = row * 0.6; }
+    cx.fillStyle = col; cx.fillText(w, x, y); cx.shadowBlur = 0;
+    const g = k + 1 < ln.syl.length ? gapOf(k) * sc : base * 1.2 * sc;
+    if (s.d >= BEAT * 0.99 && on) {            // a held note draws its length
+      const u = live ? (t - s.t) / s.d : 1;
+      cx.fillStyle = live ? '#ff4d6d' : 'rgba(255,77,109,.5)'; cx.fillRect(x + ww + 4, y - 3, Math.max(0, (g - 10) * u), 6);
+    }
+    cx.globalAlpha = 1;
+    x += ww + g;
+  });
+  if (gone) {                     // the hook retires: its number, once
+    const u = ease((t - cyc.sec.gone[0] - BAR * 0.7) / (BAR * 0.5));
+    if (u > 0) {
+      cx.globalAlpha = u; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      const f = Math.min((x1 - x0) * 0.2, row * 2.6), cxm = (x0 + x1) / 2, cym = yOf(5);
+      font(f); cx.fillStyle = '#f4f1ff'; cx.fillText(`HOOK #${cyc.n}`, cxm, cym - f * 0.62);
+      font(f * 0.62); cx.fillStyle = '#ff4d6d'; cx.fillText('PLAYED ONCE.', cxm, cym + f * 0.42);
+      cx.globalAlpha = 1; cx.textAlign = 'left';
+    }
+  }
+  if (!gone && (ln.tag === 'A2' || ln.tag === 'A3')) {
+    font(row * 0.36, 600, 'A'); cx.fillStyle = '#b9b3ff'; cx.textBaseline = 'alphabetic'; cx.textAlign = 'left';
+    const base = ln.tag === 'A2' ? cyc.G.A : cyc.G.A2, cur = ln.syl.map(s => s.p), dn = cur.filter((p, k) => p !== base[k]).length;
+    cx.fillText(`not the same as the last time: ${dn} note${dn === 1 ? '' : 's'} moved`, x0, yOf(-0.9));
+  }
+}
+function drawArchive(cyc, t, x0, y0, x1, y1, port) {
+  const past = ARCHIVE.slice(0, ARCHIVE.indexOf(ARCHIVE.find(h => h.G === cyc.G)) + 1);
+  const goneNow = sectionAt(cyc, t) === 'gone' || t >= cyc.end;
+  const list = past.filter(h => h.G !== cyc.G || goneNow).reverse();
+  font(Math.max(13, (y1 - y0) * 0.075), 600, 'A'); cx.fillStyle = '#d9d4f2'; cx.textBaseline = 'top'; cx.textAlign = 'left';
+  const n = list.length;
+  cx.fillText(n ? `${n} hook${n === 1 ? '' : 's'} played once and never again` + (SHARED ? ` · ${SHARED} by everyone here` : '') : 'no hooks played yet', x0, y0);
+  const cols = port ? 3 : 8, rows = port ? 1 : 3, gx = (x1 - x0) / cols, gy = (y1 - y0 - (y1 - y0) * 0.16) / rows;
+  list.slice(0, cols * rows).forEach((h, i) => {
+    const cx0 = x0 + (i % cols) * gx, cy0 = y0 + (y1 - y0) * 0.16 + Math.floor(i / cols) * gy;
+    const fresh = i === 0 && goneNow ? ease((t - cyc.sec.gone[0]) / BAR) : 1;
+    cx.fillStyle = 'rgba(185,179,255,.06)'; cx.fillRect(cx0 + 2, cy0 + 2, gx - 8, gy - 8);
+    const yO = p => cy0 + gy * 0.78 - (gy * 0.62) * p / 9;
+    contour(h.G, cx0 + gx * 0.1, cx0 + gx * 0.86, yO, 0.25 + 0.55 * fresh, i === 0 && goneNow ? '#ff4d6d' : '#b9b3ff', Math.max(2.5, gy * 0.03));
+    font(Math.max(11, gy * 0.13), 600, 'A'); cx.fillStyle = 'rgba(217,212,242,.65)'; cx.fillText(h.who === 'you' ? `#${ARCHIVE.indexOf(h) + 1}` : 'someone', cx0 + gx * 0.1, cy0 + gy * 0.08);
+  });
+}
+
+/* ---------- boot ---------- */
+async function loadBank(onProgress) {
+  META = await (await fetch('bank.json')).json();
+  const r = await fetch('bank.mp3'); const len = +r.headers.get('content-length') || 0;
+  const rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress(got, len); }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  return buf.buffer;
+}
+function calibrate() {
+  const d = SPRITE.getChannelData(0), sr = SPRITE.sampleRate;
+  for (let i = 0; i < sr; i++) if (Math.abs(d[i]) > 0.4) { SHIFT = i / sr - META.click; return; }
+}
+let RAW = null;
+async function bootLive() {
+  const go = document.getElementById('go'), ld = document.getElementById('load');
+  loadLocal();
+  try {
+    RAW = await loadBank((g, n) => { ld.textContent = `Loading the instruments and the voice: ${(g / 1e6).toFixed(1)}${n ? ' of ' + (n / 1e6).toFixed(1) : ''} MB`; });
+  } catch (e) { ld.textContent = 'The instruments did not load. Reload the page to try again.'; return; }
+  ld.textContent = `${ARCHIVE.length ? ARCHIVE.length + ' hooks already played for you here. ' : ''}Ready.`;
+  go.disabled = false; go.textContent = 'Play a hook nobody has heard';
+  connectDB();
+  go.addEventListener('click', async () => {
+    go.disabled = true; go.textContent = 'Writing your hook…';
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)({latencyHint: 'playback'});
+      await ctx.resume();
+      SPRITE = await ctx.decodeAudioData(RAW.slice(0)); calibrate();
+      BUS = makeGraph(ctx);
+      CYC.length = 0; schedIx = 0; schedCyc = 0;
+      nextCycle();
+      start0 = ctx.currentTime + 0.15; playing = true;
+      document.getElementById('gate').hidden = true; document.getElementById('bar').hidden = false;
+      timer = setInterval(tick, 60); tick();
+      requestAnimationFrame(frame);
+    } catch (e) { ld.textContent = 'Sound could not start in this browser.'; go.disabled = false; go.textContent = 'Try again'; }
+  });
+  document.getElementById('stop').addEventListener('click', () => {
+    playing = false; clearInterval(timer); try { ctx.close(); } catch (e) {}
+    document.getElementById('bar').hidden = true; const gt = document.getElementById('gate'); gt.hidden = false;
+    go.disabled = false; go.textContent = 'Play another one';
+    ld.textContent = `${CYC.length} hook${CYC.length === 1 ? '' : 's'} played for you and gone. You can stop it; you cannot rewind it.`;
+  });
+  size(); addEventListener('resize', size); poster();
+  try { ['400 60px Anton', '600 20px Archivo', '800 20px Archivo'].forEach(f => document.fonts.load(f)); } catch (e) {}
+}
+function poster() {
+  // before anything plays: the empty stage
+  cx.fillStyle = '#0c0a16'; cx.fillRect(0, 0, W, H);
+}
+function frame() { if (!playing) return; drawAt(ctx.currentTime - start0); requestAnimationFrame(frame); }
+
+/* ---------- render mode (the film): deterministic, offline ---------- */
+async function bootRender() {
+  document.getElementById('gate').hidden = true;
+  const raw = await loadBank(() => {});
+  const oc = new OfflineAudioContext(2, 48000, 48000);
+  SPRITE = await oc.decodeAudioData(raw); calibrate();
+  size(); await Promise.all(['400 60px Anton', '600 20px Archivo', '800 20px Archivo'].map(f => document.fonts.load(f))); await document.fonts.ready;
+  window.__plan = n => { CYC.length = 0; ARCHIVE.length = 0; for (let i = 0; i < n; i++) nextCycle(); return {end: CYC[CYC.length - 1].end, cycles: CYC.map(c => ({t0: c.t0, end: c.end, sec: c.sec, G: c.G, A3: c.A3, A4: c.A4, n: c.n, m: c.res.m, nov: c.res.n, lines: c.lines, snaps: c.res.snaps}))}; };
+  window.__audio = async (sec, solo) => {
+    const c = new OfflineAudioContext(2, Math.ceil(sec * 48000), 48000);
+    const B = makeGraph(c);
+    if (solo) for (const k of ['drums', 'bass', 'pads', 'riff', 'vox', 'fx']) if (!solo.split('+').includes(k)) B[k + 'Duck'].connect(c.createGain()), B[k + 'Duck'].disconnect(B.master);
+    for (const cyc of CYC) { automate(c, B, cyc, 0); for (const e of cyc.ev) if (e.t < sec) play(c, B, e); }
+    const buf = await c.startRendering();
+    window.__pcm = [buf.getChannelData(0), buf.getChannelData(1)]; return buf.length;
+  };
+  window.__chunk = (ch, a, b) => { const s = window.__pcm[ch].subarray(a, b), i16 = new Int16Array(s.length); for (let i = 0; i < s.length; i++) i16[i] = Math.max(-32767, Math.min(32767, s[i] * 32767)); let str = ''; const u8 = new Uint8Array(i16.buffer); for (let i = 0; i < u8.length; i += 8192) str += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(str); };
+  window.__draw = t => drawAt(t);
+  window.__ready = true;
+}
+(RENDER ? bootRender : bootLive)();
+}
+</script>
