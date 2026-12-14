@@ -511,6 +511,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
   the bonds are batched per colour (`ART_BONDQ`). **`field-rate.js` could not measure a `#long` field past 2^24 functions (about 10 minutes
   on a 4-core box)**: the per-arm union was a JS Set, and `#long` is one arm. Fixed (`#609`).
+  **`#609`: births ranked by NEW finds only: no, removed.** At the 8-input ceiling 60% of income is re-pay for known functions; ranking on new
+  pay alone found 0.82x per hour in a `#long` pair, about 1.15x per tick on 0.72x the ticks, as `#534`'s culling. Harder selection on finders
+  makes the tick dearer; judge it per hour.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

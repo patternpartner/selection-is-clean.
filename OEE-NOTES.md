@@ -34498,3 +34498,21 @@ functions per window keep rising; at 12 inputs early it is 0.85. Births go by re
 allots a birth is pay for re-computing known functions. `TASK_RANKNEW=1` counts only new-function pay toward that rank (the store still
 gets everything). Its design pair in a `#long` field is the next entry; its first try stopped sampling at 10 minutes because the rig's
 per-arm union was a JS Set, which stops at 2^24 keys, and `#long` puts every universe in one arm (fixed in `field-rate.js`).
+
+### #609 — RANKING BIRTHS BY NEW FINDS ONLY: 0.82x per hour, about 1.15x per tick (one `#long` field pair; knob removed)
+Measured first (two seeds, 8 inputs, node): the share of income from functions new to the universe falls from 0.72 in the first 1,000
+ticks to about 0.40 from tick 6,000 to 10,000, while new functions per window rise (seed 11: 0.35M -> 1.79M a window). At 12 inputs early
+it is 0.85. `TASK_RANKNEW=1` counted only new-function pay toward the income rank that allots births (#530); the store still got every
+payment. One design pair of `#long` fields (three universes each, 1,200 s, run together on four cores, `lab/port/out-609/b-*`):
+| s | shipped F | RANKNEW F | ratio | ticks (K) |
+|---|---|---|---|---|
+| 300 | 6.69M | 5.29M | 0.79 | 11,533 / 9,492 |
+| 600 | 14.68M | 11.10M | 0.76 | 20,679 / 15,471 |
+| 900 | 19.10M | 15.84M | 0.83 | 28,994 / 20,880 |
+| 1200 | 27.53M | 22.60M | 0.82 | 37,150 / 26,582 |
+Per tick it found about 1.15x (850 against 741 a tick), on 0.72x the ticks: the shape of #534 (culling the lowest earners, 1.3x per tick
+and 0.955x per hour). Selecting harder on finders makes a tick dearer, and the pre-registered rule (below 1.0 at 20 minutes: removed) removed
+it. The first attempt (`out-609/first-broken`) read 1.02x and 1.06x at 5 and 9 minutes before the rig stopped sampling; one pair swings by a
+sixth on nothing (#466's A/A), so neither pair is a direction alone, but no reading here suggests a gain per hour.
+**Why a finder's tick is dearer is the open question both results point at**: a new function costs a slot, a seen-set insert, a log entry
+and a ground write that a re-pay does not, and a population of finders makes more of them.
