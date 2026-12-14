@@ -621,6 +621,10 @@ INTO the branch does not carry the chain files onto `main`.
 **Then refuse to push a commit-tree that deletes anything** you did not mean to delete: `git diff --diff-filter=D --name-only
 origin/main <new-commit>` must be empty (or list only your own deliberate removals). Five such updates (#484, #488-#490, #497-#500,
 #505-#507, #510-#511) deleted 1-14 video files each before this check; the video session restored every one.
+**Make the check STOP the push, and stop on an unfinished merge too (`#610`).** A one-line script that printed the deletion list and then
+pushed anyway shipped `efd937eb`, built while `git merge origin/main` sat conflicted, and dropped the measuring session's #570 entry and
+files (restored). Gate it: `[ -z "$(git diff --name-only --diff-filter=U)" ] || exit 1` before the commit-tree, and
+`D=$(git diff --diff-filter=D --name-only origin/main $c); [ -z "$D" ] || exit 1` before the push.
 
 ## Two sessions at once (the user's relay, 4 Dec 2026)
 
