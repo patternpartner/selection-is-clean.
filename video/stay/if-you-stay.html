@@ -1,0 +1,756 @@
+<title>If You Stay</title>
+<meta name="claude:search" content="A living pop song whose hook is bred by its listeners. Every hook is the child of hooks that someone stayed with. Stay thirty seconds and the hook lives and becomes a parent; skip it and it dies with no children. A dark stage shows the sung words at the height of their notes, a thirty-second countdown, the two parent hooks, and the gene pool of every hook that was kept.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a pop single that lives on your attention
+   IDEA the hook is bred from the hooks people stayed with: stay thirty seconds and it lives, skip and it dies
+   PICTURE the lyric drawn at the height of its notes; a countdown to thirty; the parents above, the gene pool below
+   COLOUR near-black green ground, warm gold for the hook singing now, mint for kept, red for skipped
+   TYPE Anton for the words + Archivo for everything else
+   LAYOUT one screen: stage fills it; the Skip button is always within reach, bottom right */
+:root{color-scheme:dark;--bg:#07110e;--ink:#f2fbf7;--hook:#ffd23f;--kept:#6ee7b7;--skip:#ff5a5f;--dim:#86a39a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+#gate{position:fixed;inset:0;display:grid;place-items:center;padding:24px max(5vw,16px);background:rgba(7,17,14,.74);overflow:auto}
+#gate .box{max-width:31em;text-align:left}
+#gate h1{font:400 clamp(44px,9vw,92px)/1.0 Anton,Impact,sans-serif;margin:0 0 18px;color:var(--ink)}
+#gate p{margin:0 0 14px;color:#d3e8e0;font-size:17px}
+#gate b{color:var(--kept);font-weight:800}
+#go{font:800 18px Archivo,sans-serif;background:var(--hook);color:#1a1300;border:0;border-radius:999px;padding:16px 30px;min-height:52px;cursor:pointer;margin-top:10px}
+#go:hover{filter:brightness(1.08)}#go:focus-visible,#bar button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#go[disabled]{opacity:.55;cursor:wait}
+#load{font-size:14px;color:var(--dim);margin-top:12px;min-height:1.5em}
+#bar{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;gap:10px}
+#bar button{font:700 15px Archivo,sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+#bar button:hover{background:rgba(255,255,255,.16)}
+#skip{background:rgba(255,90,95,.18)!important;border-color:rgba(255,90,95,.7)!important}
+#skip.after{background:rgba(110,231,183,.14)!important;border-color:rgba(110,231,183,.6)!important}
+</style>
+
+<canvas id="stage" aria-label="The song's stage: the words at the height of their notes, a thirty-second countdown, the parent hooks and the gene pool"></canvas>
+<div id="gate" role="dialog" aria-labelledby="gt">
+  <div class="box">
+    <h1 id="gt">If You Stay</h1>
+    <p>A song bred by the people who listen to it. Every hook you hear is the child of hooks that somebody stayed with.</p>
+    <p><b>Stay thirty seconds</b> and the hook lives: it becomes a parent of the hooks the next listeners hear. <b style="color:var(--skip)">Skip it</b> and it dies, with no children. Thirty seconds is when a streaming service counts a play.</p>
+    <p>Nobody wrote the tune. The AI that built this has never heard it. You are the only ear it has.</p>
+    <button id="go" disabled>Loading…</button>
+    <div id="load" aria-live="polite"></div>
+  </div>
+</div>
+<div id="bar" hidden><button id="skip" type="button">Skip</button><button id="stop" type="button">Stop</button></div>
+
+<script>
+{
+const BPM = 112, BEAT = 60 / BPM, BAR = 4 * BEAT, XF = 0.012, GAP = 1.6;
+const HASH = location.hash.slice(1);
+const RENDER = /render/.test(HASH);
+const SEED0 = (HASH.match(/seed=(\d+)/) || [])[1];
+const VP = [57, 58, 60, 62, 64, 65, 67, 69, 70, 72];
+const NAMES = ['A', 'B♭', 'C', 'D', 'E', 'F', 'G', 'A', 'B♭', 'C'];
+const TRI = {0: [2, 5, 9], 2: [5, 9, 0], 3: [7, 10, 2], 4: [9, 0, 4], 5: [10, 2, 5], 6: [0, 4, 7]};
+const CHORDS = [0, 2, 3, 4, 5, 6];
+const HUE = {0: 160, 2: 45, 3: 190, 4: 120, 5: 210, 6: 60};
+const COL = {ink: '#f2fbf7', hook: '#ffd23f', kept: '#6ee7b7', skip: '#ff5a5f', dim: '#86a39a', bg: '#07110e'};
+let META = null, SPRITE = null, SHIFT = 0;
+
+/* ---------- seeded random ---------- */
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let rnd = mulberry(SEED0 ? +SEED0 : (Date.now() ^ (Math.random() * 1e9)) >>> 0);
+const ri = n => Math.floor(rnd() * n);
+
+/* ---------- the hook: genome and the rules every hook must pass ---------- */
+// genome: ch[4] chord degrees, A[7], two edits that make A2, B[4], C[3]: notes are indices into VP
+const RHY = {A: [[0, .5], [.5, .5], [1, 1], [2, .5], [2.5, 1], [3.5, .5], [4, 3]], B: [[0, .5], [.5, .5], [1, .5], [1.5, 3]], C: [[0, 1], [1, 1], [2, 4]]};
+const STRESS = {A: [2, 4, 6], B: [2, 3], C: [0, 2]};
+const ORIGIN = {A: -1, A2: 7, B: 15, C: 22};       // beats from the chorus's first downbeat: STAY lands on it
+const pc = i => VP[i] % 12;
+const tone = (i, d) => TRI[d].includes(pc(i));
+function chordAt(G, beat) { return G.ch[((Math.floor(beat / 4) % 4) + 4) % 4]; }
+function lineNotes(G, L) {
+  const K = L === 'A2' ? 'A' : L, R = RHY[K], o = ORIGIN[L];
+  return G[L].map((p, k) => ({p, b: o + R[k][0], d: R[k][1], s: STRESS[K].includes(k)}));
+}
+function music(G) {
+  let sc = 0, tot = 0;
+  const add = (v, w = 1) => { sc += v * w; tot += w; };
+  add([0, 5].includes(G.ch[0]) ? 1 : 0);
+  add(G.ch.every((c, i) => c !== G.ch[(i + 1) % 4]) ? 1 : 0, 2);
+  add(new Set(G.ch).size >= 3 ? 1 : 0);
+  for (const L of ['A', 'A2', 'B', 'C']) {
+    const n = lineNotes(G, L);
+    for (const x of n) if (x.s) {
+      add(tone(x.p, chordAt(G, Math.max(0, x.b))) ? 1 : 0, 2);
+      if (x.d >= 2.5) add(tone(x.p, chordAt(G, x.b + x.d - .5)) ? 1 : 0);
+    }
+    const iv = n.slice(1).map((x, k) => Math.abs(x.p - n[k].p));
+    add(iv.filter(v => v <= 2).length / iv.length, 2);
+    add(Math.max(...iv) <= 4 ? 1 : 0);
+    const ps = n.map(x => x.p);
+    add(Math.max(...ps) - Math.min(...ps) <= 5 ? 1 : 0);
+  }
+  const A = lineNotes(G, 'A'), ap = A.map(x => x.p), top = Math.max(...ap);
+  add(Math.max(...A.slice(1).map((x, k) => Math.abs(x.p - A[k].p))) >= 2 ? 1 : 0);
+  add(ap.filter(p => p === top).length === 1 && A.find(x => x.p === top).s ? 1 : 0, 2);
+  add(new Set(ap).size >= 4 ? 1 : 0);
+  const dA = G.A.filter((p, k) => p !== G.A2[k]).length;
+  add(dA >= 1 && dA <= 2 ? 1 : dA === 3 ? 0.4 : 0, 3);
+  // "if you skip me": IF YOU by a step, low; ME, held, lifts to near the hook's top
+  add(Math.abs(G.B[1] - G.B[0]) <= 1 && G.B[0] <= 6 ? 1 : 0, 2);
+  add(G.B[3] >= top - 1 ? 1 : 0);
+  // "then I'm gone": falls away, and GONE is home (a note of D minor's own chord), never ME's note
+  add(G.C[2] < G.C[0] ? 1 : 0);
+  add([2, 5, 9].includes(pc(G.C[2])) ? 1 : 0, 2);
+  add(G.C[2] !== G.B[3] ? 1 : 0);
+  // and not from the bottom of the range: THEN on C4 or under was heard "and" (3 of 4), so THEN from E4 and nothing under C4
+  add(G.C[0] >= 4 && Math.min(...G.C) >= 2 ? 1 : 0, 3);
+  return sc / tot * (dA ? 1 : 0.3);
+}
+const BLOCKS = {ch: [0, 4], A: [4, 11], ed: [11, 15], B: [15, 19], C: [19, 22]};
+const flat = G => [...G.ch, ...G.A, ...G.ed, ...G.B, ...G.C];
+function unflat(v) {
+  const A = v.slice(4, 11), ed = v.slice(11, 15), A2 = A.slice();
+  if (ed[0] < 7) A2[ed[0]] = ed[1]; if (ed[2] < 7) A2[ed[2]] = ed[3];
+  return {ch: v.slice(0, 4), A, ed, A2, B: v.slice(15, 19), C: v.slice(19, 22)};
+}
+const NG = 22;
+const SIZE = [...Array(4).fill('c'), ...Array(7).fill('p'), 'e', 'p', 'e', 'p', ...Array(7).fill('p')];
+const rgene = k => SIZE[k] === 'c' ? CHORDS[ri(6)] : SIZE[k] === 'e' ? ri(8) : ri(10);
+const key = v => v.join('');
+const OK = 0.86;       // every hook must sound like a hook: this is the one rule that is mine, not the listeners'
+
+// generation 0: when nobody has kept anything yet, a hook is found from noise by the rules alone
+function ancestor() {
+  let P = Array.from({length: 60}, () => SIZE.map((_, k) => rgene(k)));
+  const snaps = [], want = new Set([0, 3, 8, 20, 40]);
+  let best = null;
+  for (let g = 0; g <= 40; g++) {
+    const f = P.map(v => ({v, m: music(unflat(v))})).sort((a, b) => b.m - a.m); best = f[0];
+    if (want.has(g)) snaps.push({g, G: unflat(best.v)});
+    if (best.m >= 0.97 && g >= 8) { snaps.push({g, G: unflat(best.v)}); break; }
+    const next = [f[0].v.slice()];
+    const pick = () => { let w = f[ri(60)]; for (let i = 0; i < 2; i++) { const c = f[ri(60)]; if (c.m > w.m) w = c; } return w.v; };
+    while (next.length < 60) { const a = pick(), b = pick(); next.push(a.map((x, k) => (rnd() < .5 ? x : b[k])).map((x, k) => (rnd() < 1.5 / NG ? rgene(k) : x))); }
+    P = next;
+  }
+  return {v: best.v, snaps};
+}
+// a child: each part (the chords, the hook, its second-time edits, "if you skip me", "then I'm gone") from one parent or
+// the other, a gene or two mutated, then the smallest repair that makes it sound like a hook again
+function child(pa, pb) {
+  const v = Array(NG), from = {};
+  for (const [b, [s, e]] of Object.entries(BLOCKS)) { const p = rnd() < .5 ? pa : pb; from[b] = p === pa ? 'a' : 'b'; for (let k = s; k < e; k++) v[k] = p.v[k]; }
+  const x = v.slice();
+  const nm = rnd() < .5 ? 1 : 2;
+  for (let i = 0; i < nm; i++) { const k = ri(NG); x[k] = rgene(k); }
+  for (let step = 0; step < 6 && music(unflat(x)) < OK; step++) {
+    let bm = music(unflat(x)), bk = -1, bv = 0;
+    for (let k = 0; k < NG; k++) for (const g of (SIZE[k] === 'c' ? CHORDS : SIZE[k] === 'e' ? [0, 1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])) {
+      if (g === x[k]) continue; const o = x[k]; x[k] = g; const m = music(unflat(x)); x[k] = o;
+      if (m > bm + 1e-9) { bm = m; bk = k; bv = g; }
+    }
+    if (bk < 0) break; x[bk] = bv;
+  }
+  if (key(x) === key(pa.v) || key(x) === key(pb.v)) { const k = 4 + ri(7); x[k] = Math.max(0, Math.min(9, x[k] + (rnd() < .5 ? 1 : -1))); }
+  const changed = x.filter((g, k) => g !== v[k]).length;
+  return {v: x, from, changed};
+}
+
+/* ---------- the population: every hook played, by you and by everyone here ---------- */
+// a hook: {id, v (genes), a, b (parent ids), gen, verdict (1 kept, 0 skipped), t, who}
+let POOL = [];
+const byId = new Map();
+function addHook(h) { if (byId.has(h.id)) { Object.assign(byId.get(h.id), h); return byId.get(h.id); } POOL.push(h); byId.set(h.id, h); return h; }
+function keptPool() { return POOL.filter(h => h.verdict === 1).sort((a, b) => b.t - a.t).slice(0, 300); }
+const IMMIGRANT = 0.08;
+function breed() {
+  const K = keptPool();
+  if (!K.length || rnd() < IMMIGRANT) { const a = ancestor(); return {v: a.v, snaps: a.snaps, a: null, b: null, gen: 0, imm: K.length > 0}; }
+  const pa = K[ri(K.length)]; let pb = K[ri(K.length)];
+  for (let i = 0; i < 4 && K.length > 1 && pb === pa; i++) pb = K[ri(K.length)];
+  const c = child(pa, pb);
+  return {v: c.v, from: c.from, changed: c.changed, a: pa, b: pb, gen: Math.max(pa.gen, pb.gen) + 1};
+}
+
+/* ---------- the score: one cycle = breeding, chorus, drop, kept ---------- */
+const CYC = [];
+function itemOf(k) { return META.items[k]; }
+function buildCycle(k, t0, br) {
+  const G = unflat(br.v), first = k === 0, S = first ? 8 : 4;
+  const ev = [], tb = (bar, beat = 0) => t0 + bar * BAR + beat * BEAT;
+  const E = (t, name, o = {}) => ev.push(Object.assign({t, name, bus: 'drums', g: 1, pan: 0}, o));
+  const sec = {breed: [0, S], chorus: [S, S + 8], drop: [S + 8, S + 16], kept: [S + 16, S + 18]};
+  const lines = [], riff = [];
+  // breeding: the parents' hooks play as the riff, through a closed filter; the band stops for one beat before the child sings
+  const show = br.a ? [br.a.v, br.b.v].map(unflat).map(x => x.A) : br.snaps.slice(-2).map(s => s.G.A);
+  for (let b = 0; b < S; b++) {
+    const d = G.ch[b % 4], last = b === S - 1;
+    E(tb(b), 'cd' + d, {bus: 'pads', g: first && b < 2 ? 0.5 : 0.75, dur: last ? 3 * BEAT : null});
+    if (!first || b >= 4) for (let q = 0; q < 4; q++) {
+      if (last && q === 3) break;
+      E(tb(b, q), 'kick', {g: first && b < 6 ? 0.55 : 0.8, duck: 1}); E(tb(b, q + .5), 'hatc', {g: 0.5, pan: .2});
+    }
+  }
+  riffLine(ev, riff, show[0], tb(S - 4), 0.36, 'breed', 0);
+  riffLine(ev, riff, show[1], tb(S - 2), 0.46, 'breed', 1, 6);
+  E(tb(S - 4), 'riser', {bus: 'fx', g: 0.45});
+  // chorus
+  const C0 = S, skipK = new Set(), skipC = new Set(), skipH = new Set();
+  for (const L of ['A', 'A2', 'B', 'C']) lineNotes(G, L).filter(x => x.s).forEach((x, i) => {
+    if (!Number.isInteger(x.b) || x.b < 0) return;
+    if (i === 0 || x.d >= 2.5) skipK.add(x.b);
+    if (x.d >= 2.5) skipK.add(Math.round(x.b + x.d));     // nor where a held word ends: a kick on the V of a high LIVE made "alert" (4 of 4)
+    skipC.add(x.b);
+  });
+  // the clap and hats rest under every sung syllable (with them, "I'll stay alive" was heard "I'll see a light" on 2 of 3 hooks)
+  for (const L of ['A', 'A2', 'B', 'C']) for (const x of lineNotes(G, L)) { skipC.add(x.b); skipH.add(x.b); }
+  // and under the pickup "if you" of the second line: with the clap on IF it was heard "don't you" or "will you"
+  skipK.add(7); skipC.add(7); skipH.add(7.5);
+  E(tb(C0), 'impact', {bus: 'fx', g: 0.7});
+  for (let b = 0; b < 8; b++) {
+    const d = G.ch[b % 4];
+    E(tb(C0 + b), 'c' + d, {bus: 'pads', g: 0.62});
+    if (!skipK.has(b * 4)) E(tb(C0 + b), 'bl' + META.roots[d], {bus: 'bass', g: 0.9, duck: 0});   // no long bass under a line's first stressed word ("skip" heard "scared")
+    for (let q = 0; q < 4; q++) {
+      const beat = b * 4 + q;
+      if (!skipK.has(beat)) E(tb(C0 + b, q), 'kick', {g: 0.9, duck: 1});
+      if ((q === 1 || q === 3) && !skipC.has(beat)) E(tb(C0 + b, q), 'clap', {g: 0.55});
+      if (!skipH.has(beat + .5)) E(tb(C0 + b, q + .5), 'hatc', {g: 0.55, pan: .25});
+      E(tb(C0 + b, q + .5), 'bs' + META.roots[d], {bus: 'bass', g: 0.75});
+    }
+  }
+  for (const L of ['A', 'A2', 'B', 'C']) lines.push(singLine(ev, G[L], L === 'A2' ? 'A' : L, tb(C0, ORIGIN[L]), L));
+  // drop: the hook on the riff three times, then the voice alone; its STAY lands at thirty seconds, the moment it is kept
+  const D0 = S + 8, A3 = G.A2, plays = [G.A, G.A2, G.A];
+  for (let i = 0; i < 3; i++) riffLine(ev, riff, plays[i], tb(D0 + 2 * i, -1), 0.95, 'drop');
+  lines.push(singLine(ev, G.A, 'A', tb(D0 + 6, -1), 'A3'));
+  E(tb(D0), 'impact', {bus: 'fx', g: 0.8});
+  for (let b = 0; b < 8; b++) {
+    const d = G.ch[b % 4];
+    E(tb(D0 + b), 'c' + d, {bus: 'pads', g: 0.7});
+    for (let q = 0; q < 4; q++) {
+      if (b === 6 && q === 0) continue;                     // the beat it is kept on: the voice, alone
+      const pick = (b === 5 && q === 3) || b >= 6;          // its pickup "if you", and the two bars it sings alone: the kick only
+      // (under the full drop the low end of a melody was heard "if you still, still like me", 3 of 3)
+      if (!pick || (b >= 6 && q)) E(tb(D0 + b, q), 'kick', {g: 1, duck: 1});
+      if ((q === 1 || q === 3) && !pick) { E(tb(D0 + b, q), 'clap', {g: 0.75}); E(tb(D0 + b, q), 'snare', {g: 0.35}); }
+      if (!pick) E(tb(D0 + b, q + .5), 'hato', {g: 0.5, pan: .3});
+      if (!pick) for (const s of [.25, .75]) E(tb(D0 + b, q + s), 'shaker', {g: 0.32, pan: -.3});
+      E(tb(D0 + b, q + .5), 'bs' + (q === 3 ? META.roots[d] + 12 : META.roots[d]), {bus: 'bass', g: 0.85});
+    }
+    if (b % 2 === 1 && b < 5) chop(ev, plays[(b - 1) / 2][6], tb(D0 + b, 2));      // "a-live" echoes the held note
+  }
+  // kept: the last chord, and the last word once more into the reverb
+  E(tb(S + 16), 'cd' + G.ch[0], {bus: 'pads', g: 0.8}); E(tb(S + 17), 'cd' + G.ch[0], {bus: 'pads', g: 0.5});
+  chop(ev, G.A[6], tb(S + 16, 0), 0.8, 1.0);
+  E(tb(S + 16), 'impact', {bus: 'fx', g: 0.5});
+  ev.sort((a, b) => a.t - b.t);
+  const id = SESSION.id + '.' + k;
+  return {k, id, t0, S, end: tb(S + 18), keepAt: tb(C0 + 14), G, v: br.v, br, sec: Object.fromEntries(Object.entries(sec).map(([n, [a, b]]) => [n, [tb(a), tb(b)]])),
+    ev, lines, riff, n: POOL.length + 1, played: false, kept: false, cut: null};
+}
+function riffLine(ev, riff, A, o, g, part, which, upto = 7) {
+  RHY.A.forEach(([b, d], k) => {
+    if (k >= upto) return;
+    const t = o + b * BEAT, m = VP[A[k]];
+    ev.push({t, name: 'r' + m, bus: 'riff', g: g * (STRESS.A.includes(k) ? 1 : 0.82), pan: 0, dur: Math.min(d * BEAT + 0.15, 0.9)});
+    riff.push({t, d: d * BEAT, p: A[k], part, which});
+  });
+}
+function singLine(ev, mel, L, o, tag) {
+  const ln = META.lines[L], syl = [];
+  mel.forEach((p, k) => {
+    const m = VP[p], it = 'v' + L + m, t0 = ln.t0[m], c = ln.cuts[k], cn = k + 1 < mel.length ? ln.cuts[k + 1] : null;
+    const off = c - t0 - (k ? XF : 0), dur = cn === null ? itemOf(it)[1] - (c - t0) : cn - c + (k ? XF : 0) + XF;
+    const prev = k ? VP[mel[k - 1]] : m;
+    ev.push({t: o + c - (k ? XF : 0), name: it, off, dur, bus: 'vox', g: 1, pan: 0, fi: k ? XF : 0.003, fo: cn === null ? 0.06 : XF,
+      det: Math.max(-500, Math.min(500, (prev - m) * 100)), at: o + ln.rhy[k][0] * BEAT});
+    syl.push({t: o + ln.rhy[k][0] * BEAT, d: ln.rhy[k][1] * BEAT, p, w: ln.syl[k], s: ln.stress.includes(k)});
+  });
+  return {tag, L, syl};
+}
+function chop(ev, p, t, g = 0.55, send = 0.6) {
+  const ln = META.lines.A, m = VP[p], it = 'vA' + m, t0 = ln.t0[m];
+  const c = ln.cuts[5] - t0, start = t - (ln.rhy[5][0] * BEAT - ln.cuts[5]);
+  ev.push({t: start, name: it, off: c, dur: itemOf(it)[1] - c, bus: 'vox', g, pan: 0, fi: 0.004, fo: 0.08, send});
+}
+// a skip: everything stops at T, a breath of silence, and the next hook is bred
+function cutCycle(cyc, T) {
+  cyc.cut = T; cyc.end = T + GAP;
+  cyc.ev = cyc.ev.filter(e => e.t < T);
+  cyc.lines = cyc.lines.filter(l => l.syl[0].t < T);
+}
+
+/* ---------- the verdicts ---------- */
+function markPlayed(cyc) {
+  cyc.played = true;
+  const h = addHook({id: cyc.id, v: cyc.v, a: cyc.br.a ? cyc.br.a.id : '', b: cyc.br.b ? cyc.br.b.id : '', gen: cyc.br.gen, verdict: 0, t: RENDER ? cyc.t0 * 1000 : Date.now(), who: 'you'});
+  h.cyc = cyc; cyc.hook = h; persist();
+}
+function markKept(cyc) { cyc.kept = true; cyc.hook.verdict = 1; persist(); }
+
+/* ---------- audio ---------- */
+let ctx = null, BUS = null, start0 = 0, playing = false, timer = null, schedIx = 0, schedCyc = 0, SRCS = [];
+function makeGraph(c) {
+  const g = n => { const x = c.createGain(); x.gain.value = n; return x; };
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.2; comp.knee.value = 6;
+  const lim = c.createDynamicsCompressor(); lim.threshold.value = -4; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.08; lim.knee.value = 0;
+  const master = g(META.gain * 0.95);
+  master.connect(comp); comp.connect(lim); lim.connect(c.destination);
+  const rev = c.createConvolver(); const ir = itemOf('ir');
+  const n = Math.floor(ir[1] * SPRITE.sampleRate), b = c.createBuffer(2, n, SPRITE.sampleRate), s0 = Math.floor((ir[0] + SHIFT) * SPRITE.sampleRate);
+  for (let ch = 0; ch < 2; ch++) b.getChannelData(ch).set(SPRITE.getChannelData(ch).subarray(s0, s0 + n));
+  rev.buffer = b; rev.normalize = true; const revOut = g(0.9); rev.connect(revOut); revOut.connect(master);
+  const lvl = {drums: 0.62, bass: 0.5, pads: 0.24, riff: 0.42, vox: 1.3, fx: 0.25}, sendL = {pads: 0.25, riff: 0.35, vox: 0.16, fx: 0.4};
+  const B = {master, rev, revOut, voxOut: g(META.gain * 0.95 * 0.8)};
+  B.voxOut.connect(lim);
+  for (const [k, v] of Object.entries(lvl)) {
+    // the voice goes round the bus compressor to the limiter: pumped by the kick under a full band, a held high LIVE lost its V
+    // and was heard "alert" (4 of 4, and only when the drums played with another bus); voice and drums alone, 30 of 30
+    const bus = g(v), duck = g(1); bus.connect(duck); duck.connect(k === 'vox' ? B.voxOut : master);
+    if (sendL[k]) { const s = g(sendL[k]); duck.connect(s); s.connect(rev); }
+    B[k] = bus; B[k + 'Duck'] = duck;
+  }
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.Q.value = 0.7;
+  B.riff.disconnect(); B.riff.connect(lp); lp.connect(B.riffDuck); B.riffLP = lp;
+  return B;
+}
+function play(c, B, e, cut) {
+  const it = itemOf(e.name); if (!it) return null;
+  const src = c.createBufferSource(); src.buffer = SPRITE;
+  const g = c.createGain(), t = Math.max(e.t, 0);
+  const off = it[0] + SHIFT + (e.off || 0); let dur = e.dur || it[1];
+  const fi = e.fi || 0, fo = e.fo || 0.01;
+  g.gain.setValueAtTime(fi ? 0 : e.g, t); if (fi) g.gain.linearRampToValueAtTime(e.g, t + fi);
+  if (cut !== undefined && cut !== null && cut < t + dur) {            // cut off by a skip
+    dur = Math.max(0.02, cut - t + 0.03);
+    g.gain.setValueAtTime(e.g, Math.max(t + fi, cut)); g.gain.linearRampToValueAtTime(0, t + dur);
+  } else { g.gain.setValueAtTime(e.g, t + Math.max(fi, dur - fo)); g.gain.linearRampToValueAtTime(0, t + dur); }
+  if (e.det) { const a = Math.max(t, e.at); src.detune.setValueAtTime(0, t); src.detune.setValueAtTime(e.det * 0.6, a); src.detune.setTargetAtTime(0, a, 0.025); }
+  let out = g;
+  if (e.pan) { const p = c.createStereoPanner(); p.pan.value = e.pan; g.connect(p); out = p; }
+  out.connect(B[e.bus]);
+  if (e.send) { const s = c.createGain(); s.gain.value = e.send; out.connect(s); s.connect(B.rev); }
+  src.connect(g); src.start(t, off, dur + 0.02);
+  if (e.duck) for (const k of ['bassDuck', 'padsDuck', 'riffDuck']) {
+    const p = B[k].gain; p.setValueAtTime(k === 'riffDuck' ? 0.7 : 0.45, t); p.setTargetAtTime(1, t + 0.02, 0.07);
+  }
+  return {src, g, end: t + dur + 0.05};
+}
+function automate(c, B, cyc, o) {
+  const f = B.riffLP.frequency, [s0] = cyc.sec.breed, [c0] = cyc.sec.chorus, [d0, d1] = cyc.sec.drop, cut = cyc.cut === null ? Infinity : cyc.cut;
+  f.setValueAtTime(700, o + s0);
+  if (c0 < cut) f.exponentialRampToValueAtTime(2600, o + c0 - 0.01);
+  if (d0 < cut) f.setValueAtTime(7000, o + d0);
+  if (d1 < cut) { f.setValueAtTime(7000, o + d1); f.exponentialRampToValueAtTime(1200, o + d1 + BAR); }
+  for (const ln of cyc.lines) {
+    const a = ln.syl[0].t - 0.1, z = ln.syl[ln.syl.length - 1].t + ln.syl[ln.syl.length - 1].d;
+    if (a >= cut) continue;
+    const zz = Math.min(z, cut);
+    for (const [bus, base, k] of [['pads', 0.24, 0.3], ['bass', 0.5, 0.7]]) {      // the band gives way under every sung line
+      const p = B[bus].gain;
+      p.setValueAtTime(base, o + a); p.linearRampToValueAtTime(base * k, o + a + 0.08); p.setValueAtTime(base * k, o + zz); p.linearRampToValueAtTime(base, o + zz + 0.2);
+    }
+  }
+  if (cut < Infinity) { f.setValueAtTime(700, o + cut + 0.05); }
+}
+function scheduleUntil(tEnd) {
+  while (schedCyc < CYC.length) {
+    const cyc = CYC[schedCyc];
+    if (!cyc.automated) { cyc.automated = true; automate(ctx, BUS, cyc, start0); }
+    while (schedIx < cyc.ev.length && cyc.ev[schedIx].t + start0 < tEnd) {
+      const e = cyc.ev[schedIx++];
+      const s = play(ctx, BUS, Object.assign({}, e, {t: e.t + start0, at: e.at !== undefined ? e.at + start0 : undefined}));
+      if (s) SRCS.push(s);
+    }
+    if (schedIx < cyc.ev.length) return;
+    schedCyc++; schedIx = 0;
+  }
+}
+function newCycle() {
+  const k = CYC.length, t0 = k ? CYC[k - 1].end : 0.3;
+  const cyc = buildCycle(k, t0, breed());
+  CYC.push(cyc);
+  return cyc;
+}
+function current(now) { for (let i = CYC.length - 1; i >= 0; i--) if (CYC[i].t0 <= now) return CYC[i]; return CYC[0]; }
+function tick() {
+  if (!playing) return;
+  const now = ctx.currentTime - start0, cur = current(now);
+  if (cur && cur.cut === null) {
+    if (!cur.played && now >= cur.sec.chorus[0]) markPlayed(cur);
+    if (cur.played && !cur.kept && now >= cur.keepAt) markKept(cur);
+  }
+  const last = CYC[CYC.length - 1];
+  if (last.end - now < 6) newCycle();          // bred after the verdict on the last one: a hook you just kept can be a parent of the next
+  scheduleUntil(ctx.currentTime + 0.6);
+  const sk = document.getElementById('skip'), after = cur && cur.kept;
+  if (sk.classList.contains('after') !== !!after) { sk.classList.toggle('after', !!after); sk.textContent = after ? 'Next' : 'Skip'; }
+  if (SRCS.length > 400) SRCS = SRCS.filter(s => s.end > ctx.currentTime);
+}
+function skip() {
+  if (!playing) return;
+  const now = ctx.currentTime - start0, T = now + 0.03, cur = current(now), i = CYC.indexOf(cur);
+  if (!cur || cur.cut !== null) return;
+  // the hooks bred ahead and not begun are dropped unheard; they were never played, so they are not judged
+  CYC.length = i + 1; cutCycle(cur, T);
+  const ct = ctx.currentTime;
+  for (const s of SRCS) if (s.end > ct) { try { s.g.gain.cancelScheduledValues(ct); s.g.gain.setValueAtTime(s.g.gain.value, ct); s.g.gain.linearRampToValueAtTime(0, ct + 0.04); s.src.stop(ct + 0.06); } catch (e) {} }
+  SRCS = [];
+  for (const k of ['bassDuck', 'padsDuck', 'riffDuck']) { BUS[k].gain.cancelScheduledValues(ct); BUS[k].gain.setValueAtTime(1, ct); }
+  BUS.pads.gain.cancelScheduledValues(ct); BUS.pads.gain.setValueAtTime(0.24, ct); BUS.bass.gain.cancelScheduledValues(ct); BUS.bass.gain.setValueAtTime(0.5, ct);
+  BUS.riffLP.frequency.cancelScheduledValues(ct); BUS.riffLP.frequency.setValueAtTime(700, ct + 0.05);
+  schedCyc = i; schedIx = cur.ev.length;
+  newCycle(); tick();
+}
+
+/* ---------- memory: yours in this browser, everyone's in the page's shared store ---------- */
+let DB = null, SHARED = false;
+const SESSION = {id: 'l' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), t: Date.now()};
+const LS = 'ifyoustay-hooks';
+const valid = g => typeof g === 'string' && /^\d{22}$/.test(g) && [...g.slice(0, 4)].every(c => CHORDS.includes(+c)) && [...g.slice(11, 15)].every((c, k) => k % 2 || +c <= 7);
+function fromRec(r, who) { return {id: r.id, v: [...r.g].map(Number), a: r.a || '', b: r.b || '', gen: +r.n || 0, verdict: r.k ? 1 : 0, t: +r.t || 0, who}; }
+const toRec = h => ({id: h.id, g: key(h.v), a: h.a, b: h.b, n: h.gen, k: h.verdict, t: h.t});
+function loadLocal() {
+  try { for (const r of JSON.parse(localStorage.getItem(LS) || '[]')) if (r && valid(r.g) && typeof r.id === 'string') addHook(fromRec(r, 'you')); } catch (e) {}
+}
+let saving = false, again = false;
+function persist() {
+  if (RENDER) return;
+  const mine = POOL.filter(h => h.id.startsWith(SESSION.id + '.'));
+  try { const a = JSON.parse(localStorage.getItem(LS) || '[]').filter(r => r && !String(r.id).startsWith(SESSION.id + '.')); localStorage.setItem(LS, JSON.stringify(a.concat(mine.map(toRec)).slice(-2000))); } catch (e) {}
+  saveShared();
+}
+async function saveShared() {
+  if (!DB) return;
+  if (saving) { again = true; return; }
+  saving = true;
+  do {
+    again = false;
+    const h = POOL.filter(x => x.id.startsWith(SESSION.id + '.')).slice(-300).map(toRec);
+    try { await DB.collection('listenings').doc(SESSION.id).set({t: SESSION.t, h}); } catch (e) { if (e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'quota_exceeded')) DB = null; }
+  } while (again && DB);
+  saving = false;
+}
+async function connectDB() {
+  if (RENDER || !window.claude || !window.claude.use) return;
+  try {
+    const db = await window.claude.use('db'); if (!db) return;
+    db.collection('listenings').orderBy('t', 'desc').limit(500).onSnapshot(snap => {
+      for (const d of snap.docs) {
+        if (d.id === SESSION.id) continue;
+        const x = d.data() || {}; if (!Array.isArray(x.h)) continue;
+        for (const r of x.h) if (r && typeof r.id === 'string' && valid(r.g)) addHook(fromRec(r, byId.has(r.id) && byId.get(r.id).who === 'you' ? 'you' : 'someone'));
+      }
+      SHARED = true;
+    }, () => {});
+    DB = db; if (CYC.some(c => c.played)) saveShared();
+  } catch (e) {}
+}
+
+/* ---------- the picture ---------- */
+const cv = document.getElementById('stage'), cx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function size() { DPR = RENDER ? 1 : Math.min(2, window.devicePixelRatio || 1); W = RENDER ? 1080 : innerWidth; H = RENDER ? 1920 : innerHeight; cv.width = W * DPR; cv.height = H * DPR; if (RENDER) { cv.style.width = '1080px'; cv.style.height = '1920px'; } cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+function sectionAt(cyc, t) { if (cyc.cut !== null && t >= cyc.cut) return 'cut'; for (const [n, [a, b]] of Object.entries(cyc.sec)) if (t >= a && t < b) return n; return null; }
+function font(px, w = 400, fam = 'Anton') { cx.font = `${w} ${Math.round(px)}px ${fam === 'Anton' ? 'Anton, Impact, sans-serif' : 'Archivo, system-ui, sans-serif'}`; }
+function who(h) { return h.who === 'you' ? 'kept by you' : 'kept by someone'; }
+function drawAt(t) {
+  cx.fillStyle = COL.bg; cx.fillRect(0, 0, W, H);
+  const port = H > W * 1.15, pad = Math.max(16, W * 0.05);
+  let cyc = null; for (const c of CYC) if (t >= c.t0) cyc = c; if (!cyc) cyc = CYC[0];
+  if (!cyc) return;
+  const sec = sectionAt(cyc, t) || 'kept', bar = Math.floor((t - cyc.t0) / BAR), ch = cyc.G.ch[((bar - cyc.S) % 4 + 4) % 4];
+  const kept = cyc.played && t >= cyc.keepAt && cyc.cut === null;
+  // glow of the chord, turning mint once it is kept, red when it is skipped
+  const beatPh = ((t - cyc.t0) / BEAT) % 1, pump = sec === 'drop' || sec === 'chorus' ? 0.10 * Math.exp(-beatPh * 5) : 0;
+  const gl = cx.createRadialGradient(W * .5, H * .42, 0, W * .5, H * .45, Math.max(W, H) * .7);
+  const hue = sec === 'cut' ? 358 : kept ? 158 : HUE[ch];
+  gl.addColorStop(0, `hsla(${hue},70%,${(sec === 'cut' ? 14 : 18) + pump * 60}%,${sec === 'breed' ? .35 : .6})`); gl.addColorStop(1, 'rgba(7,17,14,0)');
+  cx.fillStyle = gl; cx.fillRect(0, 0, W, H);
+  // header
+  const hs = port ? W * 0.05 : Math.min(W * 0.03, 36);
+  font(hs * 1.05); cx.fillStyle = COL.ink; cx.textBaseline = 'top'; cx.textAlign = 'left';
+  cx.fillText('IF YOU STAY', pad, pad);
+  font(hs * 0.5, 600, 'A'); cx.fillStyle = kept ? COL.kept : sec === 'cut' ? COL.skip : '#bfe0d4';
+  const gen = cyc.br.gen;
+  const st = sec === 'breed' ? (gen ? `generation ${gen} · bred from hooks that people stayed with` : cyc.br.imm ? 'generation 0 · an outsider, made from nothing' : 'generation 0 · nobody has stayed yet: made from nothing')
+    : sec === 'cut' ? 'skipped · it will have no children'
+    : kept ? 'kept · it will be a parent' : 'stay 30 seconds and it lives';
+  const sub = `HOOK #${cyc.n}  ·  ${st}`;
+  const subW = W - pad * 2 - (port ? hs * 3.4 : hs * 3.2);
+  font(Math.min(hs * 0.5, hs * 0.5 * subW / Math.max(1, (cx.measureText(sub).width))), 600, 'A');
+  cx.fillText(sub, pad, pad + hs * 1.35);
+  ring(cyc, t, W - pad - hs * 1.25, pad + hs * 1.05, hs * 1.1, sec, kept);
+  // the stage
+  const top = pad + hs * 2.9, bot = H * 0.72, left = pad, right = W - pad;
+  const row = (bot - top) / (port ? 13.4 : 11.5), yOf = p => bot - row * (p + 1);
+  cx.strokeStyle = 'rgba(110,231,183,.07)'; cx.lineWidth = 1;
+  for (let p = 0; p < 10; p++) { cx.beginPath(); cx.moveTo(left, yOf(p)); cx.lineTo(right, yOf(p)); cx.stroke(); }
+  font(Math.max(12, row * 0.32), 600, 'A'); cx.fillStyle = 'rgba(134,163,154,.55)'; cx.textBaseline = 'middle';
+  for (let p = 0; p < 10; p++) cx.fillText(NAMES[p], left, yOf(p));
+  const x0 = left + row * 0.9;
+  if (sec === 'breed') drawBreed(cyc, t, x0, right, yOf, row, port, top);
+  else drawWords(cyc, t, sec, x0, right, yOf, row, port, kept);
+  drawPool(cyc, t, pad, bot + row * 0.9, W - pad, H - pad * (RENDER ? 2.4 : 1.6), port);
+}
+// thirty seconds from the first sung word: the countdown, then a mint ring for kept or a red one for skipped
+function ring(cyc, t, x, y, r, sec, kept) {
+  const c0 = cyc.sec.chorus[0], span = cyc.keepAt - c0;
+  let u = sec === 'breed' ? 0 : Math.max(0, Math.min(1, (Math.min(t, cyc.cut === null ? t : cyc.cut) - c0) / span));
+  cx.lineWidth = r * 0.16; cx.lineCap = 'round';
+  cx.strokeStyle = 'rgba(255,255,255,.12)'; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.stroke();
+  const col = sec === 'cut' ? COL.skip : kept ? COL.kept : COL.hook;
+  cx.strokeStyle = col; cx.beginPath(); cx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * u); cx.stroke();
+  cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillStyle = col;
+  if (kept) { font(r * 0.5, 800, 'A'); cx.fillText('KEPT', x, y); }
+  else if (sec === 'cut') { font(r * 0.5, 800, 'A'); cx.fillText('GONE', x, y); }
+  else { font(r * 0.95); cx.fillText(String(Math.ceil(30 * (1 - u)) || 30), x, y + r * 0.04); }
+  cx.textAlign = 'left';
+}
+function contour(A, x0, x1, yOf, alpha, col, lw) {
+  const R = RHY.A, tot = 7;
+  cx.strokeStyle = col; cx.globalAlpha = alpha; cx.lineWidth = lw; cx.lineCap = 'round'; cx.beginPath();
+  A.forEach((p, k) => { const xa = x0 + (x1 - x0) * R[k][0] / tot, xb = x0 + (x1 - x0) * (R[k][0] + R[k][1] * .85) / tot; cx.moveTo(xa, yOf(p)); cx.lineTo(xb, yOf(p)); });
+  cx.stroke(); cx.globalAlpha = 1;
+}
+const PART = {ch: 'the chords', A: 'the hook', ed: 'the second time', B: '"if you skip me"', C: '"then I\'m gone"'};
+function drawBreed(cyc, t, x0, x1, yOf, row, port, top) {
+  const [a, b] = cyc.sec.breed, u = ease((t - a) / (b - a)), br = cyc.br, G = cyc.G;
+  const pr = cyc.riff.filter(n => n.part === 'breed');
+  const on = pr.filter(n => t >= n.t && t < n.t + n.d + 0.25).map(n => n.which);
+  if (br.a) {
+    // the two parents, side by side above the stage, each lit while its hook plays
+    const gw = (x1 - x0) * 0.47, gh = row * 3.2, y0 = top + row * 0.2;
+    const solo = br.a === br.b;
+    (solo ? [[br.a, 0]] : [[br.a, 0], [br.b, 1]]).forEach(([p, i]) => {
+      const xa = solo ? x0 + (x1 - x0) * 0.265 : x0 + i * (x1 - x0) * 0.53, lit = solo ? on.length > 0 : on.includes(i);
+      cx.fillStyle = lit ? 'rgba(110,231,183,.14)' : 'rgba(110,231,183,.05)'; cx.fillRect(xa, y0, gw, gh);
+      const yP = q => y0 + gh * 0.85 - gh * 0.62 * q / 9;
+      contour(unflat(p.v).A, xa + gw * 0.08, xa + gw * 0.94, yP, lit ? 1 : 0.5, COL.kept, Math.max(3, row * 0.14));
+      const lab = `${solo ? 'the only parent' : i ? 'second parent' : 'first parent'} · gen ${p.gen} · ${who(p)}`;
+      let fs = Math.max(12, row * 0.3); font(fs, 600, 'A'); fs = Math.min(fs, fs * gw * 0.9 / cx.measureText(lab).width);
+      font(fs, 600, 'A'); cx.fillStyle = lit ? COL.ink : 'rgba(242,251,247,.6)'; cx.textBaseline = 'top';
+      cx.fillText(lab, xa + gw * 0.05, y0 + gh * 0.06);
+    });
+    // what the child took from each
+    const fa = Object.keys(PART).filter(k => br.from[k] === 'a').map(k => PART[k]), fb = Object.keys(PART).filter(k => br.from[k] === 'b').map(k => PART[k]);
+    font(Math.max(13, row * 0.34), 600, 'A'); cx.fillStyle = '#d3e8e0'; cx.textBaseline = 'top';
+    const lines = [];
+    if (solo) lines.push('one kept hook, so one parent: a copy, mutated');
+    else { if (fa.length) lines.push('from the first: ' + fa.join(', ')); if (fb.length) lines.push('from the second: ' + fb.join(', ')); }
+    lines.push(`${br.changed} gene${br.changed === 1 ? '' : 's'} changed by mutation and repair`);
+    const ly = y0 + gh + row * 0.35;
+    lines.forEach((s, i) => { cx.globalAlpha = ease(u * 3 - i * 0.4); cx.fillText(s, x0, ly + i * row * 0.5); });
+    cx.globalAlpha = 1;
+  } else {
+    // generation 0: the search that made it from nothing, as in the song before this one
+    const sn = br.snaps, i = Math.min(sn.length - 1, Math.floor(u * sn.length));
+    for (let j = 0; j < i; j++) contour(sn[j].G.A, x0, x1, yOf, 0.12, '#bfe0d4', row * 0.18);
+    contour(sn[i].G.A, x0, x1, yOf, 0.5, '#bfe0d4', row * 0.3);
+    font(Math.max(13, row * 0.36), 600, 'A'); cx.fillStyle = '#d3e8e0'; cx.textBaseline = 'top';
+    const msg = br.imm ? ['one hook in twelve is an outsider, searched for', 'from noise, so the gene pool never closes'] : ['no hook has been kept yet, so this one', 'is searched for from noise: its parents are rules'];
+    cx.fillText(msg[0], x0, top + row * 0.3); cx.fillText(msg[1], x0, top + row * 0.8);
+  }
+  // the child, forming
+  const ca = ease((t - (b - BAR * 1.2)) / (BAR * 1.0));
+  contour(G.A, x0, x1, yOf, 0.25 + 0.75 * ca, COL.hook, row * 0.42);
+  font(Math.max(13, row * 0.36), 600, 'A'); cx.fillStyle = COL.hook; cx.textBaseline = 'alphabetic'; cx.globalAlpha = 0.4 + 0.6 * ca;
+  cx.fillText('the child: nobody has heard it yet', x0, yOf(-0.9)); cx.globalAlpha = 1;
+}
+function drawWords(cyc, t, sec, x0, x1, yOf, row, port, kept) {
+  const cut = sec === 'cut', end = sec === 'kept';
+  let ln = null;
+  for (const L of cyc.lines) { const e = L.syl[L.syl.length - 1]; if (t >= L.syl[0].t - BAR * 0.6 && t < e.t + e.d + BAR * 0.9) ln = L; }
+  if (end) ln = cyc.lines[cyc.lines.length - 1];
+  if (cut) { for (const L of cyc.lines) if (L.syl[0].t < cyc.cut) ln = L; }
+  const rf = cyc.riff.filter(n => n.part === 'drop' && (cyc.cut === null || n.t < cyc.cut));
+  if (sec === 'drop' || end) {
+    const [d0] = cyc.sec.drop, span = 2 * BAR, ph = Math.floor((t - d0 + BEAT) / span), o = d0 - BEAT + ph * span;
+    for (const n of rf) if (n.t >= o - 0.01 && n.t < o + span) {
+      const xa = x0 + (x1 - x0) * (n.t - o) / span, xb = x0 + (x1 - x0) * (n.t + n.d * .9 - o) / span;
+      const on = t >= n.t && t < n.t + n.d, done = t >= n.t + n.d;
+      cx.fillStyle = on ? COL.hook : done ? 'rgba(255,210,63,.42)' : 'rgba(191,224,212,.16)';
+      const h = row * 0.8; cx.fillRect(xa, yOf(n.p) - h / 2, Math.max(4, xb - xa), h);
+    }
+  }
+  if (ln) {
+    const lw = x1 - x0, base = row * (port ? 1.45 : 1.15);
+    const sz = ln.syl.map(s => base * (s.s ? 1 : 0.78));
+    const wd = ln.syl.map((s, k) => { font(sz[k]); return cx.measureText(s.w.toUpperCase()).width; });
+    const gapOf = k => base * (0.12 + 0.22 * Math.min(1.5, ln.syl[k].d / BEAT));
+    const tot = wd.reduce((a, b) => a + b, 0) + ln.syl.slice(0, -1).reduce((a, s, k) => a + gapOf(k), 0) + base * 1.2;
+    const sc = Math.min(1, lw / tot);
+    const q = cut ? (t - cyc.cut) / GAP : 0;
+    const fade = end ? 1 - 0.6 * ease((t - cyc.sec.kept[0]) / (BAR * 1.6)) : cut ? 1 - ease(q * 1.3) : 1;
+    let x = x0 + (lw - tot * sc) / 2;
+    ln.syl.forEach((s, k) => {
+      const y = yOf(s.p), stopped = cut && s.t >= cyc.cut, on = t >= s.t - 0.03 && !stopped, live = on && !cut && t < s.t + s.d, f = sz[k] * sc * (live ? 1.06 : 1);
+      font(f); cx.textBaseline = 'middle'; cx.textAlign = 'left';
+      const w = s.w.toUpperCase(), ww = cx.measureText(w).width;
+      const col = cut ? (on ? COL.skip : 'rgba(255,90,95,.25)') : on ? (live ? '#ffffff' : (kept || end ? COL.kept : COL.hook)) : 'rgba(242,251,247,.2)';
+      cx.globalAlpha = Math.max(0, fade);
+      if (cut) {
+        const r = mulberry(k * 97 + 5);
+        cx.fillStyle = 'rgba(255,90,95,.75)';
+        for (let i = 0; i < 46; i++) cx.fillRect(x + r() * ww, y + (r() - .5) * f * .6 + q * row * (2 + 5 * r()), 3, 3);
+      }
+      if (live) { cx.shadowColor = COL.hook; cx.shadowBlur = row * 0.6; }
+      cx.fillStyle = col; cx.fillText(w, x, y + (cut ? q * q * row * 2 : 0)); cx.shadowBlur = 0;
+      const g = k + 1 < ln.syl.length ? gapOf(k) * sc : base * 1.2 * sc;
+      if (s.d >= BEAT * 0.99 && on && !cut) {
+        const u = live ? (t - s.t) / s.d : 1;
+        cx.fillStyle = live ? COL.hook : (kept || end ? 'rgba(110,231,183,.6)' : 'rgba(255,210,63,.5)'); cx.fillRect(x + ww + 4, y - 3, Math.max(0, (g - 10) * u), 6);
+      }
+      cx.globalAlpha = 1;
+      x += ww + g;
+    });
+  }
+  // the verdicts, once each
+  const stamp = (a, b, col, u, at) => {
+    if (u <= 0) return;
+    cx.globalAlpha = u; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    let f = Math.min((x1 - x0) * 0.22, row * 2.8); font(f); f = Math.min(f, f * (x1 - x0) * 0.96 / cx.measureText(a).width);
+    const cxm = (x0 + x1) / 2, cym = yOf(at);
+    font(f); cx.fillStyle = col; cx.fillText(a, cxm, cym - f * 0.6);
+    font(f * 0.34, 800, 'A'); cx.fillStyle = COL.ink; cx.fillText(b, cxm, cym + f * 0.25);
+    cx.globalAlpha = 1; cx.textAlign = 'left';
+  };
+  if (end) stamp(`HOOK #${cyc.n}: KEPT.`, 'IT WILL HAVE CHILDREN.', COL.kept, ease((t - cyc.sec.kept[0] - BAR * 0.4) / (BAR * 0.4)), 9.2);
+  if (cut) stamp('SKIPPED.', cyc.played ? 'IT WILL HAVE NO CHILDREN.' : 'IT NEVER SANG. NOT COUNTED.', COL.skip, ease((t - cyc.cut) / 0.15), 5.2);
+  if (kept && !end) {          // the moment it lives: a flash on the word STAY
+    const u = (t - cyc.keepAt) / 1.2;
+    if (u >= 0 && u < 1) { cx.fillStyle = `rgba(110,231,183,${0.22 * (1 - u)})`; cx.fillRect(0, 0, W, H); }
+  }
+}
+function drawPool(cyc, t, x0, y0, x1, y1, port) {
+  // the gene pool: every hook kept, newest first; the one playing joins it the moment it is kept
+  // (a hook's cycle, where this page played it, says from when it counts: the film knows its whole future in advance)
+  const list = POOL.filter(h => h.verdict === 1 && (!h.cyc || t >= h.cyc.keepAt)).sort((a, b) => b.t - a.t);
+  const nk = list.length, ns = POOL.filter(h => h.verdict === 0 && (!h.cyc || (h.cyc.cut !== null && t >= h.cyc.cut))).length;
+  font(Math.max(13, (y1 - y0) * 0.075), 600, 'A'); cx.fillStyle = '#d3e8e0'; cx.textBaseline = 'top'; cx.textAlign = 'left';
+  cx.fillText(nk || ns ? `THE GENE POOL · ${nk} kept · ${ns} skipped` + (SHARED ? ' · everyone here' : '') : 'THE GENE POOL · empty: nobody has stayed yet', x0, y0);
+  const cols = port ? 3 : 8, rows = 1, gx = (x1 - x0) / cols, gy = (y1 - y0 - (y1 - y0) * 0.16) / rows;
+  list.slice(0, cols * rows).forEach((h, i) => {
+    const cx0 = x0 + (i % cols) * gx, cy0 = y0 + (y1 - y0) * 0.16 + Math.floor(i / cols) * gy;
+    const fresh = h === cyc.hook ? ease((t - cyc.keepAt) / 1.0) : 1;
+    cx.fillStyle = h === cyc.hook ? `rgba(110,231,183,${0.06 + 0.14 * (1 - fresh)})` : 'rgba(110,231,183,.06)'; cx.fillRect(cx0 + 2, cy0 + 2, gx - 8, gy - 8);
+    const yO = p => cy0 + gy * 0.8 - (gy * 0.56) * p / 9;
+    contour(unflat(h.v).A, cx0 + gx * 0.1, cx0 + gx * 0.86, yO, 0.3 + 0.6 * fresh, COL.kept, Math.max(2.5, gy * 0.03));
+    font(Math.max(11, gy * 0.12), 600, 'A'); cx.fillStyle = 'rgba(211,232,224,.7)';
+    cx.fillText(`gen ${h.gen} · ${h.who === 'you' ? 'yours' : 'someone'}`, cx0 + gx * 0.1, cy0 + gy * 0.08);
+  });
+}
+
+/* ---------- boot ---------- */
+async function loadBank(onProgress) {
+  META = await (await fetch('bank.json')).json();
+  const r = await fetch('bank.mp3'); const len = +r.headers.get('content-length') || 0;
+  const rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress(got, len); }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  return buf.buffer;
+}
+function calibrate() {
+  const d = SPRITE.getChannelData(0), sr = SPRITE.sampleRate;
+  for (let i = 0; i < sr; i++) if (Math.abs(d[i]) > 0.4) { SHIFT = i / sr - META.click; return; }
+}
+let RAW = null;
+async function bootLive() {
+  const go = document.getElementById('go'), ld = document.getElementById('load');
+  loadLocal();
+  try {
+    RAW = await loadBank((g, n) => { ld.textContent = `Loading the instruments and the voice: ${(g / 1e6).toFixed(1)}${n ? ' of ' + (n / 1e6).toFixed(1) : ''} MB`; });
+  } catch (e) { ld.textContent = 'The instruments did not load. Reload the page to try again.'; return; }
+  const k = POOL.filter(h => h.verdict === 1).length;
+  ld.textContent = `${k ? `You have kept ${k} hook${k === 1 ? '' : 's'} alive here. ` : ''}Ready.`;
+  go.disabled = false; go.textContent = 'Play the next generation';
+  connectDB();
+  go.addEventListener('click', async () => {
+    go.disabled = true; go.textContent = 'Breeding…';
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)({latencyHint: 'playback'});
+      await ctx.resume();
+      SPRITE = await ctx.decodeAudioData(RAW.slice(0)); calibrate();
+      BUS = makeGraph(ctx);
+      CYC.length = 0; schedIx = 0; schedCyc = 0; SRCS = [];
+      newCycle();
+      start0 = ctx.currentTime + 0.15; playing = true;
+      document.getElementById('gate').hidden = true; document.getElementById('bar').hidden = false;
+      timer = setInterval(tick, 60); tick();
+      requestAnimationFrame(frame);
+    } catch (e) { ld.textContent = 'Sound could not start in this browser.'; go.disabled = false; go.textContent = 'Try again'; }
+  });
+  document.getElementById('skip').addEventListener('click', skip);
+  addEventListener('keydown', e => { if (playing && (e.key === 'ArrowRight' || e.key === 'n')) skip(); });
+  document.getElementById('stop').addEventListener('click', () => {
+    playing = false; clearInterval(timer); try { ctx.close(); } catch (e) {}
+    document.getElementById('bar').hidden = true; document.getElementById('gate').hidden = false;
+    const heard = CYC.filter(c => c.played), kept = heard.filter(c => c.kept).length;
+    go.disabled = false; go.textContent = 'Play the next generation';
+    ld.textContent = `${heard.length} hook${heard.length === 1 ? '' : 's'} played for you: you kept ${kept} alive. A hook you stopped before thirty seconds counts as skipped.`;
+  });
+  size(); addEventListener('resize', size); cx.fillStyle = COL.bg; cx.fillRect(0, 0, W, H);
+  try { ['400 60px Anton', '600 20px Archivo', '800 20px Archivo'].forEach(f => document.fonts.load(f)); } catch (e) {}
+}
+function frame() { if (!playing) return; drawAt(ctx.currentTime - start0); requestAnimationFrame(frame); }
+
+/* ---------- render mode (the film), and the audience test ---------- */
+// __plan(script): each entry is 'keep', or a number: skip that many seconds after the hook's first sung word
+function planScript(script) {
+  CYC.length = 0; POOL.length = 0; byId.clear();
+  for (let i = 0; i < script.length; i++) {
+    const cyc = newCycle(), s = script[i];
+    markPlayed(cyc);
+    if (s === 'keep') markKept(cyc); else cutCycle(cyc, cyc.sec.chorus[0] + s);
+  }
+  return {end: CYC[CYC.length - 1].end, cycles: CYC.map(c => ({t0: c.t0, end: c.end, cut: c.cut, keepAt: c.keepAt, sec: c.sec, G: c.G, n: c.n, gen: c.br.gen, from: c.br.from || null, m: music(c.G), lines: c.lines}))};
+}
+// an imagined audience: each listener stays with a hook with a probability that depends on it (or not at all, the control)
+const TASTES = {
+  rise: G => G.A[6] - G.A[0] >= 2 ? 0.8 : 0.25,        // likes a hook that ends higher than it starts
+  fall: G => G.A[6] - G.A[0] <= -2 ? 0.8 : 0.25,
+  none: () => 0.5,
+};
+const TRAITS = {rise: G => G.A[6] - G.A[0] >= 2, fall: G => G.A[6] - G.A[0] <= -2, lift: G => G.A[6] - G.A[0]};
+function sim(n, taste, seed) {
+  rnd = mulberry(seed); POOL.length = 0; byId.clear();
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const br = breed(), G = unflat(br.v), m = music(G);
+    const v = rnd() < TASTES[taste](G) ? 1 : 0;
+    addHook({id: 's' + i, v: br.v, a: br.a ? br.a.id : '', b: br.b ? br.b.id : '', gen: br.gen, verdict: v, t: i, who: 'someone'});
+    out.push({rise: TRAITS.rise(G) ? 1 : 0, fall: TRAITS.fall(G) ? 1 : 0, lift: TRAITS.lift(G), gen: br.gen, kept: v, m});
+  }
+  return out;
+}
+async function bootRender() {
+  document.getElementById('gate').hidden = true;
+  window.__sim = sim;
+  if (/simonly/.test(HASH)) { window.__ready = true; return; }
+  const raw = await loadBank(() => {});
+  const oc = new OfflineAudioContext(2, 48000, 48000);
+  SPRITE = await oc.decodeAudioData(raw); calibrate();
+  size(); await Promise.all(['400 60px Anton', '600 20px Archivo', '800 20px Archivo'].map(f => document.fonts.load(f))); await document.fonts.ready;
+  window.__plan = planScript;
+  window.__audio = async (sec, solo) => {
+    const c = new OfflineAudioContext(2, Math.ceil(sec * 48000), 48000);
+    const B = makeGraph(c);
+    if (solo) for (const k of ['drums', 'bass', 'pads', 'riff', 'vox', 'fx']) if (!solo.split('+').includes(k)) B[k + 'Duck'].connect(c.createGain()), B[k + 'Duck'].disconnect(B.master);
+    for (const cyc of CYC) { automate(c, B, cyc, 0); for (const e of cyc.ev) if (e.t < sec) play(c, B, e, cyc.cut); }
+    const buf = await c.startRendering();
+    window.__pcm = [buf.getChannelData(0), buf.getChannelData(1)]; return buf.length;
+  };
+  window.__chunk = (ch, a, b) => { const s = window.__pcm[ch].subarray(a, b), i16 = new Int16Array(s.length); for (let i = 0; i < s.length; i++) i16[i] = Math.max(-32767, Math.min(32767, s[i] * 32767)); let str = ''; const u8 = new Uint8Array(i16.buffer); for (let i = 0; i < u8.length; i += 8192) str += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(str); };
+  window.__draw = t => drawAt(t);
+  window.__ready = true;
+}
+(RENDER ? bootRender : bootLive)();
+}
+</script>
