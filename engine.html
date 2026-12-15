@@ -10822,6 +10822,10 @@ const TASK_MUT=(__tk('__TASK_MUT',1)|0)!==0, TASK_LEAN=(__tk('__TASK_LEAN',0)|0)
    alone, 20 minutes: 1.73x the distinct functions (median of 4 pairs, every B above every A), size 17+ 1.77x, opening level; #long
    (whose universes run far past the transient) 0.963x. A fresh-field and reseed effect. TASK_FOUT2=0 restores the old founder. */
 const TASK_FOUT2=(__tk('__TASK_FOUT2',1)|0)!==0;
+/* #622 (design): TASK_STEPX - a solo run may take this many times its program's length in steps (2 everywhere before). #622's probe: a
+   12-input world that evolves a LOOP over its task core executes 6.3-6.7 outputs a creature-tick on two OUTPUT ops, against ~2-3 without,
+   and finds twice as many new functions a window; the loop is bounded by this cap. Only under TASKS; default 2. */
+const TASK_STEPX=TASKS_ON?Math.max(1,__tk('__TASK_STEPX',2)|0):2;
 const TASK_HEAD=(TASK_FOUNDER?[[TASK_OP0,0,0,0],[TASK_OP0+2,0,1,0],[TASK_OP0,0,0,0],[TASK_OP0+3,0,1,0],[TASK_OP0+1,1,0,0],[TASK_OP0+4,0,0,0]]
                           :[[TASK_OP0,0,0,0],[TASK_OP0,0,1,0],[TASK_OP0+1,1,0,0],[TASK_OP0+4,0,0,0]]).concat(TASK_FOUT2?[[TASK_OP0+1,0,1,0],[TASK_OP0+4,0,1,0]]:[]);
 // exact NAND formula size of each four-input function (lab/nand4-sz.bin, one character per function: size + 48)
@@ -26594,7 +26598,7 @@ function executeSoloVM0(){
     vmActions.fill(0); // #132: clears the authored-verb drives (8..15) as well as the eight built-ins
 
     __vmMode=VM_SOLO;__vmProg=prog;__vmN=nInst;__vmLen=nInst;   // #231: no partner, so sim/d/proximity are never read on this path
-    for(let ip=0,_ss=0;ip<nInst&&_ss<nInst*2;ip++,_ss++){
+    for(let ip=0,_ss=0,_sx=nInst*TASK_STEPX;ip<nInst&&_ss<_sx;ip++,_ss++){   /* #622: TASK_STEPX */
       const inst=prog[ip];if(!inst)continue;
       const op=inst[0],src=inst[1],dst=inst[2],_k0=inst[3]; const k=Number.isFinite(_k0)?_k0:0; // NaN-FIX: k is an evolvable instruction immediate; a NaN here flows through case-4 (vmActions+=vmRegs*k) past the register clamp into amp/tend and poisons the fitness EMA.
       const si=Math.abs(src)%__vmRC,di=Math.abs(dst)%__vmRC;   // #200a
