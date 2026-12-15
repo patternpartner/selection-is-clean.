@@ -1,0 +1,9 @@
+{"t":500,"counted":434807,"refound":0,"refoundShare":0,"refoundGrade8orLess":0,"trulyNewGrade8orLess":0.021,"distinctSoFar":434807}
+{"t":1000,"counted":442191,"refound":0,"refoundShare":0,"refoundGrade8orLess":0,"trulyNewGrade8orLess":0.005,"distinctSoFar":876998}
+{"t":1500,"counted":451358,"refound":0,"refoundShare":0,"refoundGrade8orLess":0,"trulyNewGrade8orLess":0.002,"distinctSoFar":1328356}
+{"t":2000,"counted":482074,"refound":0,"refoundShare":0,"refoundGrade8orLess":0,"trulyNewGrade8orLess":0.003,"distinctSoFar":1810430}
+{"t":2500,"counted":561310,"refound":0,"refoundShare":0,"refoundGrade8orLess":0,"trulyNewGrade8orLess":0.003,"distinctSoFar":2371740}
+{"t":3000,"counted":982097,"refound":0,"refoundShare":0,"refoundGrade8orLess":0,"trulyNewGrade8orLess":0.003,"distinctSoFar":3353837}
+{"t":3500,"counted":1274880,"refound":3262,"refoundShare":0.003,"refoundGrade8orLess":0.188,"trulyNewGrade8orLess":0.003,"distinctSoFar":4625455}
+{"t":4000,"counted":1325030,"refound":4973,"refoundShare":0.004,"refoundGrade8orLess":0.178,"trulyNewGrade8orLess":0.002,"distinctSoFar":5945512}
+{"t":4500,"counted":1347637,"refound":13816,"refoundShare":0.01,"refoundGrade8orLess":0.116,"trulyNewGrade8orLess":0.002,"distinctSoFar":7279333}

@@ -34626,3 +34626,53 @@ a frame each run through the world's draw program (a few small sprite draws each
 three pairs straddle 1 (its buffer only falls to 0.7x the pixels). A display-only change with no shown gain does not earn its code, so
 the shell, worker and field are as before; the rig options stay. **A drawing benchmark must use the field's sprite sizes**: mine drew
 sprites several times the size a body has in a cell, and called a call-bound cost pixel-bound.
+
+### #616 — DO CREATURES READ THEIR OWN KIN? Hardly (4-5% of reads; measured, nothing built)
+A child is placed within 6 px of its parent (`replBirth`), about a quarter of the mean spacing, so READ's nearest neighbour in a sector
+could often be family: the kin-crowding explanation of #612's age decline, and dispersal would be its lever. `lab/port/probe-kin.js`
+(read-only: parent recorded at birth through `addParticle`, carried through compaction by `taskMove`; each READ's neighbour classed
+parent, child or sibling), windows of 500 ticks from tick 1,000 to 3,000 (`out-616/`):
+- 12 inputs (seed 11): 4.1% of read hits are kin. Creatures whose reads were under a quarter kin hold 95.9% of creature-ticks (0.84 new
+  functions per creature-tick); those over three-quarters kin hold 0.3% (0.69).
+- 8 inputs (seed 12): 4.9% kin; 93.6% of creature-ticks under a quarter (0.225), 1.1% over three-quarters (0.124).
+Immediate kin is a few percent of what is read, so dispersal could move at most that. With #613 (no rewrite), #614 (no roaming,
+births cheap, no outputs lost) and #612 (newborns at full output), every local loss asked about has come back small. What does fall with
+age is new functions per OUTPUT (12 inputs: 0.81 at ages 5-40, 0.61 past 320), which a birth resets: that is #541's shorter life,
+1.04x per CPU-second.
+
+### #617 — WHAT NEW FUNCTIONS ARE BUILT ON (instrument; one seed each, nothing changed)
+The dependent variable counts what is new; it does not ask whether anything deep is REUSED. `lab/port/probe-reuse.js` (read-only): for
+every new function paid, each component its register was built from (`tK`, the pools of the words it read and combined) gets one use;
+per 500-tick window, how concentrated the uses are and how deep the most-used components are (`out-617/`).
+- **Nearly everything new is built on recorded components** (98-99% of new functions, 87-99% at 8 inputs).
+- **Reuse is broad and brief, not hub-like.** Components are used 2-8 times a window; the 100 most-used take 2-10% of all uses. The
+  most-used are always grade 1-2 (the complement of one input, paid at size 1).
+- **8 inputs (seed 12, 6,000 ticks, opening 5 -> 8 by tick 3,000): building moves onto deep components.** Uses of components of grade
+  17+ rise from 0.20 to 0.70-0.92 of all uses; the use-weighted component grade from 11 to 67-91; the median component from 14 to 83-105.
+- **12 inputs (seed 11, started at 12, 4,000 ticks): the other way.** The deep share falls 0.88 -> 0.46 and the use-weighted grade 185 ->
+  60 from tick 1,000, as one-input complements become hubs (the top three used 15,000-16,000 times a window, against 340 at tick 500) and
+  the number of distinct components falls 282k -> 185k while new functions per window hold at ~0.8M.
+~~in the 12-input world the share of building that starts over from one-input words grew all run~~ **CORRECTED the same hour: it does not
+replicate.** Seeds 12 and 13 at 12 inputs (`reuse12-s12/s13.jsonl`): the deep share swings 0.46-0.91 with no trend (0.875 -> 0.767 and
+0.888 -> 0.459 by 4,000 ticks, both through 0.49-0.91), the use-weighted grade 57-170. Seed 11's fall was one trajectory. What does hold on
+all three: reuse is broad and brief (top 100 components 2-10% of uses), the hubs are one-input complements, and at most about half of the
+building at 12 inputs goes through a component of grade 17 or more at any window. Both 12-input seeds also found 2.2-3x more new functions
+a window from tick 3,000-3,500 (0.45-0.59M -> 1.3M), unexplained here.
+
+### #618 — IS A UNIVERSE'S OWN COUNT INFLATED BY WHAT IT FORGOT? Barely (0.3-1% past 4 million; instrument)
+`TASK_SEENMAX` keeps two generations of 2 million, so past about 4 million a universe forgets its oldest finds and a re-made one counts
+as new (#601f: 20-65% of late ESTABLISHMENT is that). The field's status line ("N functions found") sums those counts (`stat().fn` =
+`tSeenN`). `lab/port/probe-refind.js` wraps `seen5Add` with an exact shadow set of every key ever counted (`out-618/`):
+- 12 inputs, seed 12: re-finds 0 to 3.35 million distinct, then 0.3%, 0.4%, 1.0% of what was counted per 500-tick window (7.3 million by
+  4,500); 12-19% of the re-finds are grade 8 or less, against 0.2-0.3% of the truly new.
+- 8 inputs, seed 12, 8,000 ticks: 3.7 million distinct, no re-find.
+So the status line and node `seen` figures are honest to about a percent at these sizes; establishment, which counts the same few simple
+functions over and over, is where forgetting shows. A night's universes reach tens of millions and were not measured here.
+
+### #619 — WHY A FRESH 12-INPUT WORLD'S FINDS JUMP NEAR TICK 3,000: programs evolve a second OUTPUT first (instrument; one seed)
+#617-#618 left the 2.2-3x jump unexplained and showed it is not re-finding. `lab/port/probe-progmix.js` counts each kind of task op per
+living program every 500 ticks (`out-619/`, seed 12, 12-input start). Programs stay about 16 instructions long; one NAND, one COPY and
+one READ throughout. OUTPUT rises from 1.02 a program (the founder's one) to 1.53 at 1,500 and 2.19 at 2,000, and INPUT falls 2.0 -> 1.5.
+Outputs per window rise 0.82M -> 1.56M (2,000) -> 3.06M (3,000) -> 3.79M (4,000); new functions per window 0.43M -> 0.48M -> 0.98M -> 1.33M.
+So the count of outputs leads and novelty follows about 1,000 ticks later, after the OUTPUT count has levelled: the second output alone
+is not the whole jump (what it outputs has to become new too). One seed. Next: a founder that starts with two outputs (#620).
