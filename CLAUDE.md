@@ -506,6 +506,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   must count its own executions. The uncapped grade (`zSum`, `z255`) is now sampled 1 in 8 (`TASK_ZSAMP=1` exact).
   **`#604`: a phone opening the bare link gets `#long`** (small touch screen or under 4 GB reported; `#full` restores the bare default):
   an 18-universe field's page went 3.2 -> 5.6 GB in 24 minutes and still rising; `#long` held 2.2-2.4 GB. `phone-default-test.js`.
+  **`#571` (measuring session): the phone world (`#long`) through a 7.3-hour emulated night (2 cores, 4 GB, 20 reloaded legs): memory peak 2.45 GB
+  and flat, 3 of 3 restored at all 19 reloads, new to each universe per tick 2.08x from legs 3-5 to 18-20 at the 8-input ceiling (ticks per leg
+  0.76x): `#long` stands.** Under `JANK=1` `field-rate.js` reads the union once a leg capped at RCAP (it gains ~3M a leg whatever the world
+  finds), and **SECS must be a multiple of EVERY** or the final read never fires.
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
