@@ -34557,6 +34557,28 @@ in 11.2 million READs on three worlds (4.6 million through sub-cells), six diges
 (`taskNeighbour` 8.3-8.4% of a tick plain, 7.6-9.1% with it): the best distance starts at a whole cell and only an eighth of directions
 qualify, so the boxes prune little. Removed; the shipped world's crowding costs 3-15% of a phone universe's loop.
 
+### #571 — THE USER'S PHONE WORLD (#long) THROUGH A NIGHT, emulated: 7.3 hours, none of the four lines trips, #long STANDS
+Measuring session, at the engine session's request (`lab/port/PREREG-phonenight.md`, registered before leg 1, amended after leg 4).
+One `#long` field (3 universes: u0, u1, collective; TASK_NMAX 8) as a Note 8 (`lab/port/phone-night-leg.sh`: browser and rig pinned to
+2 cores, page reporting 4 GB, 412x915, JANK=1), engine `b8ad1b2f6ce7` pinned, port 8971, 20 chained legs (1,300 s then 1,320 s each,
+reloaded every leg), 26,380 s in all, one host throughout (v1782, Xeon 2.10 GHz, no restart). `node lab/port/analyse-phonenight.js`.
+- **(1) Memory: no bound needed.** Whole-browser peak per leg 2.13-2.45 GB (highest leg 12), never near 3.5 GB; end of leg 18-20 at
+  2.02, 2.01, 2.01 GB, so no rise over the last three legs. Largest renderer 1.33-1.61 GB. Saved snapshots 5.7-9.7 MB in all.
+- **(2) The 8-input ceiling does NOT bind; the rate per tick DOUBLED.** All three universes at 8 inputs from leg 2. New to each universe
+  per leg (slot `n - boot`) per tick of that leg: legs 3-5 3,370 / 3,115 / 3,698 (mean 3,394); legs 18-20 6,714 / 6,892 / 7,589 (mean
+  7,065) = **2.08x** (the line was 0.7x). Every leg from 9 on was above the baseline. Populations held: alive 1,459-1,792 per universe.
+- **(3) Reloads: 3 of 3 in all 19 reloads** (creatures restored 1,481-1,792 per universe; boot reads 194-594 ms).
+- **(4) So #long stands**, recorded as the phone world measured over a night.
+- Ticks per leg FELL (18,875 at leg 3, 12,502-14,397 in legs 18-20), so the gain per real hour is less than per tick: 109.3M new in leg 20
+  against 63.6M in leg 3 (1.7x). u1 takes about half the ticks (169,848 of 334,604 lifetime); u0 and the collective run neck and neck.
+  The freeze probe saw 3.0 s of long tasks in 7.3 hours (longest 252 ms) and no timer gap of a second.
+- **Caveats that travel with the number.** `n - boot` counts functions new to a universe since its reload, and a reload restores only
+  what the bounded lifetime set (`TASK_SEENMAX`) holds, so it includes re-finds of what was forgotten (#601f): an upper bound on fresh finds,
+  comparable leg to leg. The field union is NOT a measure here: under JANK=1 `field-rate.js` reads it once a leg, capped at RCAP (1M per
+  universe), so it gained 2.95-3.00M every leg whatever the world found (56.5M by leg 20, a lower bound). Leg 1 has no final read (SECS
+  1300 is not a multiple of EVERY 60, so the final sample never fires): **in `field-rate.js` SECS must be a multiple of EVERY.** One field,
+  emulated: a real Note 8's CPU, thermals and tab-killing are not measured.
+
 ### #612 — DO NEWBORNS WASTE THEIR FIRST TICKS? No: full output by age 2-5 (measured; register inheritance written and removed unrun)
 A newborn's word file is empty (`taskBirth`, #350), and since #484 (working memory kept through the epoch, 2.17x) a birth is the one
 place a lineage's built words are thrown away. Before testing inheritance, measured what it could buy. `lab/port/probe-newborn.js`
