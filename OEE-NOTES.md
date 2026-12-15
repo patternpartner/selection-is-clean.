@@ -34652,5 +34652,9 @@ per 500-tick window, how concentrated the uses are and how deep the most-used co
 - **12 inputs (seed 11, started at 12, 4,000 ticks): the other way.** The deep share falls 0.88 -> 0.46 and the use-weighted grade 185 ->
   60 from tick 1,000, as one-input complements become hubs (the top three used 15,000-16,000 times a window, against 340 at tick 500) and
   the number of distinct components falls 282k -> 185k while new functions per window hold at ~0.8M.
-One seed each and different starts, so no claim about widths. It is the first direct reading of whether a world builds on its depth, and
-in the 12-input world the share of building that starts over from one-input words grew all run.
+~~in the 12-input world the share of building that starts over from one-input words grew all run~~ **CORRECTED the same hour: it does not
+replicate.** Seeds 12 and 13 at 12 inputs (`reuse12-s12/s13.jsonl`): the deep share swings 0.46-0.91 with no trend (0.875 -> 0.767 and
+0.888 -> 0.459 by 4,000 ticks, both through 0.49-0.91), the use-weighted grade 57-170. Seed 11's fall was one trajectory. What does hold on
+all three: reuse is broad and brief (top 100 components 2-10% of uses), the hubs are one-input complements, and at most about half of the
+building at 12 inputs goes through a component of grade 17 or more at any window. Both 12-input seeds also found 2.2-3x more new functions
+a window from tick 3,000-3,500 (0.45-0.59M -> 1.3M), unexplained here.
