@@ -34591,3 +34591,38 @@ place a lineage's built words are thrown away. Before testing inheritance, measu
 
 A rewrite that nothing selects breaks a working program far more often than it refreshes one; a birth's variation passes the income
 ranking (#530) before it runs. So the age decline is not a program running dry. Removed (b892f279 holds without it).
+
+### #614 — DO OLD CREATURES THAT ROAM FIND MORE? No (measured, nothing built); births are cheap; outputs at 12 inputs are not lost
+Three readings, each asked of #612's age decline, all read-only:
+- **Roaming** (`lab/port/probe-roam.js`, birth position carried through compaction by wrapping `taskMove`; creatures aged 160-400,
+  ticks 1,000-3,000, `out-614/`): at 12 inputs (seed 11) new functions per creature-tick 0.74-0.80 for creatures within 200 px of their
+  birthplace, 0.54 at 200-400, 0.38 beyond; at 8 inputs (seed 12) 0.24 for those that stayed within 10 px, 0.12-0.20 for the rest.
+  Moving does not refresh a creature; staying with a stable set of neighbours is if anything better. Mobility is not a lever.
+- **Births cost about 0.1 ms each** (addParticle timed, 12 inputs, 1,500 ticks: 763 ms of 42.5 s, 1.8%). #541's and #534's dearer
+  ticks come from busier creatures, not from births.
+- **Where outputs go at 12 inputs** (seed 11, per 500 ticks to 3,000): paid 0.80-0.96, refused as a copy or complement of a word just
+  read 0.02-0.15, trivial 0.02-0.05, dirty 0, over the allowance 0, table full 0. Nothing is being thrown away.
+At the same window the 8-input world (the phone's) finds about a quarter as much per creature-tick as the 12-input one (0.12-0.24
+against 0.74-0.80), on cheaper ticks: bear it in mind when #571's phone night is read.
+
+### #615 — DRAWING AT THE SCREEN'S RESOLUTION: about 4% on a desktop field, unresolved on a phone; the art's cost is calls, not pixels (reverted)
+Since #396 a universe's canvas buffer IS its world (about 920 thousand square pixels) and CSS shrinks it into the cell: on a Note 8 cell
+about 1.2x the screen's pixels a side, on a 27-universe desktop cell about 5x. A worker-only change (the engine never sets a transform or
+reads pixels back): the shell sent the frame's device pixels, the worker sized the real buffer to them and answered the engine's
+`width`/`height` with the world's, behind a world-to-buffer transform; `#artres=0` the old way. Same picture (`out-615/shot-*.png`).
+- **A microbenchmark said pixels** (`out-615/draw-bench.js`, headless worker OffscreenCanvas, 1,700 sprites of 6-22 px plus bonds and
+  bloom at the world's size): 88 ms a frame at scale 1, 45 at 0.55, 30 at 0.3.
+- **The field said calls.** `field-phase.js` (new `DSF`, `VW`, `VH`), 120 s warm, 180 s timed:
+
+| arrangement | old ticks | new ticks | ratio | art share old -> new |
+|---|---|---|---|---|
+| `#long`, 412x915 at DPR 2.625, two cores, pair 1 | 3,977 | 4,526 | 1.14 | 0.51 -> 0.43 |
+| pair 2 (new first) | 4,261 | 5,153 | 1.21 | 0.42 -> 0.40 |
+| pair 3 | 4,996 | 4,755 | 0.95 | 0.40 -> 0.40 |
+| default field, 1920x1080, DPR 1, 27 universes | 11,954 | 12,399 | 1.04 | 0.26 -> 0.20 |
+
+On the desktop the buffer fell to about 4.5% of its pixels and the art's share only from 0.26 to 0.20: what costs is the ~1,700 bodies
+a frame each run through the world's draw program (a few small sprite draws each), and the bonds' paths, not the fill. The phone's
+three pairs straddle 1 (its buffer only falls to 0.7x the pixels). A display-only change with no shown gain does not earn its code, so
+the shell, worker and field are as before; the rig options stay. **A drawing benchmark must use the field's sprite sizes**: mine drew
+sprites several times the size a body has in a cell, and called a call-bound cost pixel-bound.

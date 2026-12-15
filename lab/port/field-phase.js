@@ -36,7 +36,7 @@ const readField = (page, ms) => page.evaluate(async ms => {
   // read against a young one's. Use a copy: the field keeps saving into it.
   const ctx = PROFILE ? await chromium.launchPersistentContext(PROFILE, { executablePath: CHROME, args: ['--no-sandbox', '--disable-dev-shm-usage'], viewport: { width: 412, height: 915 } }) : null;
   const browser = PROFILE ? null : await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
-  const page = PROFILE ? (ctx.pages()[0] || await ctx.newPage()) : await (await browser.newContext({ viewport: { width: 412, height: 915 } })).newPage();
+  const page = PROFILE ? (ctx.pages()[0] || await ctx.newPage()) : await (await browser.newContext({ viewport: { width: +(process.env.VW || 412), height: +(process.env.VH || 915) }, deviceScaleFactor: +(process.env.DSF || 1) })).newPage();   /* #615: DSF=2.625 draws as a Note 8 does */
   await page.goto('http://127.0.0.1:' + server.address().port + '/' + HASH, { waitUntil: 'load' });
   await new Promise(r => setTimeout(r, WARM * 1000));
   const inst = await readField(page, 60000);

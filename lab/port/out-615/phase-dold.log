@@ -1,0 +1,73 @@
+{
+ "warm": 120,
+ "secs": 180,
+ "installedOn": 27,
+ "universes": 27,
+ "ticks": 11954,
+ "alive": 45662,
+ "meanLoopMs": 55.3,
+ "threadSecondsInLoop": 660.8,
+ "phaseShareOfLoop": {
+  "render": 0,
+  "processGrid": 0.177,
+  "applyEntropy": 0.021,
+  "updateParticles": 0.061,
+  "applyNicheEconomy": 0,
+  "renderArt": 0.261,
+  "renderDashboard": 0,
+  "replenish": 0,
+  "compact": 0,
+  "computeVisuals": 0.026,
+  "executeSoloVM": 0.389,
+  "taskTick": 0.001,
+  "taskOpN": 0.187,
+  "oCanon": 0.008,
+  "oHash": 0.002,
+  "oKey": 0.007,
+  "oSlot": 0.011,
+  "groundNew": 0,
+  "taskNeighbour": 0.033,
+  "oKeepRegs": 0,
+  "detectClusters": 0.002,
+  "updateField": 0.003,
+  "updateChannels": 0.01,
+  "networkReceive": 0.001,
+  "networkBroadcast": 0,
+  "specComputeAgg": 0,
+  "nicheOccupancy": 0,
+  "levelCensus": 0,
+  "trackClusterPersistence": 0,
+  "updateCosmos": 0,
+  "attemptFound": 0,
+  "updateAttentionField": 0,
+  "allocateWithinClusters": 0,
+  "rebuildFieldLineageCache": 0,
+  "decayNeighborModels": 0.001,
+  "updateParticleReflex": 0.001,
+  "updateClusterReflex": 0,
+  "updateClusterCredit": 0,
+  "updateHomeostatStack": 0,
+  "updateBridges": 0,
+  "applyRootForces": 0.001,
+  "crowdTick": 0,
+  "clusterDiversity": 0
+ },
+ "workerBusyShare": {
+  "0": {
+   "universes": 7,
+   "inLoop": 0.901
+  },
+  "1": {
+   "universes": 7,
+   "inLoop": 0.926
+  },
+  "2": {
+   "universes": 7,
+   "inLoop": 0.92
+  },
+  "3": {
+   "universes": 6,
+   "inLoop": 0.909
+  }
+ }
+}
