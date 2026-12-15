@@ -34591,3 +34591,16 @@ place a lineage's built words are thrown away. Before testing inheritance, measu
 
 A rewrite that nothing selects breaks a working program far more often than it refreshes one; a birth's variation passes the income
 ranking (#530) before it runs. So the age decline is not a program running dry. Removed (b892f279 holds without it).
+
+### #614 — DO OLD CREATURES THAT ROAM FIND MORE? No (measured, nothing built); births are cheap; outputs at 12 inputs are not lost
+Three readings, each asked of #612's age decline, all read-only:
+- **Roaming** (`lab/port/probe-roam.js`, birth position carried through compaction by wrapping `taskMove`; creatures aged 160-400,
+  ticks 1,000-3,000, `out-614/`): at 12 inputs (seed 11) new functions per creature-tick 0.74-0.80 for creatures within 200 px of their
+  birthplace, 0.54 at 200-400, 0.38 beyond; at 8 inputs (seed 12) 0.24 for those that stayed within 10 px, 0.12-0.20 for the rest.
+  Moving does not refresh a creature; staying with a stable set of neighbours is if anything better. Mobility is not a lever.
+- **Births cost about 0.1 ms each** (addParticle timed, 12 inputs, 1,500 ticks: 763 ms of 42.5 s, 1.8%). #541's and #534's dearer
+  ticks come from busier creatures, not from births.
+- **Where outputs go at 12 inputs** (seed 11, per 500 ticks to 3,000): paid 0.80-0.96, refused as a copy or complement of a word just
+  read 0.02-0.15, trivial 0.02-0.05, dirty 0, over the allowance 0, table full 0. Nothing is being thrown away.
+At the same window the 8-input world (the phone's) finds about a quarter as much per creature-tick as the 12-input one (0.12-0.24
+against 0.74-0.80), on cheaper ticks: bear it in mind when #571's phone night is read.
