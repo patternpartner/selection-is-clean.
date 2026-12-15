@@ -10822,6 +10822,16 @@ const TASK_MUT=(__tk('__TASK_MUT',1)|0)!==0, TASK_LEAN=(__tk('__TASK_LEAN',0)|0)
    alone, 20 minutes: 1.73x the distinct functions (median of 4 pairs, every B above every A), size 17+ 1.77x, opening level; #long
    (whose universes run far past the transient) 0.963x. A fresh-field and reseed effect. TASK_FOUT2=0 restores the old founder. */
 const TASK_FOUT2=(__tk('__TASK_FOUT2',1)|0)!==0;
+/* #622 (design): TASK_STEPX - a solo run may take this many times its program's length in steps (2 everywhere before). #622's probe: a
+   12-input world that evolves a LOOP over its task core executes 6.3-6.7 outputs a creature-tick on two OUTPUT ops, against ~2-3 without,
+   and finds twice as many new functions a window; the loop is bounded by this cap. Only under TASKS; default 2. */
+const TASK_STEPX=TASKS_ON?Math.max(1,__tk('__TASK_STEPX',2)|0):2;
+/* #622 (design): the payment table's admission. A 12-input world with a looping task core had its new functions a window pinned at
+   2.078M (seed 13, ticks 3,000-8,000) = five rebuilds x (90% - 50%) of 2^20 slots: taskRebuild5 runs only at an epoch boundary, keeps the
+   most recently paid half, and oSlot refuses a new function once the table is 90% full. TASK_RBFULL=1 rebuilds the moment it is full
+   (mid-epoch, so the register lineage tK is cleared as an epoch clears it); TASK_KEEPSH=2 keeps a quarter. Defaults 0 and 1: as before.
+   The closed five-input path (taskSlot5) is untouched. */
+const TASK_RBFULL=(__tk('__TASK_RBFULL',0)|0)!==0, TASK_KEEPSH=Math.max(1,Math.min(4,__tk('__TASK_KEEPSH',1)|0));
 const TASK_HEAD=(TASK_FOUNDER?[[TASK_OP0,0,0,0],[TASK_OP0+2,0,1,0],[TASK_OP0,0,0,0],[TASK_OP0+3,0,1,0],[TASK_OP0+1,1,0,0],[TASK_OP0+4,0,0,0]]
                           :[[TASK_OP0,0,0,0],[TASK_OP0,0,1,0],[TASK_OP0+1,1,0,0],[TASK_OP0+4,0,0,0]]).concat(TASK_FOUT2?[[TASK_OP0+1,0,1,0],[TASK_OP0+4,0,1,0]]:[]);
 // exact NAND formula size of each four-input function (lab/nand4-sz.bin, one character per function: size + 48)
@@ -10933,7 +10943,7 @@ function seen5Put(F){ if(tSet5N*2>=tSet5.length){ const o=tSet5; tSet5=new Uint3
   const M=tSet5.length-1; let h=(Math.imul(F,2654435761)>>>0)&M; while(true){ const k=tSet5[h]; if(k===F)return false; if(k===0){ tSet5[h]=F; tSet5N++; return true; } h=(h+1)&M; } }
 const tLastPaid=(TASK_IN===5)?new Int32Array(TASK_NF):null;
 function taskRebuild5(){ const keep=[]; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tick-tLastPaid[T]<1000)keep.push(T); }
-  keep.sort((a,b)=>tLastPaid[b]-tLastPaid[a]); if(keep.length>(TASK_NF>>1))keep.length=TASK_NF>>1;
+  keep.sort((a,b)=>tLastPaid[b]-tLastPaid[a]); if(keep.length>(TASK_NF>>TASK_KEEPSH))keep.length=TASK_NF>>TASK_KEEPSH;
   if(TASK_LAZYR)for(const T of keep)tResUp(T);
   /* #605: the kept pools are staged in typed columns of their own types, not one small array each (up to half a million); the same values */
   const n=keep.length, kK=new Uint32Array(n), kZ=new Uint8Array(n), kC=new Float64Array(n), kR=new Float64Array(n), kE=new Float64Array(n), kN=new Uint32Array(n), kS=new Uint8Array(n), kL=new Int32Array(n), kM=new Uint8Array(n), kO=new Uint8Array(n), kB=new Int32Array(n), kW=new Uint16Array(n);
@@ -11164,7 +11174,7 @@ function oSzB(off,m,neg,cap){ if(m===5){ let x=oF[off]; if(neg)x=~x; x>>>=0; ret
   if(cb===-1)return a+5; if(cb===-2)return cap-2<1?cap:2+oSzB(off,m-1,!neg,cap-2);
   const r=cap-a-4; if(r<1)return cap; return a+4+oSzB(off+h,m-1,neg,r); }
 function oSlot(key,m){ let h=Math.imul(key,2654435761)>>>TASK_NFS;
-  for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===key)return h; if(k===0){ if(tSlotN>=TASK_NF*0.9){ tEv.full=(tEv.full|0)+1; return -1; }
+  for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===key)return h; if(k===0){ if(tSlotN>=TASK_NF*0.9){ if(TASK_RBFULL){ taskRebuild5(); tK.fill(-1); tEv.rbFull=(tEv.rbFull|0)+1; return oSlot(key,m); } tEv.full=(tEv.full|0)+1; return -1; }
       let z, z0; if(m===5){ z0=taskSz5(key); z=z0; oZ0Key=key; oZ0V=z0; oZ0W=1; } else { z=Math.max(1,Math.min(255,oSzB(0,m,false,255)));   /* #603: the world's grade stops at 255; the uncapped one (zSum only) for 1 key in TASK_ZSAMP, weighted */
         if(TASK_ZSAMP<=1||((key>>>0)%TASK_ZSAMP)===0){ z0=oSz(0,m,false); oZ0Key=key; oZ0V=z0; oZ0W=TASK_ZSAMP>1?TASK_ZSAMP:1; } } tKey[h]=key; TASK_SZ[h]=z; oM[h]=m; oC[h]=oDeps(m); tCap[h]=TASK_CAP*z*(oZE>TASK_ZREF?TASK_ZREF/oZE:1); tRes[h]=tCap[h]; if(TASK_LAZYR)tResAt[h]=tRefillN; tSlots[tSlotN++]=h; if(estPend!==null){ const i=estPendFind(key); if(i>=0&&estPB[i]>0){ tBW[h]=estPB[i]; tNW[h]=Math.floor((tick+estBase)/1000)===estPendW?estPN[i]:0; estPB[i]=0; } } return h; } } return -1; }
 function oHash(arr,off,neg){ let h=2166136261; for(let x=0;x<oWD;x++){ const v=neg?~arr[off+x]:arr[off+x]; h=Math.imul(h^v,16777619); h^=h>>>13; } return h>>>0; }
@@ -26594,7 +26604,7 @@ function executeSoloVM0(){
     vmActions.fill(0); // #132: clears the authored-verb drives (8..15) as well as the eight built-ins
 
     __vmMode=VM_SOLO;__vmProg=prog;__vmN=nInst;__vmLen=nInst;   // #231: no partner, so sim/d/proximity are never read on this path
-    for(let ip=0,_ss=0;ip<nInst&&_ss<nInst*2;ip++,_ss++){
+    for(let ip=0,_ss=0,_sx=nInst*TASK_STEPX;ip<nInst&&_ss<_sx;ip++,_ss++){   /* #622: TASK_STEPX */
       const inst=prog[ip];if(!inst)continue;
       const op=inst[0],src=inst[1],dst=inst[2],_k0=inst[3]; const k=Number.isFinite(_k0)?_k0:0; // NaN-FIX: k is an evolvable instruction immediate; a NaN here flows through case-4 (vmActions+=vmRegs*k) past the register clamp into amp/tend and poisons the fitness EMA.
       const si=Math.abs(src)%__vmRC,di=Math.abs(dst)%__vmRC;   // #200a

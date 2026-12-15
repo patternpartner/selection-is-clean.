@@ -34716,3 +34716,11 @@ of the old VM ops off the end of the 21-instruction founder at its first birth.
   every parentless reseed (`REPL_ANCESTOR`), not a mature field's rate. Not measured: a long pair of default fields.
 - `TASK_FOUT2=0` restores the old founder (`b892f279`, `bb43ec7a`); new defaults `51765b15` (TASKS, seed 3: seen 2.0x) and `8875062e`
   (12 inputs). A saved population reloads with its own programs; only reseeds get the new founder.
+
+### #621 — HALF OF ALL OPCODE DRAWS AS TASK OPS (`TASK_DRAWP` 50), on a mature field: level (design pair, not pursued)
+`TASK_DRAWP` (25) is the chance a mutated opcode is a task op; the rest are older VM ops, which is why programs hold ~6 task ops of 16.
+#389 tried 50 in node at four inputs (mixed). Here: copies of a saved 12-input field (`/home/user/sw601/prof`, 27 universes at 12, port
+8962) restarted alone for 1,200 s on engine 3ef6e8995766 (`out-621/`). The measure is the world's own count, the sum over universes of
+(n - boot): A 119.2M new on 52,854 ticks (2,255 a tick), B 126.8M on 55,577 (2,281). B/A 1.064 on the count, 1.011 per tick: below the
+registered 1.10, not pursued. In a mature 12-input world the draw rate is not what holds programs back; with #620 level on `#long`,
+program structure matters for the fresh transient and not, so far, for the mature rate.
