@@ -1,0 +1,8 @@
+{"t":500,"alive":1767,"len":15.86,"input":2.01,"nand":0.99,"copy":1.02,"read":1,"output":1.02,"outs":815829,"paid":780228,"newFns":434807}
+{"t":1000,"alive":1757,"len":15.82,"input":1.93,"nand":0.99,"copy":1.18,"read":1,"output":1.08,"outs":849628,"paid":710068,"newFns":442191}
+{"t":1500,"alive":1728,"len":15.85,"input":1.79,"nand":1,"copy":1.12,"read":1,"output":1.53,"outs":1024854,"paid":744070,"newFns":451358}
+{"t":2000,"alive":1719,"len":15.91,"input":1.59,"nand":0.99,"copy":0.99,"read":1,"output":2.19,"outs":1557474,"paid":1138537,"newFns":482074}
+{"t":2500,"alive":1693,"len":16.01,"input":1.49,"nand":1,"copy":0.97,"read":1.01,"output":2.36,"outs":2044108,"paid":1393300,"newFns":561310}
+{"t":3000,"alive":1625,"len":16.11,"input":1.66,"nand":1,"copy":0.98,"read":1.01,"output":2.17,"outs":3058047,"paid":2409173,"newFns":982097}
+{"t":3500,"alive":1678,"len":16.16,"input":1.56,"nand":1.01,"copy":0.97,"read":1.01,"output":2.15,"outs":3648835,"paid":3229041,"newFns":1274880}
+{"t":4000,"alive":1634,"len":16.2,"input":1.42,"nand":1.02,"copy":0.98,"read":1,"output":2.05,"outs":3789290,"paid":3212618,"newFns":1325030}

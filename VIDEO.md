@@ -3199,3 +3199,44 @@ smaller than a 720p copy, so it is the share copy). `live-test.js` drives the li
 NOT CHECKED: by ear; the shared archive with a second real listener (the collection is empty until someone plays it); Safari.
 Lyric sheet: `video/lyrics/youll-never-hear-this-again.txt`.
 Backed up: library/finals/again/{youll-never-hear-this-again.mp4,.wav, bank.mp3, bank.json, plan.json}.
+
+### If You Stay (`video/stay/`: `bank.py`, `if-you-stay.html`, `capture.js`, `film.py`, `live-test.js`, `audience-test.js`; a living page at https://claude.ai/artifact/5e8Ld2Nw4FJCcz5HgZx49P (private until shared) and `out/stay/if-you-stay.mp4`, 2:58, 1080x1920, $0 of Modal)
+The tenth single ("push for the stars"): A SONG BRED BY ITS LISTENERS. Out of the Noise was selected by my rules; You'll Never Hear
+This Again by novelty; this one by ATTENTION, the way pop is already selected by skip rates, made explicit. Every hook is the child of
+hooks somebody STAYED with for thirty seconds (when a streaming service counts a play); a hook skipped before that dies with no children.
+The lyric is the mechanism: "if you stay, I'll stay alive / if you stay, I'll stay alive / if you skip me / then I'm gone". The voice
+sings STAY alone exactly at the thirty-second mark (14 bars at 112 bpm is 30.0 s from the first sung word), the moment the hook is kept.
+- BREEDING (in the page): the genome is You'll Never Hear This Again's (four chords, the hook's seven notes, two edits making its second
+  time, "if you skip me" 4 notes, "then I'm gone" 3). A child takes each PART (chords, hook, second time, B line, C line) from one parent
+  or the other, mutates one or two genes, then the smallest hill-climb repair back to music() >= 0.86 (mine: the one rule that is not the
+  listeners'). Parents: uniform from the 300 most recent KEPT hooks. Until anything is kept, and 1 hook in 12 after (an outsider, so the
+  pool never closes), a hook is searched for from noise by music() alone (generation 0). With one kept hook the child is a mutated copy.
+- THE POPULATION is shared: `db`, one document per listening holding its hooks (id, genes, parent ids, generation, kept 0/1); a hook is
+  written as skipped when it first sings and rewritten as kept at thirty seconds, so closing the tab counts as a skip with no unload
+  handler. The page reads the 500 newest listenings live. Viewers who cannot write (view level, outsiders) breed from what they read plus
+  their own browser's hooks. The breeding section plays the two parents' hooks as the riff and says what the child took from each.
+- SKIP cuts everything at once (sources faded in 40 ms, automation cancelled), shows SKIPPED / IT WILL HAVE NO CHILDREN for 1.6 s of
+  silence, then breeds the next. Hooks bred ahead and not yet begun are dropped unjudged; a skip before the first sung word is not counted.
+- DOES SELECTION MOVE ANYTHING? (`audience-test.js`, an imagined audience, the page's own code via `__sim`): a taste for hooks that end
+  two steps higher than they start (stay 0.8 if so, 0.25 if not) against a control that stays with everything at 0.5, same breeding,
+  600 listenings, 10 seeds. Share of rising hooks in the last 200, taste minus control: higher on 10 of 10 seeds, mean +48 points; the
+  falling taste, 10 of 10, +56. BUT THE CONTROL DRIFTS HARD (rising share 11-88% by seed with nobody choosing): the founder effect is
+  large, three seeds cannot separate taste from luck, and on the live page the first listeners will shape it most.
+- EARS, the sweep (3 seeds x 4 hooks, whisper small per line, full mix): 128/168 key words at first -> 168/168, in steps, each found by
+  a culprit test (voice solo against each bus): (1) the clap on IF of the pickup ("don't you", "will you"); drums rest under every "if
+  you", voice up to 1.3, pads (x0.3) and bass (x0.7) give way under every line. (2) Claps and hats rest under every sung syllable ("I'll
+  see a light"); no long bass under a line's first stressed word. (3) SKIP held a beat was heard "scared" 5 of 12: SKIP now half a beat,
+  ME held (bank re-rendered). (4) THEN on C4 or lower heard "and": a rule. (5) The drop's last two bars fall to kick and bass, the voice
+  alone (low melodies heard "still like me"). Then the film's seed found one more: (6) a held high LIVE heard "alert" 4 of 4, and ONLY
+  when drums played with another bus (voice+drums 30/30, voice+band 30/30): the kick pumping the shared bus compressor cut the V. The
+  voice now bypasses the bus compressor to the limiter: 45/45, and the three sweep seeds 165/168.
+LESSON (new, the mix): when every partial mix passes and the full mix fails, suspect what the buses SHARE (here the compressor), not an
+instrument. Test pairs of buses, not only voice + one.
+LESSON (new, the form): a mechanism that claims selection gets a control, as the artwork's TASK_SHUFFLE: an audience that stays at random.
+THE FILM is one listening (seed 10, script keep / skip at 6.5 s / keep / keep: hook 1 from noise, hook 2 its mutated copy SKIPPED in its
+second line, hook 3 another copy, kept, hook 4 the child of #1 and #3, kept). The end card says I chose the keeps and the skip. 5,325 frames,
+177.5 s, -10.0 LUFS, peak 0.88, 25 MB. All 16 full lines of the master heard right. `live-test.js` (390 and 1280 px): play, skip after
+it sings, stay thirty seconds, the next hook bred from the kept one, Stop: all ok.
+NOT CHECKED: by ear; Safari; a second real listener on the shared pool (empty at publish); whether people stay at all.
+Lyric sheet: `video/lyrics/if-you-stay.txt`.
+Backed up: library/finals/stay/{if-you-stay.mp4,.wav, bank.mp3, bank.json, plan.json, audience.json}.
