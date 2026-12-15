@@ -34639,3 +34639,18 @@ Immediate kin is a few percent of what is read, so dispersal could move at most 
 births cheap, no outputs lost) and #612 (newborns at full output), every local loss asked about has come back small. What does fall with
 age is new functions per OUTPUT (12 inputs: 0.81 at ages 5-40, 0.61 past 320), which a birth resets: that is #541's shorter life,
 1.04x per CPU-second.
+
+### #617 — WHAT NEW FUNCTIONS ARE BUILT ON (instrument; one seed each, nothing changed)
+The dependent variable counts what is new; it does not ask whether anything deep is REUSED. `lab/port/probe-reuse.js` (read-only): for
+every new function paid, each component its register was built from (`tK`, the pools of the words it read and combined) gets one use;
+per 500-tick window, how concentrated the uses are and how deep the most-used components are (`out-617/`).
+- **Nearly everything new is built on recorded components** (98-99% of new functions, 87-99% at 8 inputs).
+- **Reuse is broad and brief, not hub-like.** Components are used 2-8 times a window; the 100 most-used take 2-10% of all uses. The
+  most-used are always grade 1-2 (the complement of one input, paid at size 1).
+- **8 inputs (seed 12, 6,000 ticks, opening 5 -> 8 by tick 3,000): building moves onto deep components.** Uses of components of grade
+  17+ rise from 0.20 to 0.70-0.92 of all uses; the use-weighted component grade from 11 to 67-91; the median component from 14 to 83-105.
+- **12 inputs (seed 11, started at 12, 4,000 ticks): the other way.** The deep share falls 0.88 -> 0.46 and the use-weighted grade 185 ->
+  60 from tick 1,000, as one-input complements become hubs (the top three used 15,000-16,000 times a window, against 340 at tick 500) and
+  the number of distinct components falls 282k -> 185k while new functions per window hold at ~0.8M.
+One seed each and different starts, so no claim about widths. It is the first direct reading of whether a world builds on its depth, and
+in the 12-input world the share of building that starts over from one-input words grew all run.
