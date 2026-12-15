@@ -34626,3 +34626,16 @@ a frame each run through the world's draw program (a few small sprite draws each
 three pairs straddle 1 (its buffer only falls to 0.7x the pixels). A display-only change with no shown gain does not earn its code, so
 the shell, worker and field are as before; the rig options stay. **A drawing benchmark must use the field's sprite sizes**: mine drew
 sprites several times the size a body has in a cell, and called a call-bound cost pixel-bound.
+
+### #616 — DO CREATURES READ THEIR OWN KIN? Hardly (4-5% of reads; measured, nothing built)
+A child is placed within 6 px of its parent (`replBirth`), about a quarter of the mean spacing, so READ's nearest neighbour in a sector
+could often be family: the kin-crowding explanation of #612's age decline, and dispersal would be its lever. `lab/port/probe-kin.js`
+(read-only: parent recorded at birth through `addParticle`, carried through compaction by `taskMove`; each READ's neighbour classed
+parent, child or sibling), windows of 500 ticks from tick 1,000 to 3,000 (`out-616/`):
+- 12 inputs (seed 11): 4.1% of read hits are kin. Creatures whose reads were under a quarter kin hold 95.9% of creature-ticks (0.84 new
+  functions per creature-tick); those over three-quarters kin hold 0.3% (0.69).
+- 8 inputs (seed 12): 4.9% kin; 93.6% of creature-ticks under a quarter (0.225), 1.1% over three-quarters (0.124).
+Immediate kin is a few percent of what is read, so dispersal could move at most that. With #613 (no rewrite), #614 (no roaming,
+births cheap, no outputs lost) and #612 (newborns at full output), every local loss asked about has come back small. What does fall with
+age is new functions per OUTPUT (12 inputs: 0.81 at ages 5-40, 0.61 past 320), which a birth resets: that is #541's shorter life,
+1.04x per CPU-second.
