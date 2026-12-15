@@ -11070,13 +11070,9 @@ let oLogK=TASK_OPEN?new Uint32Array(1<<14):null, oLogZ=TASK_OPEN?new Uint8Array(
 //   (never above 1), so a deeper function than the world's average still pays more, and income a head does not grow with the grade.
 const TASK_ZREF=__tk('__TASK_ZREF',12); let oZE=0;
 const TASK_KEEPREG=TASK_OPEN&&(__tk('__TASK_KEEPREG',1)|0)!==0;
-/* #613 (design knob, default 0 = the shipped world): TASK_SOMA=k - every k ticks of a creature's life one instruction of its program is
-   redrawn as a TASKS mutation draws it (the drawn mind's mix: a task op with chance TASK_DRAWP, else any op; registers uniform). #612 measured
-   output FALLING with age (the oldest quarter finds 0.65-0.8x of creatures aged 5-40); a birth refreshes a program but costs a birth. */
-const TASK_SOMA=TASKS_ON?Math.max(0,__tk('__TASK_SOMA',0)|0):0;
-function taskSoma(i){ const old=pProg[i]; if(!Array.isArray(old)||!old.length)return; const al=(pGenome[i]&&pGenome[i].vmProgram===old), p=cloneProg(old), k=(Math.random()*p.length)|0;
-  const op=(Math.random()<TASK_DRAWP)?TASK_OP0+((Math.random()*5)|0):(Math.random()*Math.max(1,OPCODE_DRAW))|0, rg=(Math.random()*144)|0;
-  p[k]=[op,(rg/12)|0,rg%12,+((p[k]||[0,0,0,0])[3])||0]; pProg[i]=p; if(al)pGenome[i].vmProgram=p; tEv.soma=(tEv.soma|0)+1; }
+/* #613 (tested, removed): one instruction redrawn every k ticks of a life (TASK_SOMA). Node, 12 inputs, seeds 11-12, 4,000 ticks: k=100
+   found 0.85x and 0.67x of base, k=50 0.30x and 0.27x. A rewrite nothing selects mostly breaks a working program; the age decline of #612 is
+   not a program running dry. */
 /* #526: LEAN WORDS AT THE CEILING (byte-identical). The junk (oJ) and dependency (oD) shadows of every word are read only to junk bits at
    an opening (oEpoch) and to refuse dirty outputs. At the input ceiling under kept registers no opening can come, and once no register and
    no published word holds junk, none can appear again (junk is made only by an opening's junking). From that epoch the shadows are not
@@ -26471,7 +26467,7 @@ function applyRootForces(){
 function updateParticles(){
   for(let i=0;i<N;i++){
     if(!palive[i])continue;
-    page[i]++;if(TASK_SOMA>0&&page[i]%TASK_SOMA===0)taskSoma(i);phase[i]+=freq[i];
+    page[i]++;phase[i]+=freq[i];
     const lfx=__cl(Math.floor(px[i]/(W/FIELD_W)),0,FIELD_W-1);
     const lfy=__cl(Math.floor(py[i]/(H/FIELD_H)),0,FIELD_H-1);
     const lfIdx=lfy*FIELD_W+lfx;

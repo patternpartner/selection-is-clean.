@@ -34577,3 +34577,17 @@ place a lineage's built words are thrown away. Before testing inheritance, measu
   run: no outcome of eight pairs could resolve 1%.
 - **Output FALLS with age**: the oldest quarter finds 0.8x (8 inputs) and 0.65x (12) of creatures aged 5-40. That is the per-tick gain
   #541's shorter life bought (1.09-1.12x) and paid for in dearer ticks (births cost); not a new lever.
+
+### #613 — A PROGRAM REWRITTEN IN MID-LIFE: no (node screen, knob removed)
+#612 found output falling with age. If an old creature's program had run dry, redrawing one instruction every k ticks of its life
+(`TASK_SOMA`, drawn as a TASKS mutation draws) would refresh it without the cost of a birth. Bar written before the runs
+(`lab/port/out-613/run.sh`): new functions per CPU-second at least 1.10x base on both seeds earns a field pair. Node, 12 inputs, 4,000 ticks:
+
+| arm | new functions s11 / s12 | ms s11 / s12 | per CPU-second vs base |
+|---|---|---|---|
+| base | 5.18M / 5.95M | 259k / 282k | 1 / 1 |
+| k=100 | 4.39M / 4.01M | 262k / 265k | 0.84 / 0.72 |
+| k=50 | 1.56M / 1.61M | 236k / 252k | 0.33 / 0.30 |
+
+A rewrite that nothing selects breaks a working program far more often than it refreshes one; a birth's variation passes the income
+ranking (#530) before it runs. So the age decline is not a program running dry. Removed (b892f279 holds without it).
