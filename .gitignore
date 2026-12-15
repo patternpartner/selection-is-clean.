@@ -138,3 +138,4 @@ lab/port/out-m566d/*.chain.json
 lab/port/out-m566d/*.chain.json.bin
 lab/port/out-m603/*.chain.json*
 lab/port/out-m605/*.chain.json*
+lab/port/out-phone/*.chain.json*
