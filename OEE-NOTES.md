@@ -34556,3 +34556,38 @@ searched 4x4 sub-cells with bounding boxes (and #607's masks per sub-cell), ties
 in 11.2 million READs on three worlds (4.6 million through sub-cells), six digests unchanged. But no gain in node at 8 inputs
 (`taskNeighbour` 8.3-8.4% of a tick plain, 7.6-9.1% with it): the best distance starts at a whole cell and only an eighth of directions
 qualify, so the boxes prune little. Removed; the shipped world's crowding costs 3-15% of a phone universe's loop.
+
+### #612 — DO NEWBORNS WASTE THEIR FIRST TICKS? No: full output by age 2-5 (measured; register inheritance written and removed unrun)
+A newborn's word file is empty (`taskBirth`, #350), and since #484 (working memory kept through the epoch, 2.17x) a birth is the one
+place a lineage's built words are thrown away. Before testing inheritance, measured what it could buy. `lab/port/probe-newborn.js`
+(read-only: the payment hook counts, nothing drawn), payments and new functions per creature-tick by age, ticks 1,000-3,000 at 8 inputs
+(seed 11) and 500-1,500 at 12 (seed 11, `TASK_N0=12`):
+
+| age (ticks) | share of creature-ticks (8 / 12) | new per creature-tick, 8 inputs | 12 inputs |
+|---|---|---|---|
+| 0-2 | 0.003 / 0.003 | 0.02 | 0.40 |
+| 2-5 | 0.008 / 0.008 | 0.75 | 0.60 |
+| 5-40 | 0.09 / 0.09 | 0.74-0.79 | 0.75-0.77 |
+| 40-160 | 0.31 / 0.31 | 0.71-0.73 | 0.68-0.73 |
+| 160-320 | 0.34 / 0.34 | 0.68 | 0.62 |
+| 320+ | 0.25 / 0.24 | 0.61 | 0.50 |
+
+- **A newborn is at full output within 2-5 ticks**, and ages 0-5 are about 1% of creature-ticks, so an empty word file costs at most
+  about 1%. Inheriting the parent's registers (marked read, so republishing one is refused) was written as a knob and removed without a
+  run: no outcome of eight pairs could resolve 1%.
+- **Output FALLS with age**: the oldest quarter finds 0.8x (8 inputs) and 0.65x (12) of creatures aged 5-40. That is the per-tick gain
+  #541's shorter life bought (1.09-1.12x) and paid for in dearer ticks (births cost); not a new lever.
+
+### #613 — A PROGRAM REWRITTEN IN MID-LIFE: no (node screen, knob removed)
+#612 found output falling with age. If an old creature's program had run dry, redrawing one instruction every k ticks of its life
+(`TASK_SOMA`, drawn as a TASKS mutation draws) would refresh it without the cost of a birth. Bar written before the runs
+(`lab/port/out-613/run.sh`): new functions per CPU-second at least 1.10x base on both seeds earns a field pair. Node, 12 inputs, 4,000 ticks:
+
+| arm | new functions s11 / s12 | ms s11 / s12 | per CPU-second vs base |
+|---|---|---|---|
+| base | 5.18M / 5.95M | 259k / 282k | 1 / 1 |
+| k=100 | 4.39M / 4.01M | 262k / 265k | 0.84 / 0.72 |
+| k=50 | 1.56M / 1.61M | 236k / 252k | 0.33 / 0.30 |
+
+A rewrite that nothing selects breaks a working program far more often than it refreshes one; a birth's variation passes the income
+ranking (#530) before it runs. So the age decline is not a program running dry. Removed (b892f279 holds without it).
