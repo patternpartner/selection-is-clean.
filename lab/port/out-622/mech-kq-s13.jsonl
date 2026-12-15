@@ -1,0 +1,8 @@
+{"t":500,"alive":1780,"len":15.95,"outOps":1.99,"outExecPerCT":1.79,"hist":[0,31,1744,5,0,0,0,0],"newFns":664654}
+{"t":1000,"alive":1696,"len":15.8,"outOps":1.99,"outExecPerCT":1.84,"hist":[0,24,1659,13,0,0,0,0],"newFns":942623}
+{"t":1500,"alive":1742,"len":15.81,"outOps":2,"outExecPerCT":1.84,"hist":[0,26,1688,28,0,0,0,0],"newFns":1072946}
+{"t":2000,"alive":1695,"len":15.93,"outOps":2.15,"outExecPerCT":1.9,"hist":[0,17,1422,247,9,0,0,0],"newFns":1133244}
+{"t":2500,"alive":1678,"len":16.02,"outOps":2.4,"outExecPerCT":2.08,"hist":[0,16,993,645,24,0,0,0],"newFns":1089496}
+{"t":3000,"alive":1680,"len":16.25,"outOps":3.01,"outExecPerCT":2.53,"hist":[1,4,176,1291,208,0,0,0],"newFns":1130828}
+{"t":3500,"alive":1669,"len":16.58,"outOps":3.46,"outExecPerCT":3.01,"hist":[0,0,37,833,797,2,0,0],"newFns":1116856}
+{"t":4000,"alive":1639,"len":16.88,"outOps":3.85,"outExecPerCT":3.42,"hist":[0,0,7,234,1396,2,0,0],"newFns":1114113}
