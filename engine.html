@@ -10825,8 +10825,9 @@ const TASK_SZ4=TASKS_ON?(()=>{ const s='5>;:;:>::>8;8;:6;:>:>:B<===;=;>9:>8;===;
    mature field grade 255). One mature pair on one host: 0.76x the count (19.2M against 25.3M), new functions 1.35x larger uncapped (989
    against 733), copies 0.32 against 0.25. Paying the very largest more concentrates income; #505 found it level before births were
    ranked. The ceiling stays at one byte. Kept: the uncapped grade of each new function (tEv.zSum/zN/z255, instrument). */
-/* #609 (tested, removed): TASK_RANKNEW, only pay for a function new to the universe counted toward the income rank that allots births.
-   One #long field pair: 0.82x the distinct functions by 20 minutes on 0.72x the ticks (about 1.15x per tick), as #534's culling. */
+/* #609 (tested, removed): counting only pay for a function new to the universe toward the income rank that allots births. Fields
+   run alone, #long, 1,200 s: A1 35.4M distinct functions, B1 33.8M (0.956x; ticks 52,166 against 49,258). The registered rule
+   (both B more than 10% above both A) could not pass after B1, so B2 and A2 were not run. */
 let oZ0Key=0, oZ0V=0, oZ0W=1; const TASK_ZSAMP=Math.max(1,__tk('__TASK_ZSAMP',64)|0);   /* #603: the uncapped-grade instrument samples 1 key in this many past 5 inputs (1: every key, as before). #610: 64 (was 8), agreed with the measuring session: zSum and z255 are x64 estimates, keyed on the function (deterministic, draws nothing); a mature run's ~2.5M samples sit 30-60x under run-to-run noise. A small universe's per-window z255 is NOT exact. */
 const TASK_SZ=(TASK_IN===5)?new Uint8Array(TASK_NF):TASK_SZ4;   // #392: the grade per function index (per SLOT at five inputs)
 const tKey=(TASK_IN===5)?new Uint32Array(TASK_NF):null, tSlots=(TASK_IN===5)?new Int32Array(TASK_NF):null; let tSlotN=0;   // #392: slot -> canonical truth table (0 = empty); the slots in use

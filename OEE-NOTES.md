@@ -34522,6 +34522,12 @@ RANKNEW 9,313 ticks, shipped 8,763 (1.06x). One RANKNEW universe had crowded (`t
 which is a cost of the READ's nine-cell scan in a crowd, not of finding. So the removal rests on one pair whose two browsers did not share
 the machine evenly (u0 ran 6,960 ticks against 13,169). **A pair of fields launched together is not a fair tick comparison when one arm's
 universes crowd**; #611 takes the crowd's cost out of the READ, and the knob is retested after it.
+**Retest, fields ALONE (A B B A registered: both B more than 10% above both A ships to a registered set, else the knob goes;
+`lab/port/out-609c/`, `#long`, 1,200 s each on one host, the engine with #611 removed).** A1 (shipped) 35,391,900 distinct functions by 20 minutes on
+52,166 ticks; B1 (RANKNEW) 33,844,344 on 49,258 (0.956x the count, 0.944x the ticks, about level per tick). The rule could not pass, so B2 and A2
+were not run and the knob is removed (byte-identical: b892f279, db5ca28d). Size 17+ of what joined in the last minute: 2.65M against 1.07M
+(one sample each, not a ruled measure). So ranking births on new finds is level-to-behind whichever way it is run; the first pair's 0.82 was
+mostly the shared machine, and the per-tick gain node showed does not reach a field.
 
 ### #570 — WHERE A MATURE FIELD'S TICK GOES ON THE SHIPPED ENGINE ada734d61502 (after #603, #605-#608): no named phase over 15%
 Measuring session, at the engine session's request (its rule: a phase over 15% of the loop is the next speed-up; none, and the speed work
