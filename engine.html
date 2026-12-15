@@ -10817,9 +10817,11 @@ function birthPrice(){ return REPL_CROWD_K>0?BIRTH_ENERGY_COST*__crowd:BIRTH_ENE
 function crowdTick(){ let n=0; for(let i=0;i<N;i++) if(palive[i])n++; __crowd=n/REPL_CROWD_K; }
 const TASK_SHUFFLE=(__tk('__TASK_SHUFFLE',0)|0)!==0;   // #376: see taskShuffleTo. A control, default 0.
 const TASK_MUT=(__tk('__TASK_MUT',1)|0)!==0, TASK_LEAN=(__tk('__TASK_LEAN',0)|0)!==0;   // #354: TASK_MUT default ON; TASK_MUT=0 restores the nested redraws
-/* #620 (design): TASK_FOUT2=1 - the founder ends with a SECOND output: NAND word 1 with word 0, then OUTPUT word 1. #619 found every
-   fresh 12-input world spends ~2,500 ticks evolving OUTPUT from 1.0 to ~2.2 a program while outputs per window rise 4.6x. Default 0. */
-const TASK_FOUT2=(__tk('__TASK_FOUT2',0)|0)!==0;
+/* #620 SHIPPED (lab/port/out-620d/PREREG.md): TASK_FOUT2 - the founder ends with a SECOND output: NAND word 1 with word 0, then OUTPUT
+   word 1. #619 found every fresh 12-input world spends ~2,500 ticks evolving OUTPUT from 1.0 to ~2.2 a program. Fresh default fields
+   alone, 20 minutes: 1.73x the distinct functions (median of 4 pairs, every B above every A), size 17+ 1.77x, opening level; #long
+   (whose universes run far past the transient) 0.963x. A fresh-field and reseed effect. TASK_FOUT2=0 restores the old founder. */
+const TASK_FOUT2=(__tk('__TASK_FOUT2',1)|0)!==0;
 const TASK_HEAD=(TASK_FOUNDER?[[TASK_OP0,0,0,0],[TASK_OP0+2,0,1,0],[TASK_OP0,0,0,0],[TASK_OP0+3,0,1,0],[TASK_OP0+1,1,0,0],[TASK_OP0+4,0,0,0]]
                           :[[TASK_OP0,0,0,0],[TASK_OP0,0,1,0],[TASK_OP0+1,1,0,0],[TASK_OP0+4,0,0,0]]).concat(TASK_FOUT2?[[TASK_OP0+1,0,1,0],[TASK_OP0+4,0,1,0]]:[]);
 // exact NAND formula size of each four-input function (lab/nand4-sz.bin, one character per function: size + 48)
