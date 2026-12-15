@@ -34668,3 +34668,11 @@ as new (#601f: 20-65% of late ESTABLISHMENT is that). The field's status line ("
 - 8 inputs, seed 12, 8,000 ticks: 3.7 million distinct, no re-find.
 So the status line and node `seen` figures are honest to about a percent at these sizes; establishment, which counts the same few simple
 functions over and over, is where forgetting shows. A night's universes reach tens of millions and were not measured here.
+
+### #619 — WHY A FRESH 12-INPUT WORLD'S FINDS JUMP NEAR TICK 3,000: programs evolve a second OUTPUT first (instrument; one seed)
+#617-#618 left the 2.2-3x jump unexplained and showed it is not re-finding. `lab/port/probe-progmix.js` counts each kind of task op per
+living program every 500 ticks (`out-619/`, seed 12, 12-input start). Programs stay about 16 instructions long; one NAND, one COPY and
+one READ throughout. OUTPUT rises from 1.02 a program (the founder's one) to 1.53 at 1,500 and 2.19 at 2,000, and INPUT falls 2.0 -> 1.5.
+Outputs per window rise 0.82M -> 1.56M (2,000) -> 3.06M (3,000) -> 3.79M (4,000); new functions per window 0.43M -> 0.48M -> 0.98M -> 1.33M.
+So the count of outputs leads and novelty follows about 1,000 ticks later, after the OUTPUT count has levelled: the second output alone
+is not the whole jump (what it outputs has to become new too). One seed. Next: a founder that starts with two outputs (#620).
