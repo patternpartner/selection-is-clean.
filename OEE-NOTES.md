@@ -34658,3 +34658,13 @@ replicate.** Seeds 12 and 13 at 12 inputs (`reuse12-s12/s13.jsonl`): the deep sh
 all three: reuse is broad and brief (top 100 components 2-10% of uses), the hubs are one-input complements, and at most about half of the
 building at 12 inputs goes through a component of grade 17 or more at any window. Both 12-input seeds also found 2.2-3x more new functions
 a window from tick 3,000-3,500 (0.45-0.59M -> 1.3M), unexplained here.
+
+### #618 — IS A UNIVERSE'S OWN COUNT INFLATED BY WHAT IT FORGOT? Barely (0.3-1% past 4 million; instrument)
+`TASK_SEENMAX` keeps two generations of 2 million, so past about 4 million a universe forgets its oldest finds and a re-made one counts
+as new (#601f: 20-65% of late ESTABLISHMENT is that). The field's status line ("N functions found") sums those counts (`stat().fn` =
+`tSeenN`). `lab/port/probe-refind.js` wraps `seen5Add` with an exact shadow set of every key ever counted (`out-618/`):
+- 12 inputs, seed 12: re-finds 0 to 3.35 million distinct, then 0.3%, 0.4%, 1.0% of what was counted per 500-tick window (7.3 million by
+  4,500); 12-19% of the re-finds are grade 8 or less, against 0.2-0.3% of the truly new.
+- 8 inputs, seed 12, 8,000 ticks: 3.7 million distinct, no re-find.
+So the status line and node `seen` figures are honest to about a percent at these sizes; establishment, which counts the same few simple
+functions over and over, is where forgetting shows. A night's universes reach tens of millions and were not measured here.
