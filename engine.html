@@ -11257,6 +11257,9 @@ const TASK_GNEW=TASK_OPEN&&(__tk('__TASK_GNEW',0)|0)!==0;
 function seen5Has(F){ return seen5HasIn(tSet5,F)||(tSet5Old!==null&&seen5HasIn(tSet5Old,F)); }   // #503: either generation
 function groundNew(i,key,m,WD,e){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=m===5?taskSz5(key):Math.max(1,Math.min(255,oSzB(0,m,false,255))); for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gNew=(tEv.gNew|0)+1; }
 function oBirth(i){ if(oGl!==null)oGl.fill(0,i*4,i*4+4); const b=i*4*OWM; oW.fill(0,b,b+4*OWM); oJ.fill(0,b,b+4*OWM); oD.fill(0,b,b+4*OWM); }
+/* #612 (measured, not built): a newborn's empty word file costs about 1% at most. lab/port/probe-newborn.js: creatures aged 2-5 ticks already
+   pay and find new functions per tick as fast as any age (8 and 12 inputs), and ages 0-5 are about 1% of creature-ticks. Inheriting the
+   parent's registers was written and removed unrun. */
 function oMove(w,r){ if(oGl!==null)for(let q=0;q<4;q++)oGl[w*4+q]=oGl[r*4+q]; const a=w*4*OWM, b=r*4*OWM; for(let x=0;x<4*OWM;x++){ oW[a+x]=oW[b+x]; oJ[a+x]=oJ[b+x]; oD[a+x]=oD[b+x]; } const c=w*OWM, d=r*OWM; for(let x=0;x<OWM;x++){ oL[c+x]=oL[d+x]; oLJ[c+x]=oLJ[d+x]; oLD[c+x]=oLD[d+x]; } }
 function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o=i*4, kD=o+d, kS=o+s, D=kD*OWM, S=kS*OWM, e=tEpoch, WD=oWD;
   if(t===0){ if(tIc[i]>=tNin)tIc[i]=0; const b=tIc[i]*OWM, I=oCanOn?oInC:oIn; if(oLeanOn){ oCpy(oW,D,I,b,WD); } else if(WD>=32){ oCpy(oW,D,I,b,WD); oJ.fill(0,D,D+WD); oD.fill(0xFFFFFFFF,D,D+WD); } else for(let x=0;x<WD;x++){ oW[D+x]=I[b+x]; oJ[D+x]=0; oD[D+x]=0xFFFFFFFF; } tIc[i]=(tIc[i]+1)%tNin; tK.fill(-1,kD*4,kD*4+4); if(oGl!==null)oGl[kD]=0; return; }   // T_INPUT
