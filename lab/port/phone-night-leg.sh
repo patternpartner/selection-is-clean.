@@ -3,7 +3,7 @@
 # reporting 4 GB, the phone viewport, the freeze probe on), chained as night-leg.sh chains (reload each leg from the profile), engine PINNED
 # in $FZ/engine.html, port 8971, union as a bitmap. Samples go to $FZ and are copied into out-phone at the start of the next leg.
 #   NAME=pn1 FZ=/home/user/pnight lab/port/phone-night-leg.sh
-cd "$(dirname "$0")/../.."; NAME=${NAME:?}; FZ=${FZ:?}; OUT=lab/port/out-phone; mkdir -p $OUT; S=${SECS:-1300}
+cd "$(dirname "$0")/../.."; NAME=${NAME:?}; FZ=${FZ:?}; OUT=lab/port/out-phone; mkdir -p $OUT; S=${SECS:-1320}   # #571: a multiple of EVERY (60), or under JANK=1 no final full read happens and the union is never read (leg 1 lost its read this way)
 [ -f $FZ/$NAME.jsonl ] && cp $FZ/$NAME.jsonl $OUT/$NAME.jsonl
 L=$(( $( [ -f $OUT/$NAME.chain.json ] && node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).legs|0)' $OUT/$NAME.chain.json || echo 0) + 1 ))
 echo "leg $L $(date -u +%FT%T) $(uname -r) $(lscpu | grep 'Model name' | sed 's/  */ /g') engine $(sha1sum $FZ/engine.html | cut -c1-12)" >> $OUT/$NAME.host
