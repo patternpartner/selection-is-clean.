@@ -34676,3 +34676,21 @@ one READ throughout. OUTPUT rises from 1.02 a program (the founder's one) to 1.5
 Outputs per window rise 0.82M -> 1.56M (2,000) -> 3.06M (3,000) -> 3.79M (4,000); new functions per window 0.43M -> 0.48M -> 0.98M -> 1.33M.
 So the count of outputs leads and novelty follows about 1,000 ticks later, after the OUTPUT count has levelled: the second output alone
 is not the whole jump (what it outputs has to become new too). One seed. Next: a founder that starts with two outputs (#620).
+
+### #620 — A FOUNDER WITH TWO OUTPUTS: SHIPPED (`TASK_FOUT2` 1); a fresh-field effect, level on `#long`
+#619: a fresh world's programs evolve OUTPUT from 1.0 to 2.2 in ~2,500 ticks before their finds jump. The founder (`TASK_HEAD`) now ends
+with NAND word 1 with word 0, then OUTPUT word 1. Programs are capped at 16 (`vmMaxInstructions`), so the two extra instructions push two
+of the old VM ops off the end of the 21-instruction founder at its first birth.
+- **Node screen (`out-620/PREREG.md`): FAILED its registered bar.** Default world, 3,000 ticks: 0.97x and 1.89x seen (1.13x, 1.61x per
+  wall second); 12-input start, 2,500 ticks: 1.80x and 1.68x (1.93x, 1.98x per second). The bar wanted both default seeds at 1.3x. The
+  bar was a design error (#397: node counts are mostly draw order), and that was said in the registration before the field was run.
+- **Field design pair** (both fields together): 1.85x, size 17+ 2.07x.
+- **Decision set (`out-620d/PREREG.md`, each field alone, 1,200 s, fresh, one host).** Default field A 31.8 / 45.1 / 34.7 / 41.6M,
+  B 60.9 / 61.4 / 61.7 / 69.8M: pair ratios 1.92, 1.36, 1.78, 1.68, median 1.73, every B above every A; size 17+ median 1.77; universes at
+  seven inputs or more 108 against 105; B ran 1.04-1.18x the ticks and opened further (8-9 inputs in 15 universes against 10 in A1).
+  `#long`: A 35.3 / 28.2M, B 29.8 / 31.4M, 0.963x (guard 0.95). **Rule: SHIP.**
+- **What it is:** a 20-minute default field's universes each run ~3,300 ticks, all inside #619's transient; a `#long` universe runs ~17,000
+  and is level (LB1 led at 5 minutes, 10.1M against 7.6M, and was behind from 10). So this is the first ~20 minutes of a fresh field and
+  every parentless reseed (`REPL_ANCESTOR`), not a mature field's rate. Not measured: a long pair of default fields.
+- `TASK_FOUT2=0` restores the old founder (`b892f279`, `bb43ec7a`); new defaults `51765b15` (TASKS, seed 3: seen 2.0x) and `8875062e`
+  (12 inputs). A saved population reloads with its own programs; only reseeds get the new founder.

@@ -514,6 +514,14 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#609`: births ranked by NEW finds only: no, removed.** At the 8-input ceiling 60% of income is re-pay for known functions; ranking on new
   pay alone found 0.82x per hour in a `#long` pair, about 1.15x per tick on 0.72x the ticks, as `#534`'s culling. Harder selection on finders
   makes the tick dearer; judge it per hour.
+  **`#612`-`#618`, nothing shipped:** newborns, mid-life rewrites, roaming, drawing at screen resolution, kin reads, reuse, re-finds.
+  **`#620`: A FOUNDER WITH TWO OUTPUTS, SHIPPED (`TASK_FOUT2` 1).** `#619`'s probe (`probe-progmix.js`) found every fresh world spends
+  ~2,500 ticks evolving OUTPUT from 1.0 to 2.2 a program before its finds jump; the founder now ends with a second NAND and OUTPUT.
+  Fresh default fields alone, 20 minutes: median 1.73x (4 pairs, every B above every A), size 17+ 1.77x, opening level; `#long` 0.963x.
+  **It is a fresh-field and reseed effect**: a 20-minute default field's universes run ~3,300 ticks each (inside the transient), a `#long`
+  universe ~17,000 (past it), and there the founder is level. `TASK_FOUT2=0` restores (`b892f279`); default `51765b15`. The node screen
+  FAILED its registered bar (0.97x on one seed) and the field set was registered afterwards as a new experiment: **a node bar for a
+  field question is a design error, not a verdict** (#397).
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
