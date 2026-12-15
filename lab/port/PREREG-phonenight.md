@@ -12,3 +12,10 @@ Decisions (the engine session's, written before the run):
 4. None of these -> #long stands, recorded as the phone world measured over a night.
 "A night" = 20+ legs (about 7.5 hours) unless a container restart ends it; a restart moving hosts is logged per leg (`pn1.host`) and
 per-tick figures are compared only within one host.
+
+## Amendment after leg 4 (before any late leg was seen)
+- Leg 1 has no final read (SECS 1300 not a multiple of EVERY under JANK=1); legs run 1,320 s from leg 2 on.
+- The union F is capped by the rig at ~3M a leg under JANK=1 (one read a leg, RCAP 1M per universe): it is a lower bound and NOT the
+  measure for decision 2. Decision 2 reads the world's own count, new to each universe per leg (slot n - boot) per tick of that leg.
+- Leg 2's per-tick figure is unusable (leg 1's per-universe ticks were never read), so decision 2's baseline is legs 3-5, not 2-4.
+- JANK=1 is kept, so the rig adds no per-minute reads to the page and the memory line stays the world's.
