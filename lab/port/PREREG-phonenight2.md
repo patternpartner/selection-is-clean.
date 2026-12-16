@@ -12,3 +12,15 @@ Reported beside the per-tick figure: new per real hour (n-boot per leg), since S
 **Host:** #571 ran on v1782 (Xeon 2.10 GHz); this starts on v2641 (Xeon 2.30 GHz). The engine session asked that a host mismatch be treated
 as unresolved. So a decision drawn from this night against #571 is provisional unless the engine session accepts the per-tick comparison
 across hosts, or a same-host #571-engine control is run.
+
+## Amendment 1 (the engine session's (a'), registered during leg 1, before any #572 figure was read)
+Per tick at matched LEGS is confounded (a faster host puts more ticks in a leg, and #571's per-tick rose with age). The comparison is
+per tick at matched CUMULATIVE field ticks:
+- Take #572's last three legs (cumulative field ticks K_a to K_b, `Ktot` at the end of leg 17 and leg 20). #571's reference is its
+  n-boot summed over legs, per tick, over the same cumulative range: each #571 leg's per-tick rate (field n-boot / field ticks in that leg)
+  weighted by how many of its ticks fall inside [K_a, K_b] (rate constant within a leg). If #572 reaches more cumulative ticks than #571
+  (334,604), match over the range both reached and say so; likewise if it reaches fewer.
+- At or above 0.9x the matched #571 figure -> no change (the engine stands as shipped).
+- Below 0.9x -> run a same-host control night (#571's rig, main with TASK_STEPX=2 TASK_RBFULL=0); only that control decides whether RBFULL
+  is gated off at NMAX<=8, by the same 0.9 line (#572 against the control).
+- ev.full, memory (3.5 GB) and reloads (3 of 3) are reported as guards; per real hour beside per tick.
