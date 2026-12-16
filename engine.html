@@ -10824,14 +10824,15 @@ const TASK_MUT=(__tk('__TASK_MUT',1)|0)!==0, TASK_LEAN=(__tk('__TASK_LEAN',0)|0)
 const TASK_FOUT2=(__tk('__TASK_FOUT2',1)|0)!==0;
 /* #622 (design): TASK_STEPX - a solo run may take this many times its program's length in steps (2 everywhere before). #622's probe: a
    12-input world that evolves a LOOP over its task core executes 6.3-6.7 outputs a creature-tick on two OUTPUT ops, against ~2-3 without,
-   and finds twice as many new functions a window; the loop is bounded by this cap. Only under TASKS; default 2. */
-const TASK_STEPX=TASKS_ON?Math.max(1,__tk('__TASK_STEPX',2)|0):2;
+   and finds twice as many new functions a window; the loop is bounded by this cap. Only under TASKS. SHIPPED at 4 with TASK_RBFULL (#622: three
+   within-host pairs of a mature 12-input field, 1.084 / 1.203 / 1.105, depth 0.971, #long 0.987); TASK_STEPX=2 TASK_RBFULL=0 restores. */
+const TASK_STEPX=TASKS_ON?Math.max(1,__tk('__TASK_STEPX',4)|0):2;
 /* #622 (design): the payment table's admission. A 12-input world with a looping task core had its new functions a window pinned at
    2.078M (seed 13, ticks 3,000-8,000) = five rebuilds x (90% - 50%) of 2^20 slots: taskRebuild5 runs only at an epoch boundary, keeps the
    most recently paid half, and oSlot refuses a new function once the table is 90% full. TASK_RBFULL=1 rebuilds the moment it is full
-   (mid-epoch, so the register lineage tK is cleared as an epoch clears it); TASK_KEEPSH=2 keeps a quarter. Defaults 0 and 1: as before.
+   (mid-epoch, so the register lineage tK is cleared as an epoch clears it); TASK_KEEPSH=2 keeps a quarter. RBFULL SHIPPED at 1 with TASK_STEPX 4 (#622); KEEPSH stays 1.
    The closed five-input path (taskSlot5) is untouched. */
-const TASK_RBFULL=(__tk('__TASK_RBFULL',0)|0)!==0, TASK_KEEPSH=Math.max(1,Math.min(4,__tk('__TASK_KEEPSH',1)|0));
+const TASK_RBFULL=(__tk('__TASK_RBFULL',1)|0)!==0, TASK_KEEPSH=Math.max(1,Math.min(4,__tk('__TASK_KEEPSH',1)|0));
 const TASK_HEAD=(TASK_FOUNDER?[[TASK_OP0,0,0,0],[TASK_OP0+2,0,1,0],[TASK_OP0,0,0,0],[TASK_OP0+3,0,1,0],[TASK_OP0+1,1,0,0],[TASK_OP0+4,0,0,0]]
                           :[[TASK_OP0,0,0,0],[TASK_OP0,0,1,0],[TASK_OP0+1,1,0,0],[TASK_OP0+4,0,0,0]]).concat(TASK_FOUT2?[[TASK_OP0+1,0,1,0],[TASK_OP0+4,0,1,0]]:[]);
 // exact NAND formula size of each four-input function (lab/nand4-sz.bin, one character per function: size + 48)
