@@ -34774,3 +34774,10 @@ time. `#long`: 1.096, 1.153 (sum 1.125, guard 0.95). **Rule: SHIP.** `TASK_LOOP=
 **Caveats:** the second registration measured what the first one's data suggested (the late rate); its runs were all new and it passed
 with margin, but a reader should know it came second. Not measured: past 20 minutes, a night, a fresh default field.
 This session's pattern so far holds: what won gave the world a CAPACITY (iteration), not a price or a judge.
+
+### #624 — `TASK_STEPX` 8 UNDER LOOP: no (one design pair, not pursued)
+Under #623's LOOP every looping creature runs to the step allowance (4x its program), so the allowance looked like the next limit. One
+mature-restart pair (`out-624/`, same host, 1,200 s, engine 7ee1d7c4fe9d against the same with STEPX 8): last 8 minutes 73.6M against
+77.0M (1.046x) on 0.86x the ticks; outputs 1.29x, so new per output fell (0.248 -> 0.202); z255 0.92x; whole run 1.020x. Below any bar
+worth registering. The extra steps make outputs that are not new: a loop run longer repeats itself. This is where the lifting stops
+(CLAUDE.md's warning about #545-#600): the allowance is not the limit any more.
