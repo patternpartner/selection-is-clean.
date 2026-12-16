@@ -510,6 +510,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   and flat, 3 of 3 restored at all 19 reloads, new to each universe per tick 2.08x from legs 3-5 to 18-20 at the 8-input ceiling (ticks per leg
   0.76x): `#long` stands.** Under `JANK=1` `field-rate.js` reads the union once a leg capped at RCAP (it gains ~3M a leg whatever the world
   finds), and **SECS must be a multiple of EVERY** or the final read never fires.
+  **`#572` (measuring session): the same phone night on `#622`'s engine: 3.47x `#571` per tick at matched CUMULATIVE ticks (legs 18-20),
+  the table never full (`ev.full` 0 throughout), memory flat at 2.1-2.4 GB, reloads 3 of 3: `#622` stands on the phone.** Compare nights on
+  different hosts at matched cumulative ticks, not matched legs (a faster host puts more ticks, so more age, in a leg).
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
