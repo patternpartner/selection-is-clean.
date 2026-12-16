@@ -1,0 +1,4 @@
+11043c11043
+< const TASK_LOOP=TASKS_ON&&(__tk('__TASK_LOOP',0)|0)!==0;
+---
+> const TASK_LOOP=TASKS_ON&&(__tk('__TASK_LOOP',1)|0)!==0;

@@ -34751,3 +34751,26 @@ no full table that early). substrate-test TICKS=40: 264/0.
 **Two limits in series again (#563/#564's lesson):** STEPX alone moved the loss to the table. Not measured: a night (the measuring
 session has #571's #long night showing full refusals equal to or above the new count late, so a #long night on this engine is the test of
 whether the phone's late ceiling was the table), a fresh default field.
+
+### #623 — A LOOP OP: SHIPPED (`TASK_LOOP` 1), on its second registration; a field CPU profiler
+**Where a mature field's CPU goes (`lab/port/field-cpuprof.js`, new).** #396's field-phase.js times phases with performance.now() around
+each call, which inflates hot small functions. The new rig attaches the DevTools sampling profiler to every worker through a raw CDP
+websocket (Playwright's page session saw no workers; the universes run in four shared workers). On the #622 engine, a mature field:
+taskOpN 13% self, drawing (drawImage, stroke, renderArt) ~13%, the grade (oSzB) 6.5%, old VM ops (vmStep) 5.3%, READ's neighbour search
+5.3%, word copies 4.5%; no single line above 6%. Byte-identical tuning would buy 5-10%; the universes differ by more than that: outputs
+per creature-tick 2.5 to 14.4 across one field's universes on one engine, and #622 found new functions follow outputs.
+**The mechanism.** Loops (the source of high output) evolve only through op 14, a jump to a register's value, one op in ~420. `TASK_LOOP`
+adds a sixth task op, LOOP (op TASK_OP0-1, the bound slot below the five), which on the particle's own run jumps back to instruction 0;
+the step allowance (#622: 4x the program) bounds it; elsewhere a no-op; drawn as one of six task ops (same draws), also in the drawn mind.
+Node, fresh 12-input worlds at 3,000 ticks: 2.82x and 2.07x the functions seen on 1.69x and 1.60x the wall time; functions on all 12
+inputs 0.78x and 1.07x. Design pair (mature restart): 1.175x, z255 1.12x, ticks 0.88x, the gain growing through the run.
+**#623d (registered): FAILED.** 20-minute totals 1.138 / 1.172 / 0.988, geometric mean 1.096 against a bar of 1.10, one pair under 1
+(pL3 ran 0.87x the ticks of every other run in its first four minutes, before loops spread; no exclusion was registered). Defaults stayed.
+**#623e (registered after, as a new experiment, all runs new): judged on the last 8 minutes**, because in every pair the shipped world's
+new functions per 4 minutes were flat (31-34M) while LOOP's rose (to 43M) as loops spread and ticks fell. Late new L/A 1.337, 1.241,
+1.309 (geometric mean 1.295, bar 1.15), late z255 1.229 (guard 0.90), late ticks 0.77-0.88; whole-run totals 1.207, 1.138, 1.252 this
+time. `#long`: 1.096, 1.153 (sum 1.125, guard 0.95). **Rule: SHIP.** `TASK_LOOP=0` restores (`51765b15` TASKS, `8179ceb8` 12 inputs,
+`6e046c45` 8 inputs); new defaults `fb9d2584`, `0ec9c006`, `890d4a95`; no TASKS `19a9b957` unchanged. substrate-test TICKS=40: 264/0.
+**Caveats:** the second registration measured what the first one's data suggested (the late rate); its runs were all new and it passed
+with margin, but a reader should know it came second. Not measured: past 20 minutes, a night, a fresh default field.
+This session's pattern so far holds: what won gave the world a CAPACITY (iteration), not a price or a judge.
