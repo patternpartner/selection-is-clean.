@@ -526,6 +526,12 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   universe ~17,000 (past it), and there the founder is level. `TASK_FOUT2=0` restores (`b892f279`); default `51765b15`. The node screen
   FAILED its registered bar (0.97x on one seed) and the field set was registered afterwards as a new experiment: **a node bar for a
   field question is a design error, not a verdict** (#397).
+  **`#622`: A LOOP'S STEP CAP AND THE TABLE'S ADMISSION, SHIPPED TOGETHER (`TASK_STEPX` 4, `TASK_RBFULL` 1).** A mature 12-input world
+  whose programs evolve a loop over the task core hit two limits in series: the solo VM's step allowance (2x the program) and the payment
+  table, which admitted new functions only at epoch rebuilds (node: new a window pinned at 2.078M = five rebuilds x 40% of 2^20). Raising
+  the steps alone moved the loss to the table (1.075x); with an immediate rebuild 1.254x. Decision set as within-host PAIRS after two
+  container restarts moved the host mid-set: 1.084 / 1.203 / 1.105 (geo 1.130), depth 0.971, `#long` 0.987. C ticks ~0.85x. Restore with
+  `TASK_STEPX=2 TASK_RBFULL=0` (`8875062e`); new 12-input digest `8179ceb8`. **When restarts come faster than a set, pair runs on one host.**
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

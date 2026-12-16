@@ -34724,3 +34724,30 @@ of the old VM ops off the end of the 21-instruction founder at its first birth.
 (n - boot): A 119.2M new on 52,854 ticks (2,255 a tick), B 126.8M on 55,577 (2,281). B/A 1.064 on the count, 1.011 per tick: below the
 registered 1.10, not pursued. In a mature 12-input world the draw rate is not what holds programs back; with #620 level on `#long`,
 program structure matters for the fresh transient and not, so far, for the mature rate.
+
+### #622 — A LOOP'S STEP CAP AND THE PAYMENT TABLE'S ADMISSION, TWO LIMITS IN SERIES: SHIPPED (`TASK_STEPX` 4, `TASK_RBFULL` 1)
+**Where the outputs go (mature 12-input field, 27 universes).** New functions per creature-tick (0.72-2.34) follow outputs per creature-tick
+(2.8-12.4; r 0.63) and fall with the share refused for a full table (r -0.61). About a quarter of all outputs are new in every arm below,
+so novelty follows outputs.
+**Loops (`lab/port/probe-loops.js`, node, one seed each).** Seed 12: programs add OUTPUT ops (2 -> 4.4 a program), about 4 outputs a
+creature-tick, no rise in new. Seed 13: a LOOP over the task core evolves near tick 2,500 (a jump back), outputs reach 6.3-10 a
+creature-tick, and new functions per 500-tick window sit at 2.078M for ten windows. That is the table's admission cap: `taskRebuild5`
+runs only at an epoch boundary and keeps the most recently paid half; `oSlot` refuses a new function past 90%; so five rebuilds x 40% of
+2^20 = 2.08M. Two knobs: `TASK_STEPX` (the solo VM's step allowance, nInst x k; was 2) and `TASK_RBFULL` (rebuild the moment the table is
+full, mid-epoch, clearing the register lineage as an epoch boundary does; was off).
+**Design (`out-622/`, mature restarts, one host):** A 119.2M; STEPX 4 alone 128.2M (1.075x): full refusals rose 0.097 -> 0.218 of new,
+the loss moved to the table; STEPX 4 + RBFULL 149.5M (1.254x), full refusals 0.
+**Decision set (`out-622d/PREREG.md`).** The container restarted twice mid-set, each time onto another host (2.30 -> 2.10 -> 2.30 GHz Xeon,
+the kernel string changed only the second time). The first host's A2/C2 (131.3M / 167.1M) and the second's A2h/C2h/C3h (97.7M; 123.4M,
+138.8M) are reported, not counted. Amendment 2, registered before its first run, made the unit a within-host back-to-back pair:
+- Mature pairs (A then C, C then A, A then C): 138.0 / 149.5M (1.084), 128.2 / 154.2M (1.203), 131.7 / 145.6M (1.105). Geometric mean
+  1.130 (bar 1.10), every pair above 1; uncapped-grade count at >= 255 0.942 / 1.025 / 0.947, mean 0.971 (guard 0.90). Per tick 1.31,
+  1.34, 1.23x; C ran about 0.85x the ticks on this host (outputs a tick ~12,200 against ~8,600; a tick with longer loops costs more),
+  where on the second host it ran 0.94-1.04x. Full refusals: 0.10-0.12 of new in every A, 0 in every C.
+- `#long` pairs (fresh, 1,200 s): 36.55 / 35.31M (0.966), 38.96 / 39.26M (1.008); sum 0.987 (guard 0.95).
+**Rule: SHIP.** `TASK_STEPX=2 TASK_RBFULL=0` restores (`8875062e` at 12 inputs, `be6dcd06` at 8). New digests: 12 inputs `8179ceb8`,
+8 inputs `6e046c45`; the default TASKS world at 2,000 ticks (`51765b15`) and the world without TASKS (`19a9b957`) are unchanged (no loop and
+no full table that early). substrate-test TICKS=40: 264/0.
+**Two limits in series again (#563/#564's lesson):** STEPX alone moved the loss to the table. Not measured: a night (the measuring
+session has #571's #long night showing full refusals equal to or above the new count late, so a #long night on this engine is the test of
+whether the phone's late ceiling was the table), a fresh default field.
