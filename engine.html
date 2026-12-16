@@ -10980,6 +10980,11 @@ const TNB_PRUNE=(__tk('__TNB_PRUNE',1)|0)!==0, TNB_RM=[0x1F,0xFF,0xF1], TNB_CM=[
 /* #611 (tried, removed): a READ in a crowd searching 4x4 sub-cells with bounding boxes and #607's sector masks per sub-cell. Exact
    (0 disagreements with this scan in 4.1M READs, 1.8M through sub-cells; six digests unchanged), but in node at 8 inputs taskNeighbour went
    8.3% -> 7.6-9.1% of a tick: the best distance starts at a whole cell and the asked sector is an eighth of directions, so boxes prune little. */
+/* #623b: a creature's READs in one run of its own program ask the same question while nothing moves (the grid is rebuilt once a tick,
+   before the solo pass; a loop asks it up to 4x a tick). The answer per sector is kept for that creature in that tick (byte-identical:
+   same digests). TNB_MEMO=0 asks every time. */
+const TNB_MEMO=(__tk('__TNB_MEMO',1)|0)!==0; let _tnbI=-1, _tnbT=-1, _tnbM=0; const _tnbV=new Int32Array(8);
+function tnbMemo(i,s){ if(!TNB_MEMO)return taskNeighbour(i,s); if(_tnbI!==i||_tnbT!==tick){ _tnbI=i; _tnbT=tick; _tnbM=0; } if((_tnbM>>s)&1)return _tnbV[s]; const a=taskNeighbour(i,s); _tnbV[s]=a; _tnbM|=1<<s; return a; }
 function taskNeighbour(i,s){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.floor(px[i]/fw),0,FIELD_W-1), cy=__cl(Math.floor(py[i]/fh),0,FIELD_H-1); let best=-1, bd=CELL*CELL;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){ const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=FIELD_W||y>=FIELD_H)continue; if(TNB_PRUNE&&!(((TNB_RM[dy+1]&TNB_CM[dx+1])>>s)&1))continue;
     for(let j=sunHead[y*FIELD_W+x];j>=0;j=sunNext[j]){ if(j===i||j>=N||!palive[j])continue; const ex=px[j]-px[i], ey=py[j]-py[i], d2=ex*ex+ey*ey; if(d2>=bd||d2===0)continue;
@@ -11036,7 +11041,13 @@ function taskOp(t,src,dst,i){ if(TASK_OPEN)return taskOpN(t,src,dst,i); const d=
 // that computed the function. Pools, the drain, one-payment-per-epoch and every counter are unchanged; only the link between
 // computing a function and being fed for it is cut. Off (default) this is never called and draws nothing.
 function taskShuffleTo(i){ for(let t=0;t<32;t++){ const r=(Math.random()*N)|0; if(palive[r])return r; } return i; }
-function taskDrawOp(){ return Math.random()<TASK_DRAWP?TASK_OP0+((Math.random()*5)|0):Math.floor(Math.random()*OPCODE_DRAW); }   // only called under TASKS
+/* #623: TASK_LOOP=1 adds a sixth task op, LOOP (op TASK_OP0-1, the bound slot below the five): on the particle's own run it jumps back to
+   instruction 0; the step allowance (TASK_STEPX x length) still bounds the run. Elsewhere a no-op. Drawn as one of six task ops (the same
+   number of draws). #622: new functions follow outputs (r 0.63 across a mature field's universes) and outputs come from loops, which
+   evolve only through op 14 (a jump to a register's value; many universes never find one). SHIPPED at 1 (#623e: mature pairs, new in the
+   last 8 minutes 1.337 / 1.241 / 1.309, depth 1.229, #long 1.125; #623d's 20-minute totals failed at 1.096). TASK_LOOP=0 restores. */
+const TASK_LOOP=TASKS_ON&&(__tk('__TASK_LOOP',1)|0)!==0;
+function taskDrawOp(){ return Math.random()<TASK_DRAWP?(TASK_LOOP?TASK_OP0-1+((Math.random()*6)|0):TASK_OP0+((Math.random()*5)|0)):Math.floor(Math.random()*OPCODE_DRAW); }   // only called under TASKS
 // the threshold-free readouts (#345): effective number of functions over the whole income vector, and every function with income >= 10 per mille of the total
 // #438 - TASK_OPEN=1 (five-input TASKS only): THE WORLD OPENS ITS OWN INPUTS. SHIPPED as the TASKS default (PREREG-open.md: with payments
 // shuffled no node world opened a sixth input in 16,000 ticks, 3 of 3; one 150-minute pair of fields found 1.27x the functions on 0.94x
@@ -11288,7 +11299,7 @@ function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o
     if(oGl!==null&&oGl[kS])oGl[kD]=1; return; }
   if(t===2){ if(oLeanOn){ oCpy(oW,D,oW,S,WD); } else if(WD>=32){ oCpy(oW,D,oW,S,WD); oCpy(oJ,D,oJ,S,WD); oCpy(oD,D,oD,S,WD); } else for(let x=0;x<WD;x++){ oW[D+x]=oW[S+x]; oJ[D+x]=oJ[S+x]; oD[D+x]=oD[S+x]; } for(let q=0;q<4;q++)tK[kD*4+q]=tK[kS*4+q]; if(oGl!==null)oGl[kD]=oGl[kS]; return; }   // T_COPY
   if(t===3&&TASK_GLOW&&(Math.abs(src|0)&8)){ tEv.reads++; if((TASK_GLOW===2?taskLight(i,kD,D,e,WD):taskGlow(i,kD,D,e,WD))>0){ const q=o+tRdI[i]; tRd[q]=oHash(oW,D,false); tRdE[q]=e; tRdI[i]=(tRdI[i]+1)&3; } return; }   // #451: look at the light
-  if(t===3){ const a=taskNeighbour(i,Math.abs(src|0)&7), hit=a>=0&&tLastE[a]===e; tEv.reads++; if(oGl!==null)oGl[kD]=0;
+  if(t===3){ const a=tnbMemo(i,Math.abs(src|0)&7), hit=a>=0&&tLastE[a]===e; tEv.reads++; if(oGl!==null)oGl[kD]=0;
     if(!hit&&tG!==null){ const c=sunCell(i), key=(tGE===null||tGE[c]===e)?tG[c]:0; if(key!==0){ const R=32*WD, g=c*OWM; tEv.gReads=(tEv.gReads|0)+1;
         if(!oLeanOn){ if(WD>=32){ oW.fill(0,D,D+WD); oJ.fill(0,D,D+WD); oD.fill(0xFFFFFFFF,D,D+WD); } else for(let x=0;x<WD;x++){ oW[D+x]=0; oJ[D+x]=0; oD[D+x]=0xFFFFFFFF; } } if(oCanOn){ oCpy(oW,D,oG,g,WD); } else if(oRowIW===WD){ for(let x=0;x<WD;x++){ let v=oG[g+x]|0; const b0=x<<5; while(v!==0){ const t=v&-v, q=oRowI[b0+31-Math.clz32(t)]; oW[D+(q>>>5)]|=1<<(q&31); v^=t; } } } else for(let q=0;q<R;q++){ const k=oRow[q]; if((oG[g+(k>>>5)]>>>(k&31))&1)oW[D+(q>>>5)]|=1<<(q&31); }   /* #517: set bits only, through the inverse map; the same bits */
         const k=taskFind5(key); tK.fill(-1,kD*4,kD*4+4); if(k>=0)tK[kD*4]=k; const q=o+tRdI[i]; tRd[q]=oHash(oW,D,false); tRdE[q]=e; tRdI[i]=(tRdI[i]+1)&3; return; } }
@@ -11483,7 +11494,7 @@ class EngineMind{
     for(let k=0;k<16&&op===o0&&rg===r0;k++){
       if(this.MODE==='uniform'){ op=(this.rnd()*this.NOPS)|0; rg=(this.rnd()*this.NREG)|0; }
       // #431: 'draw' writes the operation as a TASKS mutation draws it (taskDrawOp's mix, from the mind's own stream), registers uniform
-      else if(this.MODE==='draw'){ op=(TASKS_ON&&this.rnd()<TASK_DRAWP)?TASK_OP0+((this.rnd()*5)|0):(this.rnd()*this.NOPS)|0; rg=(this.rnd()*this.NREG)|0; }
+      else if(this.MODE==='draw'){ op=(TASKS_ON&&this.rnd()<TASK_DRAWP)?(TASK_LOOP?TASK_OP0-1+((this.rnd()*6)|0):TASK_OP0+((this.rnd()*5)|0)):(this.rnd()*this.NOPS)|0; rg=(this.rnd()*this.NREG)|0; }
       else { this.forward(this.ctx(t,2*i),false); op=this.sample(false); this.forward(this.ctx(t,2*i,op),true); rg=this.sample(true); } }
     if(op===o0&&rg===r0)rg=(rg+1+((this.rnd()*(this.NREG-1))|0))%this.NREG;
     if(op<0)op=(this.rnd()*this.NOPS)|0;
@@ -25539,6 +25550,7 @@ case 427:{ // #218a GENE_AUTHOR — the genome grows a coordinate it did not hav
 }
 const __vmOpsTab=[vmOps0,vmOps1,vmOps2,vmOps3,vmOps4,vmOps5,vmOps6,vmOps7,vmOps8,vmOps9,vmOps10,vmOps11,vmOps12,vmOps13,vmOps14,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOps26];
 function vmStep(op,src,dst,k,si,di,i,j,ip){
+    if(TASK_LOOP&&op===TASK_OP0-1)return __vmMode===VM_SOLO?-1:ip;   /* #623: LOOP */
     if(op===REPL_INERT){ if(__on225!==null&&op===225&&__vmMode!==VM_SOLO&&localRes[i]>=0.3&&j>=0&&j<N&&pProg[j])__on225(i,0); return ip; }   // #273: the inert control (-1 unless a rig sets REPL_INERT under REPL); #322: would-have-copied hook
     if(!__vmAbsent[__vmMode][op]){ const _vo=__vmOpsTab[op>>4]; if(_vo!==undefined) ip=_vo(op,src,dst,k,si,di,i,j,ip); }   // #251: dispatch to the chunk that holds op
     // === #199 - SELFWRITE. Handled here rather than as a switch case because 429 sits ABOVE the

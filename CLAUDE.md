@@ -532,6 +532,12 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   the steps alone moved the loss to the table (1.075x); with an immediate rebuild 1.254x. Decision set as within-host PAIRS after two
   container restarts moved the host mid-set: 1.084 / 1.203 / 1.105 (geo 1.130), depth 0.971, `#long` 0.987. C ticks ~0.85x. Restore with
   `TASK_STEPX=2 TASK_RBFULL=0` (`8875062e`); new 12-input digest `8179ceb8`. **When restarts come faster than a set, pair runs on one host.**
+  **`#623`: A LOOP OP, SHIPPED (`TASK_LOOP` 1).** A sixth task op that jumps back to instruction 0 on the creature's own run (bounded by
+  #622's step allowance); before it, loops evolved only through op 14 (a jump to a register's value) and one field's universes ranged
+  2.5-14.4 outputs a creature-tick. First registration (20-minute totals) FAILED at geo 1.096; the second, on the last 8 minutes (LOOP's
+  rate rises as loops spread; the shipped world's is flat), passed: 1.337 / 1.241 / 1.309, depth 1.229, `#long` 1.125. `TASK_LOOP=0`
+  restores (`8179ceb8`); 12-input default `0ec9c006`. **`lab/port/field-cpuprof.js`** samples a field's workers with the real profiler
+  (field-phase.js's timers inflate hot small functions). **A change that spreads needs a measure that waits for it.**
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
