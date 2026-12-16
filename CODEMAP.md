@@ -3148,3 +3148,5 @@ layer:
   `taskDrawOp`, also drawn by the mind's `draw` mode; `tnbMemo` (#623b) wraps `taskNeighbour` for READ in `taskOpN`. Rigs:
   `lab/port/field-cpuprof.js` (the DevTools sampling profiler on every worker of a field, raw CDP websocket; self time per function and line,
   line numbers 18 below engine.html's), `lab/port/probe-loops.js` (outputs carried and executed per program, node).
+- **#625:** `TASK_LOOPRD` and `_loopIt` (passes of the current solo run: reset in `executeSoloVM0`, counted by LOOP in `vmStep`) beside
+  `TASK_LOOP`; READ in `taskOpN` adds the pass count to its sector.

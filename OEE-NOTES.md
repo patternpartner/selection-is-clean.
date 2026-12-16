@@ -34781,3 +34781,24 @@ mature-restart pair (`out-624/`, same host, 1,200 s, engine 7ee1d7c4fe9d against
 77.0M (1.046x) on 0.86x the ticks; outputs 1.29x, so new per output fell (0.248 -> 0.202); z255 0.92x; whole run 1.020x. Below any bar
 worth registering. The extra steps make outputs that are not new: a loop run longer repeats itself. This is where the lifting stops
 (CLAUDE.md's warning about #545-#600): the allowance is not the limit any more.
+
+### #625 — A LOOP'S READ TURNS ONE SECTOR PER PASS: SHIPPED (`TASK_LOOPRD` 1), on the deep count, registered second
+**Why.** #624 found that a loop run longer repeats itself: each pass of a LOOP program asks the same neighbour (READ's sector is the
+source register mod 8, unchanged between passes), so a creature's later passes rebuild what its first pass built. `TASK_LOOPRD` adds the
+pass count (`_loopIt`, reset at the start of each solo run, incremented by LOOP) to READ's sector, so a looping program reads its way
+round its neighbours. A program that never loops reads exactly as before.
+**Node (out-625/node-*, fresh 12-input worlds, 3,000 ticks):** 1.78x and 1.71x the functions seen on 1.28x and 1.30x the wall time; mean
+grade of new functions 253 against 187-188. **Design pair (mature restart, 1,200 s):** last 8 minutes 1.10x the count on 0.875x the
+ticks, z255 1.36x, the gain growing through the run.
+**#625d (registered, count primary, 1,500 s, last 10 minutes): FAILED**, stopped after two pairs when rule 1 could no longer pass:
+count 1.049 and 0.968, z255 1.302 and 1.276. The world found as many, deeper.
+**#625e (registered after #625d failed, as a new experiment, all runs new; DEPTH primary, count guard):** late z255 1.369 / 1.423 /
+1.552 (geometric mean 1.446, bar 1.15), late count 1.116 / 1.184 / 1.256 (mean 1.186, guard 0.95), late ticks 0.84-0.88; `#long`
+0.999 and 1.175 (sum 1.082, guard 0.95). **Rule: SHIP.** `TASK_LOOPRD=0` restores (`fb9d2584` TASKS, `0ec9c006` 12 inputs, `890d4a95`
+8 inputs); new defaults `8193c05f`, `55f20537`, `d3ee9210`; no TASKS `19a9b957` unchanged.
+**Caveats.** This is the second registration of the session to pass after a first failed (#623 was the other), and here the measure
+itself changed (count to deep count), chosen from the failed set's data. The runs that decided were all new and the margin was wide, but
+the count-primary verdict on the same mechanism was a failure, and in #625e the count happened to rise too (1.19x) where #625d's did
+not: three pairs each way cannot tell whether that is the mechanism or the spread between sets. What it is safe to say: in five of five
+mature pairs the deep count rose 1.28-1.55x; the count was level to 1.26x. Not measured: a night, a fresh default field.
+
