@@ -3143,3 +3143,10 @@ layer:
 - **#401:** `renderArt`'s medium loop adds the ground's glow from `tGZ` (formula size per cell, renderer only; written at the payment site, recomputed in `decodePopulation`); `GROUND_GLOW`, `GROUND_DEEP` sit just above `renderArt`.
 - **#402-#404:** `lab/port/sz5.js` (the engine's five-input grade outside the engine); `field-rate.js` `D` (depth of what is new per sample), `PROFILE`/`PORT`/`CHAIN` (chained legs); `lab/port/analyse-depth.js`; `lab/port/long-field.sh`; `lab/port/out-long/long1.chain.json` holds every truth table the long field found.
 - **#406:** `lab/port/long-pair.sh` (one leg of two chained fields side by side, the engine and a copy with one default changed) and `lab/port/analyse-long-pair.js`. The population read at boot and its 4-second race are in `universe.html` (`popFirst`).
+- **#622-#623 (loops):** `TASK_STEPX` (solo VM step allowance, x program length; 4) and `TASK_RBFULL` (rebuild the payment table the moment
+  it is full, in `oSlot`) beside `TASK_HEAD`; `TASK_LOOP` (op `TASK_OP0-1`: on the solo run `vmStep` returns -1, a jump to instruction 0) beside
+  `taskDrawOp`, also drawn by the mind's `draw` mode; `tnbMemo` (#623b) wraps `taskNeighbour` for READ in `taskOpN`. Rigs:
+  `lab/port/field-cpuprof.js` (the DevTools sampling profiler on every worker of a field, raw CDP websocket; self time per function and line,
+  line numbers 18 below engine.html's), `lab/port/probe-loops.js` (outputs carried and executed per program, node).
+- **#625:** `TASK_LOOPRD` and `_loopIt` (passes of the current solo run: reset in `executeSoloVM0`, counted by LOOP in `vmStep`) beside
+  `TASK_LOOP`; READ in `taskOpN` adds the pass count to its sector.

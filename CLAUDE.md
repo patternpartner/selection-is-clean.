@@ -541,6 +541,12 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   rate rises as loops spread; the shipped world's is flat), passed: 1.337 / 1.241 / 1.309, depth 1.229, `#long` 1.125. `TASK_LOOP=0`
   restores (`8179ceb8`); 12-input default `0ec9c006`. **`lab/port/field-cpuprof.js`** samples a field's workers with the real profiler
   (field-phase.js's timers inflate hot small functions). **A change that spreads needs a measure that waits for it.**
+  **`#625`: A LOOP'S READ TURNS ONE SECTOR PER PASS, SHIPPED (`TASK_LOOPRD` 1).** Every pass of a loop asked the same neighbour, so
+  later passes rebuilt the first (#624: eight times the steps, new per output 0.248 -> 0.202). Registered on the count it FAILED
+  (#625d: 1.049, 0.968, while depth rose 1.30x); re-registered with the count of new functions at grade >= 255 primary, all runs new,
+  it passed (#625e: 1.369 / 1.423 / 1.552, count 1.186, `#long` 1.082). `TASK_LOOPRD=0` restores (`0ec9c006`); 12-input default
+  `55f20537`. **Second time in a row a mechanism passed on a measure chosen after its first set failed**: the next one registers both
+  rulers up front.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
