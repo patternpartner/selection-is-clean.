@@ -15,3 +15,9 @@ SHIP (TASK_STEPX 4, TASK_RBFULL 1 as defaults under TASKS) only if ALL of:
 3. phone guard: LC1+LC2 F >= 0.95 x (LA1+LA2) F.
 Otherwise defaults stay. Hosts logged per run; runs on a different host are not pooled (a host change stops the set and is reported).
 Not measured by this set: fresh default fields, memory (rebuilds hold no extra arrays; the table is the same size), a night.
+
+## Amendment: the container restarted mid-C3 and moved to another host (before any further run)
+A2 (131.3M) and C2 (167.1M, 1.27x) ran on a Xeon @ 2.30GHz; C3 was killed partway (files in killed/, not counted). The new host is a
+Xeon @ 2.10GHz, same kernel string. By the rule above the set stops; A2 and C2 are recorded as a partial, not pooled. The same set, the
+same rule and the same frozen engines are run again in full on the new host, under the names A2h C2h C3h A3h C4h A4h and LA1h LC1h LC2h
+LA2h. Only those decide. A further host change restarts it again.
