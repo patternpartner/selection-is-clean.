@@ -11036,7 +11036,12 @@ function taskOp(t,src,dst,i){ if(TASK_OPEN)return taskOpN(t,src,dst,i); const d=
 // that computed the function. Pools, the drain, one-payment-per-epoch and every counter are unchanged; only the link between
 // computing a function and being fed for it is cut. Off (default) this is never called and draws nothing.
 function taskShuffleTo(i){ for(let t=0;t<32;t++){ const r=(Math.random()*N)|0; if(palive[r])return r; } return i; }
-function taskDrawOp(){ return Math.random()<TASK_DRAWP?TASK_OP0+((Math.random()*5)|0):Math.floor(Math.random()*OPCODE_DRAW); }   // only called under TASKS
+/* #623: TASK_LOOP=1 adds a sixth task op, LOOP (op TASK_OP0-1, the bound slot below the five): on the particle's own run it jumps back to
+   instruction 0; the step allowance (TASK_STEPX x length) still bounds the run. Elsewhere a no-op. Drawn as one of six task ops (the same
+   number of draws). #622: new functions follow outputs (r 0.63 across a mature field's universes) and outputs come from loops, which
+   evolve only through op 14 (a jump to a register's value; many universes never find one). Default 0: byte-identical. */
+const TASK_LOOP=TASKS_ON&&(__tk('__TASK_LOOP',0)|0)!==0;
+function taskDrawOp(){ return Math.random()<TASK_DRAWP?(TASK_LOOP?TASK_OP0-1+((Math.random()*6)|0):TASK_OP0+((Math.random()*5)|0)):Math.floor(Math.random()*OPCODE_DRAW); }   // only called under TASKS
 // the threshold-free readouts (#345): effective number of functions over the whole income vector, and every function with income >= 10 per mille of the total
 // #438 - TASK_OPEN=1 (five-input TASKS only): THE WORLD OPENS ITS OWN INPUTS. SHIPPED as the TASKS default (PREREG-open.md: with payments
 // shuffled no node world opened a sixth input in 16,000 ticks, 3 of 3; one 150-minute pair of fields found 1.27x the functions on 0.94x
@@ -11483,7 +11488,7 @@ class EngineMind{
     for(let k=0;k<16&&op===o0&&rg===r0;k++){
       if(this.MODE==='uniform'){ op=(this.rnd()*this.NOPS)|0; rg=(this.rnd()*this.NREG)|0; }
       // #431: 'draw' writes the operation as a TASKS mutation draws it (taskDrawOp's mix, from the mind's own stream), registers uniform
-      else if(this.MODE==='draw'){ op=(TASKS_ON&&this.rnd()<TASK_DRAWP)?TASK_OP0+((this.rnd()*5)|0):(this.rnd()*this.NOPS)|0; rg=(this.rnd()*this.NREG)|0; }
+      else if(this.MODE==='draw'){ op=(TASKS_ON&&this.rnd()<TASK_DRAWP)?(TASK_LOOP?TASK_OP0-1+((this.rnd()*6)|0):TASK_OP0+((this.rnd()*5)|0)):(this.rnd()*this.NOPS)|0; rg=(this.rnd()*this.NREG)|0; }
       else { this.forward(this.ctx(t,2*i),false); op=this.sample(false); this.forward(this.ctx(t,2*i,op),true); rg=this.sample(true); } }
     if(op===o0&&rg===r0)rg=(rg+1+((this.rnd()*(this.NREG-1))|0))%this.NREG;
     if(op<0)op=(this.rnd()*this.NOPS)|0;
@@ -25539,6 +25544,7 @@ case 427:{ // #218a GENE_AUTHOR — the genome grows a coordinate it did not hav
 }
 const __vmOpsTab=[vmOps0,vmOps1,vmOps2,vmOps3,vmOps4,vmOps5,vmOps6,vmOps7,vmOps8,vmOps9,vmOps10,vmOps11,vmOps12,vmOps13,vmOps14,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOps26];
 function vmStep(op,src,dst,k,si,di,i,j,ip){
+    if(TASK_LOOP&&op===TASK_OP0-1)return __vmMode===VM_SOLO?-1:ip;   /* #623: LOOP */
     if(op===REPL_INERT){ if(__on225!==null&&op===225&&__vmMode!==VM_SOLO&&localRes[i]>=0.3&&j>=0&&j<N&&pProg[j])__on225(i,0); return ip; }   // #273: the inert control (-1 unless a rig sets REPL_INERT under REPL); #322: would-have-copied hook
     if(!__vmAbsent[__vmMode][op]){ const _vo=__vmOpsTab[op>>4]; if(_vo!==undefined) ip=_vo(op,src,dst,k,si,di,i,j,ip); }   // #251: dispatch to the chunk that holds op
     // === #199 - SELFWRITE. Handled here rather than as a switch case because 429 sits ABOVE the
