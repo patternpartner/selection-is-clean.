@@ -11039,8 +11039,9 @@ function taskShuffleTo(i){ for(let t=0;t<32;t++){ const r=(Math.random()*N)|0; i
 /* #623: TASK_LOOP=1 adds a sixth task op, LOOP (op TASK_OP0-1, the bound slot below the five): on the particle's own run it jumps back to
    instruction 0; the step allowance (TASK_STEPX x length) still bounds the run. Elsewhere a no-op. Drawn as one of six task ops (the same
    number of draws). #622: new functions follow outputs (r 0.63 across a mature field's universes) and outputs come from loops, which
-   evolve only through op 14 (a jump to a register's value; many universes never find one). Default 0: byte-identical. */
-const TASK_LOOP=TASKS_ON&&(__tk('__TASK_LOOP',0)|0)!==0;
+   evolve only through op 14 (a jump to a register's value; many universes never find one). SHIPPED at 1 (#623e: mature pairs, new in the
+   last 8 minutes 1.337 / 1.241 / 1.309, depth 1.229, #long 1.125; #623d's 20-minute totals failed at 1.096). TASK_LOOP=0 restores. */
+const TASK_LOOP=TASKS_ON&&(__tk('__TASK_LOOP',1)|0)!==0;
 function taskDrawOp(){ return Math.random()<TASK_DRAWP?(TASK_LOOP?TASK_OP0-1+((Math.random()*6)|0):TASK_OP0+((Math.random()*5)|0)):Math.floor(Math.random()*OPCODE_DRAW); }   // only called under TASKS
 // the threshold-free readouts (#345): effective number of functions over the whole income vector, and every function with income >= 10 per mille of the total
 // #438 - TASK_OPEN=1 (five-input TASKS only): THE WORLD OPENS ITS OWN INPUTS. SHIPPED as the TASKS default (PREREG-open.md: with payments

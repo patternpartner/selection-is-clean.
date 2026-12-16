@@ -10,3 +10,7 @@ depth: z255 over the same window. #long: distinct functions F at the final sampl
 SHIP TASK_LOOP 1 only if ALL of: (1) every mature pair's late ratio L/A > 1.00 and their geometric mean >= 1.15; (2) the mean of the
 pairs' late z255 ratios >= 0.90; (3) #long (fL1 + fL2) / (fA1 + fA2) >= 0.95. Otherwise defaults stay.
 Not measured: past 20 minutes; a night.
+
+## Result: SHIP
+Late new L/A 1.337, 1.241, 1.309 (geometric mean 1.295), late z255 1.261, 1.159, 1.268 (mean 1.229), late ticks 0.85, 0.77, 0.88;
+whole-run totals 1.207, 1.138, 1.252. #long F 35.79 / 39.24M (1.096), 36.76 / 42.39M (1.153); sum 1.125. All one host (v2641, 2.30GHz).
