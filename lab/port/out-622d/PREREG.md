@@ -21,3 +21,12 @@ A2 (131.3M) and C2 (167.1M, 1.27x) ran on a Xeon @ 2.30GHz; C3 was killed partwa
 Xeon @ 2.10GHz, same kernel string. By the rule above the set stops; A2 and C2 are recorded as a partial, not pooled. The same set, the
 same rule and the same frozen engines are run again in full on the new host, under the names A2h C2h C3h A3h C4h A4h and LA1h LC1h LC2h
 LA2h. Only those decide. A further host change restarts it again.
+
+## Amendment 2: a second restart moved the host again (mid-A3h); the set becomes within-host PAIRS (before any run under it)
+A3h was killed partway when the container restarted onto a Xeon @ 2.30GHz (kernel v2641). Restarts now come faster than a ten-run
+set takes, so a set that must stay on one host can not finish. New design, registered before its first run: the unit is a PAIR of
+back-to-back runs (one A, one C) on one host. If the host of a pair's second run differs from its first, both are discarded and the pair
+is rerun. Mature pairs (same restart, 1,200 s, alone): P1 = pA1 then pC1, P2 = pC2 then pA2, P3 = pA3 then pC3. #long pairs: Q1 = qA1 then
+qC1, Q2 = qC2 then qA2. A2/C2 (first host), A2h/C2h/C3h (second host) and the partial A3h are reported, not counted.
+SHIP only if ALL of: (1) every mature pair's count ratio C/A > 1.00, and the geometric mean of the three >= 1.10; (2) the mean of the
+pairs' z255 ratios >= 0.90; (3) #long: (qC1 F + qC2 F) / (qA1 F + qA2 F) >= 0.95, each Q on one host. Otherwise defaults stay.
