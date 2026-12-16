@@ -15,3 +15,8 @@ SHIP (TASK_LOOP 1 as the default under TASKS) only if ALL of:
 2. the mean of the pairs' z255 ratios >= 0.90;
 3. #long: (qL1 F + qL2 F) / (qA1 F + qA2 F) >= 0.95.
 Otherwise defaults stay. Not measured: fresh default fields, a night (the gain grew within 20 minutes; whether it keeps growing is open).
+
+## Result (mature pairs; the #long pairs were not run, since no #long outcome could change the decision)
+P1 153.9 / 175.2M (1.138, z255 1.101), P2 153.2 / 179.5M (1.172, 1.101), P3 146.1 / 144.4M (0.988, 0.900). Geometric mean 1.096, one
+pair below 1: **rule 1 fails, defaults stay.** pL3 ran 0.87x the ticks of every other run in its FIRST four minutes (8,893 against
+9,813-10,255), before loops could spread far; no exclusion rule was registered, so it counts.
