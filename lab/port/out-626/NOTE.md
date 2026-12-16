@@ -7,3 +7,8 @@ two limits in series (#563/#564), so the arm lifts both. A = engine.html at 3ecd
 One mature restart pair of /home/user/sw601/prof, alone, one host, 1,200 s, dA then dS; read on the last 8 minutes (count and z255).
 Decisions written before: late count S/A >= 1.15 with late z255 >= 0.95 -> register a decision set with BOTH rulers named up front
 (count primary, deep count a guard and a co-primary bar), else stop here and record a null. Under 1.15 nothing follows whatever z255 says.
+
+## Design result (one pair, same host 6.18.44-fc-v2641): passes the design bar
+Last 8 minutes: count A 89.95M, S 112.13M (1.247x) on 0.749x the ticks; z255 76.47M against 84.23M (1.101x); mean uncapped grade 1,014
+against 917; outputs 1.42x, paid 1.45x. 4-minute blocks A 21.0 35.3 42.7 44.3 45.6, S 21.7 37.0 48.3 53.4 58.7 (the gain growing).
+Whole run 1.160x. Next: #626e, registered with both rulers before its first run.
