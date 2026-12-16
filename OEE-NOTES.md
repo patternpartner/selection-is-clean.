@@ -34752,6 +34752,27 @@ no full table that early). substrate-test TICKS=40: 264/0.
 session has #571's #long night showing full refusals equal to or above the new count late, so a #long night on this engine is the test of
 whether the phone's late ceiling was the table), a fresh default field.
 
+### #572 — THE PHONE WORLD (#long) THROUGH A NIGHT ON #622's ENGINE: 3.47x #571 per tick at matched cumulative ticks, the table never full; no change
+Measuring session, at the engine session's request (`lab/port/PREREG-phonenight2.md`, registered before leg 1; amendment 1, the engine
+session's matched-cumulative-ticks comparison, registered during leg 1 before any figure was read). Same rig as #571 (`phone-night-leg.sh`,
+NAME=pn2), engine `70555ae8b20a` (#622: TASK_STEPX 4, TASK_RBFULL 1) pinned, 20 legs of 1,320 s, all on one host (v2641, Xeon 2.30 GHz;
+#571 ran on v1782 at 2.10 GHz, hence the matched comparison). `node lab/port/match-phonenight.js pn2 pn1`.
+- **The decision line: 3.47x, no change.** Legs 18-20 cover cumulative field ticks 238,606-264,631: n-boot per tick 21,515 / 22,428 /
+  17,660 (20,462 over the window). #571 over the same cumulative ticks (its legs 14 and 15, weighted by ticks inside): 5,893. Ratio
+  **3.472**, far above the 0.9 line, so no control night is needed and #622 stands on the phone.
+- **The table ceiling #571 hit is gone:** `ev.full` was 0 in every universe in every leg (#571's late legs refused up to 2.3x the new count).
+- **Per real hour:** legs 18-20 found 161-189M new to their universes per 1,320 s leg (484M an hour), against #571's 84-109M a leg in its
+  legs 18-20 (~260M an hour): about 1.85x, on a 2.30 GHz host where #571 had 2.10 GHz, so the per-hour figure is host-confounded.
+- **Ticks are dearer, as expected:** 37,585 in leg 1 falling to 8,100-9,400 from leg 11 on (#571: 12,500-18,900 a leg). The night reached
+  264,631 cumulative ticks against #571's 334,604 in the same 20 legs.
+- **Guards:** memory peak 2.13-2.35 GB per leg, end of leg 1.85-2.29 GB with no trend (legs 18-20 end 2.09, 2.16, 1.94); reloads 3 of 3 at
+  all 19 (1,549-1,792 creatures each, popMs 204-527); all three universes at 8 inputs from leg 1; freeze probe 1.2 s of long tasks in
+  7.3 hours (longest 102 ms), no one-second gap.
+- **One thing to read, not a decision:** in leg 20 the collective's output collapsed (15M outputs against 73-81M in legs 18-19, 3.0M new
+  against 47-52M) with its population held at 1,673 and few predation deaths. u0 and u1 were at their highest. One leg, so I note it.
+- Caveats as #571: `n - boot` includes re-finds of what `TASK_SEENMAX` forgot; the union is rig-capped under JANK=1 (59.6M by leg 20, a
+  lower bound); one field per engine, emulated.
+
 ### #623 — A LOOP OP: SHIPPED (`TASK_LOOP` 1), on its second registration; a field CPU profiler
 **Where a mature field's CPU goes (`lab/port/field-cpuprof.js`, new).** #396's field-phase.js times phases with performance.now() around
 each call, which inflates hot small functions. The new rig attaches the DevTools sampling profiler to every worker through a raw CDP
