@@ -34822,4 +34822,13 @@ itself changed (count to deep count), chosen from the failed set's data. The run
 the count-primary verdict on the same mechanism was a failure, and in #625e the count happened to rise too (1.19x) where #625d's did
 not: three pairs each way cannot tell whether that is the mechanism or the spread between sets. What it is safe to say: in five of five
 mature pairs the deep count rose 1.28-1.55x; the count was level to 1.26x. Not measured: a night, a fresh default field.
+**Is "deeper" just noise? No (checked after shipping).** Formula size rises with every composition until it saturates at a coin-flip
+table's grade (12 inputs: p10 3,746, p50 3,807, p90 3,872, `probe-noise.js`), and a loop reading a new neighbour each pass could be a
+hash of its neighbourhood, which both rulers would reward. Mature #625e runs, late window, mean uncapped grade of new functions: A 535 and
+560, LOOPRD 1,167 and 1,015 (0.27-0.31 of random). Fresh node world (seed 11, `TASK_ZSAMP=1`), new 12-input functions at ticks 2,000-2,500:
+p50 2,044 and p90 3,267 under LOOPRD (the 90th percentile below every random table), p50 275 for LOOP alone, p50 1,127-1,361 with no LOOP.
+So LOOP alone made the world SHALLOW (it re-read one neighbour), and LOOPRD took it past the pre-LOOP world's depth while staying structured.
+The ceiling is real and worth watching: read a grade against `probe-noise.js`'s random band before calling a rise in depth building.
+`lab/port/probe-fate.js` (new): where outputs go per window (paid, refused, dirty, trivial, new of paid), counters only. At 12 inputs on the
+shipped engine 81-88% of outputs are paid and 52-90% of payments are new; 99.9% of income overflows the store (#530: slots bind).
 
