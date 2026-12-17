@@ -34884,6 +34884,10 @@ under LOOPRD and STEPX 8 it binds about 85% (mature) to 99% (node), so the quest
 time (per hour ~0.88x and ~0.80x), and the mean uncapped grade of what is new 1,421 -> 2,952 and 2,208 -> 3,100: **0.78-0.81 of a random
 table's grade.** Paying for formula size past 255 selects for incompressibility, which is noise, not building. That is the edge of the grade
 as a value, and a reason the 255 ceiling is a guard as well as a speed-up: keep it. Knob removed (it was byte-identical at 255).
+**And the novelty is still SELECTED after four ships that changed how outputs are made** (#622, #623, #625, #626). A loop that reads
+neighbours and NANDs them could make new functions whoever is paid; `TASK_SHUFFLE=1` (#376) pays a random creature instead. Node, fresh
+12-input worlds, 3,000 ticks (`out-627/shuf-*`): shuffled 1.51M and 0.84M new functions against 64.8M and 59.3M (0.023 and 0.014), outputs
+a creature-tick ~2 against 21-29. The loops evolve only when computing is paid. Node only; the field control last read 0.037 (#484).
 
 
 ### #574 — THE PHONE WORLD (#long) THROUGH A NIGHT ON #625's ENGINE (LOOPRD): 1.35x #573 per tick at matched cumulative ticks, but about 0.78x per real hour on one host
@@ -34924,3 +34928,61 @@ S = new to each universe since boot, summed, per real hour (not F, #629). `node 
 - The gap is larger from S4, the LOOPRD-evolved state (0.53), than from S3 (0.85): a population evolved under LOOPRD loses more when it
   is taken away. Guards: `ev.full` 0 in all eight; memory peak 2.20-2.42 GB; every run restored 3 of 3 (1,606-1,727 creatures).
 - Per tick (rough: the rig's K misses the first minute) A 60-66k, B 13-26k.
+
+### #628 — WORKING MEMORY THROUGH AN OPENING (`TASK_OPENKEEP`): 1.72x the new functions and 2.55x their summed depth, and NOT shipped: it slows the world's own widening
+**Finding** (`probe-fate.js`, 8-input node worlds on the shipped engine): 17-37% of all outputs are DIRTY in the windows after each
+input opens (0 at 12 inputs, which never opens). #484 keeps a creature's registers through every epoch EXCEPT the one that opens an
+input: `oEpoch` converts to raw rows, widens, redraws and junks every input-dependent bit. **Mechanism:** in the canonical store (#518)
+a bit's index is its input assignment and the new input is the top bit, so widening by duplication is exact; `oOpenKeep` widens every
+word (registers, published words, ground), redraws the rows, rebuilds the canonical inputs and keeps the registers. Node: dirty 0;
+new functions 1.39x and 2.73x at 5,000 ticks, 1.12x and 1.65x per hour.
+**Registered set** (`out-628/PREREG.md`, amended to per-universe measures before any treatment result, see #629): fresh default fields,
+within-host pairs, 1,200 s. Count S 1.703 / 1.742 / 1.718 (geo 1.72), summed uncapped grade of what is new 2.51 / 2.57 / 2.58: both pass
+by a wide margin. **The opening guard (#475) failed: inputs held summed 496 against 525 (0.945, needed 0.97).** The first opening is
+level; the SECOND is late (seven inputs at 20 minutes: 4, 4 and 2 universes of 27 against 13 in every shipped run, which were all
+identical). ~~The opening rule counts every payment in its window, and kept registers keep re-earning on functions of the old inputs,
+diluting the share that depends on all of them.~~ **FALSE, corrected the same day: the lag is TICKS.** In all six runs every universe
+that had reached tick 2,000 held seven inputs and every one that had not held six, in both arms (the window is 1,000 ticks). Per tick K
+opens exactly when A does (node, `out-630/d-*`: same opening ticks on seed 11, earlier on seed 12). K ran 0.78x the ticks, so per tick it found about 2.2x. The phone pairs were not run:
+the verdict was fixed by the fresh pairs. Knob DORMANT (default 0, byte-identical), named follow-up #630.
+**What the guard measured.** Inputs held at a fixed wall time is a reading of tick speed whenever the arms tick at different rates,
+and the count (S, per real time) already pays for tick speed. So #628's guard could not separate "slows the world's widening" from
+"ticks slower and finds more per tick". The verdict stands as registered (defaults stay); the guard's lesson is that **a capacity guard
+must be read per tick, or at the horizon where the capacity is supposed to pay**. A rule that counts only new functions toward opening
+(`TASK_OPENNEW`, built for the wrong diagnosis) changed no K decision in node and was removed. Follow-up: #630.
+
+### #629 — THE FIELD RIG'S UNION LOST RECORDS AFTER EVERY CUT OF A UNIVERSE'S LIFETIME RECORD: fixed (engine counter + rig)
+`field-rate.js`'s `F` (distinct functions anywhere in a field) is built by reading each universe's lifetime record (`oLogK`) from the position
+it last reached. #503 bounds the record: at every second rotation of the lifetime set `seen5Rotate` shifts the record down by `oLogCut`
+entries. The rig saw only the record's `total`; it reset to 0 when the total fell below its position, re-read about two million records,
+lagged a busy universe, and at the next cut the entries it had not reached were gone. Its own end-of-run self-check (`incrCheck`, which
+re-reads a sample of records and counts those missing from the union; "should be 0") said so in every long-enough run and nobody read it:
+#628's fA1 missed 5,990,624 of 26,000,000; #625e's #long guard runs up to 2,960,094 of 3,000,000; #626e's up to 1,977,952 of 2,000,000.
+**It undercounts the arm that finds more** (more records, more cuts, more lag), so every `F` from a field that cut its record is biased
+against the faster arm: the #625e and #626e phone guards were conservative, and both passed anyway. Per-universe counts (`S`, each
+universe's own new functions, summed) never pass through the record and are unaffected; #628 was amended to rule on them before any
+treatment result was seen, and the measuring session's #571-#574 read `S` throughout.
+**Fix:** the engine counts the entries it has cut (`oLogShift`, returned as `seen().shift`; counter only, every digest unchanged) and the rig
+steps its read position back by the shift instead of restarting, reporting anything a cut took before it was read as `CL` (cutLost) in the
+sample and in `incrCheck`. **Read `incrCheck` at the end of every field run; a non-zero `missed` means `F` is not a measurement.**
+**And the first fix did nothing in a field (found by #630's first phone run: `missed` 2,965,312 of 3,000,000, `cutLost` 0).** The
+rig reads the engine through the worker shell, and `sim.worker.js` builds its own `open` object field by field: it dropped `shift`.
+Fixed there. Even so, a `#long` universe at today's rate writes about seven million records a minute and the rig reads at most `RCAP`
+(1,000,000) a universe a minute, so in the phone world `F` cannot be a measurement at any fix: rule on `S`. **When a value must cross
+the worker, grep the shell for the object it is copied into, not only the engine for the value.** Verified in a 300 s field with a small lifetime set
+(`#arms=TASK_SEENMAX:200000`): `incrCheck` missed 0 of 1,220,403, and the loss is reported where it happens (`cutLost` 35,729,140).
+
+### #630 — WORKING MEMORY THROUGH AN OPENING, AT THE HORIZON ITS GUARD WAS ABOUT: the phone gate failed (0.744), REMOVED
+Registered (`out-630/PREREG.md`) as a new experiment after #628's opening guard turned out to read tick speed: a phone gate first, then two
+150-minute pairs of fresh fields with the opening guard read per tick. **The phone gate failed: S 0.632 and 0.870 (summed 0.744, needed
+0.95)**, so the long pairs were not run and `TASK_OPENKEEP` is removed (digests d3c82224 / 09aad8e7 / 1cd4ca31 / 19a9b957 unchanged).
+**What the phone showed, which #628's 20-minute default fields could not:** kept memory is AHEAD while a world is still opening (1.53x at
+240 s in pair 1) and BEHIND once it reaches its ceiling (all three universes at 8 inputs by 480-720 s). Over the last 480 s of pair 1: new
+functions per tick about 16k against 25k, new per payment 0.33 against 0.53, payments per output 0.62 against 0.72, though K made MORE
+outputs per tick (79k against 65k). The knob does nothing at the ceiling, so this is the population it left: creatures that never had to
+rebuild after an opening keep re-making functions the universe already has. A default field reaches its 12-input ceiling in about 2.5
+hours, so the 1.72x at 20 minutes was very likely a transient there too. **A mechanism that speeds a world's transient can cost it at the
+ceiling: a short field of a world that is still opening cannot judge it.** The phone world reaches its ceiling in minutes, which made it
+the instrument here.
+Also from this pair: `TASK_OPENNEW` (count only new functions toward opening), built for #628's wrong diagnosis, changed no K decision in
+node and was removed before any field run.

@@ -1,0 +1,2 @@
+{"digest":"37a18ce0","alive":1775,"seen":110838996,"ev":{"paid":181518332,"rebuilds":264,"gReads":7906711,"gWrites":181518332,"refused":30388366,"dirty":0,"trivial":11751676,"glow":0,"glowHits":0,"glowMean":0,"glowPaid":0,"glowNew":0,"lightOut":0,"dilMean":0},"open":{"n":8,"at":[1000,2000,3000],"hist":[0,0,38,30,24,15,41,346,3217772],"win":[82984,82332],"meanZ":196.36},"errs":0}
+wall 519

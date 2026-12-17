@@ -561,6 +561,14 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#627`: paying for grade above 255 (`TASK_ZMAX` 1023) drives what is new to 0.8 of a random table's grade with no more found**:
   the grade is a compression measure, and selecting harder on it selects for noise. The 255 ceiling is a guard, not only a speed-up.
   Also null: a founder program cap of 32 (programs grow into it; per hour 0.76-0.82x), and a loop's READ wrapping its eight sectors.
+  **`#628`/`#630`: WORKING MEMORY KEPT THROUGH AN OPENING (`TASK_OPENKEEP`): no, removed.** Fresh default fields at 20 minutes: 1.72x the
+  count, 2.55x summed depth (3 of 3 pairs), and the opening guard failed (0.945). That guard read TICK SPEED (every universe past tick
+  2,000 held seven inputs, in both arms), so it was re-registered at 150 minutes behind a phone gate, and the phone gate failed (0.744):
+  ahead while the world opens, behind at its ceiling (new per payment 0.33 against 0.53). **A capacity guard read at a wall time reads
+  tick speed when the arms tick differently; and a change that speeds the opening transient can cost at the ceiling, which the phone
+  world reaches in minutes.** `#629`: `field-rate.js`'s union `F` lost records at every cut of the lifetime record (`incrCheck` missed up
+  to 99%), and its first fix never reached the rig because `sim.worker.js` copies `open` field by field. Fixed; in `#long` F cannot keep up
+  at any fix (7M records a minute against `RCAP` 1M): **rule on `S`, and read `incrCheck` before quoting any `F`.**
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

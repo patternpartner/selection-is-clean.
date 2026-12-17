@@ -100,7 +100,7 @@ const emit = o => { const s = JSON.stringify(o); if (OUT) fs.appendFileSync(OUT,
 // 15 s each, and in a busy field one sample took six minutes, so a sample's time no longer said when it was read.
 // #495: INCR (default 1) reads each universe's record from where the last read ended (got[slot]); a re-boot (bootT changes) or a
 // record shorter than what was read starts it over. The union ignores repeats, so a read from too early costs time and nothing else.
-const INCR = (process.env.INCR || '1') !== '0', got = {}, gotBoot = {};
+const INCR = (process.env.INCR || '1') !== '0', got = {}, gotBoot = {}, gotSh = {}; let cutLost = 0;   // #629: gotSh, cutLost
 // #501: and at most RCAP records per universe per read (1,000,000). A mature field's whole record at 68 million functions is over 540
 // million characters of base64, past V8's string limit, and every sample failed as 'Execution context was destroyed'.
 const RCAP = INCR ? +(process.env.RCAP || 1000000) : 0;
@@ -174,7 +174,12 @@ const readField = (page, ms, from, cap) => page.evaluate(async ([ms, from, cap])
       if (r.pop && r.pop.restored === 0 && r.pop.why) lost.push(s + ':' + r.pop.why);
       if (INCR && r.open && r.open.total !== undefined) { const bt = r.bootT === undefined ? null : r.bootT;
         const upto = r.open.to !== undefined ? r.open.to : r.open.total;
-        if (gotBoot[s] === undefined) { gotBoot[s] = bt; got[s] = upto; } else if (gotBoot[s] !== bt || r.open.total < (got[s] | 0)) { got[s] = 0; gotBoot[s] = bt; } else got[s] = upto; }
+        const sh = r.open.shift | 0;   /* #629: entries the engine has shifted off its record (seen5Rotate); 0 from an engine before #629 */
+        if (gotBoot[s] === undefined) { gotBoot[s] = bt; got[s] = upto; gotSh[s] = sh; }
+        else if (gotBoot[s] !== bt) { got[s] = 0; gotBoot[s] = bt; gotSh[s] = sh; }
+        else if (sh !== (gotSh[s] | 0)) { /* the record moved down by d before this read: step back by d (this read began d too far on); what was cut unread is lost */
+          const d = sh - (gotSh[s] | 0), g0 = got[s] | 0; if (d > g0) cutLost += d - g0; got[s] = Math.max(0, g0 - d); gotSh[s] = sh; }
+        else if (r.open.total < (got[s] | 0)) { got[s] = 0; } else got[s] = upto; }
       const b = Buffer.from(r.b64, 'base64');
       if (r.in5) { const oz = r.open ? Buffer.from(r.open.z, 'base64') : null, om = r.open ? Buffer.from(r.open.m, 'base64') : null; if (r.open) openN[r.open.n] = (openN[r.open.n] || 0) + 1;
         for (let j = 0; j + 3 < b.length; j += 4) { const Fk = b.readUInt32LE(j), zz = oz ? oz[j >> 2] : sz5(Fk); if (!union5.has(Fk)) { union5.add(Fk); F++; newSz.push(zz); if (om) newM.push(om[j >> 2]); } if (AK && !AK.set.has(Fk)) { AK.set.add(Fk); AK.sz.push(zz); } } slots.push([s, r.totalTicks | 0, r.alive | 0, r.n | 0, r.boot | 0, r.bootT === undefined ? null : r.bootT, r.pop && r.pop.restored !== undefined ? r.pop.restored : null, r.swb ? Object.values(r.swb).join('') : null, r.arm ? Object.keys(r.arm).join('+') : null, r.popMs === undefined ? null : r.popMs /* #494: [9] ms the boot read took, -1 none */, r.open ? r.open.n : null /* #507: [10] inputs held */, r.open && r.open.win ? r.open.win : null /* #507: [11] opening window [paid, all-input paid] */, r.ev || null /* #523: [12] output counters since boot */, r.life || null /* #527: [13] births, deaths by cause (P starvation, A age, E escape), predation events and drain, mean store, since boot */, r.law || null /* #528: [14] the cosmos: birth cost, judge (viable, probation, rate), the trial on probation, the last verdicts, every law away from its default */, r.cs || null /* #529: [15] who has offspring by share of copies output: bins [n, offspring per 1,000 ticks, paid per output, trivial per output, mean ticks counted] */]); continue; }   // #392: canonical truth tables; #424: [7] this universe's switches, in MECH_DECLARED order
@@ -186,13 +191,13 @@ const readField = (page, ms, from, cap) => page.evaluate(async ([ms, from, cap])
     const arms = {}; for (const key in tally) { const a = armSets[key], z = a.sz.slice().sort((x, y) => x - y); a.sz = [];
       arms[key] = { F: a.set.size, new: z.length, mean: z.length ? +(z.reduce((x, y) => x + y, 0) / z.length).toFixed(2) : null, ge17: z.filter(v => v >= 17).length, U: tally[key].U, K: tally[key].K, A: tally[key].A, ground: tally[key].ground, chk: tally[key].chk }; }
     const OPEN = Object.keys(openN).length ? { n: openN, m: spans() } : undefined; openN = {};
-    emit({ t: T_OFF + at, leg: LEG, J: J0, read: Math.round((Date.now() - t0) / 1000) - at, F, D: depth(), OPEN, learn: learnN, arms: Object.keys(arms).length ? arms : undefined, SWB: SWBN ? SWB : undefined, SWBN: SWBN || undefined, TOUR: TOUR.U ? TOUR : undefined, lost: lost.length ? lost : undefined, S, K, A, U, n5, M, MA, off, bad, sw, slots, errs: errs.length, final: !!final });
+    emit({ t: T_OFF + at, leg: LEG, J: J0, read: Math.round((Date.now() - t0) / 1000) - at, CL: cutLost || undefined, F, D: depth(), OPEN, learn: learnN, arms: Object.keys(arms).length ? arms : undefined, SWB: SWBN ? SWB : undefined, SWBN: SWBN || undefined, TOUR: TOUR.U ? TOUR : undefined, lost: lost.length ? lost : undefined, S, K, A, U, n5, M, MA, off, bad, sw, slots, errs: errs.length, final: !!final });
     // #495: the last sample checks the incremental reads against one full read: a function in the first got[s] records of a universe
     // that the union lacks was missed (records past got[s] were made after the incremental read and are not counted). Should be 0.
     if (INCR && final) { const full = await readField(page, 120000, {}, RCAP); /* #501: the first RCAP records of each universe */ let missed = 0, checked = 0;
       for (const [s, r] of full) { if (!r || !r.b64 || !r.in5) continue; const b = Buffer.from(r.b64, 'base64'), lim = Math.min(b.length >> 2, got[s] | 0);
         for (let j = 0; j < lim; j++) { checked++; if (!union5.has(b.readUInt32LE(j * 4))) missed++; } }
-      emit({ t: T_OFF + at, leg: LEG, incrCheck: { checked, missed } }); }
+      emit({ t: T_OFF + at, leg: LEG, incrCheck: { checked, missed, cutLost } }); }
   };
   // samples are scheduled at EVERY, 2 EVERY, ... SECS from page load; t is the scheduled time, read is how long the reads took
   let reloaded = false;
