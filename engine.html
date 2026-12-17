@@ -11195,11 +11195,17 @@ function oSlot(key,m){ let h=Math.imul(key,2654435761)>>>TASK_NFS;
         if(TASK_ZSAMP<=1||((key>>>0)%TASK_ZSAMP)===0){ z0=oSz(0,m,false); oZ0Key=key; oZ0V=z0; oZ0W=TASK_ZSAMP>1?TASK_ZSAMP:1; } } tKey[h]=key; TASK_SZ[h]=z; oM[h]=m; oC[h]=oDeps(m); tCap[h]=TASK_CAP*z*(oZE>TASK_ZREF?TASK_ZREF/oZE:1); tRes[h]=tCap[h]; if(TASK_LAZYR)tResAt[h]=tRefillN; tSlots[tSlotN++]=h; if(estPend!==null){ const i=estPendFind(key); if(i>=0&&estPB[i]>0){ tBW[h]=estPB[i]; tNW[h]=Math.floor((tick+estBase)/1000)===estPendW?estPN[i]:0; estPB[i]=0; } } return h; } } return -1; }
 function oHash(arr,off,neg){ let h=2166136261; for(let x=0;x<oWD;x++){ const v=neg?~arr[off+x]:arr[off+x]; h=Math.imul(h^v,16777619); h^=h>>>13; } return h>>>0; }
 /* #601 TASK_SWAP (an input replaced at the 12-input ceiling) was REMOVED by #602 after #566's field set: 0.685x the establishments (needed 3x). */
+/* #632: TASK_JUNKW=w (ticks; 0 off) - AT THE INPUT CEILING, EVERY w TICKS EVERY CREATURE'S WORKING MEMORY IS CLEARED (registers to 0),
+   as an opening junks it, without widening. #630: in the phone world a population junked at every opening found 1.6x per tick at the
+   ceiling over one that kept its memory through them (2 of 2 pairs), thousands of ticks after the last junk: the guess is that a regular
+   loss of memory selects programs that rebuild from their inputs. Cleared, not junked, so lean words (#526) need nothing. Default 0. */
+const TASK_JUNKW=TASKS_ON?Math.max(0,__tk('__TASK_JUNKW',0)|0):0; let oJunkAt=0;
 function oEpoch(){   // at an epoch boundary: perhaps open an input, then draw the rows, and last epoch's input bits become junk
   let _opened=false;
   if(tick-oWin.at>=(TASK_OPENWFIX?TASK_OPENW:(TASK_OPENW<<(tNin-5)))){   /* #516: TASK_OPENWFIX=1 keeps the window constant */ if(tNin<TASK_NMAX&&oWin.paid>=TASK_OPENMIN&&oWin.top>=TASK_OPENP*oWin.paid){ if(oCanOn)oToRaw(); const w=oWD; tNin++; oWD=w<<1; oOpenAt.push(tick); _opened=true;
       if(oWD>OWM)oWiden(oWD); else for(let q=0;q<CAP*4;q++){ const b=q*OWM; for(let x=0;x<w;x++){ oW[b+w+x]=oW[b+x]; oJ[b+w+x]=oJ[b+x]; oD[b+w+x]=oD[b+x]; } } }   // a word does not depend on the new input
     oWin.paid=0; oWin.top=0; oWin.at=tick; }
+  if(TASK_JUNKW>0&&!_opened&&tNin>=TASK_NMAX&&tick-oJunkAt>=TASK_JUNKW){ oJunkAt=tick; oW.fill(0,0,CAP*4*OWM); if(!oLeanOn){ oJ.fill(0,0,CAP*4*OWM); oD.fill(0,0,CAP*4*OWM); } tEv.junks=(tEv.junks|0)+1; }   /* #632 */
   if(TASK_KEEPREG&&!_opened){ if(oCanOn){ oDrawInputs(); if(!oLeanOn){ for(let q=0;q<CAP*4;q++)oD.fill(0,q*OWM,q*OWM+oWD); oLeanCheck(); } return; } oKeepRegs(); oEnterCan(); return; }   /* #518: in the canonical store a kept register needs no permuting */
   if(oCanOn)oToRaw(); oDrawInputs(); for(let q=0;q<CAP*4;q++){ const b=q*OWM; for(let x=0;x<oWD;x++){ oJ[b+x]=(oJ[b+x]|oD[b+x])>>>0; oD[b+x]=0; } } oEnterCan(); }
 // #484: TASK_KEEPREG=1 - A CREATURE'S WORKING MEMORY SURVIVES THE EPOCH. Each epoch the truth table's rows are reshuffled and every register
