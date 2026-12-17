@@ -16,3 +16,10 @@ Decision lines (the engine session's, written before running):
 4. Collapse: a universe under 1,000 creatures for a whole leg -> studied (law log, births, income) and reported; no default change.
 Across a host change: per tick at matched cumulative ticks (#572's rule); per-hour figures across it are unresolved.
 Host at registration: 6.18.44-fc-v2771, Intel(R) Xeon(R) Processor @ 2.10GHz.
+
+## Correction after leg 15 (a measurement fix, the lines unchanged)
+Ticks per leg are counted WITHIN each leg (last per-minute sample less the first, x n/(n-1)), not as total ticks less the last leg's.
+A reload restores each universe's last save, which in this mature field is 200-500 ticks behind where the previous leg ended (about
+9-20 minutes of a universe's time; the rollback #565 also showed from leg 8), so the across-leg count undercounted this load's ticks
+2-3x from leg 4 on and inflated every per-tick, per-creature-tick and per-creature-epoch figure by the same factor. My leg reports for
+legs 4-15 quoted the inflated figures (e.g. leg 15 "4,576 paid per creature per epoch"; corrected 1,376). S, gNew and full are unaffected.
