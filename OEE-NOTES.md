@@ -34901,12 +34901,16 @@ new functions 1.39x and 2.73x at 5,000 ticks, 1.12x and 1.65x per hour.
 within-host pairs, 1,200 s. Count S 1.703 / 1.742 / 1.718 (geo 1.72), summed uncapped grade of what is new 2.51 / 2.57 / 2.58: both pass
 by a wide margin. **The opening guard (#475) failed: inputs held summed 496 against 525 (0.945, needed 0.97).** The first opening is
 level; the SECOND is late (seven inputs at 20 minutes: 4, 4 and 2 universes of 27 against 13 in every shipped run, which were all
-identical). The opening rule counts every payment in its window, and kept registers keep re-earning on functions of the old inputs,
-diluting the share that depends on all of them. K ran 0.78x the ticks, so per tick it found about 2.2x. The phone pairs were not run:
+identical). ~~The opening rule counts every payment in its window, and kept registers keep re-earning on functions of the old inputs,
+diluting the share that depends on all of them.~~ **FALSE, corrected the same day: the lag is TICKS.** In all six runs every universe
+that had reached tick 2,000 held seven inputs and every one that had not held six, in both arms (the window is 1,000 ticks). Per tick K
+opens exactly when A does (node, `out-630/d-*`: same opening ticks on seed 11, earlier on seed 12). K ran 0.78x the ticks, so per tick it found about 2.2x. The phone pairs were not run:
 the verdict was fixed by the fresh pairs. Knob DORMANT (default 0, byte-identical), named follow-up #630.
-**The guard did its job.** A change that more than doubles depth at 20 minutes and slows widening is the shape #475 warned of, and
-#507/#516 measured that a field that opens faster finds more over 150 minutes. The question is not whether to waive the guard but
-whether the dilution is in the mechanism or in the rule that reads it.
+**What the guard measured.** Inputs held at a fixed wall time is a reading of tick speed whenever the arms tick at different rates,
+and the count (S, per real time) already pays for tick speed. So #628's guard could not separate "slows the world's widening" from
+"ticks slower and finds more per tick". The verdict stands as registered (defaults stay); the guard's lesson is that **a capacity guard
+must be read per tick, or at the horizon where the capacity is supposed to pay**. A rule that counts only new functions toward opening
+(`TASK_OPENNEW`, built for the wrong diagnosis) changed no K decision in node and was removed. Follow-up: #630.
 
 ### #629 — THE FIELD RIG'S UNION LOST RECORDS AFTER EVERY CUT OF A UNIVERSE'S LIFETIME RECORD: fixed (engine counter + rig)
 `field-rate.js`'s `F` (distinct functions anywhere in a field) is built by reading each universe's lifetime record (`oLogK`) from the position

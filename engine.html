@@ -11123,7 +11123,7 @@ function oLeanCheck(){ if(oLeanOn||TASK_LEAN0||!TASK_KEEPREG||!oCanOn||tNin!==TA
 // #440 (tested, removed): pay by GENERATION (one more than the highest generation among the words a function was built from, the
 // world's own count, no table). Node worlds opened inputs and found as much as table-graded ones; a FIELD found 0.33 of the shipped
 // field's functions on half the ticks, opened nothing in 25 minutes and was shallower by the table's ruler. The table pays better.
-const oWin={paid:0,top:0,at:0,pn:0,tn:0}, oOpenAt=[];   // the opening window; the tick each input opened at (a readout)
+const oWin={paid:0,top:0,at:0}, oOpenAt=[];   // the opening window; the tick each input opened at (a readout)
 function oLog(k,z,m){ if(oLogN>=oLogK.length){ const a=new Uint32Array(oLogN*2), b=new Uint8Array(oLogN*2), c=new Uint8Array(oLogN*2); a.set(oLogK); b.set(oLogZ); c.set(oLogM); oLogK=a; oLogZ=b; oLogM=c; } oLogK[oLogN]=k; oLogZ[oLogN]=z; oLogM[oLogN]=m; oLogN++; }
 // #512 (removed by #521): TASK_ACT, a birth gate read off a creature's published word at its own sensors. Selected toward "mostly yes" and
 // cost novelty: a choice whose best answer does not depend on others is a constraint, not a niche (OEE-NOTES #512). probe-act.js ran it.
@@ -11202,22 +11202,18 @@ function oHash(arr,off,neg){ let h=2166136261; for(let x=0;x<oWD;x++){ const v=n
    is the top bit, so a word that did not depend on it is its own table repeated: widening by duplication is exact and nothing is junk.
    Default 0: byte-identical. */
 const TASK_OPENKEEP=TASKS_ON&&(__tk('__TASK_OPENKEEP',0)|0)!==0;
-/* #630: TASK_OPENNEW=1 - the opening rule counts only payments for functions NEW to the universe (the share of what the world is
-   discovering now that depends on every input), so re-pays of known functions do not dilute it. #628 found kept registers (OPENKEEP)
-   re-earning on old-input functions held the second opening back (7 inputs at 20 minutes: 4 of 27 universes against 13). Default 0. */
-const TASK_OPENNEW=TASKS_ON&&(__tk('__TASK_OPENNEW',0)|0)!==0;
 function oOpenKeep(){ const w=oWD; tNin++; oWD=w<<1; oOpenAt.push(tick);
   if(oWD>OWM)oWiden(oWD); else { for(let q=0;q<CAP*4;q++){ const b=q*OWM; for(let x=0;x<w;x++){ oW[b+w+x]=oW[b+x]; oJ[b+w+x]=oJ[b+x]; oD[b+w+x]=oD[b+x]; } }
     for(let q=0;q<CAP;q++){ const b=q*OWM; for(let x=0;x<w;x++){ oL[b+w+x]=oL[b+x]; oLJ[b+w+x]=oLJ[b+x]; oLD[b+w+x]=oLD[b+x]; } } }   // a word does not depend on the new input
-  oWin.paid=0; oWin.top=0; oWin.pn=0; oWin.tn=0; oWin.at=tick; oDrawInputs();
+  oWin.paid=0; oWin.top=0; oWin.at=tick; oDrawInputs();
   if(!oInC||oInC.length<TASK_NMAX*OWM)oInC=new Uint32Array(TASK_NMAX*OWM); const P=[0xAAAAAAAA,0xCCCCCCCC,0xF0F0F0F0,0xFF00FF00,0xFFFF0000];
   for(let j=0;j<tNin;j++){ const bp=j<5?4-j:j, b=j*OWM; for(let x=0;x<oWD;x++)oInC[b+x]=bp<5?P[bp]:(((x>>(bp-5))&1)?0xFFFFFFFF:0); }
   if(!oLeanOn){ for(let q=0;q<CAP*4;q++)oD.fill(0,q*OWM,q*OWM+oWD); oLeanCheck(); } tEv.openKeep=(tEv.openKeep|0)+1; }
 function oEpoch(){   // at an epoch boundary: perhaps open an input, then draw the rows, and last epoch's input bits become junk
   let _opened=false;
-  if(tick-oWin.at>=(TASK_OPENWFIX?TASK_OPENW:(TASK_OPENW<<(tNin-5)))){   /* #516: TASK_OPENWFIX=1 keeps the window constant */ if(tNin<TASK_NMAX&&oWin.paid>=TASK_OPENMIN&&(TASK_OPENNEW?(oWin.pn>=TASK_OPENMIN&&oWin.tn>=TASK_OPENP*oWin.pn):oWin.top>=TASK_OPENP*oWin.paid)){ if(TASK_OPENKEEP&&TASK_KEEPREG&&oCanOn){ oOpenKeep(); return; } if(oCanOn)oToRaw(); const w=oWD; tNin++; oWD=w<<1; oOpenAt.push(tick); _opened=true;
+  if(tick-oWin.at>=(TASK_OPENWFIX?TASK_OPENW:(TASK_OPENW<<(tNin-5)))){   /* #516: TASK_OPENWFIX=1 keeps the window constant */ if(tNin<TASK_NMAX&&oWin.paid>=TASK_OPENMIN&&oWin.top>=TASK_OPENP*oWin.paid){ if(TASK_OPENKEEP&&TASK_KEEPREG&&oCanOn){ oOpenKeep(); return; } if(oCanOn)oToRaw(); const w=oWD; tNin++; oWD=w<<1; oOpenAt.push(tick); _opened=true;
       if(oWD>OWM)oWiden(oWD); else for(let q=0;q<CAP*4;q++){ const b=q*OWM; for(let x=0;x<w;x++){ oW[b+w+x]=oW[b+x]; oJ[b+w+x]=oJ[b+x]; oD[b+w+x]=oD[b+x]; } } }   // a word does not depend on the new input
-    oWin.paid=0; oWin.top=0; oWin.pn=0; oWin.tn=0; oWin.at=tick; }
+    oWin.paid=0; oWin.top=0; oWin.at=tick; }
   if(TASK_KEEPREG&&!_opened){ if(oCanOn){ oDrawInputs(); if(!oLeanOn){ for(let q=0;q<CAP*4;q++)oD.fill(0,q*OWM,q*OWM+oWD); oLeanCheck(); } return; } oKeepRegs(); oEnterCan(); return; }   /* #518: in the canonical store a kept register needs no permuting */
   if(oCanOn)oToRaw(); oDrawInputs(); for(let q=0;q<CAP*4;q++){ const b=q*OWM; for(let x=0;x<oWD;x++){ oJ[b+x]=(oJ[b+x]|oD[b+x])>>>0; oD[b+x]=0; } } oEnterCan(); }
 // #484: TASK_KEEPREG=1 - A CREATURE'S WORKING MEMORY SURVIVES THE EPOCH. Each epoch the truth table's rows are reshuffled and every register
@@ -11341,7 +11337,7 @@ function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o
   if(m>5){ const h=1<<(m-6); let lo=0, hi=0xFFFFFFFF; for(let x=0;x<h;x++){ lo|=oF[x]; hi&=oF[h+x]; } if(lo===0&&hi===0xFFFFFFFF){ tEv.trivial++; iTriv[i]++; return; } }   // a bare input past the fifth
   if(tPE[i]===e&&(TASK_PAYS===1||tPN[i]>=TASK_PAYS)){ if(TASK_GNEW&&tG!==null&&!seen5Has(key))groundNew(i,key,m,WD,e); return; } const T=oSlot(key,m); if(T<0)return; const _gl=oGl!==null&&oGl[kD]===1;
   if(tPE[i]!==e){ tPE[i]=e; tPN[i]=1; } else tPN[i]++; tLastK[i]=T; oZE+=(TASK_SZ[T]-oZE)/500; oWin.paid++; if(oC[T]===tNin)oWin.top++;
-  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ oWin.pn++; if(oC[T]===tNin)oWin.tn++; if(tBW[T]===0)tBW[T]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,Math.min(255,TASK_SZ[T]),oC[T]); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
+  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,Math.min(255,TASK_SZ[T]),oC[T]); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
   if(tG!==null){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=TASK_SZ[T]; if(OWM===WD)oCpy(oG,b,oF,0,WD); else for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; }
   if(__taskOnPay!==null)__taskOnPay(i,T,kD); tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; if(REPL_RANK)rPay(P,g); const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
   if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let n=0; for(let q=0;q<4;q++) if(tK[kD*4+q]>=0)n++; if(n){ const tx=TASK_TROPH*g/n; for(let q=0;q<4;q++){ const k=tK[kD*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
@@ -11357,7 +11353,7 @@ function bytesStr(u){ const p=[]; for(let q=0;q<u.length;q+=8192)p.push(String.f
 // its length (bin) and the worker stores copies of the three arrays beside it, as typed arrays. Under node, and anywhere else, the
 // strings as before (the snapshot is byte-identical there).
 function oSave(world){ const s=u=>btoa(bytesStr(u)), bin=(typeof __inst!=='undefined'&&__inst&&__inst.recBin===true);
-  world.open={ze:oZE, w:TASK_OPENNEW?[oWin.paid,oWin.top,tick-oWin.at,oWin.pn,oWin.tn]:[oWin.paid,oWin.top,tick-oWin.at], n:tNin, at:oOpenAt.slice(), g:s(new Uint8Array(oG.buffer))};
+  world.open={ze:oZE, w:[oWin.paid,oWin.top,tick-oWin.at], n:tNin, at:oOpenAt.slice(), g:s(new Uint8Array(oG.buffer))};
   if(tBW!==null){ let c=0; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T]>0&&tN[T]>=EST_SAVEMIN)c++; } const E=new Uint32Array(c*3); let q=0;   /* #601c: tracked functions paid at least EST_SAVEMIN times, plus any left pending from the last load (16 windows) */
     for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T]>0&&tN[T]>=EST_SAVEMIN){ E[q++]=tKey[T]; E[q++]=tBW[T]; E[q++]=tNW[T]; } }
     let np=0; const wNow=Math.floor((tick+estBase)/1000); if(estPend!==null) for(let i=0;i<estPK.length;i++) if(estPB[i]>0&&wNow-(estPB[i]-1)<=16)np++;
@@ -11365,7 +11361,7 @@ function oSave(world){ const s=u=>btoa(bytesStr(u)), bin=(typeof __inst!=='undef
   if(bin){ world.open.bin=oLogN; __inst.recOut={k:oLogK.slice(0,oLogN), z:oLogZ.slice(0,oLogN), m:oLogM.slice(0,oLogN)}; }
   else { world.open.k=s(new Uint8Array(oLogK.buffer,0,oLogN*4)); world.open.z=s(oLogZ.subarray(0,oLogN)); world.open.m=s(oLogM.subarray(0,oLogN)); } }
 function oLoad(O){ try{ if(!O||typeof O!=='object')return; oLeanOn=false; if(oCanOn)oToRaw(); const n=O.n|0; if(n<5||n>TASK_NMAX)return; const ld=(str,u)=>{ const b=atob(str); if(b.length!==u.length)return false; for(let q=0;q<u.length;q++)u[q]=b.charCodeAt(q); return true; };
-    tNin=n; oWD=1<<(n-5); oWiden(oWD); if(Number.isFinite(+O.ze))oZE=+O.ze; if(Array.isArray(O.w)){ oWin.paid=O.w[0]|0; oWin.top=O.w[1]|0; oWin.pn=O.w[3]|0; oWin.tn=O.w[4]|0; oWin.at=tick-(O.w[2]|0); } if(Array.isArray(O.at)){ oOpenAt.length=0; for(const t of O.at)oOpenAt.push(t|0); }
+    tNin=n; oWD=1<<(n-5); oWiden(oWD); if(Number.isFinite(+O.ze))oZE=+O.ze; if(Array.isArray(O.w)){ oWin.paid=O.w[0]|0; oWin.top=O.w[1]|0; oWin.at=tick-(O.w[2]|0); } if(Array.isArray(O.at)){ oOpenAt.length=0; for(const t of O.at)oOpenAt.push(t|0); }
     if(tBW!==null&&Number.isFinite(+O.eb)){ estBase=Math.max(0,(+O.eb|0)-tick); estPendW=Math.floor((+O.eb|0)/1000); if(typeof O.et==='string'){ const b=atob(O.et); if(b.length%12===0&&b.length>0){ const n=b.length/12, u=o=>(b.charCodeAt(o)|(b.charCodeAt(o+1)<<8)|(b.charCodeAt(o+2)<<16)|(b.charCodeAt(o+3)<<24))>>>0, K=new Uint32Array(n), ix=new Uint32Array(n);
       for(let i=0;i<n;i++){ K[i]=u(i*12); ix[i]=i; } ix.sort((x,y)=>K[x]-K[y]); estPK=new Uint32Array(n); estPB=new Int32Array(n); estPN=new Uint16Array(n);
       for(let i=0;i<n;i++){ const j=ix[i]; estPK[i]=K[j]; estPB[i]=u(j*12+4)|0; estPN[i]=Math.min(65535,u(j*12+8)); } estPend=true; } } }   /* #601c */
@@ -11382,7 +11378,7 @@ function oLoad(O){ try{ if(!O||typeof O!=='object')return; oLeanOn=false; if(oCa
 // what a rig reads: the lifetime record as bytes, in order of first payment
 function oExport(from,cap){ const f0=Math.max(0,Math.min(oLogN,from|0)), t0=(cap|0)>0?Math.min(oLogN,f0+(cap|0)):oLogN;   /* #501: cap = at most that many records (0: all) */   // #495: from = the first record wanted (a rig reading only what is new); 0 is the whole record, as before
   const s=u=>{ const p=[]; for(let q=0;q<u.length;q+=8192)p.push(String.fromCharCode.apply(null,u.subarray(q,Math.min(u.length,q+8192)))); return p.join(''); };
-  const hist=new Array(TASK_NMAX+1).fill(0); for(let q=0;q<oLogN;q++)hist[oLogM[q]]++; return {n:tNin, at:oOpenAt.slice(), k:s(new Uint8Array(oLogK.buffer,f0*4,(t0-f0)*4)), z:s(oLogZ.subarray(f0,t0)), m:s(oLogM.subarray(f0,t0)), from:f0, to:t0, total:oLogN, shift:oLogShift, hist, win:[oWin.paid,oWin.top], wn:[oWin.pn,oWin.tn], ze:+oZE.toFixed(2)}; }
+  const hist=new Array(TASK_NMAX+1).fill(0); for(let q=0;q<oLogN;q++)hist[oLogM[q]]++; return {n:tNin, at:oOpenAt.slice(), k:s(new Uint8Array(oLogK.buffer,f0*4,(t0-f0)*4)), z:s(oLogZ.subarray(f0,t0)), m:s(oLogM.subarray(f0,t0)), from:f0, to:t0, total:oLogN, shift:oLogShift, hist, win:[oWin.paid,oWin.top], ze:+oZE.toFixed(2)}; }
 /* #529: who has offspring, by what a creature outputs. Living creatures with at least 16 outputs, binned by the share of their outputs
    that were copies refused (0-0.1, 0.1-0.3, 0.3-0.6, 0.6-1): count, offspring per 1,000 ticks since the counters began (birth or boot), payments per output, trivial share.
    And the same for the field's founders' rule: births per creature-tick overall. Reads arrays only. */

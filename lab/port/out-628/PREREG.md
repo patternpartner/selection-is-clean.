@@ -42,6 +42,7 @@ K 496 / A 525 = 0.945 < 0.97: FAIL. Same host for every pair (v2771). K ran 0.78
 Because (4) failed on the three completed fresh pairs, no outcome of the two phone pairs (Q1, Q2) can change the verdict, so they were
 not run (CLAUDE.md: do not run what cannot change the decision). `TASK_OPENKEEP` stays at 0, DORMANT, with a named follow-up (#630).
 **Where the guard bit:** the first opening (5 -> 6) is level in every pair (18 of 27 at six by 720 s in both arms); the lag is the
-SECOND opening: at 1,200 s every A run held 14 universes at six and 13 at seven, K runs 23/4, 23/4 and 25/2. The opening rule counts ALL payments in its window; kept registers keep re-earning on functions of the old
-inputs, which dilutes the share that depends on every input. Per this mechanism's own rule it is not re-registered on another measure.
-#630 is a different mechanism (the opening rule counting only functions new to the universe) tested together with it, as a new experiment.
+SECOND opening: at 1,200 s every A run held 14 universes at six and 13 at seven, K runs 23/4, 23/4 and 25/2. ~~The opening rule counts ALL payments in its window; kept registers keep re-earning on functions of the old
+inputs, which dilutes the share that depends on every input.~~ FALSE: in all six runs every universe past tick 2,000 held seven inputs
+and every one before it held six, in both arms. The guard read tick speed (K 0.78x the ticks). Verdict unchanged. Per this mechanism's own rule it is not re-registered on another measure.
+(The new-only opening rule proposed here for #630 changed no K decision in node and was removed.)
