@@ -34796,6 +34796,24 @@ time. `#long`: 1.096, 1.153 (sum 1.125, guard 0.95). **Rule: SHIP.** `TASK_LOOP=
 with margin, but a reader should know it came second. Not measured: past 20 minutes, a night, a fresh default field.
 This session's pattern so far holds: what won gave the world a CAPACITY (iteration), not a price or a judge.
 
+### #573 — THE PHONE WORLD (#long) THROUGH A NIGHT ON #623's ENGINE (LOOP): 1.075x #572 per tick at matched cumulative ticks, ~2x per hour; LOOP stands
+Measuring session, at the engine session's request (`lab/port/PREREG-phonenight3.md`, registered before leg 1; amendment 1 after leg 9,
+before the window was reached). Same rig as #571/#572 (NAME=pn3), engine `7ee1d7c4fe9d` (#623 TASK_LOOP 1 + #623b's byte-identical READ
+cache) pinned, 20 legs of 1,320 s, all on #572's host (v2641, Xeon 2.30 GHz).
+- **Amendment 1 and why.** LOOP ticked about twice #572's rate late (13.9-19.1k ticks a leg against 8.1-9.4k), so #573 passed #572's
+  last cumulative tick (264,631) at leg 15 and its own last three legs lay beyond anything #572 reached. The window was fixed to #572's
+  last-three-leg range, cumulative field ticks 238,606-264,631.
+- **The decision line: 1.075x, LOOP stands on the phone.** Over that window #573 found 22,002 new to its universes per tick (its legs 13,
+  14, 15 weighted by 2,330 / 15,996 / 7,699 ticks inside it: 24,891 / 21,061 / 23,081 a tick) against #572's 20,462. Above the 0.9 line.
+- **Per real hour, same host: about 2x.** In the window's legs #573 found 321-398M a leg (~960M an hour) against #572's 161-189M (~484M an
+  hour): 1.98x. Its own legs 18-20 (cumulative 299k-344k, past #572's reach): 24,304 / 24,405 / 24,740 a tick, 355-381M a leg (~995M an hour).
+  The per-tick rate is flat from leg 13 to 20 (21-25k), where #572 eased from 25k at leg 17 to 17.7k at leg 20.
+- **Guards:** `ev.full` 0 in every universe and leg; memory peak 2.13-2.37 GB per leg, flat; reloads 3 of 3 at all 19 (1,525-1,790 creatures
+  each, popMs 163-486); all three universes at 8 inputs from leg 1; freeze probe 1.2 s of long tasks in 7.3 hours (longest 96 ms), no
+  one-second gap. 343,908 cumulative ticks in 20 legs (#572: 264,631; #571: 334,604 on a 2.10 GHz host).
+- Caveats as #571/#572: `n - boot` includes re-finds of what `TASK_SEENMAX` forgot; the union is rig-capped under JANK=1 (59.5M); one field
+  per engine, emulated. The leg-20 collapse of the collective in #572 did not recur here (it was 20-21k a tick throughout).
+
 ### #624 — `TASK_STEPX` 8 UNDER LOOP: no (one design pair, not pursued)
 Under #623's LOOP every looping creature runs to the step allowance (4x its program), so the allowance looked like the next limit. One
 mature-restart pair (`out-624/`, same host, 1,200 s, engine 7ee1d7c4fe9d against the same with STEPX 8): last 8 minutes 73.6M against

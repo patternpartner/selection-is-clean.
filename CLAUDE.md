@@ -513,6 +513,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#572` (measuring session): the same phone night on `#622`'s engine: 3.47x `#571` per tick at matched CUMULATIVE ticks (legs 18-20),
   the table never full (`ev.full` 0 throughout), memory flat at 2.1-2.4 GB, reloads 3 of 3: `#622` stands on the phone.** Compare nights on
   different hosts at matched cumulative ticks, not matched legs (a faster host puts more ticks, so more age, in a leg).
+  **`#573` (measuring session): the phone night on `#623`'s LOOP: 1.075x `#572` per tick over the same cumulative ticks and about 2x per real
+  hour on one host (LOOP ticks about twice as fast late), `ev.full` 0, memory flat, reloads 3 of 3: LOOP stands on the phone.**
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
