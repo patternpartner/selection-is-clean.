@@ -18,3 +18,15 @@ SHIP TASK_OPENKEEP 1 only if ALL of:
  (3) PHONE guard: #long (lK1 + lK2) / (lA1 + lA2) >= 0.95;
  (4) OPENING guard (#475): summed over the three fresh pairs, inputs held at the final sample (sum of OPEN.n over universes) K >= 0.97 A.
 Otherwise defaults stay; no re-registration of this mechanism on another measure.
+
+## Amendment 1 (after fA1, before any K run finished; no K data seen): F is unsound here, rule on per-universe sums
+fA1's final self-check (`incrCheck`, "should be 0") reported 5,990,624 of 26,000,000 checked records MISSING from the union. Cause
+(read in the engine): #503's lifetime record is cut at every second rotation of the bounded set (`seen5Rotate` shifts `oLogK` down by
+`oLogCut`), and `field-rate.js` resets its read position only when the record's total falls below it, so a rig lagging a busy universe
+loses the unread entries for good. It undercounts the arm that finds more. The same check shows it in earlier #long guard runs (#625e:
+up to 2,960,094 of 3,000,000; #626e: up to 1,977,952 of 2,000,000), so those guards were read off a biased union (biased against the
+treatment). The per-universe counts (`S` = sum of n - boot over universes, each universe's own new functions) never pass through the record.
+**Amended rule (same thresholds, measures replaced):** (1) count = S at the final sample, every fresh pair K/A > 1.00, geometric mean >= 1.10;
+(2) depth = summed uncapped grade of new functions, sum over universes of slot[12].zSum (1-in-8 sample, #603), every fresh pair >= 0.95,
+geometric mean >= 1.00; (3) #long guard on S: (lK1 + lK2) / (lA1 + lA2) >= 0.95; (4) opening guard unchanged. F and D.ge17 are reported
+beside them and decide nothing. fA1 stands (its S and zSum are sound).
