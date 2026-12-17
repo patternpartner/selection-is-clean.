@@ -34997,3 +34997,11 @@ knob removed; the mature guard was not run. And in both pairs the faster page fo
 shipped run, four of them, above both). Not explained: three-universe phone fields vary twofold per universe in finds per tick, and a
 faster tick shifts what runs per tick against what runs per wall second (migration, saving, drawing). **A profile share is not a speed-up
 of the page**: the freed share went partly to drawing and idle, not all to ticks.
+
+### #632 — CLEARING WORKING MEMORY AT THE CEILING (`TASK_JUNKW`, "an opening without widening"): no, removed after one design pair
+From #630: a phone population junked at every opening out-found one that kept its memory, at the ceiling, by 1.6x a tick, thousands of
+ticks after the last junk. The guess was selection for programs that rebuild from their inputs, so every 1,000 ticks at the ceiling every
+register was cleared (to 0; lean words need nothing). Digests unchanged at 0. One phone pair (`out-632/DESIGN.md`, bar written first:
+>= 1.15 over the last 600 s in both pairs): **0.838**, on 1.34x per tick and 0.72x the ticks. Removed. With #566's swap (count 0.983 in
+mature fields) that is two ways of making a world forget at the ceiling, neither better per hour. What made #630's junked phone
+population better at the ceiling is still not known; it is not that forgetting, applied later, pays.
