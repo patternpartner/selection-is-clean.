@@ -1,0 +1,4 @@
+const fs = require('fs'), O = __dirname;
+const rd = R => { if (!fs.existsSync(O + '/' + R + '.done')) return null; const L = fs.readFileSync(O + '/' + R + '.jsonl', 'utf8').trim().split('\n').map(l => { try { return JSON.parse(l) } catch (e) { return null } }).filter(x => x && x.S !== undefined); const r = L[L.length - 1], m = L.find(x => x.t >= 600); return { S: r.S, late: r.S - m.S, tk: r.K - L[0].K, tkl: r.K - m.K, in: r.slots.map(s => s[10]).join(',') } };
+for (const [a, j] of [['qA1', 'qJ1'], ['qA2', 'qJ2']]) { const A = rd(a), J = rd(j); if (!A || !J) { console.log(a, j, '-', A && A.S); continue; }
+  console.log(a, j, 'S', (J.S / A.S).toFixed(3), 'late S', A.late, J.late, (J.late / A.late).toFixed(3), 'late per tick', (J.late / J.tkl / (A.late / A.tkl)).toFixed(3), 'ticks', (J.tk / A.tk).toFixed(3), 'inputs', A.in, J.in); }

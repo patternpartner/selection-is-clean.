@@ -572,6 +572,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   world reaches in minutes.** `#629`: `field-rate.js`'s union `F` lost records at every cut of the lifetime record (`incrCheck` missed up
   to 99%), and its first fix never reached the rig because `sim.worker.js` copies `open` field by field. Fixed; in `#long` F cannot keep up
   at any fix (7M records a minute against `RCAP` 1M): **rule on `S`, and read `incrCheck` before quoting any `F`.**
+  **`#631`: one neighbour scan for all eight sectors (`TNB_ALL`): byte-identical (0 stale answers in 171M field memo hits), the profile
+  share 20% -> 3%, and NOT shipped**: phone ticks 1.18x and 1.01x (needed 1.05 each) and S 0.83x twice on identical rules, unexplained.
+  **A profile share is not a page speed-up.** `#632`: clearing working memory every 1,000 ticks at the ceiling: 1.34x a tick, 0.72x the
+  ticks, 0.84 per hour in its design pair; removed.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

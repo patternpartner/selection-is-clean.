@@ -35012,3 +35012,22 @@ after leg 15). One fresh default field (bare link, 27 universes), alone, engine 
   and my leg-by-leg reports for legs 4-15 quoted per-tick figures inflated by that factor (corrected here and in the registration).
 - Memory peak 7.6-10.5 GB per leg (#565's page held 11.3-11.6). The union F reached 3.01 billion, a lower bound (#629: RCAP 1M a
   universe a minute against the field's finds), not ruled on. S summed 5.9 billion new-to-universe finds over the night.
+
+### #631 — ONE NEIGHBOUR SCAN FOR ALL EIGHT SECTORS (`TNB_ALL`): byte-identical, 20% -> 3% of a phone field's CPU, and NOT shipped
+`field-cpuprof.js` on a `#long` field at its 8-input ceiling: `taskNeighbour` 20.0% of the page's CPU (mature 12-input fields: under 3.5%).
+Under LOOPRD a loop turns one sector per pass, so a creature asks several sectors a tick and #623b's memo rescanned the cells for each.
+`tnbAll` answers all eight in one scan at a creature's first READ of the tick, per sector with the same cells, order and strict minimum:
+digests unchanged in all four worlds, and in a live field 171,642,872 memo hits with 0 answers a fresh scan would give differently. Its
+profile share fell to 3.1%. **Registered on ticks** (`out-631/PREREG.md`): each phone pair >= 1.05x. Q1 1.181x, **Q2 1.010x: failed**,
+knob removed; the mature guard was not run. And in both pairs the faster page found LESS: S 0.834 and 0.824 on the same rules (every
+shipped run, four of them, above both). Not explained: three-universe phone fields vary twofold per universe in finds per tick, and a
+faster tick shifts what runs per tick against what runs per wall second (migration, saving, drawing). **A profile share is not a speed-up
+of the page**: the freed share went partly to drawing and idle, not all to ticks.
+
+### #632 — CLEARING WORKING MEMORY AT THE CEILING (`TASK_JUNKW`, "an opening without widening"): no, removed after one design pair
+From #630: a phone population junked at every opening out-found one that kept its memory, at the ceiling, by 1.6x a tick, thousands of
+ticks after the last junk. The guess was selection for programs that rebuild from their inputs, so every 1,000 ticks at the ceiling every
+register was cleared (to 0; lean words need nothing). Digests unchanged at 0. One phone pair (`out-632/DESIGN.md`, bar written first:
+>= 1.15 over the last 600 s in both pairs): **0.838**, on 1.34x per tick and 0.72x the ticks. Removed. With #566's swap (count 0.983 in
+mature fields) that is two ways of making a world forget at the ceiling, neither better per hour. What made #630's junked phone
+population better at the ceiling is still not known; it is not that forgetting, applied later, pays.
