@@ -573,6 +573,12 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   share 20% -> 3%, and NOT shipped**: phone ticks 1.18x and 1.01x (needed 1.05 each) and S 0.83x twice on identical rules, unexplained.
   **A profile share is not a page speed-up.** `#632`: clearing working memory every 1,000 ticks at the ceiling: 1.34x a tick, 0.72x the
   ticks, 0.84 per hour in its design pair; removed.
+  **`#633`: A RELOAD LOST 9-20 MINUTES OF A MATURE FIELD, fixed (world byte-identical).** The clock save waited for 300 ticks a BOOT
+  (`tick` restarts at each load, #601b a third time), and with that gate gone every universe's save queued behind the others': all write
+  one IndexedDB store, and a transaction auto-commits only after its worker yields a tick. Now: the clock alone, `tx.commit()` after the
+  put, gzip in one chunk; a mature reload loses a median 19 ticks (was 123, up to 349). `SAVE_WALL_TICKS=300` restores the gate. The
+  lifetime count (`tSeenN`) is saved too (a reload cut it to the bounded record's size). **Chained fields before this lost most of a
+  leg at each reload: read state carried ACROSS legs (cumulative ticks) as an undercount.** Worker `sv` = `field-rate.js` slot column 16.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
