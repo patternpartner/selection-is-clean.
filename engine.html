@@ -10984,7 +10984,16 @@ const TNB_PRUNE=(__tk('__TNB_PRUNE',1)|0)!==0, TNB_RM=[0x1F,0xFF,0xF1], TNB_CM=[
    before the solo pass; a loop asks it up to 4x a tick). The answer per sector is kept for that creature in that tick (byte-identical:
    same digests). TNB_MEMO=0 asks every time. */
 const TNB_MEMO=(__tk('__TNB_MEMO',1)|0)!==0; let _tnbI=-1, _tnbT=-1, _tnbM=0; const _tnbV=new Int32Array(8);
-function tnbMemo(i,s){ if(!TNB_MEMO)return taskNeighbour(i,s); if(_tnbI!==i||_tnbT!==tick){ _tnbI=i; _tnbT=tick; _tnbM=0; } if((_tnbM>>s)&1)return _tnbV[s]; const a=taskNeighbour(i,s); _tnbV[s]=a; _tnbM|=1<<s; return a; }
+/* #631: TNB_ALL=1 answers all eight sectors in ONE scan at a creature's first READ of the tick. Under LOOPRD a loop turns one sector per
+   pass, so a creature asked up to eight sectors a tick and each new one rescanned the cells (taskNeighbour was 20% of a #long field's CPU).
+   Byte-identical by construction: per sector the same cells (the same prune mask), the same list order and the same strict minimum. */
+const TNB_ALL=TNB_MEMO&&(__tk('__TNB_ALL',0)|0)!==0; const _tnbD=new Float64Array(8);
+function tnbAll(i){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.floor(px[i]/fw),0,FIELD_W-1), cy=__cl(Math.floor(py[i]/fh),0,FIELD_H-1), C2=CELL*CELL, xi=px[i], yi=py[i];
+  for(let s=0;s<8;s++){ _tnbV[s]=-1; _tnbD[s]=C2; }
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){ const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=FIELD_W||y>=FIELD_H)continue; const cm=TNB_PRUNE?(TNB_RM[dy+1]&TNB_CM[dx+1]):0xFF; if(cm===0)continue;
+    for(let j=sunHead[y*FIELD_W+x];j>=0;j=sunNext[j]){ if(j===i||j>=N||!palive[j])continue; const ex=px[j]-xi, ey=py[j]-yi, d2=ex*ex+ey*ey; if(d2>=C2||d2===0)continue;
+      const t=taskSect(ex,ey); if(((cm>>t)&1)===0||d2>=_tnbD[t])continue; _tnbD[t]=d2; _tnbV[t]=j; } } }
+function tnbMemo(i,s){ if(!TNB_MEMO)return taskNeighbour(i,s); if(_tnbI!==i||_tnbT!==tick){ _tnbI=i; _tnbT=tick; _tnbM=0; if(TNB_ALL){ tnbAll(i); _tnbM=0xFF; } } if((_tnbM>>s)&1)return _tnbV[s]; const a=taskNeighbour(i,s); _tnbV[s]=a; _tnbM|=1<<s; return a; }
 function taskNeighbour(i,s){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.floor(px[i]/fw),0,FIELD_W-1), cy=__cl(Math.floor(py[i]/fh),0,FIELD_H-1); let best=-1, bd=CELL*CELL;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){ const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=FIELD_W||y>=FIELD_H)continue; if(TNB_PRUNE&&!(((TNB_RM[dy+1]&TNB_CM[dx+1])>>s)&1))continue;
     for(let j=sunHead[y*FIELD_W+x];j>=0;j=sunNext[j]){ if(j===i||j>=N||!palive[j])continue; const ex=px[j]-px[i], ey=py[j]-py[i], d2=ex*ex+ey*ey; if(d2>=bd||d2===0)continue;
