@@ -34867,3 +34867,21 @@ what the extra steps produce, not because the allowance happened to bind: #624 m
 phone world (8 inputs) it is level. Not measured: a night, a fresh default field. The next lift of either is not justified by this one:
 read outputs per creature-tick against both allowances on a night first.
 
+### #627 — AFTER #626: a flat profile, loops that wrap cost nothing, a longer program and a higher paid grade: three nulls, nothing shipped
+**Profile** (`out-627/cpuprof.json`, `field-cpuprof.js` on a mature restart, engine 3b26e56399b5): taskOpN 19% self, oSzB 6.7%, oCpy 6.5%,
+vmStep 6.4%, drawImage 5.8%, the rest under 3.5%; the hottest line (canonicalising an output, engine line 11317) 6.9%. Byte-identical
+tuning would buy perhaps 5-10%. Not pursued.
+**Does a loop's READ wrap round its eight sectors and repeat?** (`lab/port/probe-passes.js`, new: a wrapper on taskOpN, no draws.) Fresh
+12-input worlds, seeds 11 and 12: reads on pass 0 about 10%, passes 1-7 63-74%, passes 8-15 12-28%, none past 16; new functions per output
+the same in every band (seed 12 at 2,500 ticks: 0.80 / 0.77 / 0.78). The wrap costs nothing (the registers hold different words by then).
+**Programs sit AT their cap** (`vmMaxInstructions`, heritable, founder 16: mean length 16.0 against mean cap 16.1-16.4, max 17, all run).
+A founder cap of 32 (node, `out-627/cap-*`): programs grow into it (seed 11: 31.9 long, task ops 7.8 -> 16.7), new functions 0.91x and
+1.11x at 3,000 ticks on 1.04x and 1.35x the wall time; per hour in the last window 0.82x and 0.76x. A longer program makes each tick
+dearer and does not pay for itself. Not taken to a field.
+**The paid grade's ceiling, again (`TASK_ZMAX`, removed).** #505 found 65535 level when 255 bound only the deepest tenth of new functions;
+under LOOPRD and STEPX 8 it binds about 85% (mature) to 99% (node), so the question was open again. oSzB is exact at caps 256-4,095
+(`szb-test.js CAPS=...`, 416,000 checks, 0 bad). Node, TASK_ZMAX 1023 against 255: new functions 1.02x and 1.02x on 1.16x and 1.27x the wall
+time (per hour ~0.88x and ~0.80x), and the mean uncapped grade of what is new 1,421 -> 2,952 and 2,208 -> 3,100: **0.78-0.81 of a random
+table's grade.** Paying for formula size past 255 selects for incompressibility, which is noise, not building. That is the edge of the grade
+as a value, and a reason the 255 ceiling is a guard as well as a speed-up: keep it. Knob removed (it was byte-identical at 255).
+

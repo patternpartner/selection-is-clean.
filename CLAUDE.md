@@ -554,6 +554,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   Registered with both rulers first: count 1.353 / 1.307 / 1.421, depth 1.348 / 1.237 / 1.399, `#long` 1.016. `TASK_STEPX=4
   TASK_PAYS=1023` restores (`55f20537`); 12-input default `09aad8e7`. **A null can expire**: when a later change removes the measured
   cause of a null, the null is a question again.
+  **`#627`: paying for grade above 255 (`TASK_ZMAX` 1023) drives what is new to 0.8 of a random table's grade with no more found**:
+  the grade is a compression measure, and selecting harder on it selects for noise. The 255 ceiling is a guard, not only a speed-up.
+  Also null: a founder program cap of 32 (programs grow into it; per hour 0.76-0.82x), and a loop's READ wrapping its eight sectors.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
