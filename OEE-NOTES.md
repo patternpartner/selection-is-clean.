@@ -34926,3 +34926,8 @@ treatment result was seen, and the measuring session's #571-#574 read `S` throug
 **Fix:** the engine counts the entries it has cut (`oLogShift`, returned as `seen().shift`; counter only, every digest unchanged) and the rig
 steps its read position back by the shift instead of restarting, reporting anything a cut took before it was read as `CL` (cutLost) in the
 sample and in `incrCheck`. **Read `incrCheck` at the end of every field run; a non-zero `missed` means `F` is not a measurement.**
+**And the first fix did nothing in a field (found by #630's first phone run: `missed` 2,965,312 of 3,000,000, `cutLost` 0).** The
+rig reads the engine through the worker shell, and `sim.worker.js` builds its own `open` object field by field: it dropped `shift`.
+Fixed there. Even so, a `#long` universe at today's rate writes about seven million records a minute and the rig reads at most `RCAP`
+(1,000,000) a universe a minute, so in the phone world `F` cannot be a measurement at any fix: rule on `S`. **When a value must cross
+the worker, grep the shell for the object it is copied into, not only the engine for the value.**
