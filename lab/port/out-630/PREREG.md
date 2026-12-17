@@ -29,3 +29,8 @@ Otherwise defaults stay and OPENKEEP is removed.
 **Decision table, written before running:** G1 fails -> stop, remove. L-count fails in either pair -> remove (the 20-minute lead does
 not last). L-open fails -> remove (K does widen more slowly per tick over hours, which #628 could not see). All pass -> ship, message the
 measuring session, and ask for a night of it on the phone world (the user's own field), since a 20-minute phone gate is short.
+
+## RESULT: G1 FAILED, stop. Defaults stay; TASK_OPENKEEP removed.
+Q1 lA1 480,160,819 / lK1 303,311,757 = 0.632; Q2 lA2 429,948,877 / lK2 374,156,365 = 0.870; same host each pair. G1 = 0.744 < 0.95.
+Stage 2 not run. K is ahead while a phone universe opens (1.53x at 240 s in Q1) and behind once all three are at the 8-input ceiling
+(last 480 s of Q1: new per tick ~16k vs ~25k, new per payment 0.33 vs 0.53). Engine after removal: digests unchanged.

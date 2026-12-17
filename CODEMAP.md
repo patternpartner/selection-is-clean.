@@ -3151,3 +3151,7 @@ layer:
 - **#625:** `TASK_LOOPRD` and `_loopIt` (passes of the current solo run: reset in `executeSoloVM0`, counted by LOOP in `vmStep`) beside
   `TASK_LOOP`; READ in `taskOpN` adds the pass count to its sector.
 - **#626:** defaults only (`TASK_STEPX` 8 beside `TASK_HEAD`, `TASK_PAYS` 4095); rigs `lab/port/out-626/`, `lab/port/out-626e/`.
+- **#627-#630:** `lab/port/probe-fate.js` (output fates per window from `tEv`, no draws), `lab/port/probe-passes.js` (READ/OUTPUT/new by loop
+  pass, a wrapper on `taskOpN`); `szb-test.js CAPS=`. `#629`: `oLogShift` (entries `seen5Rotate` has cut off the lifetime record) beside
+  `oLogCut`, returned by `oExport` as `shift` and passed by `sim.worker.js`'s `seen` reply; `field-rate.js` steps its read back by it (`gotSh`,
+  `cutLost`, sample `CL`). `TASK_OPENKEEP` (#628) and `TASK_OPENNEW` (#630) were removed; rigs in `lab/port/out-628/`, `lab/port/out-630/`.

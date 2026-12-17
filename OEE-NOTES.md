@@ -34930,4 +34930,20 @@ sample and in `incrCheck`. **Read `incrCheck` at the end of every field run; a n
 rig reads the engine through the worker shell, and `sim.worker.js` builds its own `open` object field by field: it dropped `shift`.
 Fixed there. Even so, a `#long` universe at today's rate writes about seven million records a minute and the rig reads at most `RCAP`
 (1,000,000) a universe a minute, so in the phone world `F` cannot be a measurement at any fix: rule on `S`. **When a value must cross
-the worker, grep the shell for the object it is copied into, not only the engine for the value.**
+the worker, grep the shell for the object it is copied into, not only the engine for the value.** Verified in a 300 s field with a small lifetime set
+(`#arms=TASK_SEENMAX:200000`): `incrCheck` missed 0 of 1,220,403, and the loss is reported where it happens (`cutLost` 35,729,140).
+
+### #630 — WORKING MEMORY THROUGH AN OPENING, AT THE HORIZON ITS GUARD WAS ABOUT: the phone gate failed (0.744), REMOVED
+Registered (`out-630/PREREG.md`) as a new experiment after #628's opening guard turned out to read tick speed: a phone gate first, then two
+150-minute pairs of fresh fields with the opening guard read per tick. **The phone gate failed: S 0.632 and 0.870 (summed 0.744, needed
+0.95)**, so the long pairs were not run and `TASK_OPENKEEP` is removed (digests d3c82224 / 09aad8e7 / 1cd4ca31 / 19a9b957 unchanged).
+**What the phone showed, which #628's 20-minute default fields could not:** kept memory is AHEAD while a world is still opening (1.53x at
+240 s in pair 1) and BEHIND once it reaches its ceiling (all three universes at 8 inputs by 480-720 s). Over the last 480 s of pair 1: new
+functions per tick about 16k against 25k, new per payment 0.33 against 0.53, payments per output 0.62 against 0.72, though K made MORE
+outputs per tick (79k against 65k). The knob does nothing at the ceiling, so this is the population it left: creatures that never had to
+rebuild after an opening keep re-making functions the universe already has. A default field reaches its 12-input ceiling in about 2.5
+hours, so the 1.72x at 20 minutes was very likely a transient there too. **A mechanism that speeds a world's transient can cost it at the
+ceiling: a short field of a world that is still opening cannot judge it.** The phone world reaches its ceiling in minutes, which made it
+the instrument here.
+Also from this pair: `TASK_OPENNEW` (count only new functions toward opening), built for #628's wrong diagnosis, changed no K decision in
+node and was removed before any field run.

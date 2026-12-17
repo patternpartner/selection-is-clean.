@@ -11195,23 +11195,9 @@ function oSlot(key,m){ let h=Math.imul(key,2654435761)>>>TASK_NFS;
         if(TASK_ZSAMP<=1||((key>>>0)%TASK_ZSAMP)===0){ z0=oSz(0,m,false); oZ0Key=key; oZ0V=z0; oZ0W=TASK_ZSAMP>1?TASK_ZSAMP:1; } } tKey[h]=key; TASK_SZ[h]=z; oM[h]=m; oC[h]=oDeps(m); tCap[h]=TASK_CAP*z*(oZE>TASK_ZREF?TASK_ZREF/oZE:1); tRes[h]=tCap[h]; if(TASK_LAZYR)tResAt[h]=tRefillN; tSlots[tSlotN++]=h; if(estPend!==null){ const i=estPendFind(key); if(i>=0&&estPB[i]>0){ tBW[h]=estPB[i]; tNW[h]=Math.floor((tick+estBase)/1000)===estPendW?estPN[i]:0; estPB[i]=0; } } return h; } } return -1; }
 function oHash(arr,off,neg){ let h=2166136261; for(let x=0;x<oWD;x++){ const v=neg?~arr[off+x]:arr[off+x]; h=Math.imul(h^v,16777619); h^=h>>>13; } return h>>>0; }
 /* #601 TASK_SWAP (an input replaced at the 12-input ceiling) was REMOVED by #602 after #566's field set: 0.685x the establishments (needed 3x). */
-/* #628: TASK_OPENKEEP=1 - WORKING MEMORY SURVIVES AN OPENING TOO. #484 kept registers through every epoch EXCEPT the one that opens an
-   input: there the world went back to raw rows, widened, redrew and turned every input-dependent register bit into junk, so every kept
-   word went dirty at once and NAND spread the junk through the loops (8-input node worlds: 17-37% of outputs dirty in the windows after
-   each opening, 0 at 12 inputs where nothing opens). In the canonical store (#518) a bit's index IS its input assignment and the new input
-   is the top bit, so a word that did not depend on it is its own table repeated: widening by duplication is exact and nothing is junk.
-   Default 0: byte-identical. */
-const TASK_OPENKEEP=TASKS_ON&&(__tk('__TASK_OPENKEEP',0)|0)!==0;
-function oOpenKeep(){ const w=oWD; tNin++; oWD=w<<1; oOpenAt.push(tick);
-  if(oWD>OWM)oWiden(oWD); else { for(let q=0;q<CAP*4;q++){ const b=q*OWM; for(let x=0;x<w;x++){ oW[b+w+x]=oW[b+x]; oJ[b+w+x]=oJ[b+x]; oD[b+w+x]=oD[b+x]; } }
-    for(let q=0;q<CAP;q++){ const b=q*OWM; for(let x=0;x<w;x++){ oL[b+w+x]=oL[b+x]; oLJ[b+w+x]=oLJ[b+x]; oLD[b+w+x]=oLD[b+x]; } } }   // a word does not depend on the new input
-  oWin.paid=0; oWin.top=0; oWin.at=tick; oDrawInputs();
-  if(!oInC||oInC.length<TASK_NMAX*OWM)oInC=new Uint32Array(TASK_NMAX*OWM); const P=[0xAAAAAAAA,0xCCCCCCCC,0xF0F0F0F0,0xFF00FF00,0xFFFF0000];
-  for(let j=0;j<tNin;j++){ const bp=j<5?4-j:j, b=j*OWM; for(let x=0;x<oWD;x++)oInC[b+x]=bp<5?P[bp]:(((x>>(bp-5))&1)?0xFFFFFFFF:0); }
-  if(!oLeanOn){ for(let q=0;q<CAP*4;q++)oD.fill(0,q*OWM,q*OWM+oWD); oLeanCheck(); } tEv.openKeep=(tEv.openKeep|0)+1; }
 function oEpoch(){   // at an epoch boundary: perhaps open an input, then draw the rows, and last epoch's input bits become junk
   let _opened=false;
-  if(tick-oWin.at>=(TASK_OPENWFIX?TASK_OPENW:(TASK_OPENW<<(tNin-5)))){   /* #516: TASK_OPENWFIX=1 keeps the window constant */ if(tNin<TASK_NMAX&&oWin.paid>=TASK_OPENMIN&&oWin.top>=TASK_OPENP*oWin.paid){ if(TASK_OPENKEEP&&TASK_KEEPREG&&oCanOn){ oOpenKeep(); return; } if(oCanOn)oToRaw(); const w=oWD; tNin++; oWD=w<<1; oOpenAt.push(tick); _opened=true;
+  if(tick-oWin.at>=(TASK_OPENWFIX?TASK_OPENW:(TASK_OPENW<<(tNin-5)))){   /* #516: TASK_OPENWFIX=1 keeps the window constant */ if(tNin<TASK_NMAX&&oWin.paid>=TASK_OPENMIN&&oWin.top>=TASK_OPENP*oWin.paid){ if(oCanOn)oToRaw(); const w=oWD; tNin++; oWD=w<<1; oOpenAt.push(tick); _opened=true;
       if(oWD>OWM)oWiden(oWD); else for(let q=0;q<CAP*4;q++){ const b=q*OWM; for(let x=0;x<w;x++){ oW[b+w+x]=oW[b+x]; oJ[b+w+x]=oJ[b+x]; oD[b+w+x]=oD[b+x]; } } }   // a word does not depend on the new input
     oWin.paid=0; oWin.top=0; oWin.at=tick; }
   if(TASK_KEEPREG&&!_opened){ if(oCanOn){ oDrawInputs(); if(!oLeanOn){ for(let q=0;q<CAP*4;q++)oD.fill(0,q*OWM,q*OWM+oWD); oLeanCheck(); } return; } oKeepRegs(); oEnterCan(); return; }   /* #518: in the canonical store a kept register needs no permuting */
