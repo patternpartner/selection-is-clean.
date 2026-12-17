@@ -13,3 +13,14 @@ SHIP (TASK_STEPX 8, TASK_PAYS 4095) only if ALL of:
  (3) PHONE guard: #long (mS1 + mS2) / (mA1 + mA2) >= 0.95.
 Otherwise defaults stay, and no later re-registration of this mechanism on another measure: if it fails, it is recorded as failed.
 (This session passed #623 and #625 on second registrations; this one names both rulers first and forbids a third.)
+
+## Result: SHIP (all ten runs on one host, 6.18.44-fc-v2641; every pair within-host)
+| pair | late count A | late count S | count S/A | late z255 S/A | late ticks S/A | whole run |
+|---|---|---|---|---|---|---|
+| kA1 / kS1 | 120.4M | 162.9M | 1.353 | 1.348 | 0.755 | 1.289 |
+| kA2 / kS2 | 119.6M | 156.2M | 1.307 | 1.237 | 0.718 | 1.231 |
+| kA3 / kS3 | 111.0M | 157.8M | 1.421 | 1.399 | 0.806 | 1.310 |
+Geometric means: count 1.360 (bar 1.12, every pair > 1), z255 1.326 (bar 1.00, every pair >= 0.95). #long: mA1 / mS1 40,817,636 /
+39,701,460 (0.973), mA2 / mS2 37,752,926 / 40,156,532 (1.064); sum 1.016 (guard 0.95). Rule: SHIP. Shipped as TASK_STEPX 8, TASK_PAYS 4095;
+TASK_STEPX=4 TASK_PAYS=1023 restores 8193c05f / 55f20537 / d3ee9210; new defaults d3c82224 (TASKS), 09aad8e7 (12 inputs), 1cd4ca31
+(8 inputs); no TASKS 19a9b957 unchanged. substrate-test TICKS=40: 264/0.

@@ -34832,3 +34832,20 @@ The ceiling is real and worth watching: read a grade against `probe-noise.js`'s 
 `lab/port/probe-fate.js` (new): where outputs go per window (paid, refused, dirty, trivial, new of paid), counters only. At 12 inputs on the
 shipped engine 81-88% of outputs are paid and 52-90% of payments are new; 99.9% of income overflows the store (#530: slots bind).
 
+### #626 — A LOOP'S STEP ALLOWANCE AND THE PAYMENT ALLOWANCE, LIFTED TOGETHER UNDER LOOPRD: SHIPPED (`TASK_STEPX` 8, `TASK_PAYS` 4095)
+**Why it was worth a second look.** #624 removed STEPX 8 because a loop run longer repeated itself (every pass read the same neighbour;
+new per output 0.248 -> 0.202). #625's LOOPRD removed that cause, so the measured reason was gone. Node (`out-626/node-*`, fresh
+12-input, 3,000 ticks): STEPX 8 alone found 2.31x and 1.49x the new functions on 1.44x the wall time, with new of paid held, and
+plateaued at ~21.9 outputs a creature-tick, ~1,095 an epoch: over the 1,023-payment allowance. Mature #625e runs read median 12.6
+outputs a creature-tick (p90 ~19), so doubling the steps would bind the allowance there too: two limits in series (#563/#564), lifted
+together. Design pair (mature restart, 1,200 s): last 8 minutes 1.247x the count, z255 1.101x, ticks 0.749x, the gain growing.
+**#626e (registered before its first run with BOTH rulers, count primary and z255 co-primary not-worse, and a ban on a third
+registration):** late count 1.353 / 1.307 / 1.421 (geometric mean 1.360), late z255 1.348 / 1.237 / 1.399 (1.326), late ticks
+0.72-0.81; `#long` 0.973 and 1.064 (sum 1.016). **Rule: SHIP.** `TASK_STEPX=4 TASK_PAYS=1023` restores (`8193c05f` TASKS, `55f20537`
+12 inputs, `d3ee9210` 8 inputs); new defaults `d3c82224`, `09aad8e7`, `1cd4ca31`; no TASKS `19a9b957` unchanged.
+**What it says.** The first registration this session to pass on its first try, on both rulers, by the widest margin of the four loop
+changes. It is a lift of two allowances, the shape CLAUDE.md warns about (#545-#600), and it passed because a mechanism (#625) changed
+what the extra steps produce, not because the allowance happened to bind: #624 measured the same lift as a null before LOOPRD. On the
+phone world (8 inputs) it is level. Not measured: a night, a fresh default field. The next lift of either is not justified by this one:
+read outputs per creature-tick against both allowances on a night first.
+
