@@ -517,6 +517,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   hour on one host (LOOP ticks about twice as fast late), `ev.full` 0, memory flat, reloads 3 of 3: LOOP stands on the phone.**
   **`#574` (measuring session): the phone night on `#625`'s LOOPRD: 1.35x `#573` per tick at matched cumulative ticks (stands as registered),
   but about 0.78x per REAL HOUR at matched legs on one host: its ticks are dearer. Per tick is not per hour on a phone.**
+  **`#575` (measuring session): per real hour on the phone the SHIPPED `#626` world (LOOPRD, STEPX 8, PAYS 4095) finds 1.49x the `#623` world
+  (mature restarts from both `#573`'s and `#574`'s end states, every A above every B): no change. `#626`'s steps and allowance turned `#574`'s loss round.**
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);

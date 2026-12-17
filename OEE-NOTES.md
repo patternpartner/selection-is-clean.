@@ -34904,3 +34904,23 @@ ran on v2771 (Xeon 2.10 GHz).
 - **Guards:** `ev.full` 0 throughout; memory peak 2.11-2.31 GB per leg, flat; reloads 3 of 3 at all 19 (1,476-1,790 creatures, popMs
   161-567 except 1.2-1.6 s on the first boot after the restart); 8 inputs from leg 1; freeze probe 1.7 s of long tasks (longest 175 ms).
 - Leg 13's per-tick figure (12,950) is excluded: its ticks include the cut run's autosaved ticks, its finds do not.
+
+### #575 — THE PHONE WORLD PER REAL HOUR: the shipped #626 world finds 1.49x the #623 world from both end states; no change
+Measuring session, at the engine session's request after #574 (`lab/port/PREREG-phonepair.md`, registered before the first run; the
+rule is the engine session's). Mature restarts of #long (`lab/port/phone-restart.sh`: phone emulation, 2 cores, DEVMEM=4, JANK=1, port
+8971, 1,500 s, a fresh copy of the frozen state each run), all eight on one host (v2771, Xeon 2.10 GHz). A = shipped `3b26e56399b5`
+(#626: LOOPRD 1, STEPX 8, PAYS 4095). B = the same file with the #623 world's three defaults (LOOPRD 0, STEPX 4, PAYS 1023; digest at 8
+inputs 890d4a95, as main with the three knobs). States: S3 = #573's end state (evolved without LOOPRD), S4 = #574's (with it). Measure:
+S = new to each universe since boot, summed, per real hour (not F, #629). `node lab/port/analyse-m629.js`.
+| state | A (per hour) | B (per hour) | B/A |
+|---|---|---|---|
+| S3 (A B B A) | 935M, 904M | 828M, 727M | 0.846 |
+| S4 (A B B A) | 1,018M, 1,079M | 544M, 574M | 0.533 |
+- **Geometric mean 0.671, under the 1.10 line: no change. The shipped world is ahead on the phone per real hour, about 1.49x**, and every
+  A run is above every B run. B runs 2.0-2.7x the ticks (12,901-17,404 against 6,208-7,030 a run) and finds less in the same time.
+- **This does not contradict #574 but narrows it.** #574 compared #625 (LOOPRD at STEPX 4, PAYS 1023) with #623 at matched legs through a
+  night and found LOOPRD 0.78x per hour. The shipped world adds #626's STEPX 8 and PAYS 4095, and with those the LOOPRD world wins per hour
+  from both states. Which of #626's two changes carries it is not separated here.
+- The gap is larger from S4, the LOOPRD-evolved state (0.53), than from S3 (0.85): a population evolved under LOOPRD loses more when it
+  is taken away. Guards: `ev.full` 0 in all eight; memory peak 2.20-2.42 GB; every run restored 3 of 3 (1,606-1,727 creatures).
+- Per tick (rough: the rig's K misses the first minute) A 60-66k, B 13-26k.
