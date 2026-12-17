@@ -11,3 +11,14 @@ Ticks = the sample's `K` (summed totalTicks) at the last sample minus at the fir
 **SHIP `TNB_ALL` 1 only if:** (1) in EACH Q pair, ticks T/A >= 1.05; (2) Q summed S T/A >= 0.95 (the world is the same; a guard
 against a slower page); (3) M summed ticks T/A >= 0.98 (where neighbour scans were under 3.5% of the CPU, one scan for all sectors
 must not cost). Otherwise the knob is removed.
+
+## RESULT: c1 FAILED, knob removed. M not run (it could not change the verdict).
+| pair | ticks A, T | T/A | S A, T | S T/A |
+|---|---|---|---|---|
+| Q1 | 25,063 / 29,590 | 1.181 | 449,160,089 / 374,471,634 | 0.834 |
+| Q2 | 27,246 / 27,528 | 1.010 | 473,055,188 / 389,960,729 | 0.824 |
+Same host each pair. c1 needs >= 1.05 in EACH pair: Q2 1.010 fails. (c2 would also have failed: 0.829.)
+**The world is identical in the field too:** check copies counting, at every memo hit, whether a fresh scan would answer differently, in a
+300 s `#long` field each: TNB_ALL 171,642,872 hits, 0 stale; the shipped per-sector memo 55,144,247 hits, 0 stale. So the 0.83x in S on
+the same rules is the field's own variation (per universe the finds per tick differ about twofold with the population that arises) or a
+wall-clock interaction with a faster tick; not resolved. Every A run (and #630's two A runs, 480M and 430M) was above both T runs.

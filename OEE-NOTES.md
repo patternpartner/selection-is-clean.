@@ -34966,3 +34966,14 @@ ceiling: a short field of a world that is still opening cannot judge it.** The p
 the instrument here.
 Also from this pair: `TASK_OPENNEW` (count only new functions toward opening), built for #628's wrong diagnosis, changed no K decision in
 node and was removed before any field run.
+
+### #631 — ONE NEIGHBOUR SCAN FOR ALL EIGHT SECTORS (`TNB_ALL`): byte-identical, 20% -> 3% of a phone field's CPU, and NOT shipped
+`field-cpuprof.js` on a `#long` field at its 8-input ceiling: `taskNeighbour` 20.0% of the page's CPU (mature 12-input fields: under 3.5%).
+Under LOOPRD a loop turns one sector per pass, so a creature asks several sectors a tick and #623b's memo rescanned the cells for each.
+`tnbAll` answers all eight in one scan at a creature's first READ of the tick, per sector with the same cells, order and strict minimum:
+digests unchanged in all four worlds, and in a live field 171,642,872 memo hits with 0 answers a fresh scan would give differently. Its
+profile share fell to 3.1%. **Registered on ticks** (`out-631/PREREG.md`): each phone pair >= 1.05x. Q1 1.181x, **Q2 1.010x: failed**,
+knob removed; the mature guard was not run. And in both pairs the faster page found LESS: S 0.834 and 0.824 on the same rules (every
+shipped run, four of them, above both). Not explained: three-universe phone fields vary twofold per universe in finds per tick, and a
+faster tick shifts what runs per tick against what runs per wall second (migration, saving, drawing). **A profile share is not a speed-up
+of the page**: the freed share went partly to drawing and idle, not all to ticks.
