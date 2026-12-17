@@ -34987,6 +34987,32 @@ the instrument here.
 Also from this pair: `TASK_OPENNEW` (count only new functions toward opening), built for #628's wrong diagnosis, changed no K decision in
 node and was removed before any field run.
 
+### #576 — A FRESH DEFAULT FIELD THROUGH A NIGHT ON #626's ENGINE: neither allowance binds, the rate per tick rises all night, no collapse; no change
+Measuring session, at the engine session's request (`lab/port/PREREG-fieldnight16.md`, registered before leg 1; a measurement correction
+after leg 15). One fresh default field (bare link, 27 universes), alone, engine `ee00cecc01af` (the #626 world) pinned, 20 legs of
+1,320 s on one host (v2771, Xeon 2.10 GHz, no restart), reloaded each leg (`field-night-leg.sh`, NAME=fn1). `node lab/port/analyse-fieldnight.js`.
+| leg | inputs held | new per tick (S) | outputs per creature-tick | paid per creature per epoch | gNew/outs |
+|---|---|---|---|---|---|
+| 1 | 6-7 | 3,434 | 17.8 | 356 | 0 |
+| 5 | 8-11 | 14,044 | 29.6 | 777 | 0 |
+| 10 | 9-12 (4 at 12) | 15,773 | 36.9 | 1,009 | 0 |
+| 15 | 10-12 (22) | 19,529 | 43.5 | 1,376 | 0 |
+| 18-20 | 11-12 (23) | 25,414 / 25,849 / 26,031 | 46.0 / 46.2 / 46.9 | 1,778 / 1,807 / 1,807 | 0 |
+- **Line 1 (PAYS binds): no.** gNew (new words a creature made after its 4,095 were used) was 0 in every universe in every leg; the mean paid
+  per creature per epoch peaked at 1,807 (44%, against the 80% line of 3,276). `ev.full` 0 throughout.
+- **Line 2 (STEPX binds): not shown.** Outputs per creature-tick rose all night (17.8 -> 46.9), steeply to leg 10, then about 1 a leg
+  (43.5, 43.9, 44.6, 46.0, 46.2, 46.9 over legs 15-20) with paid per creature well under 80%. Slowing, not flat: reported for the engine
+  session's call on a step-cap counter.
+- **Line 3 (rate): no change.** The registered baseline ("the first three legs where every populated universe holds 12") never occurred:
+  four universes (u1, L1_8, L2_0, L2_8) held 11 at the end. The line cannot trip on any baseline: legs 18-20 (25.4-26.0k a tick) are the
+  three highest legs of the night, against 17.6-18.5k in legs 12-14 (the first legs with a majority at 12), 1.42x.
+- **Line 4 (collapse): none.** No universe under 1,000 in any sample (minimum 1,438); every reload restored 1,536-1,733 creatures.
+- **The RELOAD ROLLBACK (#633, diagnosed by the engine session):** from leg 4 each universe's restored tick count was 200-500 ticks behind
+  where the last leg ended (a universe ran ~500-650 ticks a leg), so ticks are counted within each leg; across-leg counts were 2-3x low,
+  and my leg-by-leg reports for legs 4-15 quoted per-tick figures inflated by that factor (corrected here and in the registration).
+- Memory peak 7.6-10.5 GB per leg (#565's page held 11.3-11.6). The union F reached 3.01 billion, a lower bound (#629: RCAP 1M a
+  universe a minute against the field's finds), not ruled on. S summed 5.9 billion new-to-universe finds over the night.
+
 ### #631 — ONE NEIGHBOUR SCAN FOR ALL EIGHT SECTORS (`TNB_ALL`): byte-identical, 20% -> 3% of a phone field's CPU, and NOT shipped
 `field-cpuprof.js` on a `#long` field at its 8-input ceiling: `taskNeighbour` 20.0% of the page's CPU (mature 12-input fields: under 3.5%).
 Under LOOPRD a loop turns one sector per pass, so a creature asks several sectors a tick and #623b's memo rescanned the cells for each.
