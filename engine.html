@@ -10932,9 +10932,9 @@ let tSet5=(TASK_IN===5)?new Uint32Array(1<<16):null, tSet5N=0;
 // 20-40 bytes for every function it ever found and stopped being able to reload at about 208 million (#501, six hours). Nothing changes
 // until a universe has found SEENMAX/2 functions: no node run and no 20-minute field gets there; the busiest field universes do in about
 // an hour. Past it a function last met more than a generation ago can count as new again (a re-find in a space of 2^256 and up is rare).
-const TASK_SEENMAX=Math.max(0,__tk('__TASK_SEENMAX',4000000)|0); let tSet5Old=null, oLogCut=0;
+const TASK_SEENMAX=Math.max(0,__tk('__TASK_SEENMAX',4000000)|0); let tSet5Old=null, oLogCut=0, oLogShift=0;   /* #629: oLogShift counts every record entry ever shifted off, for a reader's position */
 function seen5Rotate(){ tSet5Old=tSet5; tSet5=new Uint32Array(1<<16); tSet5N=0;
-  if(oLogCut>0&&oLogK){ const n=oLogN-oLogCut; oLogK.copyWithin(0,oLogCut,oLogN); oLogZ.copyWithin(0,oLogCut,oLogN); oLogM.copyWithin(0,oLogCut,oLogN); oLogN=n; }
+  if(oLogCut>0&&oLogK){ const n=oLogN-oLogCut; oLogK.copyWithin(0,oLogCut,oLogN); oLogZ.copyWithin(0,oLogCut,oLogN); oLogM.copyWithin(0,oLogCut,oLogN); oLogN=n; oLogShift+=oLogCut; }
   oLogCut=oLogN; }
 function seen5Add(F){ if(tSet5Old!==null&&seen5HasIn(tSet5Old,F)){ if(!seen5HasIn(tSet5,F))seen5Put(F); return false; }
   if(TASK_SEENMAX>0&&tSet5N>=(TASK_SEENMAX>>1)&&!seen5HasIn(tSet5,F))seen5Rotate();
@@ -11364,7 +11364,7 @@ function oLoad(O){ try{ if(!O||typeof O!=='object')return; oLeanOn=false; if(oCa
 // what a rig reads: the lifetime record as bytes, in order of first payment
 function oExport(from,cap){ const f0=Math.max(0,Math.min(oLogN,from|0)), t0=(cap|0)>0?Math.min(oLogN,f0+(cap|0)):oLogN;   /* #501: cap = at most that many records (0: all) */   // #495: from = the first record wanted (a rig reading only what is new); 0 is the whole record, as before
   const s=u=>{ const p=[]; for(let q=0;q<u.length;q+=8192)p.push(String.fromCharCode.apply(null,u.subarray(q,Math.min(u.length,q+8192)))); return p.join(''); };
-  const hist=new Array(TASK_NMAX+1).fill(0); for(let q=0;q<oLogN;q++)hist[oLogM[q]]++; return {n:tNin, at:oOpenAt.slice(), k:s(new Uint8Array(oLogK.buffer,f0*4,(t0-f0)*4)), z:s(oLogZ.subarray(f0,t0)), m:s(oLogM.subarray(f0,t0)), from:f0, to:t0, total:oLogN, hist, win:[oWin.paid,oWin.top], ze:+oZE.toFixed(2)}; }
+  const hist=new Array(TASK_NMAX+1).fill(0); for(let q=0;q<oLogN;q++)hist[oLogM[q]]++; return {n:tNin, at:oOpenAt.slice(), k:s(new Uint8Array(oLogK.buffer,f0*4,(t0-f0)*4)), z:s(oLogZ.subarray(f0,t0)), m:s(oLogM.subarray(f0,t0)), from:f0, to:t0, total:oLogN, shift:oLogShift, hist, win:[oWin.paid,oWin.top], ze:+oZE.toFixed(2)}; }
 /* #529: who has offspring, by what a creature outputs. Living creatures with at least 16 outputs, binned by the share of their outputs
    that were copies refused (0-0.1, 0.1-0.3, 0.3-0.6, 0.6-1): count, offspring per 1,000 ticks since the counters began (birth or boot), payments per output, trivial share.
    And the same for the field's founders' rule: births per creature-tick overall. Reads arrays only. */

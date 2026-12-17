@@ -1,0 +1,2 @@
+{"digest":"261d646e","alive":1777,"seen":58514366,"ev":{"paid":111709126,"rebuilds":141,"gReads":17667222,"gWrites":111709126,"refused":19682803,"dirty":35201368,"trivial":10107920,"glow":0,"glowHits":0,"glowMean":0,"glowPaid":0,"glowNew":0,"lightOut":0,"dilMean":0},"open":{"n":8,"at":[1000,2000,3000],"hist":[0,0,47,606,1194,1380,2719,9770,3662076],"win":[70703,68110],"meanZ":123.19},"errs":0}
+wall 384
