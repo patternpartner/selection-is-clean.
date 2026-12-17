@@ -34884,4 +34884,8 @@ under LOOPRD and STEPX 8 it binds about 85% (mature) to 99% (node), so the quest
 time (per hour ~0.88x and ~0.80x), and the mean uncapped grade of what is new 1,421 -> 2,952 and 2,208 -> 3,100: **0.78-0.81 of a random
 table's grade.** Paying for formula size past 255 selects for incompressibility, which is noise, not building. That is the edge of the grade
 as a value, and a reason the 255 ceiling is a guard as well as a speed-up: keep it. Knob removed (it was byte-identical at 255).
+**And the novelty is still SELECTED after four ships that changed how outputs are made** (#622, #623, #625, #626). A loop that reads
+neighbours and NANDs them could make new functions whoever is paid; `TASK_SHUFFLE=1` (#376) pays a random creature instead. Node, fresh
+12-input worlds, 3,000 ticks (`out-627/shuf-*`): shuffled 1.51M and 0.84M new functions against 64.8M and 59.3M (0.023 and 0.014), outputs
+a creature-tick ~2 against 21-29. The loops evolve only when computing is paid. Node only; the field control last read 0.037 (#484).
 
