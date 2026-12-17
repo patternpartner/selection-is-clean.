@@ -30,3 +30,18 @@ treatment). The per-universe counts (`S` = sum of n - boot over universes, each 
 (2) depth = summed uncapped grade of new functions, sum over universes of slot[12].zSum (1-in-8 sample, #603), every fresh pair >= 0.95,
 geometric mean >= 1.00; (3) #long guard on S: (lK1 + lK2) / (lA1 + lA2) >= 0.95; (4) opening guard unchanged. F and D.ge17 are reported
 beside them and decide nothing. fA1 stands (its S and zSum are sound).
+
+## RESULT (after fK3): DEFAULTS STAY, the opening guard failed
+| pair | S K/A | zSum K/A | F K/A (report only) | inputs held A, K |
+|---|---|---|---|---|
+| F1 | 1.703 | 2.509 | 1.478 | 175, 166 |
+| F2 | 1.742 | 2.566 | 1.510 | 175, 166 |
+| F3 | 1.718 | 2.580 | 1.555 | 175, 164 |
+(1) count: every pair > 1.00, geo 1.721 >= 1.10: PASS. (2) depth: every pair >= 0.95, geo 2.552: PASS. (4) opening: summed inputs
+K 496 / A 525 = 0.945 < 0.97: FAIL. Same host for every pair (v2771). K ran 0.78x the ticks (43k against 54k a universe-sum).
+Because (4) failed on the three completed fresh pairs, no outcome of the two phone pairs (Q1, Q2) can change the verdict, so they were
+not run (CLAUDE.md: do not run what cannot change the decision). `TASK_OPENKEEP` stays at 0, DORMANT, with a named follow-up (#630).
+**Where the guard bit:** the first opening (5 -> 6) is level in every pair (18 of 27 at six by 720 s in both arms); the lag is the
+SECOND opening: at 1,200 s every A run held 14 universes at six and 13 at seven, K runs 23/4, 23/4 and 25/2. The opening rule counts ALL payments in its window; kept registers keep re-earning on functions of the old
+inputs, which dilutes the share that depends on every input. Per this mechanism's own rule it is not re-registered on another measure.
+#630 is a different mechanism (the opening rule counting only functions new to the universe) tested together with it, as a new experiment.

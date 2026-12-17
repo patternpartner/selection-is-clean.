@@ -34889,3 +34889,36 @@ neighbours and NANDs them could make new functions whoever is paid; `TASK_SHUFFL
 12-input worlds, 3,000 ticks (`out-627/shuf-*`): shuffled 1.51M and 0.84M new functions against 64.8M and 59.3M (0.023 and 0.014), outputs
 a creature-tick ~2 against 21-29. The loops evolve only when computing is paid. Node only; the field control last read 0.037 (#484).
 
+
+### #628 — WORKING MEMORY THROUGH AN OPENING (`TASK_OPENKEEP`): 1.72x the new functions and 2.55x their summed depth, and NOT shipped: it slows the world's own widening
+**Finding** (`probe-fate.js`, 8-input node worlds on the shipped engine): 17-37% of all outputs are DIRTY in the windows after each
+input opens (0 at 12 inputs, which never opens). #484 keeps a creature's registers through every epoch EXCEPT the one that opens an
+input: `oEpoch` converts to raw rows, widens, redraws and junks every input-dependent bit. **Mechanism:** in the canonical store (#518)
+a bit's index is its input assignment and the new input is the top bit, so widening by duplication is exact; `oOpenKeep` widens every
+word (registers, published words, ground), redraws the rows, rebuilds the canonical inputs and keeps the registers. Node: dirty 0;
+new functions 1.39x and 2.73x at 5,000 ticks, 1.12x and 1.65x per hour.
+**Registered set** (`out-628/PREREG.md`, amended to per-universe measures before any treatment result, see #629): fresh default fields,
+within-host pairs, 1,200 s. Count S 1.703 / 1.742 / 1.718 (geo 1.72), summed uncapped grade of what is new 2.51 / 2.57 / 2.58: both pass
+by a wide margin. **The opening guard (#475) failed: inputs held summed 496 against 525 (0.945, needed 0.97).** The first opening is
+level; the SECOND is late (seven inputs at 20 minutes: 4, 4 and 2 universes of 27 against 13 in every shipped run, which were all
+identical). The opening rule counts every payment in its window, and kept registers keep re-earning on functions of the old inputs,
+diluting the share that depends on all of them. K ran 0.78x the ticks, so per tick it found about 2.2x. The phone pairs were not run:
+the verdict was fixed by the fresh pairs. Knob DORMANT (default 0, byte-identical), named follow-up #630.
+**The guard did its job.** A change that more than doubles depth at 20 minutes and slows widening is the shape #475 warned of, and
+#507/#516 measured that a field that opens faster finds more over 150 minutes. The question is not whether to waive the guard but
+whether the dilution is in the mechanism or in the rule that reads it.
+
+### #629 — THE FIELD RIG'S UNION LOST RECORDS AFTER EVERY CUT OF A UNIVERSE'S LIFETIME RECORD: fixed (engine counter + rig)
+`field-rate.js`'s `F` (distinct functions anywhere in a field) is built by reading each universe's lifetime record (`oLogK`) from the position
+it last reached. #503 bounds the record: at every second rotation of the lifetime set `seen5Rotate` shifts the record down by `oLogCut`
+entries. The rig saw only the record's `total`; it reset to 0 when the total fell below its position, re-read about two million records,
+lagged a busy universe, and at the next cut the entries it had not reached were gone. Its own end-of-run self-check (`incrCheck`, which
+re-reads a sample of records and counts those missing from the union; "should be 0") said so in every long-enough run and nobody read it:
+#628's fA1 missed 5,990,624 of 26,000,000; #625e's #long guard runs up to 2,960,094 of 3,000,000; #626e's up to 1,977,952 of 2,000,000.
+**It undercounts the arm that finds more** (more records, more cuts, more lag), so every `F` from a field that cut its record is biased
+against the faster arm: the #625e and #626e phone guards were conservative, and both passed anyway. Per-universe counts (`S`, each
+universe's own new functions, summed) never pass through the record and are unaffected; #628 was amended to rule on them before any
+treatment result was seen, and the measuring session's #571-#574 read `S` throughout.
+**Fix:** the engine counts the entries it has cut (`oLogShift`, returned as `seen().shift`; counter only, every digest unchanged) and the rig
+steps its read position back by the shift instead of restarting, reporting anything a cut took before it was read as `CL` (cutLost) in the
+sample and in `incrCheck`. **Read `incrCheck` at the end of every field run; a non-zero `missed` means `F` is not a measurement.**
