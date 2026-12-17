@@ -3150,3 +3150,4 @@ layer:
   line numbers 18 below engine.html's), `lab/port/probe-loops.js` (outputs carried and executed per program, node).
 - **#625:** `TASK_LOOPRD` and `_loopIt` (passes of the current solo run: reset in `executeSoloVM0`, counted by LOOP in `vmStep`) beside
   `TASK_LOOP`; READ in `taskOpN` adds the pass count to its sector.
+- **#626:** defaults only (`TASK_STEPX` 8 beside `TASK_HEAD`, `TASK_PAYS` 4095); rigs `lab/port/out-626/`, `lab/port/out-626e/`.
