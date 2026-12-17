@@ -35031,3 +35031,28 @@ register was cleared (to 0; lean words need nothing). Digests unchanged at 0. On
 >= 1.15 over the last 600 s in both pairs): **0.838**, on 1.34x per tick and 0.72x the ticks. Removed. With #566's swap (count 0.983 in
 mature fields) that is two ways of making a world forget at the ceiling, neither better per hour. What made #630's junked phone
 population better at the ceiling is still not known; it is not that forgetting, applied later, pays.
+
+### #633 — A RELOAD LOST 9-20 MINUTES OF A MATURE FIELD: three save faults, fixed (the world byte-identical)
+The measuring session (#576) found that a reload of a mature 27-universe field put every universe 205-526 ticks behind its last sample,
+about 9-20 minutes of its time: closing a mature desktop field threw away its last quarter hour, finds included. Counters first (worker
+`sv` in `seen()`, `field-rate.js` slot column 16: saves queued, landed, the tick of the last landed one, ms to land, boot T), then a copy of
+#601's mature field reloaded once at 600 s (`out-633/reload.sh`, `analyse.js`). Three faults, each found by the fix for the one before:
+- **The clock save waited for 300 ticks THIS BOOT** (#384), and `tick` restarts at every load (#601b, a third time). A mature universe
+  runs 20-60 ticks a minute, so a slow one never saved in a leg. At the reload 9 of 27 had not saved and lost their whole boot (271-349
+  ticks); the 15 that had lost 46-176 (arm A). The gate is now the clock alone from the boot's first tick (`SAVE_WALL_TICKS=300` restores).
+- **Without the gate it got WORSE** (arm B): every universe saved, and every one lost 193-385 ticks, with saves taking 98-340 s to land.
+  All universes write ONE IndexedDB object store, so their readwrite transactions are serialized, and each auto-commits only once its own
+  worker yields a tick (a second or more in a mature world) and takes its success event: 27 saves queued behind each other's ticks. A
+  browser check (16 workers, 1 s ticks, 4 MB writes): 8-9 s a write left to auto-commit, 1 s with `tx.commit()`, 6x the throughput.
+  The worker now commits right after the put, and gzips the snapshot as one chunk (Blob.stream() fed it in pieces, each waiting for a
+  tick: 9 yields against 3). The stored format is the same gzip Blob.
+- **Arm C (both fixes): median rollback 19 ticks, max 124** (A: 123, 349; B: 284, 385), saves landing in 13-23 s (A 21-99 s), ticks
+  before the reload 9,882 against A's 10,064 with four times the saves. Digests unchanged in all four worlds, and `SAVE_WALL_MS=1`
+  equals 0 under node. `pop-test` 11/0, `pophold-test` pass, `hardkill-test` 27 of 27, `slot-test` 15/0.
+- **And a reload cut a mature universe's lifetime count** (`tSeenN`, its "functions found") to the size of the bounded record (#503):
+  59,234,150 became 2,805,803 in `open-save-test`, whose row had been failing on the committed engine. Nothing in the world reads the
+  count (displays and the tournament only); it is now saved (`open.sn`) and restored when larger than the rebuilt set.
+**What it means for earlier numbers:** every chained field so far lost most of a leg's progress at each reload, in proportion to how
+slowly its universes ticked: mature desktop fields (#565, #576) badly, phone fields hardly (three universes, fast ticks). Per-leg rates
+read within a leg stand; anything read as the state a field carried from one leg to the next (ticks across legs, a night's cumulative
+ticks) undercounts the work done. The engine's search was never touched; what a viewer KEPT was.

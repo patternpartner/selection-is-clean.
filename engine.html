@@ -10748,6 +10748,11 @@ if(TASKS_ON&&typeof globalThis!=='undefined'){ if(globalThis.__PROV_BIRTH===unde
 const SAVE_WALL_MS=(()=>{ try{ const v=(typeof globalThis!=='undefined')?globalThis.__SAVE_WALL_MS:undefined; if(v!==undefined&&Number.isFinite(+v))return Math.max(0,+v);
   return (typeof process!=='undefined'&&process.versions&&process.versions.node)?0:120000; }catch(_){ return 0; } })();
 let __saveWallAt=(typeof performance!=='undefined')?performance.now():0, __saveWallN=0;
+// #633: the clock save's gate was 300 ticks THIS BOOT, and tick restarts at every page load (#601b), so a universe that ran fewer than
+// 300 ticks a load (a mature field ticks 20-100 a minute) never saved on the clock, and a reload rolled it back a whole leg. The gate is
+// now the clock alone, counted from this boot's first tick (so a world is not saved before it has run). SAVE_WALL_TICKS=300 restores.
+const SAVE_WALL_TICKS=(()=>{ try{ const v=(typeof globalThis!=='undefined')?globalThis.__SAVE_WALL_TICKS:undefined; return (v!==undefined&&Number.isFinite(+v))?Math.max(0,+v):0; }catch(_){ return 0; } })();
+let __saveWallRun=0;
 // writes exactly what the tick autosave writes (genome, population, mind) and nothing else: no archive entry, and no trim, because
 // trimming sheds atoms and the world would then depend on the clock. A genome over budget waits for the tick save, which trims.
 function persistOnly(){ const g=encodeGenome(); if(g&&g.length<SAVE_BUDGET){ localStorage.setItem('selection_genome',g); popPersist(g); __saveWallN++; } mindPersist(); }
@@ -11339,7 +11344,7 @@ function bytesStr(u){ const p=[]; for(let q=0;q<u.length;q+=8192)p.push(String.f
 // its length (bin) and the worker stores copies of the three arrays beside it, as typed arrays. Under node, and anywhere else, the
 // strings as before (the snapshot is byte-identical there).
 function oSave(world){ const s=u=>btoa(bytesStr(u)), bin=(typeof __inst!=='undefined'&&__inst&&__inst.recBin===true);
-  world.open={ze:oZE, w:[oWin.paid,oWin.top,tick-oWin.at], n:tNin, at:oOpenAt.slice(), g:s(new Uint8Array(oG.buffer))};
+  world.open={ze:oZE, w:[oWin.paid,oWin.top,tick-oWin.at], n:tNin, at:oOpenAt.slice(), g:s(new Uint8Array(oG.buffer)), sn:tSeenN};   /* #633: the lifetime COUNT; the record that rebuilds the set is bounded (#503), so a mature universe's count fell to the record's size at every reload */
   if(tBW!==null){ let c=0; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T]>0&&tN[T]>=EST_SAVEMIN)c++; } const E=new Uint32Array(c*3); let q=0;   /* #601c: tracked functions paid at least EST_SAVEMIN times, plus any left pending from the last load (16 windows) */
     for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T]>0&&tN[T]>=EST_SAVEMIN){ E[q++]=tKey[T]; E[q++]=tBW[T]; E[q++]=tNW[T]; } }
     let np=0; const wNow=Math.floor((tick+estBase)/1000); if(estPend!==null) for(let i=0;i<estPK.length;i++) if(estPB[i]>0&&wNow-(estPB[i]-1)<=16)np++;
@@ -11360,6 +11365,7 @@ function oLoad(O){ try{ if(!O||typeof O!=='object')return; oLeanOn=false; if(oCa
         tSeenBoot=tSeenN; } }   // #442: the lifetime set is rebuilt from the record (a save from before #442 also carries seen5, read above; the two agree)
     else if(O.bin!==undefined&&typeof __inst!=='undefined'&&__inst&&__inst.popRec){ const R=__inst.popRec, L=O.bin|0; __inst.popRec=null;   // #502: the record as typed arrays
       if(R.k&&R.z&&R.m&&R.k.length===L&&R.z.length===L&&R.m.length===L){ oLogN=0; for(let q=0;q<L;q++){ const k=R.k[q]>>>0; oLog(k,R.z[q],R.m[q]); if(seen5Add(k))tSeenN++; } tSeenBoot=tSeenN; } }
+    if(Number.isFinite(+O.sn)&&+O.sn>tSeenN){ tSeenN=+O.sn; tSeenBoot=tSeenN; }   /* #633: a display count only; nothing in the world reads it */
   }catch(_){} }
 // what a rig reads: the lifetime record as bytes, in order of first payment
 function oExport(from,cap){ const f0=Math.max(0,Math.min(oLogN,from|0)), t0=(cap|0)>0?Math.min(oLogN,f0+(cap|0)):oLogN;   /* #501: cap = at most that many records (0: all) */   // #495: from = the first record wanted (a rig reading only what is new); 0 is the whole record, as before
@@ -30757,7 +30763,8 @@ function loop(){
     // minutes to reach it, and a viewer who closed the tab sooner lost the lot. So a world that has gone SAVE_WALL_MS of wall clock
     // without a save, and has run 300 ticks this boot, saves now through persistOnly(). Its test: under node, SAVE_WALL_MS=1 (a save
     // every tick) must leave a run byte-identical to SAVE_WALL_MS=0.
-    else if(SAVE_WALL_MS>0&&tick>=300&&performance.now()-__saveWallAt>=SAVE_WALL_MS){ __saveWallAt=performance.now(); try{ persistOnly(); }catch(_){} }
+    else if(SAVE_WALL_MS>0&&!__saveWallRun){ __saveWallRun=1; __saveWallAt=performance.now(); } /* #633: the clock starts at this boot's first tick */
+    else if(SAVE_WALL_MS>0&&tick>=SAVE_WALL_TICKS&&performance.now()-__saveWallAt>=SAVE_WALL_MS){ __saveWallAt=performance.now(); try{ persistOnly(); }catch(_){} }
   }
   scheduleNext();
 }
