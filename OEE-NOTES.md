@@ -34841,3 +34841,22 @@ the count-primary verdict on the same mechanism was a failure, and in #625e the 
 not: three pairs each way cannot tell whether that is the mechanism or the spread between sets. What it is safe to say: in five of five
 mature pairs the deep count rose 1.28-1.55x; the count was level to 1.26x. Not measured: a night, a fresh default field.
 
+
+### #574 — THE PHONE WORLD (#long) THROUGH A NIGHT ON #625's ENGINE (LOOPRD): 1.35x #573 per tick at matched cumulative ticks, but about 0.78x per real hour on one host
+Measuring session (`lab/port/PREREG-phonenight4.md`: lines in #572/#573's shape, accepted by the engine session; amendment 1 after leg 3,
+the fallback window). Same rig (NAME=pn4), engine `3ecd84944728` (#625 TASK_LOOPRD 1) pinned, 20 legs of 1,320 s. Legs 1-12 on v2641
+(Xeon 2.30 GHz, #573's host); a container restart cut leg 13 at ~17 minutes (no final read; rerun from the last autosave) and legs 13-20
+ran on v2771 (Xeon 2.10 GHz).
+- **Fallback window, as registered:** LOOPRD ticks are dearer (7,900-11,100 a leg from leg 9 against #573's 13.9-19.1k), so the night
+  reached 253,894 cumulative ticks and covered none of #573's legs 18-20 window (from 299,198). The window is #574's own legs 18-20,
+  cumulative 229,293-253,894, against #573's per-leg rates over the same range (its legs 13 and 14).
+- **The decision line: 1.352x, LOOPRD stands on the phone.** #574 30,927 new to its universes per tick (legs 18-20: 30,552 / 30,660 /
+  31,606) against #573's 22,874 over the same cumulative ticks.
+- **But per real hour it is BEHIND on one host.** At matched legs 9-12, both on v2641: #574 found 244-301M a leg against #573's 320-374M,
+  **0.776x** (legs 5-12 range 0.62-0.86x). LOOPRD buys finds per tick with dearer ticks, and a phone runs in real time. The registered
+  line was per tick, so the default does not move on this night; the per-hour figure is the engine session's to weigh (#609 judged per
+  hour and removed a change that won per tick; #625's own field set was count-primary per real time on 12-input fields).
+  Legs 18-20 per hour, on the slower host: ~692M (#573's legs 18-20 on the faster host ~995M; host-confounded).
+- **Guards:** `ev.full` 0 throughout; memory peak 2.11-2.31 GB per leg, flat; reloads 3 of 3 at all 19 (1,476-1,790 creatures, popMs
+  161-567 except 1.2-1.6 s on the first boot after the restart); 8 inputs from leg 1; freeze probe 1.7 s of long tasks (longest 175 ms).
+- Leg 13's per-tick figure (12,950) is excluded: its ticks include the cut run's autosaved ticks, its finds do not.
