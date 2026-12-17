@@ -9,7 +9,7 @@ const Module=require('module'); const m=new Module('/tmp/szb-test.js'); m.filena
 m._compile(code+`
 ;globalThis.__T=function(){ for(let t=0;t<+(process.env.TICKS||300);t++){ globalThis.__detMs+=5; try{loop();}catch(e){} }
   const save=new Uint32Array(oF.length); save.set(oF); let n=0, bad=0, ex=[]; let sd=987654321; const rnd=()=>{ sd=(Math.imul(sd,1103515245)+12345)>>>0; return sd; };
-  const caps=[1,2,3,4,5,6,8,13,30,64,100,254,255];
+  const caps=process.env.CAPS?process.env.CAPS.split(",").map(Number):[1,2,3,4,5,6,8,13,30,64,100,254,255];   /* #627: CAPS=511,1023,4095 checks larger budgets */
   const cmp=(mm)=>{ for(const c of caps){ for(const ng of [false,true]){ const a=oSz(0,mm,ng), b=oSzB(0,mm,ng,c); const ra=a<0?a:Math.min(c,a), rb=b<0?b:Math.min(c,b); n++; if(ra!==rb){ bad++; if(ex.length<5)ex.push([mm,c,ng,a,b]); } } } };
   const build=(off,w)=>{ if(w===1){ const k=rnd()%5; oF[off]= k===0?0 : k===1?0xFFFFFFFF : k===2?(rnd()&rnd()) : rnd(); return; }
     const h=w>>1; build(off,h); const k=rnd()%6;

@@ -1,0 +1,8 @@
+10829c10829
+< const TASK_STEPX=TASKS_ON?Math.max(1,__tk('__TASK_STEPX',4)|0):2;
+---
+> const TASK_STEPX=TASKS_ON?Math.max(1,__tk('__TASK_STEPX',8)|0):2;
+10860c10860
+< const TASK_PAYS=Math.min(65535,Math.max(1,__tk('__TASK_PAYS',1023)|0))   /* #600 SHIPPED with TASK_NFL 20 (PREREG-pays1023.md, run as #564 on restarts of #562's night): 1.21x the count, 1.30x at grade >= 255, 1.27x summed grade; TASK_PAYS=255 TASK_NFL=19 restore. Before: #548 SHIPPED (PREREG-pays255.md, run as #561 on restarts of #560's night): 255, 1.52x the count, 1.57x at grade >= 255, 1.52x summed grade; 128 restores (#546). tPN is a Uint8Array and counts only below the allowance, so 255 is the ceiling */, tPN=TASKS_ON?new Uint16Array(CAP):null /* #600: two bytes, so an allowance above 255 can be tested (PREREG-pays1023.md); identical at 255 */;
+---
+> const TASK_PAYS=Math.min(65535,Math.max(1,__tk('__TASK_PAYS',4095)|0))   /* #600 SHIPPED with TASK_NFL 20 (PREREG-pays1023.md, run as #564 on restarts of #562's night): 1.21x the count, 1.30x at grade >= 255, 1.27x summed grade; TASK_PAYS=255 TASK_NFL=19 restore. Before: #548 SHIPPED (PREREG-pays255.md, run as #561 on restarts of #560's night): 255, 1.52x the count, 1.57x at grade >= 255, 1.52x summed grade; 128 restores (#546). tPN is a Uint8Array and counts only below the allowance, so 255 is the ceiling */, tPN=TASKS_ON?new Uint16Array(CAP):null /* #600: two bytes, so an allowance above 255 can be tested (PREREG-pays1023.md); identical at 255 */;
