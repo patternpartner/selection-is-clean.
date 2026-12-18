@@ -35089,3 +35089,11 @@ each compaction and credits each new function to its payee's quartile over the n
 28 / 25 / 21 / 12% at tick 4,000, 39 / 24 / 13 / 4% at 4,500 (a population dip, 1,487 alive). Moving half the bottom quartile's steps to
 the top predicts about 5% at 12 inputs and 5-15% at 8, under what a field pair or a mature set resolves (#505: about 4% with three runs
 against three, at best). Not built. **Cheap check, expensive experiment avoided**: the predictor exists, but it is too weak to carry a set.
+
+### #636 — THE PHONE WORLD'S INPUT CAP: 12 against 8, no (registered, `out-636/PREREG.md`)
+`#long` caps universes at 8 inputs, so a phone universe stops opening within minutes; #510 ties innovation to openings, and the cap was
+part of #462's memory bundle, never tested alone. Emulated phone (2 cores, DEVMEM=4), fresh fields, 1,500 s. Pair 1: cap 12 opened (10,
+10, 12 inputs), memory held (2,181 MB peak against 2,011), ticks level (1.003), but **S 0.864 (rule 0.90) and establishment 0.70**: on the
+same ticks the wider world found fewer new functions and established fewer. Its count at grade >= 255 was 226x, which is the wider space's
+grade, not building. The rule needed both pairs, so pair 2 was not run. The cap stays at 8. So on the phone the opening transient did not
+pay within 25 minutes; whether it pays over hours is not measured.
