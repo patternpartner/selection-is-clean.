@@ -10,3 +10,8 @@ memory bundle and never tested alone. Default fields open to 12.
   last 10 minutes rise under 10%; (S) B's S (sum over universes of n - boot at the final sample) >= 0.90 x A's; and (O) B's universes
   pass 8 inputs. If M fails and S/O hold -> a second set at 10. Otherwise no change.
 - Reported beside it: ticks, inputs held per universe, z255, est, per tick.
+
+## Result (pair 1; the rule needs both pairs, so pair 2 could not change it and was not run)
+a1 (cap 8): S 275,165,746, ticks 19,974, inputs 8/8/8, memory peak 2,011 MB. b1 (cap 12): S 237,675,584, ticks 20,028, inputs 10/10/12,
+peak 2,181 MB (last 10 minutes +1.6%). B/A: **S 0.864 (needs 0.90): FAIL**; memory pass; opening yes; establishment 0.70; z255 226x
+(mechanical: wider functions grade higher). **No change: `#long` keeps its cap at 8.**
