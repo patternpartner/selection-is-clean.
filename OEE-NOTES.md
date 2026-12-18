@@ -35079,3 +35079,13 @@ ticks) undercounts the work done. The engine's search was never touched; what a 
 - **Where a phone field's CPU goes** (`field-cpuprof.js`, `#long`, 600 s warm, 120 s profiled, 3 workers): `taskOpN` 19.7%, drawing about
   20% (`drawImage` 12.5, `stroke` 4.6, `renderArt` 2.4), `taskNeighbour` 10.2, `oSzB` 6.7, `vmStep` 5.8, `taskRebuild5` 5.6. Drawing here
   is software rasterising; a phone's GPU may take most of it, so this is not a basis for cutting drawing.
+
+### #635 — MOVING STEPS TO THE PRODUCTIVE: checked before building, predicted too small to resolve; not built
+#634 found every creature runs to the step allowance, so compute is spread evenly. If recent income (`rScore`, the EMA `REPL_RANK`
+ranks births by) predicted who finds NEW functions, a fixed total of steps moved toward the earners would find more at the same tick
+cost (unlike #534/#609, whose harder selection made ticks dearer). `lab/port/probe-alloc.js` splits the living into income quartiles at
+each compaction and credits each new function to its payee's quartile over the next 44 ticks (identity by birth tick; draws nothing).
+12 inputs (seed 11, ticks 1,000-1,500): new functions by quartile, top to bottom, 26 / 26 / 22 / 16%, newborns 10%. 8 inputs (seed 12):
+28 / 25 / 21 / 12% at tick 4,000, 39 / 24 / 13 / 4% at 4,500 (a population dip, 1,487 alive). Moving half the bottom quartile's steps to
+the top predicts about 5% at 12 inputs and 5-15% at 8, under what a field pair or a mature set resolves (#505: about 4% with three runs
+against three, at best). Not built. **Cheap check, expensive experiment avoided**: the predictor exists, but it is too weak to carry a set.
