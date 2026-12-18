@@ -35097,3 +35097,13 @@ part of #462's memory bundle, never tested alone. Emulated phone (2 cores, DEVME
 same ticks the wider world found fewer new functions and established fewer. Its count at grade >= 255 was 226x, which is the wider space's
 grade, not building. The rule needed both pairs, so pair 2 was not run. The cap stays at 8. So on the phone the opening transient did not
 pay within 25 minutes; whether it pays over hours is not measured.
+
+### #637 — AT THE CEILING NOVELTY IS STILL SELECTED: the shuffle control on a mature field, 0.25 (registered, `out-637/PREREG.md`)
+Every shuffle control so far ran on fresh fields, where programs are still evolving. A mature world pays most of its outputs and 70-85% of
+payments are new functions (#576), so the question was whether novelty there is the evolved programs generating on their own. Copies of
+#601's mature field (27 universes at 12 inputs), 1,200 s each, alone, one host: shipped against `#arms=TASK_SHUFFLE:1` (every payment to a
+random living creature). Over the last 10 minutes the shuffled field found **0.251** of the shipped field's new functions, **0.114 per
+tick** (it ran 2.2x the ticks: its creatures output less). The shipped field's rate ROSE across the run (5 -> 14 million a minute, part of
+it today's mechanisms spreading through a state saved under an older engine); the shuffled one sat at 3-4 million from the second minute.
+So the claim holds at the horizon a viewer's field reaches: novelty at the 12-input ceiling is selected, not only generated. One pair, a
+fourfold gap against the field's ~1.2x pair noise.

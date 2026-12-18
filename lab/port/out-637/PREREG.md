@@ -10,3 +10,8 @@ outputs are paid and 70-85% of payments are new functions (#576), so novelty the
 - **Reading (it changes the claim, not the engine).** B/A >= 0.80: at this horizon novelty at the ceiling is NOT selection-driven; the
   page must say so, and the next design targets selection at the ceiling. B/A <= 0.50: selection still drives it at the ceiling. Between:
   one pair cannot say; a second pair and a longer horizon.
+
+## Result
+A (shipped): S over the last 10 minutes 117,681,507 on 11,159 ticks; per-minute gain rising 5 -> 14 million over the run. B (shuffled, on in
+27 of 27): 29,483,051 on 24,465 ticks, flat at 3-4 million a minute. **B/A 0.251 (0.114 per tick): selection still drives novelty at the
+ceiling.** One pair, but four times outside the field's pair noise (about 1.2x).
