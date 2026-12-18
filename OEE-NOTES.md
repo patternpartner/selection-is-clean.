@@ -35056,3 +35056,26 @@ about 9-20 minutes of its time: closing a mature desktop field threw away its la
 slowly its universes ticked: mature desktop fields (#565, #576) badly, phone fields hardly (three universes, fast ticks). Per-leg rates
 read within a leg stand; anything read as the state a field carried from one leg to the next (ticks across legs, a night's cumulative
 ticks) undercounts the work done. The engine's search was never touched; what a viewer KEPT was.
+
+### #634 — THE NOVELTY COUNT IS NOT RE-FINDS (checked), and EVERY creature's run is cut by the step allowance (counters only)
+- **Re-finds.** Every field result reads `S`, each universe's count of functions new to it (`tSeenN`). The lifetime set it is judged against
+  is bounded (`TASK_SEENMAX`, two generations, #503), so a function unpaid for about two generations is forgotten, and a re-find of it counts
+  as new. #601f measured that for establishment (20-65% re-establishment late). For the count itself: `lab/port/probe-refind.js` wraps
+  `seen5Add` (every count passes through it) and checks each counted key against an unbounded shadow (a 2^32-bit map, 512 MB). The shadow's
+  own collisions (two functions, one 32-bit key) are subtracted as the map's fill at mid-window (`out-634/excess.js`).
+  12 inputs, seeds 11-13, 6,000 ticks (59-69 rotations, 118-139 million counted): excess re-finds 0.5-2.4 points around ticks 1,000-2,500,
+  then within 0.05 points of zero (observed equals the collision rate, 1.3-3.0%). 8 inputs, seeds 11-13, 10,000-11,000 ticks (72-106
+  rotations, 143-212 million counted; seeds 11 and 13 were stopped short of 12,000 by the job limit): 2-3 points in the ticks after the set
+  first rotates (2,000-4,000), then 0.1-0.4. **So at least about 96% of what this page has called new is new to the universe** (key-level),
+  at 8 inputs and at 12; the claim does not rest on a world re-making what it forgot. Two caveats: node worlds to 6,000-11,000 ticks, not a
+  night; and keys are 32 bits, so at a night's scale (billions) the RIG's union `F` is collision-bound (3.01 billion is 70% of the key space).
+- **The step allowance binds for every creature.** New counters (`tEv.runs`, `steps`, `capped`; `seen().ev`): the share of creatures' own
+  runs that end because they reached `TASK_STEPX` x program length. 12 inputs (seed 11): 39% at tick 500, 94% at 1,000, **99% from 1,500
+  on**, 126 steps a run against an allowance of about 128 (programs of 16). 8 inputs: **98.5% from tick 2,000**. Every program is a loop
+  that would run forever; the allowance, not the program, decides how much a creature computes, and what selection still moves is OUTPUTS
+  PER STEP (9.6 -> 30.1 a creature-tick by tick 3,000 at 12 inputs; #576's night 17.8 -> 46.9). That is the trend the measuring session
+  saw slowing. Not lifted: it would be the third lift of one allowance (#622, #626), the shape #545-#600 warns about, and it trades ticks for
+  steps. The question it raises is a design one: compute here is not something a creature spends or chooses.
+- **Where a phone field's CPU goes** (`field-cpuprof.js`, `#long`, 600 s warm, 120 s profiled, 3 workers): `taskOpN` 19.7%, drawing about
+  20% (`drawImage` 12.5, `stroke` 4.6, `renderArt` 2.4), `taskNeighbour` 10.2, `oSzB` 6.7, `vmStep` 5.8, `taskRebuild5` 5.6. Drawing here
+  is software rasterising; a phone's GPU may take most of it, so this is not a basis for cutting drawing.

@@ -10882,7 +10882,7 @@ const tE=TASKS_ON?new Float64Array(TASK_NF):null, tN=TASKS_ON?new Uint32Array(TA
 // snapshot (#368) and restored with it, so the history's "new functions" are new to the universe and not re-findings after a reload.
 // A readout: the world never reads it, and marking it draws nothing.
 const tSeen=TASKS_ON?new Uint8Array(TASK_NF):null; let tSeenN=0, tSeenBoot=0;   // tSeenBoot: how many a boot restored
-const tEv={reads:0,readHits:0,outs:0,paid:0,dirty:0,refused:0,trivial:0,spent:0,income:0,overflow:0,troph:0,sun:0};
+const tEv={runs:0,steps:0,capped:0,reads:0,readHits:0,outs:0,paid:0,dirty:0,refused:0,trivial:0,spent:0,income:0,overflow:0,troph:0,sun:0};
 /* #537: ESTABLISHMENT IN THE FIELD (instrument only; no draws, nothing reads it). #510's question, read by the engine: a function born (first ever paid in
    this universe) in 1,000-tick window w is ESTABLISHED when it is paid 50+ times in one later window. Per pool: tBW the birth window + 1 (0: not tracked, a pool
    for a function this universe had already found, as after a reload; negated once established), tNW payments this window.
@@ -26627,12 +26627,14 @@ function executeSoloVM0(){
     vmActions.fill(0); // #132: clears the authored-verb drives (8..15) as well as the eight built-ins
 
     _loopIt=0; __vmMode=VM_SOLO;__vmProg=prog;__vmN=nInst;__vmLen=nInst;   // #231: no partner, so sim/d/proximity are never read on this path
-    for(let ip=0,_ss=0,_sx=nInst*TASK_STEPX;ip<nInst&&_ss<_sx;ip++,_ss++){   /* #622: TASK_STEPX */
+    let _ss=0; const _sx=nInst*TASK_STEPX;   /* #634: the step count outlives the loop, for the cap counters below */
+    for(let ip=0;ip<nInst&&_ss<_sx;ip++,_ss++){   /* #622: TASK_STEPX */
       const inst=prog[ip];if(!inst)continue;
       const op=inst[0],src=inst[1],dst=inst[2],_k0=inst[3]; const k=Number.isFinite(_k0)?_k0:0; // NaN-FIX: k is an evolvable instruction immediate; a NaN here flows through case-4 (vmActions+=vmRegs*k) past the register clamp into amp/tend and poisons the fitness EMA.
       const si=Math.abs(src)%__vmRC,di=Math.abs(dst)%__vmRC;   // #200a
       ip=vmStep(op,src,dst,k,si,di,i,-1,ip);   // #231: j=-1, no partner
     }
+    if(TASKS_ON){ tEv.runs++; tEv.steps+=_ss; if(_ss>=_sx)tEv.capped++; }   /* #634: how often the step allowance cuts a creature's own run short (counters only) */
 
     for(let m=0;m<MEM_SIZE;m++)pMem[i*MEM_SIZE+m]=vmRegs[4+m];
 
