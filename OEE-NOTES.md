@@ -35107,3 +35107,14 @@ tick** (it ran 2.2x the ticks: its creatures output less). The shipped field's r
 it today's mechanisms spreading through a state saved under an older engine); the shuffled one sat at 3-4 million from the second minute.
 So the claim holds at the horizon a viewer's field reaches: novelty at the 12-input ceiling is selected, not only generated. One pair, a
 fourfold gap against the field's ~1.2x pair noise.
+
+### #638 — THE PHONE WORLD AT ITS CEILING IS SELECTED TOO: shuffled 0.0015 (registered, `out-638/PREREG.md`)
+#637's control on the user's world: a mature `#long` field (copies of `/home/user/ph-prof`, 3 universes at 8 inputs, 2 cores, DEVMEM=4,
+1,200 s), A = main's engine, B = the same file with `TASK_SHUFFLE` defaulting to 1. Over the last 10 minutes the shuffled field found
+**0.0015** of the shipped field's new functions (127,629 against 84.2 million), on five times the ticks, with what it did find shallow
+(mean grade 16 against 127). Far below #637's 0.25 at 12 inputs: in the phone world nearly all novelty depends on who is paid. One pair;
+the gap is several hundredfold against a ~1.2x pair noise.
+- **Output fates read off the same runs** (event counters, no new run): at the 12-input ceiling (#637 A) 75% of outputs are paid, 17%
+  refused as copies or complements of a word read that epoch, 8% trivial, none dirty; 57% of solo runs end at the step cap, 81 steps a run.
+  On the phone 64% paid, 16% refused, 7% trivial, 13% dirty, but dirt comes in bursts after an input opens and is 0 in every universe from
+  the fourteenth minute; 97% of runs end at the cap. No standing loss to build against there.
