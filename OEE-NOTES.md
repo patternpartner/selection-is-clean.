@@ -35118,3 +35118,28 @@ the gap is several hundredfold against a ~1.2x pair noise.
   refused as copies or complements of a word read that epoch, 8% trivial, none dirty; 57% of solo runs end at the step cap, 81 steps a run.
   On the phone 64% paid, 16% refused, 7% trivial, 13% dirty, but dirt comes in bursts after an input opens and is 0 in every universe from
   the fourteenth minute; 97% of runs end at the cap. No standing loss to build against there.
+
+### #577 — THE SHUFFLE CONTROL OVER CHAINED LEGS from #576's end state: the shuffled share falls 0.81 -> 0.59 -> 0.40; selected, and selection maintains the rate
+Measuring session, asked by the engine session after #637 (one 1,200 s pair from #601's state, shuffled 0.251 over its last 10 minutes).
+Registered before the first run (`lab/port/out-577/PREREG.md`). Copies of #576's end state (a fresh default field after a 20-leg night on
+#626's engine: 27 universes, 23 at 12 inputs and 4 at 11). A = shipped (`05b95a23f73b`); B = `#arms=TASK_SHUFFLE:1` (on in 27 of 27).
+Each arm chains its own copy; legs of 1,320 s in the order A1 B1 B2 A2 A3 B3, alone, one host (v3140, 2.30 GHz). S = new to each universe
+in the leg (n - boot); ticks counted within the leg.
+
+| leg | A: S / ticks / per tick | B: S / ticks / per tick | B/A count | per tick | last 10 min |
+|---|---|---|---|---|---|
+| 1 | 382.3M / 14,308 / 26,716 | 309.6M / 14,382 / 21,525 | 0.810 | 0.806 | 0.761 |
+| 2 | 376.5M / 14,216 / 26,482 | 222.4M / 18,913 / 11,761 | 0.591 | 0.444 | 0.554 |
+| 3 | 367.4M / 13,721 / 26,777 | 146.1M / 21,862 / 6,682 | **0.398** | 0.250 | 0.341 |
+
+- **Reading (registered: <= 0.5 in the last leg = selected): SELECTED at 66 minutes of each arm.** Of the three shapes asked about, it is
+  the falling one: the shipped field holds 26.5-26.8 thousand new functions a tick in all three legs, the shuffled one loses about 45% of
+  its rate per tick each leg (21.5k -> 11.8k -> 6.7k) and is still falling at the end (16 -> 6 million a minute across the run). What the
+  evolved programs carry generates for a while without selection; selection is what keeps the rate up. No floor was reached.
+- **The first leg alone would have read the other way** (0.81, inside the registered "not selected" band). From a state evolved under the
+  shipped engine the decay of a shuffled field takes tens of minutes to show. #637's 0.25 in its first 20 minutes came from #601's state,
+  where the shuffled field also ticked twice as fast; here the arms tick alike in leg 1 and B ticks faster only as it decays (1.0x, 1.33x,
+  1.59x A's ticks), so the per-tick ratio falls faster than the count.
+- **B3 crashed once** at t=180 (`page.evaluate: Target crashed`, renderer 8.1 GB, nothing else running) and was rerun from the autosave,
+  about 1,400 ticks later; the cut leg is kept as `B3-crashed.*`. Memory otherwise peaked at 9.0-10.2 GB a leg.
+- One state, one pair of chains. Nothing in the engine changes.

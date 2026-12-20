@@ -19,3 +19,8 @@ Question: over hours, does the shuffled field's share stay near 0.25, fall furth
 - **Decision.** Nothing in the engine changes either way. A reading of >= 0.8 means novelty at the ceiling is not selection-driven over
   hours, which the page must then say and the engine session's next design must target. A reading of <= 0.5 extends #637 to about 75
   minutes of each arm.
+
+## Result
+Leg B/A (count / per tick / last 10 minutes): 1: 0.810 / 0.806 / 0.761; 2: 0.591 / 0.444 / 0.554; **3: 0.398 / 0.250 / 0.341 -> SELECTED at
+this horizon.** Shipped per tick 26.7k, 26.5k, 26.8k; shuffled 21.5k, 11.8k, 6.7k: the falling shape. B3 crashed at t=180 (renderer 8.1 GB)
+and was rerun from the autosave, as registered. Written up as #577 in OEE-NOTES.md.
