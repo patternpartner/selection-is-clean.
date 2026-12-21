@@ -531,6 +531,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#579` (measuring session, the guard on `#640`): `#578`'s chains extended three legs: no collapse, B/A 1.20, 1.26, 1.27; B's collective
   decline was a cosmos law trial of a dearer birth (0.25 -> 0.549), judged and reverted in B4, after which it found 1.22x A's. Establishment
   under `TASK_PUB` 2 about a tenth of the old world's outside one regrowth burst (`#643`). `field-rate.js HIST=1` reads each universe's history rows.**
+  **`#580` (measuring session): a fresh default field through a night on `#640`'s engine: no collapse; the slower opening under `TASK_PUB` 2
+  costs nothing (27 of 27 at 12 inputs by leg 12, ahead of `#576` from leg 7); rate per tick 1.89x `#576` at matched cumulative ticks (two
+  hosts); per REAL MINUTE flat at 16-19M from leg 7 (`#647`). Establishment near zero until leg 13, then late and deep. 8.45 billion S.**
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);

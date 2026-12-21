@@ -35293,3 +35293,28 @@ null on the population line. The engine file is `e786a419cacb` byte for byte.
   #624's premise has expired; but the yield falls by half from pass 15.
 - **So at the ceiling a field is CPU-bound** at about one output per two steps, and the per-hour levers left are the cost of a step and
   new-per-output. Next: a profile of a mature field for byte-identical speed-ups (#517-#518 and #603 carried one for one).
+
+### #580 — A FRESH DEFAULT FIELD THROUGH A NIGHT ON #640's ENGINE (TASK_PUB 2): no collapse, the slower opening costs nothing, rate per tick 1.89x #576 at matched ticks
+Measuring session, asked by the engine session after #640 shipped `TASK_PUB` 2 (fresh fields under it opened more slowly at 18 minutes).
+Registered before leg 1 (`lab/port/PREREG-fieldnight17.md`, with a correction of the window to #576's computed cumulative ticks before any
+run). #576's design: a fresh default field, 27 universes, alone, engine pinned (`e786a419cacb`), 20 chained legs of 1,320 s, one host
+(v3140, 2.30 GHz), ticks counted within each leg. Reference #576 (engine `ee00cecc01af`, `TASK_PUB` 0, host v2771, 2.10 GHz).
+
+| | leg 1 | leg 3 | leg 7 | leg 12 | leg 20 | night |
+|---|---|---|---|---|---|---|
+| #580 new a tick | 10,681 | 24,769 | 28,127 | 30,688 | 34,901 | 8.45 billion S |
+| #576 new a tick | 3,434 | 13,385 | 14,863 | 17,582 | 26,031 | 5.85 billion S |
+| #580 universes at 12 inputs | 0 | 0 | 1 | 27 | 27 | |
+| #576 universes at 12 inputs | 0 | 0 | 0 | 11 | 23 | |
+| #580 / #576 established | 9 / 7,125 | 30 / 2,939 | 32 / 742 | 90 / 820 | 395 / 970 | |
+
+- **The three registered lines:** collapse none; opening does NOT cost (27 of 27 at 12 inputs by leg 12, against a bar of 6; slower only in
+  legs 1-3, ahead from leg 7); rate HOLDS by the registered fallback (#580 ended at 315,613 cumulative ticks, short of the window; over its
+  last three legs, cumulative 282,513-315,613, 34,456 new a tick against #576's 18,211 over the same ticks: **1.892**). Two hosts, ~1.1x apart
+  in clock: the size is approximate, the direction is not.
+- **Per real minute the night is flat** at 16-19 million new functions a minute from leg 7 to 20 (#576: 12-15 on the slower host); the rise
+  per tick is ticks slowing as programs lengthen (#647, read off this run). That is the number a viewer gets.
+- **Establishment** stayed at 9-192 a leg through leg 13 (#576 539-11,837 over the same legs), then rose to 110-504 in legs 13-20, with more
+  DEEP establishments than #576's in most of those legs (82-425 against 77-407). Under `TASK_PUB` 2 what establishes comes late and deep.
+- The payment allowance starts to bind late: paid per creature-epoch 3,140 of 4,095 by leg 20 and 0.8% of outputs dropped over it (0 before leg 9).
+- One field each, two hosts, engines differing in more than `TASK_PUB` (#576 ran before #633-#640).
