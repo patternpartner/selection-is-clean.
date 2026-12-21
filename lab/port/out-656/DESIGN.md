@@ -3,8 +3,9 @@
 Evidence: #583 (measuring session, fresh `#long` on da9adee, PUB 0): structured new functions per leg 125.4M, 34.6M, 10.7M; mean
 uncapped grade 0.44, 0.76, 0.86 of noise. So #652's 13x was a first-leg transient: at the 8-input ceiling the world drifts to
 coin-flip tables under either PUB. #581 (PUB 2): 0.86-0.90 of noise in every leg 2-20 while its count per minute doubled.
-Hypothesis: pay saturates at grade 255 and a coin-flip table at 8 inputs grades 951, so above 255 nothing pays for structure, and
-a new coin flip is the cheapest new thing; the world spends the shallow structured stock and then makes noise.
+Hypothesis (corrected by the measuring session: a coin-flip table grades 234 at 8 inputs, 951 is ten): at 8 inputs pay is the grade
+and the 255 ceiling sits ABOVE noise, so pay is largest for a coin flip; the world is paid most for noise and drifts to it once the
+shallow structured stock is spent. At 10+ inputs the ceiling sits below noise and pay cannot tell the two apart. A value rule either way.
 
 Knob: TASK_ZREFUSE = p. Past five inputs a function graded at or above p% of ZNOISE[m] is refused pay (as a trivial word is):
 no pool, no count, no ground write. 0 = off (byte-identical; checked at the end of #655's set).
