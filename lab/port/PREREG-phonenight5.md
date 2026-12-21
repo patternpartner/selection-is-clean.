@@ -17,3 +17,5 @@ flat per real minute at its ceiling, and when?
   - If C is never reached, or fewer than 5 legs follow it, the reading is INCONCLUSIVE and said so.
 - **Collapse** (as #576): a universe under 1,000 creatures for a whole leg is studied and reported at once.
 - Earlier phone nights (#571-#574) ran other engines and hosts; they are context, not a reference line.
+- **Added during leg 5 at the engine session's request (#650), reported, not a decision line:** per leg the uncapped grade of new functions
+  (zSum/zN) and its share of a random 8-input table's grade (234), `lab/port/z-phonenight.js`. #650 predicted ~0.85-0.9 of noise.
