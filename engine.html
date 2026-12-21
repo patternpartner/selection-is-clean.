@@ -11118,7 +11118,7 @@ const TASK_KEEPREG=TASK_OPEN&&(__tk('__TASK_KEEPREG',1)|0)!==0;
 /* #639: WHAT A CREATURE SHOWS ITS NEIGHBOURS. A READ copies a neighbour's last OUTPUT, whatever became of it. TASK_PUB 1 publishes an
    output only once it is paid (a trivial, refused or dirty word leaves the last paid word showing); 2 only a function new to the universe.
    0 is the world before, byte-identical; 2 is the default since #640. */
-const TASK_PUB=TASK_OPEN?(__tk('__TASK_PUB',2)|0):0;   /* #640 SHIPPED (PREREG-640.md): phone chain last leg 1.057, mature 12-input geo 1.096, fresh pairs 1.82/1.71; TASK_PUB=0 restores (9f92a13ef99b) */
+const TASK_PUB=TASK_OPEN?(__tk('__TASK_PUB',TASK_NMAX<=9?0:2)|0):0;   /* #652 SHIPPED (out-652/PREREG.md): where the ceiling is 9 inputs or fewer the default is 0 (structured new functions 13.2x, 14.9x, 10.4x in three phone pairs; count 0.73-0.76x; at 8 inputs PUB's novelty was 97-99% coin-flip tables, #650); TASK_PUB=2 restores. #640 SHIPPED (PREREG-640.md): phone chain last leg 1.057, mature 12-input geo 1.096, fresh pairs 1.82/1.71; TASK_PUB=0 restores (9f92a13ef99b) */
 /* #613 (tested, removed): one instruction redrawn every k ticks of a life (TASK_SOMA). Node, 12 inputs, seeds 11-12, 4,000 ticks: k=100
    found 0.85x and 0.67x of base, k=50 0.30x and 0.27x. A rewrite nothing selects mostly breaks a working program; the age decline of #612 is
    not a program running dry. */

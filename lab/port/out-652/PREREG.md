@@ -20,3 +20,12 @@ launch, pairs on one host: A1 B1, B2 A2, A3 B3. A pair split by a container rest
   sits within half of noise), and a mature 12-input set on the same ruler is registered next to decide the rest.
 - Otherwise -> no change, recorded; PUB's damage to structure at 8 inputs stays a node and phone-night reading.
 Expected from node: B/A about 10 on zLo, about 0.4 on S.
+
+## RESULT: PASSED in all three pairs; SHIPPED (TASK_PUB defaults to 0 where TASK_NMAX <= 9)
+| pair | zLo A / B | zLo B/A | S B/A | ticks B/A | est A / B |
+|---|---|---|---|---|---|
+| 1 (A1 B1) | 6.14M / 81.3M | 13.24 | 0.725 | 1.752 | 8 / 5,707 |
+| 2 (B2 A2) | 7.17M / 107.2M | 14.94 | 0.760 | 1.327 | 18 / 5,074 |
+| 3 (A3 B3) | 7.49M / 78.1M | 10.43 | 0.747 | 1.368 | 28 / 4,210 |
+All six runs on one host (6.18.44-fc-v3140, Xeon 2.10 GHz). Digests: 8 inputs 1cd4ca31 (was 6ab6fff9, which TASK_PUB=2 restores);
+TASKS 33b7d79c, no TASKS 19a9b957 and 12 inputs unchanged.

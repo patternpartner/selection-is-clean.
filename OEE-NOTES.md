@@ -35387,3 +35387,14 @@ half of noise for the span (binds only under 10 inputs). Node, 8 inputs, 2,500 t
 stays default 0 (an instrument for the next value question). What drives the noise is TASK_PUB: a READ sees only words new to the universe,
 so creatures build only on fresh words, and at 8 inputs fresh words compose into coin flips; without it they also read re-found, structured
 functions. Next: `#652`, registered before any run, decides PUB on the phone world on structured novelty.
+
+### #652 — THE PHONE WORLD STOPS PUBLISHING ONLY THE NEW: structured novelty 10-15x, SHIPPED (`TASK_PUB` 0 where `TASK_NMAX` <= 9)
+Registered before any run (`out-652/PREREG.md`), on a new ruler declared there: `zLo`, the new functions graded under half of a coin-flip
+table for their span (#650). Fresh `#long` fields, 1,200 s, alone, three pairs on one host, A shipped (PUB 2), B PUB 0:
+structured new functions B/A **13.24, 14.94, 10.43** (bar 2.0 in each); the count 0.725, 0.760, 0.747; ticks 1.75, 1.33, 1.37 (a READ
+that may see any output is cheaper than one that waits for a new word: a PUB 0 world ticks faster); establishment 8, 18, 28 against
+5,707, 5,074, 4,210 (#643's loss under PUB, undone). Under PUB 2 a phone field's 20 minutes held 6-7.5M structured new functions among 234-320M;
+under PUB 0, 78-107M among 175-243M. So the user's own world now finds about a quarter fewer distinct functions and ten times more that are
+not coin flips, and functions establish again. `TASK_PUB=2` restores (8-input digest 6ab6fff9; new 1cd4ca31). 12-input worlds keep PUB 2
+until `#653` (registered, mature 12-input field, same ruler) decides them. **Every ship judged on the plain count where the pay ceiling sits
+near noise is suspect the same way**: #639-#640's phone gate passed PUB on a count that was 97-99% coin flips.
