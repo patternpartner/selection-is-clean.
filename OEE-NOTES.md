@@ -35398,3 +35398,13 @@ under PUB 0, 78-107M among 175-243M. So the user's own world now finds about a q
 not coin flips, and functions establish again. `TASK_PUB=2` restores (8-input digest 6ab6fff9; new 1cd4ca31). 12-input worlds keep PUB 2
 until `#653` (registered, mature 12-input field, same ruler) decides them. **Every ship judged on the plain count where the pay ceiling sits
 near noise is suspect the same way**: #639-#640's phone gate passed PUB on a count that was 97-99% coin flips.
+
+### #653 — PUB IN A MATURE 12-INPUT FIELD, on structured novelty: PUB AHEAD on both rulers, no change (`out-653/PREREG.md`)
+Copies of the mature 12-input field (sw601), 1,300 s, three pairs on one host, A shipped (PUB 2), B PUB 0: structured new functions B/A
+0.764, 0.834, 0.759; count 0.725, 0.785, 0.786; ticks level (0.94-1.02). The registered "PUB stays at 12" line was 0.83 in each pair; pair 2
+missed it by 0.004, so the verdict is the registered "otherwise": nothing changes at 12 inputs (it keeps PUB 2, as #652 left it). **So PUB's
+effect on structure depends on the width of the space**: at 8 inputs it divides structured novelty by 10-15 (#652), at 12 it raises it by
+about a quarter over 22 minutes. A coin-flip 4,096-bit table is rare among what a 12-input world makes in those minutes (83-88% of its new
+functions are under half of noise); a coin-flip 256-bit one is most of what an 8-input world makes. What the 12-input world does after hours
+(#580: 0.81 of noise by leg 12) is the measuring session's `#582`, registered with a line: zLo per hour in legs 18-20 under half of legs 4-6
+while the count holds sends PUB 0 to a 12-input night pair.
