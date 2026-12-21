@@ -194,6 +194,13 @@ const readField = (page, ms, from, cap) => page.evaluate(async ([ms, from, cap])
     emit({ t: T_OFF + at, leg: LEG, J: J0, read: Math.round((Date.now() - t0) / 1000) - at, CL: cutLost || undefined, F, D: depth(), OPEN, learn: learnN, arms: Object.keys(arms).length ? arms : undefined, SWB: SWBN ? SWB : undefined, SWBN: SWBN || undefined, TOUR: TOUR.U ? TOUR : undefined, lost: lost.length ? lost : undefined, S, K, A, U, n5, M, MA, off, bad, sw, slots, errs: errs.length, final: !!final });
     // #495: the last sample checks the incremental reads against one full read: a function in the first got[s] records of a universe
     // that the union lacks was missed (records past got[s] were made after the incremental read and are not counted). Should be 0.
+    // #579: HIST=1 - at the last sample, every universe's history rows (the shell's hist_<slot>: alive, births, ... every ~250 ticks,
+    // kept across reloads; sim.worker.js histRow, read-only, no draws). Lets a chained leg read each universe's population through the leg.
+    if (process.env.HIST && final) { const hist = await page.evaluate(async () => { const o = {};
+        for (const el of [...document.querySelectorAll('iframe')]) { const m = (el.getAttribute('src') || '').match(/[?&]slot=([^&#]*)/); if (!m) continue;
+          try { const a = el.contentWindow && el.contentWindow.__field; if (a && a.history) o[m[1]] = a.history(); } catch (e) { o[m[1]] = { err: String(e && e.message) }; } }
+        return o; }).catch(e => ({ err: String(e && e.message) }));
+      emit({ t: T_OFF + at, leg: LEG, hist }); }
     if (INCR && final) { const full = await readField(page, 120000, {}, RCAP); /* #501: the first RCAP records of each universe */ let missed = 0, checked = 0;
       for (const [s, r] of full) { if (!r || !r.b64 || !r.in5) continue; const b = Buffer.from(r.b64, 'base64'), lim = Math.min(b.length >> 2, got[s] | 0);
         for (let j = 0; j < lim; j++) { checked++; if (!union5.has(b.readUInt32LE(j * 4))) missed++; } }
