@@ -35223,3 +35223,27 @@ question, not a retraction. It is the third time a registration left out a capac
 **The next registration of anything touching what creatures read names establishment as a guard or says why not.** Whether a world in
 which nothing spreads as a word is the artwork's claim is the open question this leaves; a variant that publishes established functions
 as well would be built from theory, not from a measured result, so it is not built yet.
+
+### #579 — #578's CHAINS EXTENDED (the guard on #640's ship): no collapse; B's collective decline was a birth-cost law trial, reverted; B/A 1.20-1.27
+Measuring session, asked by the engine session after #640 shipped `TASK_PUB` 2 with #578's phone chain as one part. Registered before A4
+(`lab/port/out-579/PREREG.md`): COLLAPSE = any B universe under 500 creatures at any history row or read, or with no births across a leg;
+crossed by B and not A -> revert. Same chains, engines (A `9f92a13ef99b`, B `e83167ad9838` = the shipped world), emulation and host (v3140) as
+#578; legs A4 B4 B5 A5 A6 B6. New in `field-rate.js`: `HIST=1` records every universe's history rows (the shell's `hist_<slot>`: alive,
+births and more every ~250 ticks, kept across reloads) at each leg's end; read-only.
+
+| leg | A: S / ticks / per tick | B: S / ticks / per tick | B/A | per tick | collective B/A |
+|---|---|---|---|---|---|
+| 4 | 412.6M / 5,786 / 71,318 | 496.3M / 6,721 / 73,838 | 1.203 | 1.035 | 0.675 |
+| 5 | 427.2M / 5,839 / 73,170 | 538.1M / 6,301 / 85,396 | 1.259 | 1.167 | 1.217 |
+| 6 | 414.4M / 5,460 / 75,895 | 526.9M / 5,568 / 94,630 | **1.272** | 1.247 | **1.217** |
+
+- **Collapse line not crossed; the ship stands** (B's collective above 500 throughout, 1.217x A's collective in the last leg).
+- **What #578's decline was:** B's collective held a cosmos law TRIAL raising `BIRTH_ENERGY_COST` 0.25 -> 0.549 (#528's mechanism: a universe
+  proposing its own dearer birth). Its history rows: births ~680 per 250 ticks in B3 against ~1,100 in its neighbours, then 0 in B3's last
+  interval while income kept flowing; alive 1,391 -> 760. In B4 it held at 745-790 with births running, the trial was judged and REVERTED
+  (bec back to 0.25, trial null), and it read 1,721 at B4's end. Probation clocks run past due in both arms (A's collective's
+  `LAW_PROBATION` trial at -2,585): probably the clock restarting at each reload (#601b's shape), not checked.
+- **Establishment (#643's request, reported, not a decision line):** A 334 / 244 / 213 a leg, almost all from one universe (u1) and almost all
+  deep; B 446 / 4 / 21, the 446 a burst in the regrowing collective. With #578's legs (A 14, 289, 322; B 30, 11, 37) B establishes about a
+  tenth of A outside that burst, agreeing with the engine session's #643.
+- One state, one pair of chains, 132 minutes an arm across #578-#579.

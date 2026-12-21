@@ -12,3 +12,10 @@ by the shell across reloads. Also logged per leg: each universe's alive at the l
   0.549, overdue (probation remaining -532 at B3's end); its births fell to 0 in the last history interval of B3 and alive to 760. Whether
   the trial is judged and reverted during B4 is part of what this run shows. The line above is unchanged by it.
 - Engine session told at B4's end if B's collective is under 700.
+
+## Result
+Collapse line: **not crossed** in either arm (B's lowest history row 745, in B4; every universe had births in every leg). B's collective stayed
+above 500 and in the last leg found **1.217x** A's collective (>= 0.8): **the ship stands.** Whole-field B/A on S: 1.203, 1.259, 1.272 (per tick
+1.035, 1.167, 1.247). B's collective's birth-cost trial (0.25 -> 0.549) was judged and reverted during B4; it regrew to 1,721 by B4's read.
+Establishment (#643's request, reported): A 334, 244, 213 a leg (nearly all in u1, nearly all deep); B 446 (a burst in the regrowing
+collective), 4, 21. Written up as #579 in OEE-NOTES.md.
