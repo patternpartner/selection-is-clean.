@@ -35408,3 +35408,14 @@ about a quarter over 22 minutes. A coin-flip 4,096-bit table is rare among what 
 functions are under half of noise); a coin-flip 256-bit one is most of what an 8-input world makes. What the 12-input world does after hours
 (#580: 0.81 of noise by leg 12) is the measuring session's `#582`, registered with a line: zLo per hour in legs 18-20 under half of legs 4-6
 while the count holds sends PUB 0 to a 12-input night pair.
+
+### #654 — THE PHONE WORLD'S COUNT-SHIPPED MECHANISMS, re-read on structured novelty: none costs it (node screen, `out-654/DESIGN.md`)
+#652 showed the phone world's count was 97-99% coin flips under PUB 2, so every mechanism shipped on that count was suspect. Under the new
+PUB 0 default, 8 inputs, 4,000 ticks (at the ceiling), seeds 11-13, each switched off alone, structured new functions (zLo) against the
+shipped world: LOOP 0.027-0.049 (count 0.07-0.12); the step and payment lift (#626) 0.48-0.52; immediate rebuilds (#622's RBFULL)
+0.52-0.61; the ground 0.56, 0.82, 0.62; working memory (#484) 0.45, 1.02, 0.38; LOOPRD 0.77, 0.24, 1.14. So nothing shipped on the
+count costs structure: the first three carry it on 3 of 3, the rest lean that way or are mixed. Two of them (LOOPRD, working memory)
+raise the UNSTRUCTURED share on 3 of 3 (off is more structured, 0.66-0.80 against 0.57-0.66) while adding structured functions in
+absolute terms: they buy both. **#457b's new words in the ground is DORMANT**: it acts only past a creature's payment allowance, which
+at 4,095 nobody reaches (byte-identical off, 3 of 3; #576's night read gNew 0 in every leg). Kept for `TASK_PAYS=255`'s restore. No
+field set: the decision table sent nothing there. Node, three seeds, one horizon.
