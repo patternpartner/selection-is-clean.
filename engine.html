@@ -10849,6 +10849,15 @@ const TASK_SZ4=TASKS_ON?(()=>{ const s='5>;:;:>::>8;8;:6;:>:>:B<===;=;>9:>8;===;
 /* #609 (tested, removed): counting only pay for a function new to the universe toward the income rank that allots births. Fields
    run alone, #long, 1,200 s: A1 35.4M distinct functions, B1 33.8M (0.956x; ticks 52,166 against 49,258). The registered rule
    (both B more than 10% above both A) could not pass after B1, so B2 and A2 were not run. */
+/* #650: STRUCTURED NOVELTY. The grade of a coin-flip table of m inputs (lab/port/probe-noise.js, measured for m=5..12: 26 56 114 234 473 951 1,901
+   3,809; doubling past 12). tEv.zLo counts the new functions (sampled as zSum is) graded under half of
+   that for their span, tEv.zQ under a quarter. A count, read-only: a size grade is largest for noise (#542), and in #580's night 99.7% of
+   what was new sat above the pay ceiling at 0.81 of noise, so the plain count no longer says how much of the novelty is structure. */
+const ZNOISE=(()=>{ const a=new Float64Array(33), R=[26,56,114,234,473,951,1901,3809]; for(let m=0;m<33;m++)a[m]=m<5?R[0]:m<=12?R[m-5]:3809*Math.pow(2,m-12); return a; })();   /* means of 300 random tables a span (probe-noise.js, NR=300) */
+/* #651 TASK_ZNCAP (percent; 0 off, the default): the paid grade of a function over m>5 inputs stops at that share of a coin-flip table's
+   grade for m. The world's ceiling of 255 sits above noise at 8 inputs (234) and below it from 10, so a phone world (TASK_NMAX 8) paid most
+   for noise: in node its new functions were 0.88 of noise and 1-3% structured (#650). At 50 the cap binds only under 10 inputs. */
+const TASK_ZNCAP=Math.max(0,__tk('__TASK_ZNCAP',0)|0);
 let oZ0Key=0, oZ0V=0, oZ0W=1; const TASK_ZSAMP=Math.max(1,__tk('__TASK_ZSAMP',64)|0);   /* #603: the uncapped-grade instrument samples 1 key in this many past 5 inputs (1: every key, as before). #610: 64 (was 8), agreed with the measuring session: zSum and z255 are x64 estimates, keyed on the function (deterministic, draws nothing); a mature run's ~2.5M samples sit 30-60x under run-to-run noise. A small universe's per-window z255 is NOT exact. */
 const TASK_SZ=(TASK_IN===5)?new Uint8Array(TASK_NF):TASK_SZ4;   // #392: the grade per function index (per SLOT at five inputs)
 const tKey=(TASK_IN===5)?new Uint32Array(TASK_NF):null, tSlots=(TASK_IN===5)?new Int32Array(TASK_NF):null; let tSlotN=0;   // #392: slot -> canonical truth table (0 = empty); the slots in use
@@ -11209,7 +11218,7 @@ function oSzB(off,m,neg,cap){ if(m===5){ let x=oF[off]; if(neg)x=~x; x>>>=0; ret
   const r=cap-a-4; if(r<1)return cap; return a+4+oSzB(off+h,m-1,neg,r); }
 function oSlot(key,m){ let h=Math.imul(key,2654435761)>>>TASK_NFS;
   for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===key)return h; if(k===0){ oFNeed(); if(tSlotN>=TASK_NF*0.9){ if(TASK_RBFULL){ taskRebuild5(); tK.fill(-1); tEv.rbFull=(tEv.rbFull|0)+1; return oSlot(key,m); } tEv.full=(tEv.full|0)+1; return -1; }
-      let z, z0; if(m===5){ z0=taskSz5(key); z=z0; oZ0Key=key; oZ0V=z0; oZ0W=1; } else { z=Math.max(1,Math.min(255,oSzB(0,m,false,255)));   /* #603: the world's grade stops at 255; the uncapped one (zSum only) for 1 key in TASK_ZSAMP, weighted */
+      let z, z0; if(m===5){ z0=taskSz5(key); z=z0; oZ0Key=key; oZ0V=z0; oZ0W=1; } else { const zc=TASK_ZNCAP>0?Math.max(1,Math.min(255,Math.floor(TASK_ZNCAP*ZNOISE[m]/100))):255; z=Math.max(1,Math.min(zc,oSzB(0,m,false,zc)));   /* #603: the world's grade stops at 255; the uncapped one (zSum only) for 1 key in TASK_ZSAMP, weighted */
         if(TASK_ZSAMP<=1||((key>>>0)%TASK_ZSAMP)===0){ z0=oSz(0,m,false); oZ0Key=key; oZ0V=z0; oZ0W=TASK_ZSAMP>1?TASK_ZSAMP:1; } } tKey[h]=key; TASK_SZ[h]=z; oM[h]=m; oC[h]=oDeps(m); tCap[h]=TASK_CAP*z*(oZE>TASK_ZREF?TASK_ZREF/oZE:1); tRes[h]=tCap[h]; if(TASK_LAZYR)tResAt[h]=tRefillN; tSlots[tSlotN++]=h; if(estPend!==null){ const i=estPendFind(key); if(i>=0&&estPB[i]>0){ tBW[h]=estPB[i]; tNW[h]=Math.floor((tick+estBase)/1000)===estPendW?estPN[i]:0; estPB[i]=0; } } return h; } } return -1; }
 function oHash(arr,off,neg){ let h=2166136261; for(let x=0;x<oWD;x++){ const v=neg?~arr[off+x]:arr[off+x]; h=Math.imul(h^v,16777619); h^=h>>>13; } return h>>>0; }
 /* #601 TASK_SWAP (an input replaced at the 12-input ceiling) was REMOVED by #602 after #566's field set: 0.685x the establishments (needed 3x). */
@@ -11342,7 +11351,7 @@ function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o
   if(m>5){ const h=1<<(m-6); let lo=0, hi=0xFFFFFFFF; for(let x=0;x<h;x++){ lo|=oF[x]; hi&=oF[h+x]; } if(lo===0&&hi===0xFFFFFFFF){ tEv.trivial++; iTriv[i]++; return; } }   // a bare input past the fifth
   if(tPE[i]===e&&(TASK_PAYS===1||tPN[i]>=TASK_PAYS)){ if(TASK_GNEW&&tG!==null&&!seen5Has(key))groundNew(i,key,m,WD,e); return; } const T=oSlot(key,m); if(T<0)return; const _gl=oGl!==null&&oGl[kD]===1;
   if(tPE[i]!==e){ tPE[i]=e; tPN[i]=1; } else tPN[i]++; tLastK[i]=T; oZE+=(TASK_SZ[T]-oZE)/500; oWin.paid++; if(oC[T]===tNin)oWin.top++;
-  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,Math.min(255,TASK_SZ[T]),oC[T]); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
+  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,Math.min(255,TASK_SZ[T]),oC[T]); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; { const zr=m>=5?ZNOISE[m]:1; if(oZ0V<0.5*zr)tEv.zLo=(tEv.zLo|0)+oZ0W; if(oZ0V<0.25*zr)tEv.zQ=(tEv.zQ|0)+oZ0W; } } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
   if(tG!==null){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=TASK_SZ[T]; if(OWM===WD)oCpy(oG,b,oF,0,WD); else for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; }
   if(__taskOnPay!==null)__taskOnPay(i,T,kD); tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; if(REPL_RANK)rPay(P,g); const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
   if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let n=0; for(let q=0;q<4;q++) if(tK[kD*4+q]>=0)n++; if(n){ const tx=TASK_TROPH*g/n; for(let q=0;q<4;q++){ const k=tK[kD*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
@@ -11360,7 +11369,7 @@ function taskOutPub(i,kD,D,e,WD,o){   /* #639: TASK_PUB's output: judged first, 
     if(oCanOn){ let v=0; for(let q=0;q<32;q++){ const k=oRow[q]; v|=((oW[D+(k>>>5)]>>>(k&31))&1)<<q; } tLast[i]=v>>>0; } else tLast[i]=oW[D]; tLastK[i]=T; }
   const _gl=oGl!==null&&oGl[kD]===1;
   if(tPE[i]!==e){ tPE[i]=e; tPN[i]=1; } else tPN[i]++; oZE+=(TASK_SZ[T]-oZE)/500; oWin.paid++; if(oC[T]===tNin)oWin.top++;
-  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,Math.min(255,TASK_SZ[T]),oC[T]); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
+  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,Math.min(255,TASK_SZ[T]),oC[T]); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; { const zr=m>=5?ZNOISE[m]:1; if(oZ0V<0.5*zr)tEv.zLo=(tEv.zLo|0)+oZ0W; if(oZ0V<0.25*zr)tEv.zQ=(tEv.zQ|0)+oZ0W; } } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
   if(tG!==null){ const c=sunCell(i), b=c*OWM, sA=oFLz>=0?oW:oF, so=oFLz>=0?oFLz:0; tG[c]=key; tGZ[c]=TASK_SZ[T]; if(OWM===WD)oCpy(oG,b,sA,so,WD); else for(let x=0;x<OWM;x++)oG[b+x]=sA[so+(x&(WD-1))]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; }
   if(__taskOnPay!==null){ oFNeed(); __taskOnPay(i,T,kD); } tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; if(REPL_RANK)rPay(P,g); const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
   if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let n=0; for(let q=0;q<4;q++) if(tK[kD*4+q]>=0)n++; if(n){ const tx=TASK_TROPH*g/n; for(let q=0;q<4;q++){ const k=tK[kD*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
@@ -28173,6 +28182,7 @@ function axisStats(d){ if(d<0||d>=DIMS)d=DIMS-1; const B=4; const cnt=new Int32A
   Vb/=gn; Vw=wTot>0?Vw/wTot:0; const R=(Vb+Vw)>1e-9?Vb/(Vb+Vw):0;
   return {d, ent:+ent.toFixed(3), Vtot:+Vtot.toFixed(4), R:+R.toFixed(3), lineages:lsum.size, n:gn}; }
 
+const FIELD_UPD=(()=>{ const v=__tk('__FIELD_UPD',2)|0; return v===0||v===1?v:2; })(); let __fieldUpdN=0;
 function loop(){
   if(__schedHalted())return;  // #240: paced/watchdog timers can outlive a single __schedTimer cancel
   if(!__lawDefaults)lawDefaultsSnap();   // #227: no save was restored -> the declarations are the defaults
@@ -28416,7 +28426,10 @@ function loop(){
 
   updateParticleReflex();
   decayNeighborModels(); // Pe31: neighbor models fade if partners stop interacting
-  if(performance.now()-frameStart<80) updateField();
+  /* #649 FIELD_UPD: the medium's update ran only when the tick so far took under 80 ms of WALL time, so a field's world depended on the
+     machine (a mature field skips it on nearly every tick; node, whose clock stands still inside a tick, never skips it; a faster engine
+     runs it more often). 2 = that clock gate (default, the shipped world), 1 = every tick, 0 = never. __fieldUpdN counts the runs. */
+  if(FIELD_UPD===1||(FIELD_UPD===2&&performance.now()-frameStart<80)){ updateField(); __fieldUpdN++; if(typeof tEv!=='undefined'&&tEv)tEv.fUpd=(tEv.fUpd|0)+1; }
 
   if(tick%60===0){
     let alive=0,totalAmp=0,totalRes=0,_sumX128=0,_sumY128=0,_sumX2128=0,_sumY2128=0,_tfup132=0,_tf2up133=0;

@@ -35333,3 +35333,57 @@ run). #576's design: a fresh default field, 27 universes, alone, engine pinned (
 - Found on the way, not changed: taskOutPub's "bare input past the fifth" trivial check never fires (`hi&=` makes `hi` an int32, so
   an all-ones half reads -1, never `0xFFFFFFFF`). The bare inputs 6-12 and their complements are paid as functions. Seven functions;
   changing it would change the world, so it is left as a named defect.
+  Measured (`lab/port/digest.js` now prints `bareHi`, `bareHiN`, `outs`; a counting copy): bare high inputs and their complements are
+  0.04% and 0.01% of payments in two 8-input worlds by 2,500 ticks, 2.25% in a world started at 12 inputs (1,500 ticks), all at grade 1.
+
+### #649 — THE MEDIUM'S UPDATE RAN ON WALL TIME: a field's world depended on the machine (instrument `FIELD_UPD`, default unchanged)
+Looking for why `#631`'s faster, world-identical page found LESS (0.83x, every shipped run above both fast ones), and why byte-identical
+speed-ups have carried to the count by less than their ticks (`#603` ticks 1.28x, count 1.17x; `#605`-`#608` 1.053x, 1.015x): the loop runs
+`updateField()` (diffusion and decay of field, field2, rootField, the signal layers; no random draws) only `if(performance.now()-frameStart<80)`.
+A mature field's tick takes far longer than 80 ms, so it nearly never runs there; node's harness clock stands still inside a tick, so in
+node it ALWAYS runs; a fresh field runs it on its fast early ticks, and a faster engine on more of them. Every node result on this page
+ran a world whose medium decays, and every mature field one whose medium does not.
+- `FIELD_UPD` (2 = the clock gate, default and byte-identical: digests 33b7d79c, 6ab6fff9, 2d79dabd, 19a9b957; 1 = every tick, which IS
+  node's world; 0 = never, which is a mature field's). `tEv.fUpd` counts the runs (field-rate slot column 12).
+- **Node, never against always, new functions by the horizon:** 8 inputs 2,500 ticks: 1.028, 0.962, 0.981 (seeds 11-13); 12 inputs 1,500
+  ticks: 0.990. No direction, inside draw-order noise (#397). So the medium does not visibly feed the computing world, and it is probably
+  NOT what made `#631`'s fast page find less. That stays unexplained.
+- Default unchanged: a field set could not resolve a few percent, and nothing measured says either fixed choice finds more. The coupling
+  is named so that a reader comparing node with a field, or a fast page with a slow one, knows the medium differs between them.
+
+### #650 — WHAT IS NEW IS DRIFTING TO COIN-FLIP TABLES: on the phone world 97-99% of the count is near-noise (instrument, counters)
+A size grade is largest for a random table (#542), and #542 found the night's new functions at about 0.4 of noise. Re-read on every night
+the measuring session has logged (`zSum/zN` per leg, late legs, against the 12-input coin-flip grade):
+
+| night | engine | late grade of new functions | of noise |
+|---|---|---|---|
+| #557-#565 (`ln9`-`ln14`) | before LOOP | 1,000-1,850, flat | 0.26-0.49 |
+| #576 (`fn1`) | LOOP, LOOPRD, STEPX 8, PAYS 4095, PUB 0 | 2,147 at leg 20, still rising | 0.56 |
+| #580 (`fn2`) | + TASK_PUB 2 | about 3,070 from leg 12 | 0.81 |
+
+Coin-flip grades measured per span (`probe-noise.js`, 300 tables each, oSz): m=5..12: 26, 56, 114, 234, 473, 951, 1,901, 3,809. They now
+sit in the engine as `ZNOISE`, with two read-only counters: `tEv.zLo` (new functions under half of noise for their span) and `tEv.zQ`
+(under a quarter), sampled as zSum is; `sim.worker.js` passes them (and `fUpd`) to field rigs; `digest.js` prints them. Digests unchanged.
+Node histograms (`out-650/`, a copy of the engine logs every new function's grade in tenths of noise, `an.js`/`an2.js`; 2,500 ticks,
+exact grades, late 500-tick windows):
+- **12 inputs (started at 12):** shipped seed 11: 14.1M new, 51% under half of noise, 12% at 0.8 or more, and the structured count per
+  window FALLS (10.8M -> 7.1M) as the share drifts; seed 12: 93% structured. LOOPRD off: 5.2M, all structured; LOOP off: 3.2M, all
+  structured: the loops ADD structured novelty as well as noise. PUB off (seed 11): 13.1M, 59-79% structured: level with PUB on.
+  The payment-shuffle control: 0.45M a window, all shallow (0.05 of noise): selection is what makes depth at all.
+- **8 inputs (the `#long` phone world's ceiling, started at 5):** shipped, seeds 11 and 12: 12.9M and 15.3M new a window, **1-3% under half of
+  noise, mean 0.88-0.90 of noise.** PUB off: 5.2M, **60-79% structured, mean 0.37-0.46.** On the phone world PUB multiplies the count about
+  2.5x and divides the structured count by about 15.
+- **Confirmed in a field by the measuring session's #581** (phone night, e786a419cacb): new functions at 0.55 of noise in leg 1, 0.87-0.88
+  in legs 2-4, as predicted before they read it.
+**So the claim's number has a contaminant.** A 256-bit coin-flip table is new by construction; on the phone world the count is mostly that.
+At 12 inputs the late field also reads 0.81 of noise under PUB, against 0.56 (and rising) without it. Every ship since #625 that was judged
+on a count or on the count above grade 255 could have been rewarded for noise; #627 warned of exactly this for pay, and it arrived through
+reads instead.
+
+### #651 — A PAY CAP RELATIVE TO NOISE (`TASK_ZNCAP`): no effect; the drift comes through what a READ sees, not through pay
+The pay ceiling (255) sits ABOVE noise at 8 inputs (234), so a phone world pays most for coin flips; `TASK_ZNCAP=50` caps the paid grade at
+half of noise for the span (binds only under 10 inputs). Node, 8 inputs, 2,500 ticks: seed 11 0.86-0.88 of noise and 2-4% structured
+(shipped 0.86-0.88, 2-3%), seed 12 0.87-0.89, 1-2% (shipped 0.86-0.90, 1-2%); with PUB off too it is PUB off's world (0.37-0.45). The knob
+stays default 0 (an instrument for the next value question). What drives the noise is TASK_PUB: a READ sees only words new to the universe,
+so creatures build only on fresh words, and at 8 inputs fresh words compose into coin flips; without it they also read re-found, structured
+functions. Next: `#652`, registered before any run, decides PUB on the phone world on structured novelty.
