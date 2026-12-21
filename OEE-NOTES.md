@@ -35118,3 +35118,18 @@ the gap is several hundredfold against a ~1.2x pair noise.
   refused as copies or complements of a word read that epoch, 8% trivial, none dirty; 57% of solo runs end at the step cap, 81 steps a run.
   On the phone 64% paid, 16% refused, 7% trivial, 13% dirty, but dirt comes in bursts after an input opens and is 0 in every universe from
   the fourteenth minute; 97% of runs end at the cap. No standing loss to build against there.
+
+### #639 — WHAT A CREATURE SHOWS ITS NEIGHBOURS (`TASK_PUB`): ahead at the 12-input ceiling, level per hour on the phone; NOT SHIPPED
+A READ copies a neighbour's last OUTPUT, whatever became of it. Node probes (8 inputs, seeds 11-12, 500-tick windows): in the window after
+every opening 34-61% of outputs are DIRTY, because a dirty word is published, read and spread (11-75% of read hits return a word not in
+the payment table; at 12 inputs mature, 5%). In a fresh default field over 20 minutes 21% of all outputs were dirty and 24% refused.
+`TASK_PUB` (opt-in, 0 byte-identical on all four digests) judges an output before publishing it: 1 publishes paid outputs only, 2 only
+functions new to the universe (a reader that finds nothing fresh reads the ground). Registered set (`out-639/PREREG.md`):
+- **Design, one fresh pair:** 1.90x S at 18 minutes, the union 1.84x, mean formula size of what was new 1.70x, ticks 0.96x, dirty 21% -> 2%.
+- **Mature 12-input restarts (#601's field), 3 pairs: S 1.212 / 1.143 / 1.049, geo 1.133; grade >= 255 geo 1.160; ticks level. PASS.**
+- **Phone gate (mature `#long`): 0.925, FAIL** (bar 0.95). 1.43x per tick, 0.63x the ticks: the phone world paid 1.6x the outputs per VM
+  step, and at 8 inputs a payment's fixed work outweighs the word ops. Both arms ended at 8.5-8.8 million a minute, which suggests the
+  phone world is close to bound by the cost of a payment, not by what its creatures make. One pair.
+- **So the default stays 0.** What it shows: dirt spreading after openings and junk-copy reads cost a desktop field a large share of its
+  outputs; the phone's per-payment cost is the next thing to look at (a payment path cheaper at small widths would help any change that
+  pays more). A desktop-only default would be a new registration, not this one.

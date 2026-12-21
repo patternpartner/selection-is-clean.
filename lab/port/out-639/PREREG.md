@@ -13,3 +13,12 @@ per run; a pair split by a container restart is re-run whole.
 **SHIP** (default `TASK_PUB` 2) if, in set 1, the geometric mean of the three pairs' S ratios >= 1.10, at least 2 of 3 pairs > 1.00, and
 the geometric mean of the z255 ratios >= 0.90; AND set 2's gate passes; AND set 3 passes. **NOT SHIP** if set 1's S geo mean < 1.00, or the
 phone gate fails. Otherwise INCONCLUSIVE: the default stays 0.
+
+## Result: NOT SHIP (the phone gate failed). The default stays 0; `TASK_PUB` stays as an opt-in knob.
+- **Set 1 (mature 12-input), PASS:** S 1.212 / 1.143 / 1.049 (geometric mean 1.133, 3 of 3 above 1), z255 1.318 / 1.128 / 1.051
+  (geo 1.160), ticks 0.997 / 0.958 / 0.970. Six runs, one host (v3140), no restart.
+- **Set 2 (phone gate), FAIL:** S over the last 10 minutes 0.925 (bar 0.95); memory peak 0.607 (passes). Per tick B found 1.43x by the end
+  (21.4 against 15.0 thousand a tick) on 0.63x the ticks (4,173 against 6,662 in the window). B paid 80% of its outputs (A 51%; dirty
+  0.9% against 16%, refused 12% against 26%), 1.6x the payments per VM step, and at 8 inputs a payment's fixed work (grade, table, lifetime
+  record, ground) is dear against a 256-bit word: B ran 0.70x the steps a minute. At the end both found about 8.5-8.8 million a minute.
+- **Set 3 not run:** with the gate failed it could not change the verdict.
