@@ -14,3 +14,9 @@ one 20-minute phone gate at 0.925 (bar 0.95), with its per-tick lead still widen
 - **Reading (registered by the engine session):** B/A of S in the LAST leg (A3 against B3): **>= 1.00 the phone passes; <= 0.95 fails;
   between, inconclusive.** If a container restart moves the host between A3 and B3, the last leg is read per tick as well, and said so;
   a leg cut by a restart or crash is rerun from the autosave and the cut one kept.
+
+## Result
+B/A of S per leg: 1.150, 1.175, **1.057 (A3 against B3) -> THE PHONE PASSES** (registered: >= 1.00). Per tick 1.185, 1.245, 1.037; ticks
+0.971, 0.944, 1.019; paid per VM step 1.035, 1.022, 0.978. All six legs on one host (v3140, 2.30 GHz), restored 3 of 3 every leg, `ev.full` 0.
+Not a registered guard, but worth reading before shipping: B's `collective` universe ended B2 with 979 creatures and B3 with 760 (A's held
+1,702-1,785 in every leg), while still finding about as much as A's (103M and 70M against 70-85M). Written up as #578 in OEE-NOTES.md.

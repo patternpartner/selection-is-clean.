@@ -35158,3 +35158,23 @@ functions new to the universe (a reader that finds nothing fresh reads the groun
 - **So the default stays 0.** What it shows: dirt spreading after openings and junk-copy reads cost a desktop field a large share of its
   outputs; the phone's per-payment cost is the next thing to look at (a payment path cheaper at small widths would help any change that
   pays more). A desktop-only default would be a new registration, not this one.
+
+### #578 — THE PHONE GATE FOR TASK_PUB=2 OVER CHAINED LEGS (#640 part 1): B/A 1.150, 1.175, 1.057; THE PHONE PASSES
+Measuring session, the phone part of the engine session's #640 (registered in `lab/port/PREREG-640.md` and `lab/port/out-578/PREREG.md`
+before the first run). #639's 20-minute phone gate had failed at 0.925 with B's per-tick lead still widening.
+Copies of #574's end state (`#long`, 3 universes at the 8-input ceiling; `/home/user/ph-prof` is not on this container). A = main
+`9f92a13ef99b`; B = the same engine with `TASK_PUB` defaulting to 2 (`e83167ad9838`). Emulated as #571 (2 cores, DEVMEM=4, JANK=1),
+legs of 1,320 s, A1 B1 B2 A2 A3 B3, each arm chaining its own copy, one host throughout (v3140, 2.30 GHz).
+
+| leg | A: S / ticks / per tick / paid per step | B: S / ticks / per tick / paid per step | B/A | per tick | ticks |
+|---|---|---|---|---|---|
+| 1 | 414.0M / 6,475 / 63,935 / 0.206 | 476.3M / 6,285 / 75,777 / 0.213 | 1.150 | 1.185 | 0.971 |
+| 2 | 402.9M / 6,261 / 64,354 / 0.263 | 473.6M / 5,912 / 80,105 / 0.269 | 1.175 | 1.245 | 0.944 |
+| 3 | 440.7M / 6,158 / 71,566 / 0.284 | 465.7M / 6,274 / 74,230 / 0.277 | **1.057** | 1.037 | 1.019 |
+
+- **Reading (registered: last leg >= 1.00 passes, <= 0.95 fails): THE PHONE PASSES at 1.057.** From this state B ticked about as fast as A
+  (0.94-1.02x, against #639's 0.63x), so its per-tick lead carried into the count. The lead narrowed in the last leg (A3 rose to 71.6k a tick).
+- **Not a registered guard, read it before shipping:** B's `collective` universe ended B2 with 979 creatures and B3 with 760, where A's held
+  1,702-1,785 every leg and B's other two held 1,650-1,747. It still found as much as A's (103M, 70M against 70-85M). One universe, two legs:
+  a decline, not a collapse, and not diagnosed.
+- One state (evolved under #625's engine), one pair of chains, 66 minutes an arm. Engine default decision: the engine session's (#640).
