@@ -28173,6 +28173,7 @@ function axisStats(d){ if(d<0||d>=DIMS)d=DIMS-1; const B=4; const cnt=new Int32A
   Vb/=gn; Vw=wTot>0?Vw/wTot:0; const R=(Vb+Vw)>1e-9?Vb/(Vb+Vw):0;
   return {d, ent:+ent.toFixed(3), Vtot:+Vtot.toFixed(4), R:+R.toFixed(3), lineages:lsum.size, n:gn}; }
 
+const FIELD_UPD=(()=>{ const v=__tk('__FIELD_UPD',2)|0; return v===0||v===1?v:2; })(); let __fieldUpdN=0;
 function loop(){
   if(__schedHalted())return;  // #240: paced/watchdog timers can outlive a single __schedTimer cancel
   if(!__lawDefaults)lawDefaultsSnap();   // #227: no save was restored -> the declarations are the defaults
@@ -28416,7 +28417,10 @@ function loop(){
 
   updateParticleReflex();
   decayNeighborModels(); // Pe31: neighbor models fade if partners stop interacting
-  if(performance.now()-frameStart<80) updateField();
+  /* #649 FIELD_UPD: the medium's update ran only when the tick so far took under 80 ms of WALL time, so a field's world depended on the
+     machine (a mature field skips it on nearly every tick; node, whose clock stands still inside a tick, never skips it; a faster engine
+     runs it more often). 2 = that clock gate (default, the shipped world), 1 = every tick, 0 = never. __fieldUpdN counts the runs. */
+  if(FIELD_UPD===1||(FIELD_UPD===2&&performance.now()-frameStart<80)){ updateField(); __fieldUpdN++; if(typeof tEv!=='undefined'&&tEv)tEv.fUpd=(tEv.fUpd|0)+1; }
 
   if(tick%60===0){
     let alive=0,totalAmp=0,totalRes=0,_sumX128=0,_sumY128=0,_sumX2128=0,_sumY2128=0,_tfup132=0,_tf2up133=0;

@@ -35333,3 +35333,20 @@ run). #576's design: a fresh default field, 27 universes, alone, engine pinned (
 - Found on the way, not changed: taskOutPub's "bare input past the fifth" trivial check never fires (`hi&=` makes `hi` an int32, so
   an all-ones half reads -1, never `0xFFFFFFFF`). The bare inputs 6-12 and their complements are paid as functions. Seven functions;
   changing it would change the world, so it is left as a named defect.
+  Measured (`lab/port/digest.js` now prints `bareHi`, `bareHiN`, `outs`; a counting copy): bare high inputs and their complements are
+  0.04% and 0.01% of payments in two 8-input worlds by 2,500 ticks, 2.25% in a world started at 12 inputs (1,500 ticks), all at grade 1.
+
+### #649 — THE MEDIUM'S UPDATE RAN ON WALL TIME: a field's world depended on the machine (instrument `FIELD_UPD`, default unchanged)
+Looking for why `#631`'s faster, world-identical page found LESS (0.83x, every shipped run above both fast ones), and why byte-identical
+speed-ups have carried to the count by less than their ticks (`#603` ticks 1.28x, count 1.17x; `#605`-`#608` 1.053x, 1.015x): the loop runs
+`updateField()` (diffusion and decay of field, field2, rootField, the signal layers; no random draws) only `if(performance.now()-frameStart<80)`.
+A mature field's tick takes far longer than 80 ms, so it nearly never runs there; node's harness clock stands still inside a tick, so in
+node it ALWAYS runs; a fresh field runs it on its fast early ticks, and a faster engine on more of them. Every node result on this page
+ran a world whose medium decays, and every mature field one whose medium does not.
+- `FIELD_UPD` (2 = the clock gate, default and byte-identical: digests 33b7d79c, 6ab6fff9, 2d79dabd, 19a9b957; 1 = every tick, which IS
+  node's world; 0 = never, which is a mature field's). `tEv.fUpd` counts the runs (field-rate slot column 12).
+- **Node, never against always, new functions by the horizon:** 8 inputs 2,500 ticks: 1.028, 0.962, 0.981 (seeds 11-13); 12 inputs 1,500
+  ticks: 0.990. No direction, inside draw-order noise (#397). So the medium does not visibly feed the computing world, and it is probably
+  NOT what made `#631`'s fast page find less. That stays unexplained.
+- Default unchanged: a field set could not resolve a few percent, and nothing measured says either fixed choice finds more. The coupling
+  is named so that a reader comparing node with a field, or a fast page with a slow one, knows the medium differs between them.
