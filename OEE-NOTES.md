@@ -35202,3 +35202,24 @@ see its cost; a fresh field's night on this engine is the measurement for it. `T
   and the ground was still overwritten by every payment, re-pays of known functions included. Writing only new functions: 0.23x the new
   functions by tick 600 (seed 11) and 0.71x by tick 2,500 (seed 12). The re-paid functions a ground holds are good material to read;
   with #446 and #436, a place's ground is worth its own newest PAYMENT, not its newest discovery. Knob removed.
+
+### #643 — what #640 costs: ESTABLISHMENT falls to about nothing (no guard read it)
+No registered ruler of #639/#640 read establishment (`tEv.est`: a function paid 50+ times in a later 1,000-tick window; `estD` the
+same at grade > 8). Read afterwards from the same runs:
+- **Fresh fields, 18 minutes:** A 285 and 3,115, B **0 and 0**. Design pair: A 654, B 0.
+- **Phone (#639's pair, window):** A 651, B 82 (0.13x).
+- **Mature 12-input:** 0 in every run of both arms (one 20-minute load; #601c's cross-load counting does not reach inside one load).
+- **Node, 8-input world, seed 11, per 1,000 ticks** (`TASK_PUB` 0 / 1 / 2): est 0, 1,201, 312, 147 / 0, 10, 1, 1 / 0, 5, 1, 1;
+  deep (`estD`) 0, 31, 101, 17 / all 0 / all 0. New to the universe per window: 3.0M, 7.0M, 14.5M, 14.4M / 5.1M, 22.8M, 26.3M, 26.3M /
+  7.5M, 25.0M, 26.2M, 26.8M.
+So **settings 1 and 2 both remove it**, and with it the deep establishments too. Why, in the counter's terms: a function establishes when
+many creatures are paid for it in one window. A creature is refused a copy (or complement) of a word it read, so many creatures computing
+the same function means many creatures reading the same inputs; under `TASK_PUB` a word is visible only once, so inputs no longer
+circulate and the functions built from them do not coincide. Re-pays of known functions continue (a quarter to a third of payments at 8
+inputs) but are spread thin. **What this does to the claim:** the count and the depth of what is new both rose, and what used to
+establish (#543: mostly simple functions from a finite stock, some deeper) now does not. Under the template a measure worse on one ruler
+and better on another is SPLIT; #640's registration did not name establishment, so the ship stands as registered and this is a NEW
+question, not a retraction. It is the third time a registration left out a capacity ruler that moved (#475 opening, #628 opening, this).
+**The next registration of anything touching what creatures read names establishment as a guard or says why not.** Whether a world in
+which nothing spreads as a word is the artwork's claim is the open question this leaves; a variant that publishes established functions
+as well would be built from theory, not from a measured result, so it is not built yet.
