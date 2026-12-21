@@ -10854,6 +10854,10 @@ const TASK_SZ4=TASKS_ON?(()=>{ const s='5>;:;:>::>8;8;:6;:>:>:B<===;=;>9:>8;===;
    that for their span, tEv.zQ under a quarter. A count, read-only: a size grade is largest for noise (#542), and in #580's night 99.7% of
    what was new sat above the pay ceiling at 0.81 of noise, so the plain count no longer says how much of the novelty is structure. */
 const ZNOISE=(()=>{ const a=new Float64Array(33), R=[26,56,114,234,473,951,1901,3809]; for(let m=0;m<33;m++)a[m]=m<5?R[0]:m<=12?R[m-5]:3809*Math.pow(2,m-12); return a; })();   /* means of 300 random tables a span (probe-noise.js, NR=300) */
+/* #651 TASK_ZNCAP (percent; 0 off, the default): the paid grade of a function over m>5 inputs stops at that share of a coin-flip table's
+   grade for m. The world's ceiling of 255 sits above noise at 8 inputs (234) and below it from 10, so a phone world (TASK_NMAX 8) paid most
+   for noise: in node its new functions were 0.88 of noise and 1-3% structured (#650). At 50 the cap binds only under 10 inputs. */
+const TASK_ZNCAP=Math.max(0,__tk('__TASK_ZNCAP',0)|0);
 let oZ0Key=0, oZ0V=0, oZ0W=1; const TASK_ZSAMP=Math.max(1,__tk('__TASK_ZSAMP',64)|0);   /* #603: the uncapped-grade instrument samples 1 key in this many past 5 inputs (1: every key, as before). #610: 64 (was 8), agreed with the measuring session: zSum and z255 are x64 estimates, keyed on the function (deterministic, draws nothing); a mature run's ~2.5M samples sit 30-60x under run-to-run noise. A small universe's per-window z255 is NOT exact. */
 const TASK_SZ=(TASK_IN===5)?new Uint8Array(TASK_NF):TASK_SZ4;   // #392: the grade per function index (per SLOT at five inputs)
 const tKey=(TASK_IN===5)?new Uint32Array(TASK_NF):null, tSlots=(TASK_IN===5)?new Int32Array(TASK_NF):null; let tSlotN=0;   // #392: slot -> canonical truth table (0 = empty); the slots in use
@@ -11214,7 +11218,7 @@ function oSzB(off,m,neg,cap){ if(m===5){ let x=oF[off]; if(neg)x=~x; x>>>=0; ret
   const r=cap-a-4; if(r<1)return cap; return a+4+oSzB(off+h,m-1,neg,r); }
 function oSlot(key,m){ let h=Math.imul(key,2654435761)>>>TASK_NFS;
   for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===key)return h; if(k===0){ oFNeed(); if(tSlotN>=TASK_NF*0.9){ if(TASK_RBFULL){ taskRebuild5(); tK.fill(-1); tEv.rbFull=(tEv.rbFull|0)+1; return oSlot(key,m); } tEv.full=(tEv.full|0)+1; return -1; }
-      let z, z0; if(m===5){ z0=taskSz5(key); z=z0; oZ0Key=key; oZ0V=z0; oZ0W=1; } else { z=Math.max(1,Math.min(255,oSzB(0,m,false,255)));   /* #603: the world's grade stops at 255; the uncapped one (zSum only) for 1 key in TASK_ZSAMP, weighted */
+      let z, z0; if(m===5){ z0=taskSz5(key); z=z0; oZ0Key=key; oZ0V=z0; oZ0W=1; } else { const zc=TASK_ZNCAP>0?Math.max(1,Math.min(255,Math.floor(TASK_ZNCAP*ZNOISE[m]/100))):255; z=Math.max(1,Math.min(zc,oSzB(0,m,false,zc)));   /* #603: the world's grade stops at 255; the uncapped one (zSum only) for 1 key in TASK_ZSAMP, weighted */
         if(TASK_ZSAMP<=1||((key>>>0)%TASK_ZSAMP)===0){ z0=oSz(0,m,false); oZ0Key=key; oZ0V=z0; oZ0W=TASK_ZSAMP>1?TASK_ZSAMP:1; } } tKey[h]=key; TASK_SZ[h]=z; oM[h]=m; oC[h]=oDeps(m); tCap[h]=TASK_CAP*z*(oZE>TASK_ZREF?TASK_ZREF/oZE:1); tRes[h]=tCap[h]; if(TASK_LAZYR)tResAt[h]=tRefillN; tSlots[tSlotN++]=h; if(estPend!==null){ const i=estPendFind(key); if(i>=0&&estPB[i]>0){ tBW[h]=estPB[i]; tNW[h]=Math.floor((tick+estBase)/1000)===estPendW?estPN[i]:0; estPB[i]=0; } } return h; } } return -1; }
 function oHash(arr,off,neg){ let h=2166136261; for(let x=0;x<oWD;x++){ const v=neg?~arr[off+x]:arr[off+x]; h=Math.imul(h^v,16777619); h^=h>>>13; } return h>>>0; }
 /* #601 TASK_SWAP (an input replaced at the 12-input ceiling) was REMOVED by #602 after #566's field set: 0.685x the establishments (needed 3x). */
