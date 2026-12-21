@@ -20,5 +20,5 @@ for(const l of Object.keys(legs).map(Number).sort((a,b)=>a-b)){const g=legs[l],f
 // counts re-finds of what the bounded set forgot (#601f). Per universe per leg: ticks this leg (total ticks less the last leg's) and new/tick.
 {const prev={};console.log('--- per universe: new this leg (n - boot), ticks this leg, new per tick');
  for(const l of Object.keys(legs).map(Number).sort((a,b)=>a-b)){const f=legs[l].fin;if(!f)continue;const row=[];let sn=0,st=0;
-  for(const s of f.slots){const nw=(s[3]|0)-(s[4]|0),tk=(s[1]|0)-(prev[s[0]]||0);prev[s[0]]=s[1]|0;sn+=nw;st+=tk;row.push(s[0]+' '+(nw/1e6).toFixed(1)+'M/'+tk+'='+(tk?Math.round(nw/tk):'-'));}
+  for(const s of f.slots){const u32=x=>{x=+x||0;return x<0?x+4294967296:x;},nw=u32(s[3])-u32(s[4]),tk=(s[1]|0)-(prev[s[0]]||0);prev[s[0]]=s[1]|0;sn+=nw;st+=tk;row.push(s[0]+' '+(nw/1e6).toFixed(1)+'M/'+tk+'='+(tk?Math.round(nw/tk):'-'));}
   console.log('leg',l,row.join('  '),' field',(sn/1e6).toFixed(1)+'M/'+st+'='+Math.round(sn/Math.max(1,st)));}}
