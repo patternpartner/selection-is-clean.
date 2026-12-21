@@ -35192,3 +35192,13 @@ copies. **Not settled before the ship:** (1) in the phone chain one B universe f
 finding as much; #579 extends both chains with a registered collapse line, and crossing it reverts the default. (2) A fresh field OPENS
 more slowly (no universe at seven inputs at 18 minutes in either B field, 1 and 6 in A): #475's warning, and the 18-minute count does not
 see its cost; a fresh field's night on this engine is the measurement for it. `TASK_PUB=0` restores (`9f92a13ef99b`).
+
+### #641-#642 — two small things after #640, neither shipped
+- **#641, the payment table's rebuild at 8 inputs (node, measured, not shipped).** Under `TASK_PUB` 2 the 8-input world fills its 2^20 table
+  and rebuilds it every ~21 ticks (109 rebuilds in 2,500 ticks), 6-10% of node time. A counting sort on age in place of the comparator
+  sort, and `Math.pow(1-TASK_RATE,d)` memoised by d, are byte-identical on all four digests and cut rebuild time 23% (24.6 s -> 19.0 s),
+  about 2% of the run, which the run-to-run spread of total time (254 against 265 s) swallows. Not shipped: a field cannot see 2% (#631).
+- **#642, a ground written only by NEW functions (`TASK_GNEWONLY`, node, removed).** #640 sends six times as many reads to the ground,
+  and the ground was still overwritten by every payment, re-pays of known functions included. Writing only new functions: 0.23x the new
+  functions by tick 600 (seed 11) and 0.71x by tick 2,500 (seed 12). The re-paid functions a ground holds are good material to read;
+  with #446 and #436, a place's ground is worth its own newest PAYMENT, not its newest discovery. Knob removed.
