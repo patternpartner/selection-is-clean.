@@ -536,7 +536,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   world (8 inputs) under PUB 2, 97-99% of new functions sit above half of noise (node, two seeds; #581's phone night 0.87-0.88); PUB off, 60-79%
   under. A coin-flip table is new by construction. **Read `tEv.zLo` (new functions under half of noise for their span; also `zQ`, a quarter)
   beside any count**, and register structured novelty as a ruler for anything that changes what creatures read or build on. `#651`: capping pay
-  at half of noise (`TASK_ZNCAP`) changed nothing; the drift comes through reads. `#652` decides PUB on the phone world on `zLo`.
+  at half of noise (`TASK_ZNCAP`) changed nothing; the drift comes through reads.
+  **`#652`: SHIPPED, `TASK_PUB` 0 where `TASK_NMAX` <= 9 (the phone world).** Three phone pairs: structured new functions 13.2x, 14.9x,
+  10.4x; count 0.73-0.76x; ticks 1.33-1.75x; establishment back (4,210-5,707 against 8-28). `TASK_PUB=2` restores (8-input digest 6ab6fff9;
+  new 1cd4ca31). `#653` decides 12 inputs on the same ruler.
   **`#580` (measuring session): a fresh default field through a night on `#640`'s engine: no collapse; the slower opening under `TASK_PUB` 2
   costs nothing (27 of 27 at 12 inputs by leg 12, ahead of `#576` from leg 7); rate per tick 1.89x `#576` at matched cumulative ticks (two
   hosts); per REAL MINUTE flat at 16-19M from leg 7 (`#647`). Establishment near zero until leg 13, then late and deep. 8.45 billion S.**
