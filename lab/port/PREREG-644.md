@@ -17,3 +17,14 @@ so it cannot resolve a 1.1x effect here); ticks, mean creatures, outputs per run
 **Decision.** All three pass: SHIP `TASK_POPMAX` 1,200 under TASKS (`TASK_POPMAX=0` restores), new digests recorded, message the measuring
 session. Parts 1 and 2 pass, 3 fails: NOT SHIP (a fresh field is the first thing a viewer sees), and the next design is a cap that grows
 from the founders' size. 1 or 2 fails: NOT SHIP, knob removed, recorded as #644's null.
+
+## Result: NOT SHIP (part 2 failed on its first pair; the remaining runs could not change the decision and were not run)
+- Part 1, mature 12-input: late 1.116 / 1.219 (geo **1.166**), whole 1.208 / 1.101, z255 1.374 / 1.230 (geo 1.300), ticks 1.19 / 1.16,
+  creatures 1,199 against ~1,678. PASS. Quiet: the three shipped runs (design and set) read 99.2, 102.2 and 99.7M in the last 10 minutes;
+  the two 1,200 runs 114.1 and 121.5M.
+- Part 2, phone: pair 1 late **0.820**, whole 0.763, z255 0.390. Part 2 needs both pairs > 1.00: FAIL. The phone is too noisy for two pairs
+  to resolve this: two runs of the SHIPPED engine from the same saved state (design p-a, set s-p-a1) read 198M and 134M (1.48x), and the
+  design's "outputs per run rose to 42-62 under the cap" did not reproduce (36-37 in s-p-b1). The design's phone 1.44 and the set's 0.82
+  are both inside that spread. Run s-p-a2 was stopped two minutes in (files kept as `out-644/stopped-*`); part 3 was not run.
+- Establishment: phone 74 against 93; mature 0 in every run.
+The mature result is a new experiment's design, not this one's verdict: `PREREG-645.md`.

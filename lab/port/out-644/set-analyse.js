@@ -5,8 +5,9 @@ const z=r=>r.slots.reduce((x,s)=>x+(s[12].z255||0),0), est=r=>r.slots.reduce((x,
 const n7=r=>Object.entries(r.OPEN.n).reduce((x,[k,v])=>x+(+k>=7?v:0),0);
 const late=(L,t0)=>{ const i=L.findIndex(r=>r.t>=t0); return L.at(-1).S-L[i].S; };
 const geo=a=>Math.exp(a.reduce((x,v)=>x+Math.log(v),0)/a.length);
+const PFX=process.env.PFX||'s';
 for(const [part,pairs,t0] of [['m',[1,2],600],['p',[1,2],600],['f',[1,2],540]]){ const L=[],W=[],Z=[],O7=[0,0];
-  for(const k of pairs){ const a=rd(`s-${part}-a${k}`), b=rd(`s-${part}-b${k}`); if(!a||!b||!fs.existsSync(`${O}/s-${part}-a${k}.done`)||!fs.existsSync(`${O}/s-${part}-b${k}.done`))continue;
+  for(const k of pairs){ const a=rd(`${PFX}-${part}-a${k}`), b=rd(`${PFX}-${part}-b${k}`); if(!a||!b||!fs.existsSync(`${O}/${PFX}-${part}-a${k}.done`)||!fs.existsSync(`${O}/${PFX}-${part}-b${k}.done`))continue;
     const A=a.at(-1),B=b.at(-1); const l=late(b,t0)/late(a,t0), w=B.S/A.S, zz=z(B)/z(A); L.push(l); W.push(w); Z.push(zz); O7[0]+=n7(A); O7[1]+=n7(B);
     console.log(part+k,'late',l.toFixed(3),'whole',w.toFixed(3),'z255',zz.toFixed(3),'ticks',((B.K-b[0].K)/(A.K-a[0].K)).toFixed(3),'alive',al(A),al(B),'est',est(A),est(B),'7+',n7(A),n7(B)); }
   if(L.length) console.log(part,'geo late',geo(L).toFixed(3),'whole',geo(W).toFixed(3),'z255',geo(Z).toFixed(3),'7+ A/B',O7.join('/')); }

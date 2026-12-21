@@ -35247,3 +35247,15 @@ births and more every ~250 ticks, kept across reloads) at each leg's end; read-o
   deep; B 446 / 4 / 21, the 446 a burst in the regrowing collective. With #578's legs (A 14, 289, 322; B 30, 11, 37) B establishes about a
   tenth of A outside that burst, agreeing with the engine session's #643.
 - One state, one pair of chains, 132 minutes an arm across #578-#579.
+
+### #644 — a population held under the array (`TASK_POPMAX`): NOT SHIPPED as registered; mature ahead, phone unresolved
+Since the payment lifts, every universe fills ~1,700 of its 1,800 slots (fresh, mature, phone): income overflows the store (#529), so
+K=100's price, which held #416's fields at about half, holds nothing. `TASK_POPMAX` n refuses ranked births above n living (off by
+default, byte-identical). Design (`lab/port/out-644`): at 900 a mature 12-input field found 1.074x (1.57x the ticks, ~1.27x per
+creature-tick); on the phone 0.856x in all and 1.448x in the last 10 minutes; at 1,200 the phone read 0.931 and 1.439. Decision set
+(`PREREG-644.md`) on 1,200: **mature PASS** (late 1.116 / 1.219, geo 1.166; z255 geo 1.300; three shipped runs within 3% of each other in the
+last 10 minutes, 99.2-102.2M, against 114.1 and 121.5M), **phone FAIL** on its first pair (late 0.820, whole 0.763, z255 0.39). The phone
+cannot resolve this with pairs: two runs of the shipped engine from one saved state read 198M and 134M (1.48x), and the design's "outputs
+per run rise under the cap" (42-62 against 30-34) did not reproduce (36-37). **A 20-minute phone pair is noise at this size**; #639's single
+phone gate (0.925) and this design's 1.44 are the same lesson. The remaining runs could not change the verdict and were not run. The
+mature result goes forward as a new experiment, the cap only where the world is wide (`PREREG-645.md`).
