@@ -528,6 +528,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#578` (measuring session, `#640`'s phone part): `TASK_PUB=2` on the phone world over chained legs from `#574`'s end state: B/A 1.150, 1.175,
   1.057 in the last leg: the phone PASSES (registered >= 1.00), on ticks level with A (unlike `#639`'s 0.63x). B's `collective` universe fell
   to 979 then 760 creatures (A's held ~1,750) while finding as much: unregistered, undiagnosed.**
+  **`#579` (measuring session, the guard on `#640`): `#578`'s chains extended three legs: no collapse, B/A 1.20, 1.26, 1.27; B's collective
+  decline was a cosmos law trial of a dearer birth (0.25 -> 0.549), judged and reverted in B4, after which it found 1.22x A's. Establishment
+  under `TASK_PUB` 2 about a tenth of the old world's outside one regrowth burst (`#643`). `field-rate.js HIST=1` reads each universe's history rows.**
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
