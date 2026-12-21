@@ -35259,3 +35259,7 @@ cannot resolve this with pairs: two runs of the shipped engine from one saved st
 per run rise under the cap" (42-62 against 30-34) did not reproduce (36-37). **A 20-minute phone pair is noise at this size**; #639's single
 phone gate (0.925) and this design's 1.44 are the same lesson. The remaining runs could not change the verdict and were not run. The
 mature result goes forward as a new experiment, the cap only where the world is wide (`PREREG-645.md`).
+- **#640's second caveat closed by the measuring session's #580 (a fresh default field's night on `e786a419cacb`):** the slower opening of
+  legs 1-3 does not cost at the night's horizon. At the end of leg 12, 27 of 27 universes were at 12 inputs (registered line: fewer than 6
+  costs; #576 had 11), and #580 overtook #576 by leg 7. Per tick, legs 9-12 ran 29.6-30.7k (#576 at the same legs 15.8-17.6k, on another host). No collapse.
+  Establishment held at 30-90 a leg (#576: 545-820), so #643 stands through a night.
