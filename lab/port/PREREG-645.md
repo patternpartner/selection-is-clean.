@@ -11,3 +11,10 @@ every run below is new. The proposal: `TASK_POPMAX` defaults to 1,200 where `TAS
 **Reported:** ticks, creatures, establishment, outputs per run.
 **Decision.** Both pass: SHIP the cap where `TASK_NMAX` > 8 (`TASK_POPMAX=0` restores), 8-input digest checked unchanged, measuring session told,
 and a phone verdict left to a design that resolves its noise (chained legs). Either fails: NOT SHIP, the knob stays off for a phone design only.
+
+## Result: NOT SHIP (part 1 failed on its first pair; the rest could not change it and was not run)
+- Part 2, fresh, pair 1: whole 0.874, late 0.795, z255 0/0 (no new function reached 255 in either arm of an 18-minute fresh field: the guard
+  reads n/a), 7+ inputs 0/0. Pair 2 was stopped a minute in (`out-644/stopped-t-f-b2.*`).
+- Part 1, mature, pair 1: late **0.956**, whole 1.039, z255 1.174, ticks 1.26. Needs both pairs > 1.00: FAIL.
+- Pooled over every mature run of #644 and #645 (not a decision): last 10 minutes, shipped 99.2, 102.2, 99.7, 104.1M (mean 101.3, SD 2.3%),
+  capped at 1,200 114.1, 121.5, 99.5M (mean 111.7, 1.10x, SD 10%). No universe collapsed in any capped run (minimum 1,195 creatures).

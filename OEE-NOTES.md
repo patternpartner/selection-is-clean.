@@ -35263,3 +35263,10 @@ mature result goes forward as a new experiment, the cap only where the world is 
   legs 1-3 does not cost at the night's horizon. At the end of leg 12, 27 of 27 universes were at 12 inputs (registered line: fewer than 6
   costs; #576 had 11), and #580 overtook #576 by leg 7. Per tick, legs 9-12 ran 29.6-30.7k (#576 at the same legs 15.8-17.6k, on another host). No collapse.
   Establishment held at 30-90 a leg (#576: 545-820), so #643 stands through a night.
+
+### #645 — the 1,200 cap in wide worlds only: NOT SHIPPED (a fresh field loses, a mature pair fell under 1.00)
+`PREREG-645.md`. Fresh pair 1: 0.874 in all (late 0.795). Mature pair 1: late 0.956 (whole 1.039, z255 1.174). Both were registered fails, and the rest was not run.
+Pooled over every mature run of #644-#645: shipped 101.3M in the last 10 minutes (four runs, SD 2.3%) against capped 111.7M (three
+runs, 1.10x, SD 10%). So the cap is about a tenth ahead in a mature field, but scattered, and it costs a fresh field. **The cap costs while
+a world is opening and pays once it sits at its ceiling.** That is the design of #646: a cap that engages only at the input ceiling, so a fresh field is
+untouched by construction, judged on enough mature runs to resolve 10%.
