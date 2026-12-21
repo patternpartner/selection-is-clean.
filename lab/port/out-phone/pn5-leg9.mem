@@ -1,0 +1,2 @@
+5 total=1566 798:--type=renderer 197:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 110:--type=utility 99:--type=renderer 88:--type=gpu-process 71:--type=renderer 
+10 total=1814 1036:--type=renderer 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 110:--type=utility 100:--type=gpu-process 99:--type=renderer 71:--type=renderer 
