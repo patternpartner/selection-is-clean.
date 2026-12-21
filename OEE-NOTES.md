@@ -35247,3 +35247,49 @@ births and more every ~250 ticks, kept across reloads) at each leg's end; read-o
   deep; B 446 / 4 / 21, the 446 a burst in the regrowing collective. With #578's legs (A 14, 289, 322; B 30, 11, 37) B establishes about a
   tenth of A outside that burst, agreeing with the engine session's #643.
 - One state, one pair of chains, 132 minutes an arm across #578-#579.
+
+### #644 — a population held under the array (`TASK_POPMAX`): NOT SHIPPED as registered; mature ahead, phone unresolved
+Since the payment lifts, every universe fills ~1,700 of its 1,800 slots (fresh, mature, phone): income overflows the store (#529), so
+K=100's price, which held #416's fields at about half, holds nothing. `TASK_POPMAX` n refuses ranked births above n living (off by
+default, byte-identical). Design (`lab/port/out-644`): at 900 a mature 12-input field found 1.074x (1.57x the ticks, ~1.27x per
+creature-tick); on the phone 0.856x in all and 1.448x in the last 10 minutes; at 1,200 the phone read 0.931 and 1.439. Decision set
+(`PREREG-644.md`) on 1,200: **mature PASS** (late 1.116 / 1.219, geo 1.166; z255 geo 1.300; three shipped runs within 3% of each other in the
+last 10 minutes, 99.2-102.2M, against 114.1 and 121.5M), **phone FAIL** on its first pair (late 0.820, whole 0.763, z255 0.39). The phone
+cannot resolve this with pairs: two runs of the shipped engine from one saved state read 198M and 134M (1.48x), and the design's "outputs
+per run rise under the cap" (42-62 against 30-34) did not reproduce (36-37). **A 20-minute phone pair is noise at this size**; #639's single
+phone gate (0.925) and this design's 1.44 are the same lesson. The remaining runs could not change the verdict and were not run. The
+mature result goes forward as a new experiment, the cap only where the world is wide (`PREREG-645.md`).
+- **#640's second caveat closed by the measuring session's #580 (a fresh default field's night on `e786a419cacb`):** the slower opening of
+  legs 1-3 does not cost at the night's horizon. At the end of leg 12, 27 of 27 universes were at 12 inputs (registered line: fewer than 6
+  costs; #576 had 11), and #580 overtook #576 by leg 7. Per tick, legs 9-12 ran 29.6-30.7k (#576 at the same legs 15.8-17.6k, on another host). No collapse.
+  Establishment held at 30-90 a leg (#576: 545-820), so #643 stands through a night.
+
+### #645 — the 1,200 cap in wide worlds only: NOT SHIPPED (a fresh field loses, a mature pair fell under 1.00)
+`PREREG-645.md`. Fresh pair 1: 0.874 in all (late 0.795). Mature pair 1: late 0.956 (whole 1.039, z255 1.174). Both were registered fails, and the rest was not run.
+Pooled over every mature run of #644-#645: shipped 101.3M in the last 10 minutes (four runs, SD 2.3%) against capped 111.7M (three
+runs, 1.10x, SD 10%). So the cap is about a tenth ahead in a mature field, but scattered, and it costs a fresh field. **The cap costs while
+a world is opening and pays once it sits at its ceiling.** That is the design of #646: a cap that engages only at the input ceiling, so a fresh field is
+untouched by construction, judged on enough mature runs to resolve 10%.
+
+### #646 — the cap at the input ceiling only: NOT SHIPPED; `TASK_POPMAX` and `TASK_POPCEIL` removed
+`PREREG-646.md`: four shipped and four capped mature restarts, pooled. After six runs the ratio was **1.009** (t 0.12), and the rest could not reach
+the bar. **The shipped base rose through the day on one host** (99, 110 and 120M in the last 10 minutes; ticks 22.6k to 25.1k). So #644's and #645's
+"quiet base, SD 2.3%" was four morning runs, and the capped lead (1.10x pooled) was partly the hour of day. #525's lesson again: **run the
+base arm inside the set, interleaved, and expect a drifting host**. Three experiments (#644-#646) and about nine hours of field time bought a
+null on the population line. The engine file is `e786a419cacb` byte for byte.
+
+### #647 — what a night's rising rate is made of (read from the measuring session's #580, `out-long/fn2.jsonl`; no new run)
+- **Per real minute the rate is FLAT at the ceiling, not falling:** 20.6-27.2M new functions a minute in legs 1-4 (opening), then
+  16.5-19.2M in every leg from 9 to 19 with no trend. Per tick it keeps rising (30.0k -> 35.4k from leg 9 to leg 19) on falling ticks
+  (590 -> 522 a minute). So the claim's number held for a night: novelty arrives at a constant rate per hour.
+- **Outputs per step SATURATE:** 0.17 (leg 1), 0.36 (5), 0.46 (10), 0.49-0.51 (13-19). That is close to one OUTPUT every other instruction,
+  which is the shortest loop body (an operation and an output). The rest of the per-tick rise is **programs lengthening** (steps a run
+  106 -> 151, so about 13 -> 19 instructions), which buys steps, because the allowance is `TASK_STEPX` x length. Organisms DO grow here,
+  since #622 made the allowance proportional to length (#389's "programs sit at about 16" predates that). New per output falls slowly
+  (0.48 -> 0.28). Runs capped: 98% from leg 2 on.
+- **Lifting the step allowance again does not pay per CPU** (node, 12 inputs, ticks 1,000-1,500): `TASK_STEPX` 16 with `TASK_PAYS` 8191
+  found 1.54x the new functions a tick at 1.66x the cost a tick (98k against 105k new per CPU-second). A pass that re-reads a neighbour
+  already read is NOT less productive today (about 1.2M new per pass for passes 0-10, because working memory carries across passes, #484), so
+  #624's premise has expired; but the yield falls by half from pass 15.
+- **So at the ceiling a field is CPU-bound** at about one output per two steps, and the per-hour levers left are the cost of a step and
+  new-per-output. Next: a profile of a mature field for byte-identical speed-ups (#517-#518 and #603 carried one for one).
