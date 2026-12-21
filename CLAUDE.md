@@ -525,6 +525,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#577` (measuring session): the shuffle control over chained legs from `#576`'s end state (12 inputs): the shuffled field's share FALLS,
   0.81, 0.59, 0.40 of the shipped field's new functions per 22-minute leg (per tick 0.81, 0.44, 0.25) while the shipped rate holds:
   selected at 66 minutes, and selection is what MAINTAINS the rate. Leg 1 alone (0.81) would have read as not selected.**
+  **`#578` (measuring session, `#640`'s phone part): `TASK_PUB=2` on the phone world over chained legs from `#574`'s end state: B/A 1.150, 1.175,
+  1.057 in the last leg: the phone PASSES (registered >= 1.00), on ticks level with A (unlike `#639`'s 0.63x). B's `collective` universe fell
+  to 979 then 760 creatures (A's held ~1,750) while finding as much: unregistered, undiagnosed.**
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
