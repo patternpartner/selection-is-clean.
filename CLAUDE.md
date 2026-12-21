@@ -585,6 +585,13 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   put, gzip in one chunk; a mature reload loses a median 19 ticks (was 123, up to 349). `SAVE_WALL_TICKS=300` restores the gate. The
   lifetime count (`tSeenN`) is saved too (a reload cut it to the bounded record's size). **Chained fields before this lost most of a
   leg at each reload: read state carried ACROSS legs (cumulative ticks) as an undercount.** Worker `sv` = `field-rate.js` slot column 16.
+  **`#639`-`#640`: A CREATURE SHOWS ITS NEIGHBOURS ONLY WHAT IS NEW, SHIPPED (`TASK_PUB` 2).** A READ copied whatever a neighbour last
+  output, so dirty words (a third to a half of outputs after each opening, spreading by reads) and copies were what neighbours built on.
+  Now an output is published only if it is a function new to the universe; a read that finds none reads the ground. Fresh fields 1.82x and
+  1.71x at 18 minutes (deeper: mean size of what is new 44 against 25-32), mature 12-input pairs 5 of 5 ahead (geo 1.13 and 1.10), the phone
+  over chained legs 1.057 in the last leg. #639's single 20-minute phone gate had failed (0.925): **a one-pair gate reads noise near 1**.
+  Open: one phone universe fell to 760 creatures (#579 watches it with a collapse line), and fresh fields OPEN more slowly. `TASK_PUB=0`
+  restores (`9f92a13ef99b`); digests TASKS `33b7d79c`, 8 inputs `6ab6fff9`, 12 inputs `2d79dabd`.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

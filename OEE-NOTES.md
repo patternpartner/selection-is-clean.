@@ -35158,3 +35158,17 @@ functions new to the universe (a reader that finds nothing fresh reads the groun
 - **So the default stays 0.** What it shows: dirt spreading after openings and junk-copy reads cost a desktop field a large share of its
   outputs; the phone's per-payment cost is the next thing to look at (a payment path cheaper at small widths would help any change that
   pays more). A desktop-only default would be a new registration, not this one.
+
+### #640 — A CREATURE SHOWS ITS NEIGHBOURS ONLY WHAT IS NEW: `TASK_PUB` 2, SHIPPED (registered, `lab/port/PREREG-640.md`)
+A new experiment after #639's one-pair phone gate failed (0.925 with the per-tick lead still widening). All runs new, three parts, all pass:
+- **Phone over chained legs (measuring session, #578):** 1.150, 1.175, last leg **1.057**, ticks level on its host (unlike #639's 0.63x).
+- **Mature 12-input:** 1.058 / 1.135 (geo 1.096), count at grade >= 255 geo 1.089.
+- **Fresh default fields, 18 minutes:** **1.82x / 1.71x**; the mean formula size of what was new 44 against 25-32; dirty outputs 1-2%
+  against 18-22%; 74% of outputs paid against 48%.
+So with #639's mature set (geo 1.133) five of five mature pairs are ahead. **What it is:** a READ used to copy whatever a neighbour last
+output; now a creature's word is visible only once it is a function new to the universe, and a read that finds none reads the ground.
+Showing failures spread them: dirty words after an opening (a third to a half of outputs for hundreds of ticks in node) and copies of
+copies. **Not settled before the ship:** (1) in the phone chain one B universe fell to 760 creatures (A's held ~1,700) while still
+finding as much; #579 extends both chains with a registered collapse line, and crossing it reverts the default. (2) A fresh field OPENS
+more slowly (no universe at seven inputs at 18 minutes in either B field, 1 and 6 in A): #475's warning, and the 18-minute count does not
+see its cost; a fresh field's night on this engine is the measurement for it. `TASK_PUB=0` restores (`9f92a13ef99b`).

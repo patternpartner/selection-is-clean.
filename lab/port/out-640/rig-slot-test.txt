@@ -1,0 +1,19 @@
+  ok    the field is running   9/9 built, none grown in this window
+  ok    every universe has its own slot name, built or grown   u0 u1 u2 u3 u4 u5 u6 u7 collective
+  ok    every key written is a per-universe slot, never the shared one   collective u0 u1 u2 u3 u4 u5 u6 u7
+  ok    most of the field got far enough to save   9/9 built saved
+  ok    their saved genomes are genuinely different genomes   u5(T510 #b83143) collective(T447 #f8107d) u3(T441 #7cceb0) u6(T508 #597c63) u4(T447 #f83310) u7(T440 #c4ad51) u1(T510 #3f8523) u0(T447 #247ef4) u2(T508 #938cad)
+  ok    every universe that HAD saved came back carrying its own genome   9 own, 0 wrong, 0 had nothing saved yet
+  ok    and no two came back identical — the field did not flatten   451 518 517 450 455 523 521 451 456
+        u0(447->boot 447, 451)  u1(510->boot 510, 518)  u2(508->boot 508, 517)  u3(441->boot 441, 450)  u4(447->boot 447, 455)  u5(510->boot 510, 523)  u6(508->boot 508, 521)  u7(440->boot 440, 451)  collective(447->boot 447, 456)
+  ok    no uncaught page errors   
+  ok    #201 a founding on the wire opens a REAL new universe   grown slot: [g0] — the shell names it from the first free index, so nothing on the channel can name a storage key, collide with a built one, or overwrite a sibling daughter
+  ok    #201 the daughter is stored under the germline it was founded from   slot g0 holds 14320 of 14320 bytes sent; grown keys present: selection_g0
+  ok    #201 the minimum gap refuses the second founding   "1 grown · 1 refused · 2 founded"
+  ok    #201 and the grown universe is running its own lineage   514 ticks — founded from a sibling germline, booted into its own slot, its own worker and its own place on the channel
+  ok    #201 no uncaught page errors while growing   
+  ok    #201 #nofound adopts nothing and still counts what it heard   {"frames":0,"readout":"0 grown · 1 refused · 1 founded","heard":["rig201b"]}
+  ok    #reset clears every slot in the field, grown ones included   0 left
+
+  15 passed, 0 failed
+exit 0

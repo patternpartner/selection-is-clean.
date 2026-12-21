@@ -1,0 +1,8 @@
+ok    the world opened an input   inputs 11, ground cells filled 1599, record 3181988
+ok    reload: inputs   11 of 11
+ok    reload: every ground key   1600 of 1600
+ok    reload: the record   3181988 of 3181988
+ok    reload: the lifetime set   154151974 of 154151974
+ok    a ground saved 128 words wide loads at 64   1600 of 1600
+all 6 ok
+exit 0
