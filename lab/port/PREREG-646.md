@@ -10,3 +10,10 @@ A B B A B A A B. A = main (sha per run), B = the engine copy defaulting to 1,200
 **SHIP** if the ratio >= 1.05, t >= 2.0, and z255 (whole run) pooled ratio >= 0.95. **NOT SHIP** otherwise; ratio under 1.00 removes both
 knobs. A host change mid-set (`uname -r` or ticks a minute off by >15%) voids the runs after it, and they are repeated.
 **Reported:** ticks, creatures, establishment, the 8 values.
+
+## Result: NOT SHIP; both knobs removed (the engine file is `e786a419cacb` again, byte for byte)
+Last 10 minutes: shipped a1 99.3, a2 110.2, a3 119.6M; capped b1 102.0, b2 120.8, b3 109.3M. Pooled ratio **1.009**, t 0.12; z255 1.105.
+Two remaining runs could not reach t >= 2.0, so a4 was stopped two minutes in (`out-646/stopped-a4.*`) and b4 was not run. The shipped
+arm rose through the afternoon (99, 110, 120M; ticks 22.6k, 24.4k, 25.1k on one kernel string): the "2.3% SD" base of #644-#645
+was a morning, and the morning's capped runs were being compared with a base that later rose. The ratio is above 1.00, so the rule
+did not force removal; both knobs are removed anyway (three experiments, no measured gain that survives a base run inside the set).
