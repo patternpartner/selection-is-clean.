@@ -35293,3 +35293,18 @@ null on the population line. The engine file is `e786a419cacb` byte for byte.
   #624's premise has expired; but the yield falls by half from pass 15.
 - **So at the ceiling a field is CPU-bound** at about one output per two steps, and the per-hour levers left are the cost of a step and
   new-per-output. Next: a profile of a mature field for byte-identical speed-ups (#517-#518 and #603 carried one for one).
+
+### #648 — a mature field's CPU by function, and one copy removed (byte-identical)
+- `lab/port/field-cpuprof.js` on a mature 12-input field (copy of `sw601`'s profile, 4 workers, 180 s after 240 s warm;
+  `lab/port/out-648/cpuprof-mature.json`): taskOutPub 10.5% self, oCpy 8.1%, oSzB 7.6%, taskOpN 6.3%, vmStep 5.9%, drawing ~8%
+  (drawImage 4.8, stroke 1.5, renderArt 1.4), processGrid 3.7%, taskNeighbour 3.5%, oSlot 3.2%, executeSoloVM0 3.1%,
+  encodePopulation 2.3% (the save), histRow 1.5% (the shell's 15 s history row walks all 2^20 slots three times), tickPhaseOf 1.5%.
+  The judging of output words (taskOutPub, oCpy, oSzB, oSlot, oKey, oDeps, tResUp, taskRebuild5) is about a third of the field.
+- **One copy removed:** every judged output copied its whole word into the scratch `oF` (oCanon) to hash it, and most outputs never
+  read `oF` again. Now the canonical store's output is canonicalised and hashed where it lies (`oCanonAt`, `oKeyAt`) and copied only
+  for a reader (`oFNeed`: a table insertion, `groundNew`, the probe hook; the ground write reads `oW`). Digests unchanged on all four
+  worlds (33b7d79c, 6ab6fff9, 2d79dabd, 19a9b957). Node 12-input world 361.7 s against 368.9 s (one run each, side by side): ~2%,
+  under what a field set resolves, so no field speed-up is claimed.
+- Found on the way, not changed: taskOutPub's "bare input past the fifth" trivial check never fires (`hi&=` makes `hi` an int32, so
+  an all-ones half reads -1, never `0xFFFFFFFF`). The bare inputs 6-12 and their complements are paid as functions. Seven functions;
+  changing it would change the world, so it is left as a named defect.
