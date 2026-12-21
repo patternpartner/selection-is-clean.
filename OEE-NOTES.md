@@ -35270,3 +35270,10 @@ Pooled over every mature run of #644-#645: shipped 101.3M in the last 10 minutes
 runs, 1.10x, SD 10%). So the cap is about a tenth ahead in a mature field, but scattered, and it costs a fresh field. **The cap costs while
 a world is opening and pays once it sits at its ceiling.** That is the design of #646: a cap that engages only at the input ceiling, so a fresh field is
 untouched by construction, judged on enough mature runs to resolve 10%.
+
+### #646 — the cap at the input ceiling only: NOT SHIPPED; `TASK_POPMAX` and `TASK_POPCEIL` removed
+`PREREG-646.md`: four shipped and four capped mature restarts, pooled. After six runs the ratio was **1.009** (t 0.12), and the rest could not reach
+the bar. **The shipped base rose through the day on one host** (99, 110 and 120M in the last 10 minutes; ticks 22.6k to 25.1k). So #644's and #645's
+"quiet base, SD 2.3%" was four morning runs, and the capped lead (1.10x pooled) was partly the hour of day. #525's lesson again: **run the
+base arm inside the set, interleaved, and expect a drifting host**. Three experiments (#644-#646) and about nine hours of field time bought a
+null on the population line. The engine file is `e786a419cacb` byte for byte.
