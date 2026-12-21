@@ -35277,3 +35277,19 @@ the bar. **The shipped base rose through the day on one host** (99, 110 and 120M
 "quiet base, SD 2.3%" was four morning runs, and the capped lead (1.10x pooled) was partly the hour of day. #525's lesson again: **run the
 base arm inside the set, interleaved, and expect a drifting host**. Three experiments (#644-#646) and about nine hours of field time bought a
 null on the population line. The engine file is `e786a419cacb` byte for byte.
+
+### #647 — what a night's rising rate is made of (read from the measuring session's #580, `out-long/fn2.jsonl`; no new run)
+- **Per real minute the rate is FLAT at the ceiling, not falling:** 20.6-27.2M new functions a minute in legs 1-4 (opening), then
+  16.5-19.2M in every leg from 9 to 19 with no trend. Per tick it keeps rising (30.0k -> 35.4k from leg 9 to leg 19) on falling ticks
+  (590 -> 522 a minute). So the claim's number held for a night: novelty arrives at a constant rate per hour.
+- **Outputs per step SATURATE:** 0.17 (leg 1), 0.36 (5), 0.46 (10), 0.49-0.51 (13-19). That is close to one OUTPUT every other instruction,
+  which is the shortest loop body (an operation and an output). The rest of the per-tick rise is **programs lengthening** (steps a run
+  106 -> 151, so about 13 -> 19 instructions), which buys steps, because the allowance is `TASK_STEPX` x length. Organisms DO grow here,
+  since #622 made the allowance proportional to length (#389's "programs sit at about 16" predates that). New per output falls slowly
+  (0.48 -> 0.28). Runs capped: 98% from leg 2 on.
+- **Lifting the step allowance again does not pay per CPU** (node, 12 inputs, ticks 1,000-1,500): `TASK_STEPX` 16 with `TASK_PAYS` 8191
+  found 1.54x the new functions a tick at 1.66x the cost a tick (98k against 105k new per CPU-second). A pass that re-reads a neighbour
+  already read is NOT less productive today (about 1.2M new per pass for passes 0-10, because working memory carries across passes, #484), so
+  #624's premise has expired; but the yield falls by half from pass 15.
+- **So at the ceiling a field is CPU-bound** at about one output per two steps, and the per-hour levers left are the cost of a step and
+  new-per-output. Next: a profile of a mature field for byte-identical speed-ups (#517-#518 and #603 carried one for one).
