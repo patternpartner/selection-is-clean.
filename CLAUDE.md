@@ -522,6 +522,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#576` (measuring session): a fresh default field through a night on `#626`: no paid word over the allowance in any leg (gNew 0), mean
   paid per creature 44% of 4,095, outputs per creature-tick still rising (46.9 by leg 20), per tick rising all night (3.4k -> 26.0k), no
   collapse: no change. **A chained field's reload rolls each universe back 200-500 ticks (#633): count a leg's ticks within the leg.**
+  **`#577` (measuring session): the shuffle control over chained legs from `#576`'s end state (12 inputs): the shuffled field's share FALLS,
+  0.81, 0.59, 0.40 of the shipped field's new functions per 22-minute leg (per tick 0.81, 0.44, 0.25) while the shipped rate holds:
+  selected at 66 minutes, and selection is what MAINTAINS the rate. Leg 1 alone (0.81) would have read as not selected.**
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);

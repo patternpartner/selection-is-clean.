@@ -1,0 +1,8 @@
+A1 2026-12-20T21:18:57 6.18.44-fc-v3140 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 05b95a23f73b hash 
+B1 2026-12-20T21:44:26 6.18.44-fc-v3140 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 05b95a23f73b hash #arms=TASK_SHUFFLE:1
+B2 2026-12-20T22:08:50 6.18.44-fc-v3140 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 05b95a23f73b hash #arms=TASK_SHUFFLE:1
+A2 2026-12-20T22:32:16 6.18.44-fc-v3140 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 05b95a23f73b hash 
+A3 2026-12-20T22:56:40 6.18.44-fc-v3140 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 05b95a23f73b hash 
+B3-crashed 2026-12-20T23:21:28 6.18.44-fc-v3140 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 05b95a23f73b hash #arms=TASK_SHUFFLE:1
+B3 leg crashed at t=180 (page.evaluate: Target crashed; renderer 8.1 GB); rerun from the autosave
+B3 2026-12-20T23:25:04 6.18.44-fc-v3140 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 05b95a23f73b hash #arms=TASK_SHUFFLE:1
