@@ -27,3 +27,18 @@ Node resolves only severalfold (#397), so the 1.5x bar is a screen, not a ruling
 By the table above: LOOP and the step/payment lift CARRY structure (<= 0.67x off, 3 of 3): no set, recorded.
 LOOPRD is mixed on zLo: nothing to test. LOOPRD's own share of structure is the one consistent sign (off is MORE
 structured on 3 of 3, 0.76-0.80 against 0.57-0.66): the sector turn adds unstructured functions on top.
+
+## RESULT, second screen
+
+| arm | zLo vs base s11 / s12 / s13 | count vs base | structured share (base 0.66 / 0.64 / 0.57) |
+|---|---|---|---|
+| TASK_RBFULL=0 | 0.516 / 0.614 / 0.544 | 0.565 / 0.579 / 0.447 | 0.60 / 0.67 / 0.70 |
+| TASK_GROUND=0 | 0.558 / 0.819 / 0.620 | 0.682 / 1.047 / 0.646 | 0.54 / 0.50 / 0.55 |
+| TASK_KEEPREG=0 | 0.446 / 1.015 / 0.379 | 0.377 / 0.865 / 0.328 | 0.78 / 0.75 / 0.66 |
+| TASK_GNEW=0 | identical world (same digest) on 3 of 3 | | |
+
+Immediate rebuilds carry structure (3 of 3 <= 0.67). The ground and working memory are below base on 2 of 3 and
+not above it on the third: no set by the table. Keeping new words in the ground (#457b) is DORMANT in today's world:
+it acts only on a creature over its payment allowance, and at 4,095 no creature gets there (node 3 of 3 byte-identical;
+#576's night field read gNew 0 in every leg). Kept, because TASK_PAYS=255 TASK_NFL=19 restores a world that needs it.
+Working memory, like LOOPRD, raises the UNSTRUCTURED share (off is more structured on 3 of 3).
