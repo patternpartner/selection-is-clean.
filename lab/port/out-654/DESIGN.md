@@ -15,3 +15,15 @@ What each outcome leads to (written before reading):
   next question is elsewhere (what raises zLo at 12 inputs).
 - An arm with zLo <= 0.67x base on 3 of 3: the mechanism carries structure. No set; record it.
 Node resolves only severalfold (#397), so the 1.5x bar is a screen, not a ruling.
+
+## RESULT, first screen (node, 4,000 ticks, all at the 8-input ceiling)
+
+| arm | zLo vs base s11 / s12 / s13 | count vs base | structured share (base 0.66 / 0.64 / 0.57) |
+|---|---|---|---|
+| TASK_LOOP=0 | 0.027 / 0.049 / 0.033 | 0.117 / 0.115 / 0.074 | 0.15 / 0.27 / 0.25 |
+| TASK_STEPX=4 TASK_PAYS=1023 | 0.482 / 0.499 / 0.524 | 0.688 / 0.559 / 0.448 | 0.46 / 0.57 / 0.67 |
+| TASK_LOOPRD=0 | 0.771 / 0.241 / 1.140 | 0.662 / 0.202 / 0.819 | 0.77 / 0.76 / 0.80 |
+
+By the table above: LOOP and the step/payment lift CARRY structure (<= 0.67x off, 3 of 3): no set, recorded.
+LOOPRD is mixed on zLo: nothing to test. LOOPRD's own share of structure is the one consistent sign (off is MORE
+structured on 3 of 3, 0.76-0.80 against 0.57-0.66): the sector turn adds unstructured functions on top.
