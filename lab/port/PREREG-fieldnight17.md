@@ -19,3 +19,5 @@ inputs against 1 and 6), which a 20-minute count cannot price. This is #576's de
 - Host: a different host from #576's is expected (per tick is the comparison); any container restart is logged with `lscpu` per leg.
 - **Correction before leg 1:** the first commit of this file carried unchecked window ends (344,939 and 382,249); they are the sums of
   `analyse-fieldnight.js fn1` ticks over legs 1-17 and 1-20: 358,079 and 395,389. No #580 run had started.
+- **Added before leg 1 at the engine session's request (#643), reported, not a decision line:** establishment per leg (`ev.est`, `ev.estD`
+  summed over universes, counted since each leg's boot), beside the count and depth. #576's per-leg establishment is the reference.

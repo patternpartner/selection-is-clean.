@@ -17,3 +17,8 @@ for(const X of ['A4','B4','B5','A5','A6','B6']){ if(!fs.existsSync(D+X+'.done')|
 for(const i of [4,5,6]){ const a=R['A'+i],b=R['B'+i]; if(!a||!b)continue; console.log('leg',i,'B/A',(b.S/a.S).toFixed(3),'per tick',(b.perTick/a.perTick).toFixed(3),'ticks',(b.ticks/a.ticks).toFixed(3),'paid/step',(b.paidPerStep/a.paidPerStep).toFixed(3),
   'collective B/A',(b.U.collective&&a.U.collective)?(b.U.collective.S/a.U.collective.S).toFixed(3):'?'); }
 console.log('collapse line crossed:',line.length?line.join('; '):'none');
+// #643's request (after registration, reported, not a decision line): establishment per leg (ev.est / ev.estD summed over universes, since
+// this leg's boot; #601c counts across reloads within the pools), per universe beside it.
+for(const X of ['A4','B4','B5','A5','A6','B6']){ if(!fs.existsSync(D+X+'.done'))continue; const L=fs.readFileSync(D+X+'.jsonl','utf8').trim().split('\n').map(l=>{try{return JSON.parse(l)}catch(e){return{}}});
+ const f=L.filter(r=>r.slots).pop(); if(!f)continue; const e=k=>f.slots.reduce((a,s)=>a+((s[12]||{})[k]||0),0);
+ console.log('est',X,e('est'),'estD',e('estD'),f.slots.map(s=>s[0]+':'+((s[12]||{}).est|0)+'/'+((s[12]||{}).estD|0)).join(' ')); }
