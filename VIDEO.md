@@ -3240,3 +3240,48 @@ it sings, stay thirty seconds, the next hook bred from the kept one, Stop: all o
 NOT CHECKED: by ear; Safari; a second real listener on the shared pool (empty at publish); whether people stay at all.
 Lyric sheet: `video/lyrics/if-you-stay.txt`.
 Backed up: library/finals/stay/{if-you-stay.mp4,.wav, bank.mp3, bank.json, plan.json, audience.json}.
+
+### Is Anybody Here (`video/here/`: `bank.py`, `is-anybody-here.html`, `sync-test.js`, `live-test.js`, `capture.js`, `film.py`; a live page at https://claude.ai/artifact/RCW6piNKSG6so6514AtJx7 (private until shared) and `out/here/is-anybody-here.mp4`, 3:16, 1080x1920, $0 of Modal)
+The eleventh single ("keep pushing"): A SONG THAT ONLY EXISTS BETWEEN DEVICES. Out of the Noise was selected by my rules, You'll Never
+Hear This Again by novelty, If You Stay by one listener's attention at a time. This one is made by the people who are listening AT ONCE:
+every device that has the page open plays only its own part, in step with the others, so no single speaker ever plays the whole song.
+Alone, a device asks "is anybody here?" and nothing answers (the answer lines are silence, drawn on screen as dashed ghosts, "nobody
+here to sing this"), then sings "nobody's here". A second device answers "I'm here" / "I hear you" and brings the bass and drums, and
+"nobody's here" becomes "we're all here". Every device that joins adds a voice: the answers and the last held "here" are a chord with
+one note per answering device, so the harmony counts the room. The lyric is the mechanism, as in If You Stay.
+- THE SCORE (in the page): one 16-bar cycle at 84 bpm, Dm Bb F C. The first device to press play holds the clock and plays the question,
+  the riff, and a piano wherever no pads are under it. The answering devices share bass, kick, snare+hats and pads (one answerer takes all
+  four; from four answerers one each; past that a device adds only its voice, six harmony voices, then they repeat). Who plays what is a
+  pure function of (my place, how many are playing), so every device can also draw what every other device is doing, and duck its band
+  under a line ANOTHER device sings. Parts change the moment the count changes; the band waits two bars at the top of each cycle.
+- THE CLOCK (the hard part): the `room` capability's PRESENCE (anyone admitted may set it; event topics are Editor-only by default). A
+  joining device pings the clock holder through its presence; the holder answers in its own presence with NTP's four times, the two
+  arrivals taken from the room's own `updatedAt` stamps so neither side's frame delay counts; the device keeps 40 answers and averages
+  the offsets of those within 15 ms of the fastest round trip. Audio is scheduled through `getOutputTimestamp()` (the sample heard now),
+  so each device's own output delay is corrected (Bluetooth on some browsers: not checked). The holder leaving hands the clock to the
+  earliest remaining device on the clock it already had; two pressing play at once resolve to the earlier wall-clock start. The screen
+  tells each device its own bound ("in step with the first device to within about N ms", half the fastest round trip).
+- `sync-test.js` (a stand-in room over BroadcastChannel between real browser tabs, clocks skewed by up to 5.1 s, per-sender delay and
+  jitter, order kept like a relay): five tabs, then the holder closed. 60 ms + up to 40 ms jitter each way: every clock within 2-10 ms of
+  the holder, 4 runs; 100 + 80: within 10 ms; 150 + 200 (brutal): within 38 ms, which fails the rig's 15 ms line and is printed as such.
+  CAUGHT on the way: (1) on a slow network a new ping left before the last answer came back and NO answer ever matched (followers fell
+  back to their own clocks, seconds apart): one ping in flight at a time. (2) A follower that could not sync started a second clock and
+  then fought the first: a device now never starts a clock while someone holds one. (3) Stamping the answer when the holder's frame got to
+  it, not when the ping arrived: up to 77 ms of error at the brutal setting, 38 ms with `updatedAt`.
+- EARS (whisper small per sung line, the film's offline mix of every device): every line 5 of 5 sung whole first; "nobody here" was heard
+  as an obscenity 4 of 5, so "nobody's here". Then the mix, 41/53 key words -> 53/53 in three steps: (1) the band ducks under any sung
+  line (pads x0.35, bass and drums x0.7, piano x0.6), wherever it is sung; (2) the lone answer ("I'm here" -> "I'll cheer you on") was
+  masked by the FIRST device's piano chord on exactly its notes (A, C): piano voiced an octave down; (3) under a five-device band the
+  question was heard "is everybody here": the band now waits two bars. Unseen room (3,3,5,5,7,7,2,1 devices per half-cycle): 58/58.
+  Heard as a question and its answer together, 21/21 and 28/28.
+LESSON (new, the mix): a part that masks a voice can be on ANOTHER device. When parts are split, the masking is still in the room.
+LESSON (new, the form): a song can be distributed. The clock is the instrument, and it needs its own rig before the music does.
+THE FILM is a room filling up, one device per half-cycle plan 1,1,2,2,3,4,5,6 (mine), seen from outside: every device's part mixed into
+one track with a pan per device, which no listener on the page will ever hear. The end card says so. 5,879 frames, 196 s, -10.0 LUFS, peak 0.89, 22 MB;
+the master heard whole (53/53 key words, 21/21 question-and-answer pairs).
+`live-test.js` (390 and 1280 px): alone with no room (the part for one), two tabs in a stand-in room (the second sees the first playing,
+joins as answer 1, sings "I'm here"; the first counts one again when it stops): all ok.
+NOT CHECKED: by ear; the real room (needs two signed-in devices of the artifact's organization: a public link cannot join the room);
+real network delay; Safari; Bluetooth output delay; a phone with its screen off; more than a handful of devices.
+Lyric sheet: `video/lyrics/is-anybody-here.txt`.
+Backed up: library/finals/here/{is-anybody-here.mp4, .wav, bank.mp3, bank.json, plan.json}.
