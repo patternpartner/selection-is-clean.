@@ -554,6 +554,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#581` (measuring session): the phone world through a night on `#640`'s engine (PUB 2): per real minute it RISES (registered: +3.7% a leg)
   from 8.8M to 17.9M by leg 11, then a plateau (legs 11-20 flat at ~16.7M); what is new sits at 0.86-0.90 of a random table's grade all night
   (`#650`). The baseline for `#583`. `field-rate.js` read lifetime counts as `|0` and wrapped past 2^31 (fixed; unwrap old rows).**
+  **`#583` (measuring session): the phone world through a night on `#652`'s engine (PUB 0): its structured gain is a FIRST-HOUR transient
+  (zLo per leg 125, 35, 11, 10M, then ~5M; grade 0.44 -> 0.86 of noise by leg 3); registered line 1 FADES (0.483, bar 0.5). By legs 18-20 it finds
+  per real minute what `#581` (PUB 2) did. So `#652` changes the first hour, not the night; the decay is the pay rule's (`#656`).**
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
