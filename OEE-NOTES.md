@@ -35614,5 +35614,12 @@ Asked by a reader of an old build: has anything started reading the cluster VM's
 r4/r5 are read (6,645 to 398,296 executed reads), and on all 6 the world is bit-identical with the reflex severed or swapped for another
 cluster's. A planted reader that deposits r4 into the field at full strength makes intact and severed diverge on 6 of 6, so the null is not
 hollow. Zeroing every register after each cluster call changes nothing (no leakage). The ladder for this signal: DELIVERED, READ, not USED.
+**`#661b` CORRECTS THAT: ADDRESSED, NOT READ.** A value trace (world-identical) found every one of those "reads" but 699 is a BOUND opcode
+(238, 421, 426) whose slot holds no atom (genomes carry 0-1 slots): the instruction names r4/r5 and executes nothing. The 699 real reads
+(op 2, one seed-world) multiply into a register nothing uses before the program ends. Most of the addressing instructions ran with the reflex
+at zero anyway. The reading programs are spread (22-233 programs, as many lineages): hitchhikers, not a reader that spread. A planted reader
+through op 4 (the 0.0015-scaled action route) diverges on 6 of 6, so rounding is not what hides it. **A counter that keys on an
+instruction's source field counts ADDRESSING, not reading**: ops 5 and 6 index actions and memory with it, a bound op with an empty slot
+ignores it. The rung list for a signal: DELIVERED, ADDRESSED, READ, USED; this one stops at ADDRESSED.
 Engine session's digests on #584's engine (f3f11bbc1adc / sha1 ff8666fd9b92): TASKS c1e71539, 12 inputs 03137c5f, no TASKS 19a9b957 (all
 unchanged), and 8 inputs by `TASKS=1 TASK_NMAX=8 SEED=11 TICKS=2500` (a world that starts at five and opens to eight) cb245da6, was 1cd4ca31.

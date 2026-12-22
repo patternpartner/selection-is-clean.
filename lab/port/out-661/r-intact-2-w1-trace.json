@@ -1,0 +1,1 @@
+{"arm":"intact","seed":"2","tasks":true,"digest":"eae89cfc","alive":1680,"clusters":14,"R":{"calls":2367878,"inst":16262920,"src45":6645,"op16":0,"op22":0,"op7":0},"vmGain":0.999,"crw":0.126,"trace":{"fate":{"bound op: slot empty, no-op (slots 0)":6645},"ops":{"426":6645},"programs":22,"lineages":21,"reads":6645,"readsWithZeroSignal":6645}}
