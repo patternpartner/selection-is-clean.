@@ -19,3 +19,16 @@ Rule:
 - Otherwise: no change.
 - A run that crashes or reads fewer than 20 universes is re-run once; a container restart that changes host mid-set restarts the set
   as within-host pairs (#622).
+
+## RESULT
+
+| pair | structured (zLo) B/A | count B/A | ticks B/A | inputs held B/A | structured share A / B |
+|---|---|---|---|---|---|
+| 1 | 3.39 | 0.528 | 1.276 | 1.068 | 0.045 / 0.290 |
+| 2 | 3.58 | 0.535 | 1.338 | 1.094 | 0.038 / 0.257 |
+| 3 | 1.51 | 0.415 | 1.210 | 1.037 | 0.057 / 0.208 |
+
+Primary 3 of 3 (pair 3 by 0.01), guard 3 of 3: SHIP. One host for all six (Xeon 2.10GHz, 4 cores). Default TASK_PUBN 11;
+TASK_PUBN=0 restores (engine 9af50f3003bc). New engine a85a1ba19ecf; TASKS digest d3c82224 (was 33b7d79c), 12-input 2d79dabd and
+8-input 1cd4ca31 unchanged. This is a 20-minute verdict and #583 has already shown the phone world's structure decaying within an
+hour under PUB 0: the horizon goes to the measuring session's #582 night on this engine.

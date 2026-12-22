@@ -35419,3 +35419,17 @@ raise the UNSTRUCTURED share on 3 of 3 (off is more structured, 0.66-0.80 agains
 absolute terms: they buy both. **#457b's new words in the ground is DORMANT**: it acts only past a creature's payment allowance, which
 at 4,095 nobody reaches (byte-identical off, 3 of 3; #576's night read gNew 0 in every leg). Kept for `TASK_PAYS=255`'s restore. No
 field set: the decision table sent nothing there. Node, three seeds, one horizon.
+
+### #655 — PUB ONLY AT TWELVE INPUTS (`TASK_PUBN` 11): structured novelty 1.5-3.6x in fresh desktop fields, SHIPPED, a 20-minute verdict
+Node first (5,000 ticks, seeds 11-13): a fresh desktop world's opening transient (5-10 inputs) under PUB 2 is 96-99% coin-flip tables,
+and the mean grade it is paid for sits at the 255 ceiling (251-254); PUB 0 found 7.3-15.2x the structured new functions on 0.29-0.48x
+the count. `TASK_PUBN` N makes PUB act only while a universe holds more than N inputs (0 = always, byte-identical). Registered set
+(`out-655/PREREG.md`), fresh default fields, 1,140 s, alone, one host, B = `TASK_PUBN` 11: structured new functions B/A 3.39, 3.58,
+1.51; count 0.53, 0.54, 0.42; ticks 1.28, 1.34, 1.21; inputs held 1.07, 1.09, 1.04 (guard >= 0.9). SHIPPED: default 11, `TASK_PUBN=0`
+restores (engine `9af50f3003bc`); new engine `a85a1ba19ecf`, TASKS digest d3c82224, 12- and 8-input digests unchanged. **The horizon is
+the open part, and the measuring session's #583 (arriving while this set ran) says it matters**: on the phone world under PUB 0 the
+structured new functions per leg went 125.4M, 34.6M, 10.7M and the grade of what was new rose to 0.86 of noise by leg 3. So #652's 13x
+was the first leg, and this ship is the same kind of verdict until a night says otherwise. **Corrected reading of why (the measuring
+session, on my misread table): at 8 inputs a coin flip grades 234 and the pay ceiling is 255, so pay, which is the grade, is LARGEST for
+a coin flip.** The phone world is paid for noise; at 10+ inputs the ceiling sits under noise and pay cannot tell the two apart. That is
+`#656` (a value rule, `TASK_ZREFUSE`).
