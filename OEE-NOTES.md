@@ -35489,3 +35489,27 @@ Twelve inputs from the start, 4,000 ticks, seeds 11-13: the base world decays to
 grade search on dearer ticks) and a quarter was level (1.18x). By the registered 3-of-3 bar: no 12-input set from this design. The
 quarter line is cheap at 12 and starves at 8 (#656), so one percentage cannot serve a world that crosses both; `#658` tries 50 in a
 fresh desktop field, the transient a viewer sees first.
+
+### #583 — THE PHONE WORLD THROUGH A NIGHT ON #652's ENGINE (TASK_PUB 0): its structured gain is a first-hour transient; by the night's end it finds as #581 did
+Measuring session, registered before leg 1 (`lab/port/PREREG-phonenight6.md`). A fresh `#long` field, emulated as #571, engine pinned
+`da9adee5d5e9` (the phone world after #652: `TASK_PUB` 0 at <= 9 inputs), 20 chained legs of 1,320 s. Legs 1-13 on v3140 (2.30 GHz); a
+container restart cut leg 14, which was rerun from the autosave on v4990 (2.10 GHz), where legs 14-20 ran.
+
+| leg | 1 | 2 | 3 | 4 | 6 | 10 | 14 | 18 | 20 |
+|---|---|---|---|---|---|---|---|---|---|
+| structured new (zLo) | 125.4M | 34.6M | 10.7M | 10.3M | 9.8M | 7.0M | 8.9M | 5.0M | 4.4M |
+| grade / noise (234) | 0.44 | 0.76 | 0.86 | 0.86 | 0.87 | 0.89 | 0.88 | 0.89 | 0.90 |
+| new a real minute | 12.0M | 12.2M | 9.8M | 9.1M | 12.5M | 11.8M | 17.5M | 16.0M | 17.0M |
+| established | 3,109 | 699 | 262 | 454 | 102 | 103 | 26 | 10 | 4 |
+| #581 (PUB 2): grade / new a minute | 0.55 / 11.2M | 0.87 / 9.8M | 0.87 / 9.1M | 0.88 / 9.1M | 0.86 / 10.0M | 0.88 / 14.6M | 0.89 / 15.3M | 0.89 / 16.2M | 0.89 / 17.3M |
+
+- **Registered line 1 (fallback, #581 had no zLo): structured finds per tick, legs 18-20 against legs 2-4, 0.483: FADES** (bar 0.5). The
+  structured gain #652 shipped on (13x in 22-minute pairs) is a FIRST-HOUR transient: by leg 3 (~66 minutes) what is new grades as near noise
+  under PUB 0 as under PUB 2 (0.86 against #581's 0.87), and stays there all night. Establishment, 3,109 in leg 1 against #581's 27, also
+  falls to single and double digits by the late legs.
+- **Count:** per real minute #583 is level with #581 at the end (legs 18-20: 16.0-17.0M against 16.2-17.3M), on a host ~9% slower from leg 14,
+  so #652's first-leg count cost (0.73-0.76x) does not persist. The phone default is therefore neither a lasting structure gain nor a lasting
+  count cost: it changes the first hour.
+- This is the evidence behind #656 (the engine session): at 8 inputs pay is largest for noise (a coin flip grades 234 under a 255 ceiling), so
+  structure decays under either publishing rule; `TASK_ZREFUSE` (no pay near noise) held the structured rate flat in #656's design pair.
+- No collapse; 19 of 19 reloads restored all 3 universes; 5.90 billion S.
