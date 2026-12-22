@@ -1,0 +1,585 @@
+<title>Is Anybody Here</title>
+<meta name="claude:search" content="A song split across every device that has it open at the same moment. Each device plays only its own part, in step with the others. Alone, one device sings is anybody here and nothing answers. A second device answers I'm here and brings the bass and drums; every device that joins adds a voice to the chord. A dark stage shows the line being sung, which device sings it, and a ring of the devices playing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a song that only exists between devices
+   IDEA each open copy of the page plays one part; alone it asks and nothing answers; the chord counts the room
+   PICTURE the line being sung, lit word by word; a ring of the devices playing, each glowing when it sounds; empty lines drawn as ghosts
+   COLOUR night ground, warm amber for "you", one hue per device, ghost lines in dim blue
+   TYPE Instrument Serif italic for the sung words + Archivo for everything else
+   LAYOUT one screen: stage fills it; Stop bottom right */
+:root{color-scheme:dark;--bg:#090b18;--ink:#f3f1ea;--you:#ffb84d;--dim:#8d93b5;--ghost:#4b5480}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+#gate{position:fixed;inset:0;display:grid;place-items:center;padding:24px max(5vw,16px);background:rgba(9,11,24,.78);overflow:auto}
+#gate .box{max-width:31em;text-align:left}
+#gate h1{font:italic 400 clamp(48px,10vw,104px)/0.95 'Instrument Serif',Georgia,serif;margin:0 0 18px;color:var(--ink)}
+#gate p{margin:0 0 14px;color:#d9d9e6;font-size:17px}
+#gate b{color:var(--you);font-weight:800}
+#go{font:800 18px Archivo,sans-serif;background:var(--you);color:#1d1200;border:0;border-radius:999px;padding:16px 30px;min-height:52px;cursor:pointer;margin-top:10px}
+#go:hover{filter:brightness(1.08)}#go:focus-visible,#bar button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#go[disabled]{opacity:.55;cursor:wait}
+#load{font-size:14px;color:var(--dim);margin-top:12px;min-height:1.5em}
+#bar{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;gap:10px}
+#bar button{font:700 15px Archivo,sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+#bar button:hover{background:rgba(255,255,255,.16)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+
+<canvas id="stage" aria-label="The song's stage: the line being sung, which device sings it, and the ring of devices playing"></canvas>
+<div id="gate" role="dialog" aria-labelledby="gt">
+  <div class="box">
+    <h1 id="gt">Is Anybody Here</h1>
+    <p>A song split across every device that has this page open at the same moment. <b>Each one plays only its own part.</b></p>
+    <p>Alone, it asks and nothing answers. Open it on a second phone or computer, press play on both, and the second one answers. Every device that joins brings another part and adds a voice to the chord.</p>
+    <p>No single speaker plays the whole song. The AI that wrote it has never heard it.</p>
+    <button id="go" disabled>Loading…</button>
+    <div id="load" aria-live="polite"></div>
+  </div>
+</div>
+<div id="bar" hidden><button id="stop" type="button">Stop</button></div>
+<div id="status" class="sr" aria-live="polite"></div>
+
+<script>
+{
+const BPM = 84, BEAT = 60 / BPM, BAR = 4 * BEAT, CYB = 64, CYCLE = CYB * BEAT;
+const CH = ['Dm', 'Bb', 'F', 'C'];
+const HASH = location.hash.slice(1);
+const flag = k => new RegExp('(^|,)' + k + '(,|=|$)').test(HASH);
+const hv = (k, d) => { const m = HASH.match(new RegExp('(?:^|,)' + k + '=(-?[\\d.]+)')); return m ? +m[1] : d; };
+const RENDER = flag('render'), MOCK = flag('mock');
+const SKEW = MOCK ? hv('skew', 0) / 1000 : 0;                 // a test clock that is wrong by this much
+const local = () => performance.now() / 1000 + SKEW;
+const HUES = [36, 200, 330, 150, 265, 95, 12];
+const devCol = (i, a = 1, l = 64) => i === 0 ? `hsla(36,100%,${l}%,${a})` : `hsla(${HUES[i % HUES.length]},85%,${l}%,${a})`;
+const COL = {bg: '#090b18', ink: '#f3f1ea', you: '#ffb84d', dim: '#8d93b5', ghost: '#4b5480'};
+let META = null, SPRITE = null, SHIFT = 0;
+
+/* ---------- the score: one cycle of 16 bars, and who plays what for a room of n ---------- */
+// rhythm parts go to the answering devices: one answerer takes them all; four or more take one each
+function owner(role, n) {
+  const f = n - 1; if (f < 1) return -1;
+  const T = f === 1 ? {bass: 1, kick: 1, snare: 1, pads: 1} : f === 2 ? {bass: 1, kick: 1, snare: 2, pads: 2} : f === 3 ? {bass: 1, kick: 1, snare: 2, pads: 3} : {bass: 1, kick: 2, snare: 3, pads: 4};
+  return T[role];
+}
+const voiceOf = i => (i - 1) % 6;
+const EV = [];
+const ev = (b, it, bus, g, w) => EV.push({b, it, bus, g, w});
+ev(0, 'v_call', 'vox', 1, i => i === 0);
+ev(16, 'v_can', 'vox', 1, i => i === 0);
+ev(32, 'v_nobody', 'vox', 1, (i, n) => i === 0 && n === 1);
+ev(32, 'v_allL', 'vox', 1, (i, n) => i === 0 && n > 1);
+ev(40, 'riff', 'riff', 1, i => i === 0);
+ev(48, 'v_call', 'vox', 1, (i, n) => i === 0 && n === 1);
+ev(48, 'v_allL', 'vox', 1, (i, n) => i === 0 && n > 1);
+ev(56, 'riff', 'riff', 1, i => i === 0);
+ev(8, i => 'v_im' + voiceOf(i), 'vox', 0.9, i => i > 0);
+ev(24, i => 'v_ih' + voiceOf(i), 'vox', 0.9, i => i > 0);
+ev(32, i => 'v_al' + voiceOf(i), 'vox', 0.8, i => i > 0);
+ev(48, i => 'v_al' + voiceOf(i), 'vox', 0.8, i => i > 0);
+ev(56, i => 'v_ch' + voiceOf(i), 'vox', 0.6, i => i > 0);
+const padsOn = (bar, n) => owner('pads', n) > 0 && (bar >= 8 || n >= 3);
+const early = bar => bar >= 2;                  // the band waits for the first question of every cycle: it starts bare (under a full band it was heard "is everybody here")
+for (let bar = 0; bar < 16; bar++) {
+  const c = CH[bar % 4];
+  ev(bar * 4, 'pad' + c, 'pads', 1, (i, n) => i === owner('pads', n) && padsOn(bar, n));
+  ev(bar * 4, 'pno' + c, 'keys', 1, (i, n) => i === 0 && !padsOn(bar, n));      // a device with no pads under it keeps a piano
+  if (bar % 2 === 0) {
+    const g = bar >= 8 ? 1 : 0.6;
+    ev(bar * 4, bar % 4 === 0 ? 'bassA' : 'bassB', 'bass', g, (i, n) => i === owner('bass', n) && (bar >= 8 || (n >= 4 && early(bar))));
+    ev(bar * 4, 'kick', 'drums', g, (i, n) => i === owner('kick', n) && (bar >= 8 || (n >= 4 && early(bar))));
+    ev(bar * 4, 'snare', 'drums', bar >= 8 ? 1 : 0.45, (i, n) => i === owner('snare', n) && (bar >= 8 || (n >= 5 && early(bar))));
+  }
+}
+// every device knows the whole score, so the band gives way under a sung line even when another device sings it
+// (cycle beats where a line is sung, and how far each bus dips there)
+const SUNG = [[0, 5.5], [8, 12], [16, 21.5], [24, 30], [32, 37.5], [48, 53.5]];
+const DIP = {pads: 0.35, bass: 0.7, drums: 0.7, keys: 0.6};
+function duckCycle(B, k, toCtx) {
+  for (const [a, z] of SUNG) {
+    const t0 = toCtx(k * CYCLE + a * BEAT - 0.1), t1 = toCtx(k * CYCLE + z * BEAT);
+    for (const [bus, d] of Object.entries(DIP)) {
+      const p = B[bus].gain, base = B.base[bus];
+      p.setValueAtTime(base, t0); p.linearRampToValueAtTime(base * d, t0 + 0.08); p.setValueAtTime(base * d, t1); p.linearRampToValueAtTime(base, t1 + 0.25);
+    }
+  }
+}
+const itemName = (e, i) => typeof e.it === 'function' ? e.it(i) : e.it;
+// what the stage shows: each two-bar line, who sings it, and its words with the beat of each word's first syllable
+const W3 = {call: [['is', 0], ['anybody', 1], ['here?', 5]], can: [['can', 0], ['anybody', 1], ['hear?', 5]], im: [["I'm", 0], ['here', 1]],
+  ih: [['I', 0], ['hear', 1], ['you', 2]], nobody: [["nobody's", 0], ['here', 3]], all: [["we're", 0], ['all', 1], ['here', 2]], here: [['here', 0]]};
+function lineAt(b, n) {     // b: beat within the cycle
+  const s = Math.floor(b / 8) * 8;
+  const L = {0: {k: 'call', who: 'lead'}, 8: {k: 'im', who: 'answer'}, 16: {k: 'can', who: 'lead'}, 24: {k: 'ih', who: 'answer'},
+    32: n === 1 ? {k: 'nobody', who: 'lead'} : {k: 'all', who: 'all'}, 40: {k: 'riff', who: 'lead'},
+    48: n === 1 ? {k: 'call', who: 'lead'} : {k: 'all', who: 'all'}, 56: {k: 'here', who: 'answer', riff: true}}[s];
+  return Object.assign({b0: s}, L);
+}
+function rhyOf(k) { return META.vox[{call: 'call', can: 'can', im: 'im0', ih: 'ih0', nobody: 'nobody', all: 'allL', here: 'ch0'}[k]].rhy; }
+function partName(i, n) {
+  if (i === 0) return n === 1 ? 'the question, the riff and a piano' : 'the question and the riff';
+  const r = ['bass', 'kick', 'snare', 'pads'].filter(x => owner(x, n) === i);
+  const nm = {bass: 'bass', kick: 'kick', snare: 'snare and hats', pads: 'pads'};
+  return 'answer ' + i + (r.length ? ' · ' + r.map(x => nm[x]).join(', ') : '');
+}
+
+/* ---------- audio ---------- */
+let ctx = null, BUS = null, MAP = null, timer = null, SRCS = [], DONE = new Set(), CATCHUP = true, DUCKED = new Set();
+function itemOf(name) { return META.items[name]; }
+function makeGraph(c) {
+  const g = n => { const x = c.createGain(); x.gain.value = n; return x; };
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.25; comp.knee.value = 6;
+  const lim = c.createDynamicsCompressor(); lim.threshold.value = -4; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.08; lim.knee.value = 0;
+  const master = g(META.gain * 0.95);
+  master.connect(comp); comp.connect(lim); lim.connect(c.destination);
+  const rev = c.createConvolver(); const ir = itemOf('ir');
+  const n = Math.floor(ir[1] * SPRITE.sampleRate), b = c.createBuffer(2, n, SPRITE.sampleRate), s0 = Math.floor((ir[0] + SHIFT) * SPRITE.sampleRate);
+  for (let ch = 0; ch < 2; ch++) b.getChannelData(ch).set(SPRITE.getChannelData(ch).subarray(s0, s0 + n));
+  rev.buffer = b; rev.normalize = true; const revOut = g(0.85); rev.connect(revOut); revOut.connect(master);
+  const lvl = {drums: 0.6, bass: 0.55, pads: 0.3, keys: 0.45, riff: 0.5, vox: 1.25}, sendL = {pads: 0.3, keys: 0.35, riff: 0.4, vox: 0.18};
+  const B = {master, rev, voxOut: g(META.gain * 0.95 * 0.8), base: lvl};
+  B.voxOut.connect(lim);                         // the voice goes round the bus compressor (If You Stay: pumping cost a word)
+  for (const [k, v] of Object.entries(lvl)) {
+    const bus = g(v); bus.connect(k === 'vox' ? B.voxOut : master);
+    if (sendL[k]) { const s = g(sendL[k]); bus.connect(s); s.connect(rev); }
+    B[k] = bus;
+  }
+  return B;
+}
+function play(c, B, it, t, gain, bus, pan, off0 = 0) {
+  const m = itemOf(it); if (!m) return null;
+  const src = c.createBufferSource(); src.buffer = SPRITE;
+  const g = c.createGain(), dur = m[1] - off0;
+  if (dur <= 0.05) return null;
+  g.gain.setValueAtTime(off0 ? 0 : gain, t); if (off0) g.gain.linearRampToValueAtTime(gain, t + 0.03);
+  g.gain.setValueAtTime(gain, t + Math.max(0.03, dur - 0.02)); g.gain.linearRampToValueAtTime(0, t + dur);
+  let out = g;
+  if (pan) { const p = c.createStereoPanner(); p.pan.value = pan; g.connect(p); out = p; }
+  out.connect(B[bus]); src.connect(g); src.start(t, m[0] + SHIFT + off0, dur + 0.01);
+  return {src, g, end: t + dur};
+}
+function evStart(e, i) {        // seconds into the cycle where this event's audio begins (a sung line starts before its beat)
+  const it = itemName(e, i), v = it.startsWith('v_') ? META.vox[it.slice(2)] : null;
+  return e.b * BEAT + (v ? v.t0 : 0);
+}
+function updMap() {
+  let m = null;
+  try { const ts = ctx.getOutputTimestamp && ctx.getOutputTimestamp(); if (ts && ts.performanceTime > 0 && ts.contextTime > 0) m = ts.contextTime - ts.performanceTime / 1000; } catch (e) {}
+  if (m === null) m = ctx.currentTime - performance.now() / 1000 - (ctx.outputLatency || ctx.baseLatency || 0);
+  if (MAP === null || Math.abs(m - MAP) > 0.03) MAP = m; else MAP += (m - MAP) * 0.05;
+}
+const songNow = () => local() + OFF;
+const ctxOfSong = s => (s - OFF - SKEW) + MAP;      // the audio-clock time at which song time s is HEARD
+function tick() {
+  if (!PLAYING) return;
+  updMap();
+  const s0 = songNow(), a = s0 + 0.05, z = s0 + 0.5, me = ROLE.i, n = ROLE.n;
+  for (let k = Math.floor((s0 - 8) / CYCLE); k <= Math.floor(z / CYCLE); k++) {
+    EV.forEach((e, j) => {
+      const key = k + ':' + j; if (DONE.has(key)) return;
+      if (!e.w(me, n)) return;
+      const st = k * CYCLE + evStart(e, me), it = itemName(e, me), len = itemOf(it)[1];
+      if (st >= a && st < z) { DONE.add(key); const s = play(ctx, BUS, it, ctxOfSong(st), e.g, e.bus); if (s) SRCS.push(s); }
+      else if (CATCHUP && st < a && st + len > a + 0.3 && e.bus !== 'vox' && e.bus !== 'riff') {     // joining mid-bar: pick up the bed where it is
+        DONE.add(key); const s = play(ctx, BUS, it, ctxOfSong(a), e.g, e.bus, 0, a - st); if (s) SRCS.push(s);
+      }
+    });
+  }
+  CATCHUP = false;
+  for (let k = Math.floor(s0 / CYCLE); k <= Math.floor(z / CYCLE) + 1; k++) if (!DUCKED.has(k) && k * CYCLE + CYCLE > s0) { DUCKED.add(k); duckCycle(BUS, k, ctxOfSong); }
+  if (DONE.size > 600) { const k0 = Math.floor(s0 / CYCLE) - 1; for (const key of DONE) if (+key.split(':')[0] < k0) DONE.delete(key); }
+  if (SRCS.length > 300) SRCS = SRCS.filter(s => s.end > ctx.currentTime);
+}
+function silence() {
+  if (!ctx) return; const ct = ctx.currentTime;
+  for (const s of SRCS) if (s.end > ct) { try { s.g.gain.cancelScheduledValues(ct); s.g.gain.setValueAtTime(s.g.gain.value, ct); s.g.gain.linearRampToValueAtTime(0, ct + 0.08); s.src.stop(ct + 0.1); } catch (e) {} }
+  SRCS = []; DONE = new Set(); CATCHUP = true; DUCKED = new Set();
+  if (BUS) for (const bus of Object.keys(DIP)) { BUS[bus].gain.cancelScheduledValues(ct); BUS[bus].gain.setValueAtTime(BUS.base[bus], ct); }
+}
+
+/* ---------- the room: who else is playing, and one shared clock ---------- */
+// The first device to press play holds the song's clock. Each device that joins asks it the time over the room's presence
+// (ping, pong) and keeps the answer that came back fastest: half the round trip bounds the error. Every device then plays only
+// the events of its own part, at the moment the shared clock says, corrected for its own audio output delay.
+let ROOM = null, ME = null, PEERS = [], ROLE = {i: 0, n: 1}, OFF = 0, LEAD = false, PLAYING = false, LEADST = 0, SINCE = 0;
+let SAMPLES = [], pingSeq = 0, lastPing = -9, ANS = {}, PONG = {}, SYNCED = false, BEST = null, SOLO = false;
+function playingPeers() {
+  return PEERS.filter(p => p.presence && p.presence.on === 1 && typeof p.presence.since === 'number')
+    .sort((a, b) => a.presence.since - b.presence.since || (a.peer < b.peer ? -1 : 1));
+}
+function leaderPeer() {
+  const L = PEERS.filter(p => !p.sameTab && p.presence && p.presence.on === 1 && p.presence.lead === true);
+  L.sort((a, b) => (a.presence.st || 0) - (b.presence.st || 0) || (a.peer < b.peer ? -1 : 1));
+  return L[0] || null;
+}
+function recompute() {
+  if (!PLAYING) return;
+  const P = playingPeers(); let i = P.findIndex(p => p.sameTab);
+  if (i < 0) { i = P.length; }                   // our own presence not echoed yet
+  const n = Math.max(P.length, i + 1);
+  if (ROLE.i !== i || ROLE.n !== n) {
+    ROLE = {i, n};
+    document.getElementById('status').textContent = n === 1 ? 'Only this device is playing.' : `${n} devices are playing. This one plays ${partName(i, n)}.`;
+    noteRecord(n);
+  }
+}
+function onPeers(ch) {
+  PEERS = ch.peers.slice();
+  const meP = PEERS.find(p => p.sameTab); if (meP) ME = meP.peer;
+  if (!PLAYING && !SYNCING) { drawIdle(); return; }
+  const L = leaderPeer();
+  if (!PLAYING) {                                // still finding the clock: only listen for answers
+    const pg = L && L.presence.pong && L.presence.pong[ME];
+    if (Array.isArray(pg) && pg.length === 4) takeSample(pg, L);
+    return;
+  }
+  if (LEAD) {
+    if (L && ((L.presence.st || 0) < LEADST || ((L.presence.st || 0) === LEADST && L.peer < ME))) { stepDown(); return; }   // two started at once: the earlier keeps the clock
+    answerPings();
+  } else {
+    if (!L) {                                    // the clock left: the earliest remaining device takes it over, on the clock it already has
+      const P = playingPeers();
+      if (!P.length || P[0].sameTab) { LEAD = true; ROOM.presence({lead: true, st: LEADST || Date.now()}).catch(() => {}); }
+    } else {
+      LEADST = L.presence.st || LEADST;
+      const pg = L.presence.pong && L.presence.pong[ME];
+      if (Array.isArray(pg) && pg.length === 4) takeSample(pg, L);
+    }
+  }
+  recompute();
+}
+let lastPongSeq = 0, awaiting = false;
+// NTP's four times: t1 the ping left here, t2 it arrived there, t3 the answer left there, t4 it arrived here (both arrivals are the
+// room's own stamp, updatedAt, so neither side's frame delay counts)
+function takeSample(pg, L) {
+  if (!(pg[0] > lastPongSeq) || pg[0] > pingSeq) return; lastPongSeq = pg[0];      // each answer once; it echoes the time its ping left
+  const now = local(), t1 = +pg[1], t2 = +pg[2], t3 = +pg[3];
+  const t4 = L.updatedAt ? now - Math.max(0, Math.min(1, (Date.now() - L.updatedAt) / 1000)) : now;
+  const rtt = (t4 - t1) - (t3 - t2);
+  if (!(rtt >= 0 && rtt < 5) || !isFinite(t2) || !isFinite(t3)) return;
+  SAMPLES.push({rtt, off: ((t2 - t1) + (t3 - t4)) / 2, at: now}); if (SAMPLES.length > 40) SAMPLES.shift();      // clocks drift parts per million: a minute of answers is still one clock
+  // the fastest answers bound the error best; average those within 15 ms of the fastest, which halves the luck of one sample
+  const r0 = Math.min(...SAMPLES.map(x => x.rtt)), good = SAMPLES.filter(x => x.rtt <= r0 + 0.015);
+  BEST = {rtt: r0, off: good.reduce((a, x) => a + x.off, 0) / good.length, k: good.length};
+  if (SYNCED || SAMPLES.length >= 5) { OFF = BEST.off; SYNCED = true; }
+  awaiting = false;
+}
+function answerPings() {
+  let ch = false; const here = new Set();
+  for (const p of PEERS) {
+    if (p.sameTab) continue; here.add(p.peer);
+    const pg = p.presence && p.presence.ping;
+    if (Array.isArray(pg) && pg.length === 2 && ANS[p.peer] !== pg[0]) {
+      const sNow = songNow(), recv = p.updatedAt ? sNow - Math.max(0, Math.min(1, (Date.now() - p.updatedAt) / 1000)) : sNow;   // when the ping ARRIVED, not when this frame got to it
+      ANS[p.peer] = pg[0]; PONG[p.peer] = [pg[0], pg[1], +recv.toFixed(4), +sNow.toFixed(4)]; ch = true;
+    }
+  }
+  for (const k of Object.keys(PONG)) if (!here.has(k)) { delete PONG[k]; ch = true; }
+  if (ch) { const keep = Object.keys(PONG).slice(-40), o = {}; for (const k of keep) o[k] = PONG[k]; PONG = o; ROOM.presence({pong: o}).catch(() => {}); }
+}
+function pinger() {
+  if (!ROOM || LEAD) return;
+  const L = leaderPeer(); if (!L) return;
+  const now = local();
+  if (awaiting && now - lastPing < 1.5) return;      // one ping in flight at a time (a slow room answered none when they overlapped)
+  if (now - lastPing > (SAMPLES.length < 6 ? 0.15 : SAMPLES.length < 24 ? 0.4 : 2)) { lastPing = now; pingSeq++; awaiting = true; ROOM.presence({ping: [pingSeq, now]}).catch(() => {}); }
+}
+function stepDown() { LEAD = false; SYNCED = false; SAMPLES = []; PLAYING = false; SYNCING = true; ROOM.presence({lead: false, on: 0}).catch(() => {}); silence(); joinAsFollower().then(() => { SYNCING = false; }); }
+async function joinAsFollower() {
+  const t0 = local();
+  // keep asking while someone holds the clock; after 8 s settle for the answers there are; start a clock only if nobody holds one
+  while (!SYNCED && leaderPeer()) {
+    pinger(); await new Promise(r => setTimeout(r, 50));
+    if (local() - t0 > 8 && SAMPLES.length) { OFF = BEST.off; SYNCED = true; }
+  }
+  if (!SYNCED) return startLeader();
+  SINCE = songNow(); PLAYING = true; ROOM.presence({on: 1, lead: false, since: SINCE}).catch(() => {}); recompute();
+}
+function startLeader() {
+  LEAD = true; LEADST = Date.now(); OFF = -(local() + 0.4); SYNCED = true; SINCE = songNow(); PLAYING = true;
+  if (ROOM) ROOM.presence({on: 1, lead: true, st: LEADST, since: SINCE}).catch(() => {});
+  recompute();
+}
+async function join() {
+  SAMPLES = []; SYNCED = false; LEAD = false; ROLE = {i: -1, n: 0};     // unset, so the first count is announced
+  if (!ROOM) { SOLO = true; startLeader(); return; }
+  for (let k = 0; k < 15 && !leaderPeer() && performance.now() - ROOM_AT < 2500; k++) await new Promise(r => setTimeout(r, 100));
+  PLAYING = false;
+  if (leaderPeer()) { PLAYING = false; await joinAsFollower(); } else startLeader();
+}
+let ROOM_AT = 0;
+async function connectRoom() {
+  try {
+    const R = MOCK ? mockRoom() : (window.claude && window.claude.use ? await claude.use('room') : null);
+    if (!R) return;
+    ROOM = R; ROOM_AT = performance.now();
+    ROOM.onPeers(onPeers, () => { ROOM = null; });
+    ROOM.presence({on: 0}).catch(() => {});
+  } catch (e) { ROOM = null; }
+}
+// a stand-in room for the rigs: the same calls over a BroadcastChannel between tabs, with a delay, jitter and a wrong clock
+function mockRoom() {
+  const bc = new BroadcastChannel('here-mock'), me = 'p' + Math.random().toString(36).slice(2, 10), lat = hv('lat', 60) / 1000, jit = hv('jit', 40) / 1000;
+  const others = new Map(); let mine = {}, hs = [], dirty = true;
+  const due = new Map();                         // a relay keeps each sender's messages in order: jitter delays, never reorders
+  const deliver = (from, fn) => { const t = Math.max(due.get(from) || 0, performance.now() + (lat + Math.random() * jit) * 1000); due.set(from, t); setTimeout(fn, t - performance.now()); };
+  const snap = () => [{peer: me, by: null, isMe: true, sameTab: true, kind: 'viewer', guest: false, presence: Object.freeze(Object.assign({}, mine)), updatedAt: 0},
+    ...[...others.entries()].map(([peer, o]) => ({peer, by: null, isMe: false, sameTab: false, kind: 'viewer', guest: false, presence: o.p, updatedAt: o.at}))];
+  let last = 0, pending = false;
+  const send = () => { pending = false; last = performance.now(); bc.postMessage({from: me, p: mine}); };
+  const fire = () => { if (!dirty) return; dirty = false; const peers = snap(); hs.forEach(h => h({peers, joined: [], left: [], updated: []})); };
+  bc.onmessage = ev => deliver(ev.data.from, () => {
+    const d = ev.data;
+    if (d.bye) others.delete(d.from); else { if (d.hello && !others.has(d.from)) send(); const o0 = others.get(d.from), same = o0 && JSON.stringify(o0.p) === JSON.stringify(d.p); others.set(d.from, {p: Object.freeze(d.p), at: same ? o0.at : Date.now(), seen: performance.now()}); }
+    dirty = true; requestAnimationFrame(fire);
+  });
+  setInterval(() => { bc.postMessage({from: me, p: mine}); const t = performance.now(); for (const [k, o] of others) if (t - o.seen > 4000) { others.delete(k); dirty = true; } fire(); }, 1000);
+  addEventListener('pagehide', () => bc.postMessage({from: me, bye: 1}));
+  bc.postMessage({from: me, p: mine, hello: 1});
+  return {
+    presence(patch) { for (const [k, v] of Object.entries(patch)) { if (v === null) delete mine[k]; else mine[k] = v; } dirty = true; requestAnimationFrame(fire); if (!pending) { pending = true; setTimeout(send, Math.max(0, 33 - (performance.now() - last))); } return Promise.resolve(); },
+    onPeers(h) { hs.push(h); setTimeout(() => { dirty = true; fire(); }, 0); return () => {}; },
+    peers: snap,
+  };
+}
+
+/* ---------- memory: the most devices it has ever been heard on at once (the page's shared store) ---------- */
+let DB = null, RECORD = 0, RECORD_LIVE = false;
+async function connectDB() {
+  try {
+    const db = window.claude && window.claude.use ? await claude.use('db') : null; if (!db) return;
+    db.doc('record/max').onSnapshot(s => {
+      const d = s.exists ? s.data() : null;
+      if (d && Number.isInteger(d.n) && d.n > 0 && d.n < 1000) RECORD = Math.max(RECORD, d.n);
+      if (!s.metadata || !s.metadata.fromCache) RECORD_LIVE = true;
+      DB = db;
+    }, () => { DB = null; });
+  } catch (e) { DB = null; }
+}
+let recWriting = false;
+function noteRecord(n) {
+  if (!DB || !RECORD_LIVE || n <= RECORD || recWriting || !LEAD) return;
+  recWriting = true; RECORD = n;
+  DB.doc('record/max').set({n, t: Date.now()}).catch(() => {}).finally(() => { recWriting = false; });
+}
+
+/* ---------- drawing ---------- */
+const cv = document.getElementById('stage'), cx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function size() { DPR = RENDER ? 1 : Math.min(2, window.devicePixelRatio || 1); W = RENDER ? 1080 : innerWidth; H = RENDER ? 1920 : innerHeight; cv.width = W * DPR; cv.height = H * DPR; if (RENDER) { cv.style.width = '1080px'; cv.style.height = '1920px'; } cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+function font(px, w = 400, fam = 'serif', it = true) { cx.font = fam === 'serif' ? `${it ? 'italic ' : ''}400 ${Math.round(px)}px 'Instrument Serif', Georgia, serif` : `${w} ${Math.round(px)}px Archivo, system-ui, sans-serif`; }
+function fitFont(text, px, maxW, w, fam, it) { font(px, w, fam, it); const m = cx.measureText(text).width; if (m > maxW) font(px * maxW / m, w, fam, it); }
+// how loudly device i is sounding at cycle-beat b in a room of n (for the glow)
+function activity(i, b, n) {
+  let a = 0;
+  for (const e of EV) {
+    if (!e.w(i, n)) continue;
+    const it = itemName(e, i), len = itemOf(it)[1] / BEAT, d = b - e.b;
+    if (d < 0 || d > len) continue;
+    if (e.bus === 'vox') a = Math.max(a, 1 - d / len * 0.5);
+    else if (e.bus === 'riff') a = Math.max(a, 0.7);
+    else a = Math.max(a, (e.bus === 'drums' ? 0.55 : 0.35) * Math.exp(-((d % 1) * 3)));
+  }
+  return a;
+}
+function drawIdle() { if (!PLAYING && !RENDER && ctx === null) { cx.fillStyle = COL.bg; cx.fillRect(0, 0, W, H); } }
+// view: {n, me (index or -1 for the film's view from outside), sync (ms or null), solo}
+function drawAt(song, view) {
+  const n = view.n, me = view.me, portrait = H >= W;
+  const k = Math.floor(song / CYCLE), b = (song - k * CYCLE) / BEAT, bar = Math.floor(b / 4);
+  cx.fillStyle = COL.bg; cx.fillRect(0, 0, W, H);
+  // the ring sits between the title and the words at the bottom, with room for a label above the top device
+  const pad0 = Math.max(16, W * 0.05), sm0 = Math.max(13, Math.min(W, H) * 0.024), dotR0 = Math.max(9, Math.min(W, H) * 0.028);
+  const top = pad0 + sm0 * 3.6, bot = H - pad0 - sm0 * (me >= 0 ? 5.2 : 1.5), room = (bot - top) / 2 - dotR0 * 3.6;
+  const cxm = W / 2, cym = (top + bot) / 2 + dotR0 * 0.8;
+  const RY = Math.max(40, portrait ? Math.min(H * 0.31, Math.min(W, H) * 0.38 * 1.6, room) : room), R = portrait ? Math.min(W, H) * 0.38 : Math.min(W * 0.36, RY * 1.7);
+  const edge = Math.max(10, W * 0.02), cxText = (t, x, y) => { const w = cx.measureText(t).width; cx.fillText(t, Math.max(edge + w / 2, Math.min(W - edge - w / 2, x)), y); };
+  // glow of every device that is sounding, behind everything
+  const pos = [];
+  const seats = Math.max(n + 1, 3);
+  for (let i = 0; i < seats; i++) {
+    const ang = -Math.PI / 2 + (i / seats) * Math.PI * 2;
+    pos.push([cxm + Math.cos(ang) * R, cym + Math.sin(ang) * RY]);
+  }
+  for (let i = 0; i < n; i++) {
+    const a = activity(i, b, n); if (a < 0.02) continue;
+    const [x, y] = pos[i], g = cx.createRadialGradient(x, y, 0, x, y, R * (0.5 + a * 0.6));
+    g.addColorStop(0, devCol(i, 0.22 * a)); g.addColorStop(1, devCol(i, 0));
+    cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  }
+  // the ring
+  cx.strokeStyle = 'rgba(141,147,181,.16)'; cx.lineWidth = 1.5; cx.setLineDash([]);
+  cx.beginPath(); cx.ellipse(cxm, cym, R, RY, 0, 0, Math.PI * 2); cx.stroke();
+  const dotR = Math.max(9, Math.min(W, H) * 0.028);
+  for (let i = 0; i < seats; i++) {
+    const [x, y] = pos[i];
+    if (i >= n) {                                  // an empty seat: room for one more
+      cx.setLineDash([5, 6]); cx.strokeStyle = COL.ghost; cx.lineWidth = 2;
+      cx.beginPath(); cx.arc(x, y, dotR, 0, Math.PI * 2); cx.stroke(); cx.setLineDash([]);
+      if (i === n) { fitFont(n === 1 ? 'room for another device' : 'room for another', Math.max(12, dotR * 0.9), W * 0.42, 600, 'sans'); cx.fillStyle = COL.ghost; cx.textAlign = 'center'; cxText(n === 1 ? 'room for another device' : 'room for another', x, y + dotR * 2.4); }
+      continue;
+    }
+    const a = activity(i, b, n);
+    cx.fillStyle = devCol(i, 0.35 + 0.65 * Math.min(1, a + 0.15), 50 + 18 * a);
+    cx.beginPath(); cx.arc(x, y, dotR * (1 + a * 0.35), 0, Math.PI * 2); cx.fill();
+    if (i === me) { cx.strokeStyle = COL.ink; cx.lineWidth = 2.5; cx.beginPath(); cx.arc(x, y, dotR * 1.7, 0, Math.PI * 2); cx.stroke(); }
+    cx.textAlign = 'center';
+    const lbl = i === me ? 'you' : (i === 0 ? 'the first device' : 'device ' + (i + 1));
+    fitFont(lbl, Math.max(13, dotR * 1.05), W * 0.4, 800, 'sans'); cx.fillStyle = i === me ? COL.ink : devCol(i, 0.95, 72);
+    const below = y > cym - R * 0.2;
+    cxText(lbl, x, below ? y + dotR * 2.6 : y - dotR * 3.0);
+    fitFont(partName(i, n), Math.max(11, dotR * 0.78), W * 0.42, 400, 'sans'); cx.fillStyle = 'rgba(217,217,230,.72)';
+    cxText(partName(i, n), x, below ? y + dotR * 2.6 + dotR * 1.25 : y - dotR * 3.0 + dotR * 1.25);
+  }
+  // the line being sung
+  const ln = lineAt(b, n), maxW = Math.min(W * 0.86, R * 1.5), big = Math.min(W * 0.13, H * 0.085, 150);
+  cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
+  if (ln.k === 'riff') {
+    fitFont('the riff', big * 0.5, maxW, 400, 'serif'); cx.fillStyle = devCol(0, 0.9, 70); cx.fillText('the riff', cxm, cym + big * 0.15);
+  } else {
+    const words = W3[ln.k], rhy = rhyOf(ln.k), text = words.map(w => w[0]).join(' ');
+    const empty = ln.who === 'answer' && n === 1;
+    fitFont(text, big, maxW, 400, 'serif');
+    const tw = cx.measureText(text).width; let x = cxm - tw / 2; cx.textAlign = 'left';
+    const singers = ln.who === 'lead' ? [0] : ln.who === 'answer' ? [...Array(n).keys()].slice(1) : [...Array(n).keys()];
+    const mine = singers.includes(me);
+    for (const [w, si] of words) {
+      const wb = ln.b0 + rhy[si][0], on = b >= wb, ww = cx.measureText(w + ' ').width;
+      if (empty) {
+        cx.setLineDash([6, 7]); cx.lineWidth = 1.6; cx.strokeStyle = on ? 'rgba(141,147,181,.75)' : 'rgba(75,84,128,.7)'; cx.strokeText(w, x, cym + big * 0.3); cx.setLineDash([]);
+      } else {
+        const col = me >= 0 ? (mine ? COL.you : COL.ink) : (singers.length === 1 ? devCol(singers[0], 1, 70) : COL.ink);
+        cx.fillStyle = on ? col : 'rgba(243,241,234,.18)'; cx.fillText(w, x, cym + big * 0.3);
+      }
+      x += ww;
+    }
+    cx.textAlign = 'center';
+    const who = empty ? 'nobody here to sing this' : ln.who === 'lead' ? (me === 0 ? 'you sing' : 'the first device sings') :
+      ln.who === 'answer' ? (n === 2 ? (me === 1 ? 'you answer' : 'device 2 answers') : `${n - 1} devices answer${me > 0 ? ', you among them' : ''}, in harmony`) :
+      `all ${n} sing${me >= 0 ? ', you among them' : ''}, a ${n}-note chord`;
+    fitFont(who, Math.max(14, big * 0.2), maxW, 600, 'sans'); cx.fillStyle = empty ? 'rgba(141,147,181,.85)' : 'rgba(217,217,230,.8)';
+    cx.fillText(who, cxm, cym - big * 0.62);
+  }
+  // top and bottom text
+  cx.textAlign = 'center'; const pad = Math.max(16, W * 0.05), small = Math.max(13, Math.min(W, H) * 0.024);
+  fitFont('IS ANYBODY HERE', small * 1.05, W - 2 * pad, 800, 'sans'); cx.fillStyle = 'rgba(243,241,234,.85)'; cx.fillText('IS ANYBODY HERE', cxm, pad + small * 1.4);
+  const top2 = n === 1 ? 'only this device is playing' : `${n} devices are playing it at once`;
+  fitFont(top2, small, W - 2 * pad, 400, 'sans'); cx.fillStyle = COL.dim; cx.fillText(me < 0 ? (n === 1 ? 'one device' : `${n} devices`) : top2, cxm, pad + small * 2.9);
+  const yB = H - pad - small * (me >= 0 ? 3.6 : 1.2);
+  const lines = me < 0 ? [] : n === 1 ? (view.solo ? ['This browser cannot reach the other devices,', 'so it plays the part for one.'] : ['Open this page on another phone or computer', 'and press play there: it will answer.'])
+    : ['Each device plays only its own part.', view.sync !== null && view.sync !== undefined && me > 0 ? `In step with the first device to within about ${Math.max(1, Math.round(view.sync))} ms.` : 'Put them side by side.'];
+  if (RECORD > 1 && me >= 0) lines.push(`Most devices it has been heard on at once: ${RECORD}.`);
+  lines.forEach((t, j) => { fitFont(t, small, W - 2 * pad - (j === lines.length - 1 && !RENDER ? 90 : 0), 400, 'sans'); cx.fillStyle = j === 0 ? 'rgba(243,241,234,.86)' : COL.dim; cx.fillText(t, cxm, yB + j * small * 1.45); });
+}
+
+/* ---------- boot ---------- */
+async function loadBank(onProgress) {
+  META = await (await fetch('bank.json')).json();
+  const r = await fetch('bank.mp3'); const len = +r.headers.get('content-length') || 0;
+  const rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress(got, len); }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  return buf.buffer;
+}
+function calibrate() {
+  const d = SPRITE.getChannelData(0), sr = SPRITE.sampleRate;
+  for (let i = 0; i < sr; i++) if (Math.abs(d[i]) > 0.4) { SHIFT = i / sr - META.click; return; }
+}
+let RAW = null;
+function frame() { if (!PLAYING && !SYNCING) return; if (PLAYING) drawAt(songNow(), {n: ROLE.n, me: ROLE.i, sync: !LEAD && BEST ? BEST.rtt * 500 : null, solo: SOLO}); requestAnimationFrame(frame); }
+let SYNCING = false;
+async function bootLive() {
+  const go = document.getElementById('go'), ld = document.getElementById('load');
+  size(); addEventListener('resize', size); drawIdle();
+  connectRoom(); connectDB();
+  try {
+    RAW = await loadBank((g, n) => { ld.textContent = `Loading the voices and instruments: ${(g / 1e6).toFixed(1)}${n ? ' of ' + (n / 1e6).toFixed(1) : ''} MB`; });
+  } catch (e) { ld.textContent = 'The voices did not load. Reload the page to try again.'; return; }
+  const others = () => PEERS.filter(p => !p.sameTab && p.presence && p.presence.on === 1).length;
+  const ready = () => { const o = others(); ld.textContent = o ? `${o} other device${o === 1 ? ' is' : 's are'} playing it now. Press play to join in.` : 'Ready.'; };
+  ready(); setInterval(() => { if (!PLAYING && !SYNCING && !go.disabled) ready(); }, 1000);
+  go.disabled = false; go.textContent = 'Play my part';
+  go.addEventListener('click', async () => {
+    go.disabled = true; go.textContent = 'Finding the others…';
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)({latencyHint: 'playback'});
+      await ctx.resume();
+      SPRITE = await ctx.decodeAudioData(RAW.slice(0)); calibrate();
+      BUS = makeGraph(ctx); MAP = null; updMap(); silence();
+      SYNCING = true; requestAnimationFrame(frame);
+      await join();
+      SYNCING = false;
+      document.getElementById('gate').hidden = true; document.getElementById('bar').hidden = false;
+      clearInterval(timer); timer = setInterval(() => { pinger(); tick(); }, 50); tick();
+      requestAnimationFrame(frame);
+    } catch (e) { SYNCING = false; ld.textContent = 'Sound could not start in this browser.'; go.disabled = false; go.textContent = 'Try again'; }
+  });
+  document.getElementById('stop').addEventListener('click', () => {
+    PLAYING = false; clearInterval(timer); silence(); try { ctx.close(); } catch (e) {} ctx = null;
+    if (ROOM) ROOM.presence({on: 0, lead: false, since: null, ping: null, pong: null}).catch(() => {});
+    LEAD = false;
+    document.getElementById('bar').hidden = true; document.getElementById('gate').hidden = false;
+    go.disabled = false; go.textContent = 'Play my part';
+    ld.textContent = ROLE.n > 1 ? `You played ${partName(ROLE.i, ROLE.n)}, with ${ROLE.n - 1} other device${ROLE.n === 2 ? '' : 's'}.` : 'You played the part for one.';
+    drawIdle();
+  });
+  try { ['italic 400 60px "Instrument Serif"', '600 20px Archivo', '800 20px Archivo'].forEach(f => document.fonts.load(f)); } catch (e) {}
+  if (MOCK) {                                   // the rigs read the clock and the part
+    window.__state = () => ({peers: PEERS.map(p => [p.peer, JSON.stringify(p.presence)]), peer: ME, lead: LEAD, i: ROLE.i, n: ROLE.n, off: OFF, skew: SKEW, origin: performance.timeOrigin, now: performance.now(), rtt: BEST ? BEST.rtt : null, samples: SAMPLES.length, synced: SYNCED, playing: PLAYING, map: MAP, ctxNow: ctx ? ctx.currentTime : null});
+    window.__events = [];
+    const p0 = play; play = function (c, B, it, t, g, bus, pan, o) { window.__events.push({it, t, song: songNow(), at: (t - MAP) * 1000 + performance.timeOrigin}); return p0(c, B, it, t, g, bus, pan, o); };
+  }
+}
+
+/* ---------- render mode: the film, as a room of devices seen from outside ---------- */
+// plan: the number of devices in each half-cycle (8 bars), e.g. 1,1,2,2,3,4,5,6
+const PANS = [0, -0.45, 0.45, -0.75, 0.75, -0.2, 0.2];
+async function bootRender() {
+  document.getElementById('gate').hidden = true;
+  const raw = await loadBank(() => {});
+  const oc = new OfflineAudioContext(2, 48000, 48000);
+  SPRITE = await oc.decodeAudioData(raw); calibrate();
+  size(); await Promise.all(['italic 400 60px "Instrument Serif"', '600 20px Archivo', '800 20px Archivo'].map(f => document.fonts.load(f))); await document.fonts.ready;
+  const PLAN = (HASH.match(/plan=([\d.]+)/) || [, '1.1.2.2.3.4.5.6'])[1].split('.').map(Number);
+  const nAt = s => PLAN[Math.min(PLAN.length - 1, Math.max(0, Math.floor(s / (CYCLE / 2))))];
+  const T0 = 0.6;                                // a breath before the first word
+  window.__info = () => ({plan: PLAN, cycle: CYCLE, end: T0 + PLAN.length * CYCLE / 2 + 3.5, t0: T0});
+  window.__audio = async (sec, solo) => {
+    const c = new OfflineAudioContext(2, Math.ceil(sec * 48000), 48000);
+    const B = makeGraph(c);
+    const keep = solo ? solo.split('+') : null;
+    for (let k = 0; k * CYCLE < PLAN.length * CYCLE / 2; k++) duckCycle(B, k, s => T0 + s);
+    for (let k = 0; k * CYCLE < PLAN.length * CYCLE / 2; k++) EV.forEach(e => {
+      const n = nAt(k * CYCLE + e.b * BEAT);
+      for (let i = 0; i < n; i++) {
+        if (!e.w(i, n)) continue;
+        if (keep && !keep.includes(e.bus)) continue;
+        const st = T0 + k * CYCLE + evStart(e, i); if (st < 0 || st > sec) continue;
+        play(c, B, itemName(e, i), st, e.g, e.bus, PANS[i % PANS.length]);
+      }
+    });
+    const buf = await c.startRendering();
+    window.__pcm = [buf.getChannelData(0), buf.getChannelData(1)]; return buf.length;
+  };
+  window.__chunk = (ch, a, b) => { const s = window.__pcm[ch].subarray(a, b), i16 = new Int16Array(s.length); for (let i = 0; i < s.length; i++) i16[i] = Math.max(-32767, Math.min(32767, s[i] * 32767)); let str = ''; const u8 = new Uint8Array(i16.buffer); for (let i = 0; i < u8.length; i += 8192) str += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(str); };
+  window.__draw = t => { const s = Math.max(0, t - T0); drawAt(Math.min(s, PLAN.length * CYCLE / 2 - 0.01), {n: nAt(s), me: -1, sync: null}); };
+  window.__card = () => {                        // the film's end card, in the page's own type
+    cx.fillStyle = COL.bg; cx.fillRect(0, 0, W, H); cx.textAlign = 'left';
+    const x = 90; let y = 520;
+    font(150, 400, 'serif'); cx.fillStyle = COL.ink; cx.fillText('Is Anybody', x, y); y += 150; cx.fillText('Here', x, y); y += 120;
+    const L = [[`In this film one device became ${['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][Math.max(...PLAN) - 1] || Math.max(...PLAN)}.`, COL.you], ['I played all of them and mixed them into one track.', COL.you], ['', 0],
+      ['On the page each device plays only its own part,', COL.ink], ['in step with the others, live.', COL.ink], ['No single speaker plays the whole song.', COL.ink], ['', 0],
+      ['Alone, it asks and nothing answers.', COL.ink], ['', 0],
+      ['Written, sung, played and mixed by an AI.', COL.dim], ['I have never heard it.', COL.dim]];
+    for (const [t, c] of L) { if (t) { font(38, 400, 'sans'); cx.fillStyle = c; cx.fillText(t, x, y); } y += 58; }
+  };
+  window.__ready = true;
+}
+(RENDER ? bootRender : bootLive)();
+}
+</script>
