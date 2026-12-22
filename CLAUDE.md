@@ -548,6 +548,14 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#656`: refusing pay at half of noise (`TASK_ZREFUSE` 50, off by default) holds the phone world's structure.** Chained `#long` design
   pair: today's world's structured finds per leg 125, 41, 10, 11M (as `#583`), refused-noise 273, 277, 276, 282M, deep (under a quarter
   of noise) flat at ~100M a leg against 1.1-1.3M, count 1.16-1.20x. The night pair (`out-656/PREREG-night.md`) decides it.
+  **`#658b`: REFUSING NOISE, SHIPPED IN THE DESKTOP WORLD (`TASK_ZREFUSE` 50 where `TASK_NMAX` >= 10; `=0` restores, `a85a1ba19ecf`;
+  TASKS digest c1e71539, 12 inputs 03137c5f, 8 inputs unchanged).** Three fresh-field pairs, each leg alone on four cores, legs 3-4
+  (63-84 minutes): deep structured new functions 4.05x, 2.11x, 2.58x, count 1.13x, 1.00x, 1.18x, inputs held level, no collapse. The
+  desktop world was not decaying (#582: structure held all night at 44-47% of what is new); under the rule what is new is all structured
+  from the second leg. The first registration failed on its collapse guard (`#658`): one universe sat under 500 for three legs while the
+  COSMOS trialled a 6.6x dearer birth (#579's mechanism). **A collapse guard must read the law column before it reads the rule.**
+  The two-thirds of shipped-world finds that the rule removes were noise by the ruler; the count did not fall because what is paid instead
+  is new and structured. A night on it is the next measure; the phone world waits for `#584`.
   **`#580` (measuring session): a fresh default field through a night on `#640`'s engine: no collapse; the slower opening under `TASK_PUB` 2
   costs nothing (27 of 27 at 12 inputs by leg 12, ahead of `#576` from leg 7); rate per tick 1.89x `#576` at matched cumulative ticks (two
   hosts); per REAL MINUTE flat at 16-19M from leg 7 (`#647`). Establishment near zero until leg 13, then late and deep. 8.45 billion S.**
