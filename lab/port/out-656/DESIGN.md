@@ -17,3 +17,13 @@ quarter of noise, is the ruler it does not select on directly), count beside.
   register a phone night pair for the measuring session (the horizon where the decay was seen), zQ and zLo per leg.
 - Base shows no decay in node: node cannot test it; send the pair to the measuring session as a design night instead.
 - ZREFUSE kills worlds or cuts zQ: the value rule is not the lever; record it.
+
+## RESULT (node, phone world, 10,000 ticks; per 1,000-tick window: new functions / structured (zLo) / deep (zQ))
+
+- Base decays on 3 of 3: structured share per window peaks at 0.6-0.8 (2-4k) and ends at 0.06, 0.12, 0.04; structured per window falls
+  from 9.8-16.7M to 0.9-1.6M. This is #583's field decay, in node.
+- TASK_ZREFUSE 50 holds on 3 of 3: structured per window 14-26M to the end, still level or rising at 10k; count level (0.90, 1.04,
+  0.91x); alive level. zQ (quarter of noise, which the rule does not select on directly) in the last three windows: s12 19.3M against
+  2.8M (6.9x), s13 20.1M against 0.3M (67x); s11 lacked per-window zQ (run before the column), total 42.8M against 10.0M (4.3x).
+- TASK_ZREFUSE 25 (s11) starves the world: 6.1M new functions against 142.5M.
+By the table: register a phone night pair (measuring session) and run a chained design pair here first.

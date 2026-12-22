@@ -545,6 +545,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   1.51x, count 0.42-0.54x, inputs held level. **A 20-minute structure gain is not a horizon claim**: the measuring session's `#583` saw
   the phone world's structured finds per leg fall 125M, 35M, 11M under PUB 0 (grade 0.44 -> 0.86 of noise by leg 3). At 8 inputs a coin
   flip grades 234 under a pay ceiling of 255, so pay is LARGEST for noise (`#656`).
+  **`#656`: refusing pay at half of noise (`TASK_ZREFUSE` 50, off by default) holds the phone world's structure.** Chained `#long` design
+  pair: today's world's structured finds per leg 125, 41, 10, 11M (as `#583`), refused-noise 273, 277, 276, 282M, deep (under a quarter
+  of noise) flat at ~100M a leg against 1.1-1.3M, count 1.16-1.20x. The night pair (`out-656/PREREG-night.md`) decides it.
   **`#580` (measuring session): a fresh default field through a night on `#640`'s engine: no collapse; the slower opening under `TASK_PUB` 2
   costs nothing (27 of 27 at 12 inputs by leg 12, ahead of `#576` from leg 7); rate per tick 1.89x `#576` at matched cumulative ticks (two
   hosts); per REAL MINUTE flat at 16-19M from leg 7 (`#647`). Establishment near zero until leg 13, then late and deep. 8.45 billion S.**
