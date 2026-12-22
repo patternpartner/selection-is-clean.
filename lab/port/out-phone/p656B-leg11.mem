@@ -1,2 +1,11 @@
 0 total=1845 1062:--type=renderer 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 110:--type=utility 106:--type=gpu-process 98:--type=renderer 70:--type=renderer 
 5 total=3559 1097:--type=renderer 912:--type=renderer 197:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 110:--type=utility 110:--type=utility 
+10 total=3842 1147:--type=renderer 1129:--type=renderer 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 110:--type=utility 110:--type=utility 
+15 total=3935 1197:--type=renderer 1172:--type=renderer 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 110:--type=utility 110:--type=utility 
+20 total=3983 1232:--type=renderer 1184:--type=renderer 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 110:--type=utility 110:--type=utility 
+25 total=3942 1292:--type=renderer 1085:--type=renderer 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 110:--type=utility 110:--type=utility 
+30 total=4007 1334:--type=renderer 1106:--type=renderer 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 110:--type=utility 110:--type=utility 
+35 total=3915 1255:--type=renderer 1086:--type=renderer 197:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 110:--type=utility 110:--type=utility 
+40 total=3849 1165:--type=renderer 1118:--type=renderer 197:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 110:--type=utility 110:--type=utility 
+45 total=3666 1060:--type=renderer 1038:--type=renderer 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 110:--type=utility 110:--type=utility 
+50 total=3740 1110:--type=renderer 1062:--type=renderer 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 196:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 110:--type=utility 110:--type=utility 
