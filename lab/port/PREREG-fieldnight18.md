@@ -15,3 +15,7 @@ does the count of STRUCTURED new functions per real hour fall late at 12 inputs?
 - **Line 2 (reported):** S per tick against #580 at matched cumulative ticks (`match-fieldnight.js fn3 fn2`): the same world on another
   day, so a replicate's spread, not a test.
 - **Collapse** as #576/#580: a universe under 1,000 creatures for a whole leg is studied and reported at once.
+- **Amended before leg 1 (#655 shipped while #582 waited):** engine is now `a85a1ba19ecf` (main `81729642`, `TASK_PUBN` 11: `TASK_PUB`
+  acts only once a universe holds 12 inputs; earlier legs run PUB 0), pinned in `/home/user/night18/engine.html`. Same registered lines.
+  Added at the engine session's request, reported: zLo and zQ per leg against the night's own legs 1-3, because the switch to PUB happens
+  inside the night (each universe's 12th input), so legs 4-6 straddle it. Line 1 stays as registered (legs 18-20 against legs 4-6).
