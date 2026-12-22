@@ -35420,6 +35420,27 @@ absolute terms: they buy both. **#457b's new words in the ground is DORMANT**: i
 at 4,095 nobody reaches (byte-identical off, 3 of 3; #576's night read gNew 0 in every leg). Kept for `TASK_PAYS=255`'s restore. No
 field set: the decision table sent nothing there. Node, three seeds, one horizon.
 
+### #581 — THE PHONE WORLD THROUGH A NIGHT ON #640's ENGINE (TASK_PUB 2), per real minute: it RISES to a plateau, and what is new is near noise
+Measuring session, asked by the engine session after #647 (a 12-input field is flat per real minute at its ceiling). Registered before leg 1
+(`lab/port/PREREG-phonenight5.md`). A fresh `#long` field (3 universes, 8-input ceiling), emulated as #571 (2 cores, DEVMEM=4), engine pinned
+`e786a419cacb`, 20 chained legs of 1,320 s, one host (v3140). All 3 universes reached 8 inputs within leg 1, so legs 2-20 are the ceiling.
+
+| legs | 2-5 | 6-10 | 11-15 | 16-20 |
+|---|---|---|---|---|
+| new a real minute (M) | 9.8, 9.1, 9.1, 8.8 | 10.0, 11.0, 12.4, 13.7, 14.6 | 17.9, 17.9, 17.2, 15.3, 15.4 | 17.5, 15.9, 16.2, 16.5, 17.3 |
+| new a tick (k) | 23.0-26.4 | 29.3-48.4 | 55.2-61.9 | 60.6-66.3 |
+
+- **Registered reading: RISING** (slope +3.68% of the mean a leg over legs 2-20; the band for flat was +-1%). The shape is a doubling from leg 5
+  to leg 11 and then a PLATEAU (legs 11-20: mean 16.7M a minute, slope -0.59% a leg). So the phone world, unlike #580's 12-input field, keeps
+  gaining per real minute for about 3.5 hours at its ceiling before it goes flat. Most of the rise is one universe (u1: 66M a leg in leg 5,
+  188-211M in legs 11-20); u0 stayed at 54-65M throughout.
+- **What is new is near noise** (#650's question): mean uncapped grade 200-210 against 234 for a random 8-input table (0.86-0.90) in every
+  leg from 2 to 20, as #650 predicted. Establishment came in bursts (7-434 a leg). This is the old phone world: #652 shipped `TASK_PUB` 0 for it
+  during this run, so #581 is the baseline for #583, the same night on #652's engine.
+- No collapse; 19 of 19 reloads restored all 3 universes; memory peaked at 2.2 GB. 6.09 billion S in the night.
+- **Rig fault found here:** `field-rate.js` stored each universe's lifetime count as `r.n|0` and wrapped it negative past 2^31 (u1 in leg 17).
+  Fixed (449db163, completed by the engine session's version, 92019b80); `analyse-phonenight.js` unwraps old rows. World unchanged.
+
 ### #655 — PUB ONLY AT TWELVE INPUTS (`TASK_PUBN` 11): structured novelty 1.5-3.6x in fresh desktop fields, SHIPPED, a 20-minute verdict
 Node first (5,000 ticks, seeds 11-13): a fresh desktop world's opening transient (5-10 inputs) under PUB 2 is 96-99% coin-flip tables,
 and the mean grade it is paid for sits at the 255 ceiling (251-254); PUB 0 found 7.3-15.2x the structured new functions on 0.29-0.48x
