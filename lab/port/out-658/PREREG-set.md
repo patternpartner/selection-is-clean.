@@ -29,3 +29,13 @@ and has not been read). **Collapse guard:** no universe of B under 500 at a leg'
 14) shows an active trial of BIRTH_ENERGY_COST above 0.25 at that sample; AND the number of B universe-leg-ends under 500 inside such
 trials is at most A's plus 2 (so a rule that provokes the cosmos's dearer-birth trials still shows). Primary (zQ legs 3-4 B/A >= 1.5,
 3 of 3), the other guards and the ship rule are unchanged.
+
+## #658b RESULT: SHIPPED (3 of 3)
+| pair | zQ legs 3-4 B/A | S legs 3-4 B/A | inputs held end leg 4 A / B | B under 500 | hosts |
+|---|---|---|---|---|---|
+| 2 | 4.053 | 1.127 | 8.70 / 9.00 | none | 1 |
+| 3 | 2.105 | 1.001 | 9.00 / 8.85 | none | 1 |
+| 4 | 2.576 | 1.177 | 9.33 / 9.11 | none | 1 |
+No dearer-birth trial dips in either arm. `TASK_ZREFUSE` defaults to 50 where TASK_NMAX >= 10 (engine b6cfeecb6c7f / sha1 fa4099e44a65).
+Digests: TASK_ZREFUSE=0 gives the old TASKS d3c82224 and 12-input 2d79dabd; 8 inputs 1cd4ca31 and no TASKS 19a9b957 unchanged; new
+defaults TASKS c1e71539, 12-input 03137c5f (`dig/`). Horizon: 84 minutes from a fresh start.

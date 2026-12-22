@@ -35549,3 +35549,14 @@ A fresh default field (27 universes), alone, 20 chained legs of 1,320 s, `field-
   7.26 billion S in 7.9 hours.
 - Next (registered in `lab/port/out-656/PREREG-night.md`, running from 14:44 UTC as #584): the #656 phone night pair, A (main) against
   B (`TASK_ZREFUSE` 50), both at once on CPU 0,1 and 2,3.
+
+### #658 / #658b — REFUSING NOISE, SHIPPED IN THE DESKTOP WORLD (`out-658/`)
+The value rule of `#656` (no pay for a function graded at or above half a coin-flip table's grade) in fresh desktop fields, each leg
+alone on four cores, 21-minute chained legs. Design pair: deep structured finds 4.1x and 4.6x in legs 3-4. The first registered set
+FAILED on its collapse guard: in pair 1 (deep 2.62x, count 1.37x) one universe sat at 249-297 creatures for three legs while the cosmos
+trialled BIRTH_ENERGY_COST 0.25 -> 1.647; judged and reverted, it ended at 1,718. `#658b` (registered before pair 2 was read) excused
+dips inside a dearer-birth trial only if the rule's arm had no more than two more than the shipped arm's. Pairs 2-4: deep 4.05x, 2.11x,
+2.58x; count 1.13x, 1.00x, 1.18x; inputs held level; no collapse. SHIPPED where TASK_NMAX >= 10. What it changes: in the shipped desktop
+world a third to a half of what was new was structured (rising through the four legs, 0.17 -> 0.59); under the rule all of it is, and
+the count is as high. The rule removes pay for noise and the pay goes to structure. Not measured: past 84 minutes (a night is next),
+the phone world (`#584` running), a mature field.
