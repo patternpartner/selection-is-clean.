@@ -35454,3 +35454,30 @@ was the first leg, and this ship is the same kind of verdict until a night says 
 session, on my misread table): at 8 inputs a coin flip grades 234 and the pay ceiling is 255, so pay, which is the grade, is LARGEST for
 a coin flip.** The phone world is paid for noise; at 10+ inputs the ceiling sits under noise and pay cannot tell the two apart. That is
 `#656` (a value rule, `TASK_ZREFUSE`).
+
+### #656 — THE PHONE WORLD IS PAID FOR NOISE, and refusing it holds structure (`TASK_ZREFUSE`, off; night pair registered)
+The measuring session's #583 (today's phone world through a night) found the structured new functions per leg falling 125.4, 34.6,
+10.7, 10.3, 9.5M while the count held; the grade of what was new rose 0.44 -> 0.87 of a coin-flip table's. So #652's 13x was the
+first leg. **Why, corrected by the measuring session against my misread table: at 8 inputs a coin-flip table grades 234, the pay
+ceiling is 255, and pay is the grade, so a coin flip is the BEST-PAID thing a creature can make.** Once the shallow structured stock
+is spent, the world is paid most for noise. `TASK_ZREFUSE` p: past five inputs a function graded at or above p% of ZNOISE[m] is
+refused pay (no pool, no count, no ground write). Default 0, byte-identical on all four digests.
+Node (`out-656/DESIGN.md`, 8 inputs, 10,000 ticks, 3 seeds): the decay is there in node too (structured share per 1,000 ticks
+peaks at 0.6-0.8, ends at 0.04-0.12). At 50 the structured rate holds at 14-26M a window to the end, count 0.90-1.04x, and deep
+(under a QUARTER of noise, which the rule does not select on directly) late 6.9x and 67x (third seed 4.3x total). At 25 the world
+starves (6.1M new against 142.5M).
+Design pair (chained `#long`, 21-minute legs, both arms at once on separate core pairs, one host):
+
+| leg | structured A / B | deep (zQ) A / B | count A / B | ticks per leg A / B |
+|---|---|---|---|---|
+| 1 | 125.5 / 272.7M | 32.4 / 101.2M | 242 / 282M | 20.0k / 21.0k |
+| 2 | 40.7 / 277.4M | 6.9 / 98.8M | 269 / 277M | 10.7k / 11.0k |
+| 3 | 9.7 / 276.0M | 1.1 / 101.9M | 244 / 276M | 8.4k / 10.1k |
+| 4 | 10.6 / 281.8M | 1.3 / 99.9M | 235 / 282M | 7.7k / 10.7k |
+
+A reproduces #583 leg for leg (125.4, 34.6, 10.7, 10.3M). B does not decay at all: the deep rate is flat at ~100M a leg for 84
+minutes, and its count and ticks are higher (refused coin flips cost no pool or ground write). One of B's universes held 1,096
+creatures at the end of leg 4 (others 1,600-1,740): the night's collapse guard watches it. **The first measured lever on the drift
+to noise, and it is a value rule, not a capacity**: the grade stays mine, and this says that paying for it above the noise line pays
+for noise. Registered night pair, run by the measuring session after #582: `out-656/PREREG-night.md` (zQ per tick and per minute
+in legs 18-20, B/A >= 1.5; count, opening and collapse guards). Desktop worlds: `#657`.
