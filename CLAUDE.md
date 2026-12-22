@@ -568,6 +568,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#582` (measuring session): a fresh default field through a night on `#655`'s engine: STRUCTURED novelty at 12 inputs does not fall**
   (zLo per real hour, legs 18-20 against 4-6: 1.003; registered bar 0.5, so no PUB 0 pair at 12 inputs). Count per hour 1.27x, per tick
   0.94x `#580` at matched ticks (two hosts), late grade 0.55-0.57 of noise against `#580`'s 0.80, no collapse, 27/27 restored at 19 reloads.
+  **`#584` (measuring session): `#656`'s phone night pair: SHIPPED, `TASK_ZREFUSE` 50 wherever a world opens (was `TASK_NMAX` >= 10).**
+  Legs 18-20: zQ 42.8x per tick, 39.1x per minute; count 0.804 (bar 0.8, the trend against B: 1.48x at leg 10); no collapse. Today's phone
+  world decays as `#583` did and B does not. `TASK_ZREFUSE=0` restores (8-input `9a337eef`; new `29cb61e7`, `SEED=11 TICKS=1500 TASK_N0=8`).
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);

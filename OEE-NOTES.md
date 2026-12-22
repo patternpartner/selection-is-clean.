@@ -35570,3 +35570,41 @@ structured, 150.8M deep; without the rule 224M (1.10x), of which 195M structured
 line at 11-12 inputs 180M (0.88x), 180M deep (1.20x). Ticks level in all three (the node saving of a shorter grade search does not reach a
 field). So #658b's gain is the opening transient; at the ceiling the rule removes the 13% that was noise and leaves the rest about where it
 was. No set registered. `TASK_ZREFUSEW` stays as an off knob for now (it moves depth 1.2x at the ceiling for 0.88x count).
+
+## #584 (measuring session): #656's phone night pair: refusing pay near noise keeps the phone world finding structure all night: SHIPPED for the phone world
+
+Registered by the engine session in `lab/port/out-656/PREREG-night.md` before the first leg; run here under #584. The phone world (`#long`,
+3 universes, 8 inputs), fresh fields, A and B AT ONCE on one host (kernel `6.18.44-fc-v4990`, Xeon 2.10 GHz, logged per leg),
+`phone-night-leg.sh` with CPU=0,1 / port 8971 (A) and CPU=2,3 / port 8972 (B), 20 chained legs of 1,320 s, 14:44-22:18 UTC.
+A = `x-A.html` (main 81729642, sha1 `f347a11a121f`); B = the same with default `TASK_ZREFUSE` 50 (sha1 `71535aed26c5`).
+Per leg, sums of each leg's `ev` since boot over the 3 universes (`lab/port/an-656night.js`).
+
+| leg | 1 | 2 | 3 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 19 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A zQ | 23.8M | 15.9M | 3.5M | 1.8M | 1.7M | 1.1M | 1.1M | 0.7M | 0.7M | 0.7M | 1.0M | 0.9M | 1.2M |
+| B zQ | 66.0M | 83.9M | 67.1M | 60.7M | 73.6M | 75.9M | 75.3M | 56.3M | 53.3M | 55.7M | 45.2M | 39.1M | 38.8M |
+| A S | 147.8M | 272.9M | 199.9M | 211.8M | 249.4M | 195.5M | 202.8M | 208.3M | 234.0M | 281.1M | 300.7M | 316.2M | 299.7M |
+| B S | 206.9M | 325.9M | 285.7M | 272.2M | 285.7M | 271.8M | 301.0M | 252.9M | 249.2M | 271.4M | 237.2M | 251.1M | 248.4M |
+| ticks A / B | 15.5k / 16.7k | 10.5k / 13.4k | 7.5k / 11.3k | 7.2k / 10.5k | 7.9k / 10.1k | 7.5k / 8.4k | 7.9k / 8.3k | 5.7k / 6.7k | 6.1k / 6.6k | 7.1k / 7.1k | 6.2k / 5.9k | 6.2k / 5.9k | 6.9k / 5.7k |
+
+**The registered rule, legs 18-20 pooled:**
+- **Primary: zQ B/A 42.8x per tick and 39.1x per real minute (bar 1.5 both): holds.**
+- Guard, count per real minute: **0.804** (736.7M against 916.6M; bar 0.8): holds, by 0.004. Per tick 0.881.
+- Guard, every universe at 8 inputs by leg 2: both arms at 8 in all three from leg 1.
+- Guard, no collapse (a universe under 500 for a whole leg): lowest final read 1,478 (A) and 1,519 (B); every reload restored 3 of 3 in both.
+- **All hold: SHIPPED.** `TASK_ZREFUSE` 50 is now the default wherever a world opens past five inputs (the condition `TASK_NMAX >= 10` from
+  #658b is dropped). `TASK_ZREFUSE=0` restores the world before. Checked in node (`TASKS=1 TASK_N0=8 TASK_NMAX=8 SEED=11 TICKS=1500
+  lab/port/digest.js`): new default `29cb61e7` = main's engine with `TASK_ZREFUSE=50`; new engine with `TASK_ZREFUSE=0` `9a337eef` = main's
+  engine as it was. Desktop worlds already had 50 and worlds without TASKS never open, so neither can change. Engine sha1 `ff8666fd9b92`
+  (git hash-object `f3f11bbc1adc`).
+
+What the night shows, beyond the rule:
+- **A decays exactly as #583 did** (zLo per leg 71, 79, 26, 17, 14M against #583's 125, 35, 11, 10, 9.5M), and settles at about 1M zQ a
+  leg (100-170 a tick). **B never decays to that floor**: its zQ per tick ROSE through leg 9 (3,942 -> 9,913) and eased to 6,600-7,600
+  by the end. Structured finds 39-86x A's from leg 3 to the end.
+- **The count guard passed with almost no room, and its trend is against B.** B found more than A for 15 legs (1.40x in leg 1, 1.48x in
+  leg 10), then A's count rose (203M in leg 10 to 300-316M in legs 18-20) while B's eased (301M to 237-251M). Ticks moved the same way
+  (B 1.51x A's in leg 3, 0.83x in leg 20). A night longer could put this guard under 0.8. That is a horizon note, not a re-reading of a rule
+  that held.
+- From leg 11, two of B's three universes held a cosmos law of a CHEAPER birth (birth cost 0.01, against 0.25), the opposite of the dearer
+  trial behind #658's dip. Not a guard; recorded because it is in the arm that shipped.
