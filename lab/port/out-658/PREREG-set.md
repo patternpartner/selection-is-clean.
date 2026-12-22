@@ -14,3 +14,18 @@ One host: every launch logs `uname -r` and the CPU; a pair whose legs span two h
 - Primary holds but a guard fails: NOT shipped; recorded with the failing guard.
 - Primary fails: NOT shipped.
 - No early stop.
+
+## RESULT of the set as registered: NOT SHIPPED (pair 1 fails the collapse guard)
+Pair 1: zQ legs 3-4 B/A 2.623 (primary holds), count 1.373, inputs held A 8.56 B 8.78, one host. But universe 2 of B ended legs 1-3
+at 274, 249 and 297 creatures (guard: none under 500). Its law column shows why: the cosmos was trialling BIRTH_ENERGY_COST 0.25 ->
+1.647 (a birth 6.6 times dearer) from leg 1; the trial was judged and reverted in leg 4 and the universe ended at 1,718. That is
+#579's mechanism (a cosmos trial of a dearer birth), not a refusal: the universe refused 35k payments in leg 1 against millions
+elsewhere. By the registered rule a guard failure means NOT shipped, and with 3 of 3 required the set cannot pass, so its pairs
+2-3 are not run under it.
+
+# #658b: the same set with the collapse guard corrected (a NEW experiment, registered before pair 2 is read)
+Everything as above except the collapse guard, and the pairs are 2, 3 and 4 (all unseen; pair 2's A1 is running as this is written
+and has not been read). **Collapse guard:** no universe of B under 500 at a leg's end UNLESS that universe's law column (slot index
+14) shows an active trial of BIRTH_ENERGY_COST above 0.25 at that sample; AND the number of B universe-leg-ends under 500 inside such
+trials is at most A's plus 2 (so a rule that provokes the cosmos's dearer-birth trials still shows). Primary (zQ legs 3-4 B/A >= 1.5,
+3 of 3), the other guards and the ship rule are unchanged.
