@@ -35563,3 +35563,10 @@ the phone world (`#584` running), a mature field.
 **#658c: removed #651's pay cap (`TASK_ZNCAP`)**, the session's removal beside #658b's addition: it changed nothing measured and #658b's
 refusal does what it was built for. Byte-identical on all four digests (TASKS c1e71539, 12-input 03137c5f, 8-input 1cd4ca31, no TASKS
 19a9b957). Engine 52c3901c4ed8 / sha1 11fbc86a3691.
+
+### #659 — THE VALUE RULE AT THE CEILING: near neutral; a quarter line at 11+ trades count for depth (`out-659/`, design only)
+Restarts of one mature 12-input field, alone, 21 minutes, one run each. Shipped (refuse at half of noise) 204M new functions, all
+structured, 150.8M deep; without the rule 224M (1.10x), of which 195M structured (0.96x of shipped's) and 143M deep (0.95x); a quarter
+line at 11-12 inputs 180M (0.88x), 180M deep (1.20x). Ticks level in all three (the node saving of a shorter grade search does not reach a
+field). So #658b's gain is the opening transient; at the ceiling the rule removes the 13% that was noise and leaves the rest about where it
+was. No set registered. `TASK_ZREFUSEW` stays as an off knob for now (it moves depth 1.2x at the ceiling for 0.88x count).
