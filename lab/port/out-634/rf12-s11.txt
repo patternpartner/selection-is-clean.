@@ -1,0 +1,12 @@
+{"t":500,"n":12,"alive":1800,"seenDelta":1954357,"counted":1954357,"refound":0,"refoundFrac":0,"win":1954357,"winRe":0,"winFrac":0,"rotations":0,"errs":0}
+{"t":1000,"n":12,"alive":1800,"seenDelta":11854069,"counted":11854069,"refound":92803,"refoundFrac":0.0078,"win":9899712,"winRe":92803,"winFrac":0.0094,"rotations":6,"errs":0}
+{"t":1500,"n":12,"alive":1800,"seenDelta":24974492,"counted":24974492,"refound":183251,"refoundFrac":0.0073,"win":13120423,"winRe":90448,"winFrac":0.0069,"rotations":12,"errs":0}
+{"t":2000,"n":12,"alive":1800,"seenDelta":38469307,"counted":38469307,"refound":318193,"refoundFrac":0.0083,"win":13494815,"winRe":134942,"winFrac":0.01,"rotations":19,"errs":0}
+{"t":2500,"n":12,"alive":1800,"seenDelta":51549645,"counted":51549645,"refound":545470,"refoundFrac":0.0106,"win":13080338,"winRe":227277,"winFrac":0.0174,"rotations":25,"errs":0}
+{"t":3000,"n":12,"alive":1800,"seenDelta":64809359,"counted":64809359,"refound":789432,"refoundFrac":0.0122,"win":13259714,"winRe":243962,"winFrac":0.0184,"rotations":32,"errs":0}
+{"t":3500,"n":12,"alive":1800,"seenDelta":77854658,"counted":77854658,"refound":1025161,"refoundFrac":0.0132,"win":13045299,"winRe":235729,"winFrac":0.0181,"rotations":39,"errs":0}
+{"t":4000,"n":12,"alive":1800,"seenDelta":90476685,"counted":90476685,"refound":1272348,"refoundFrac":0.0141,"win":12622027,"winRe":247187,"winFrac":0.0196,"rotations":45,"errs":0}
+{"t":4500,"n":12,"alive":1639,"seenDelta":102657072,"counted":102657072,"refound":1541399,"refoundFrac":0.015,"win":12180387,"winRe":269051,"winFrac":0.0221,"rotations":51,"errs":0}
+{"t":5000,"n":12,"alive":1648,"seenDelta":114604922,"counted":114604922,"refound":1836319,"refoundFrac":0.016,"win":11947850,"winRe":294920,"winFrac":0.0247,"rotations":57,"errs":0}
+{"t":5500,"n":12,"alive":1800,"seenDelta":126626512,"counted":126626512,"refound":2165096,"refoundFrac":0.0171,"win":12021590,"winRe":328777,"winFrac":0.0273,"rotations":63,"errs":0}
+{"t":6000,"n":12,"alive":1800,"seenDelta":139044326,"counted":139044326,"refound":2537882,"refoundFrac":0.0183,"win":12417814,"winRe":372786,"winFrac":0.03,"rotations":69,"errs":0}

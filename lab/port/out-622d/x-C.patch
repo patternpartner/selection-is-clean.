@@ -1,0 +1,8 @@
+10828c10828
+< const TASK_STEPX=TASKS_ON?Math.max(1,__tk('__TASK_STEPX',2)|0):2;
+---
+> const TASK_STEPX=TASKS_ON?Math.max(1,__tk('__TASK_STEPX',4)|0):2;
+10834c10834
+< const TASK_RBFULL=(__tk('__TASK_RBFULL',0)|0)!==0, TASK_KEEPSH=Math.max(1,Math.min(4,__tk('__TASK_KEEPSH',1)|0));
+---
+> const TASK_RBFULL=(__tk('__TASK_RBFULL',1)|0)!==0, TASK_KEEPSH=Math.max(1,Math.min(4,__tk('__TASK_KEEPSH',1)|0));

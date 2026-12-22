@@ -1,0 +1,4 @@
+11204c11204
+< const TASK_OPENKEEP=TASKS_ON&&(__tk('__TASK_OPENKEEP',0)|0)!==0;
+---
+> const TASK_OPENKEEP=TASKS_ON&&(__tk('__TASK_OPENKEEP',1)|0)!==0;

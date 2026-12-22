@@ -1,0 +1,11 @@
+{"t":1000,"n":6,"alive":1635,"seenDelta":3001436,"counted":3001436,"refound":0,"refoundFrac":0,"win":3001436,"winRe":0,"winFrac":0,"rotations":1,"errs":0}
+{"t":2000,"n":7,"alive":1800,"seenDelta":9986069,"counted":9986069,"refound":211465,"refoundFrac":0.0212,"win":6984633,"winRe":211465,"winFrac":0.0303,"rotations":5,"errs":0}
+{"t":3000,"n":8,"alive":1800,"seenDelta":24535479,"counted":24535479,"refound":535687,"refoundFrac":0.0218,"win":14549410,"winRe":324222,"winFrac":0.0223,"rotations":12,"errs":0}
+{"t":4000,"n":8,"alive":1800,"seenDelta":38914312,"counted":38914312,"refound":812782,"refoundFrac":0.0209,"win":14378833,"winRe":277095,"winFrac":0.0193,"rotations":20,"errs":0}
+{"t":5000,"n":8,"alive":1633,"seenDelta":58932262,"counted":58932262,"refound":1259262,"refoundFrac":0.0214,"win":20017950,"winRe":446480,"winFrac":0.0223,"rotations":30,"errs":0}
+{"t":6000,"n":8,"alive":1800,"seenDelta":77578092,"counted":77578092,"refound":1590128,"refoundFrac":0.0205,"win":18645830,"winRe":330866,"winFrac":0.0177,"rotations":39,"errs":0}
+{"t":7000,"n":8,"alive":1800,"seenDelta":96665258,"counted":96665258,"refound":1997033,"refoundFrac":0.0207,"win":19087166,"winRe":406905,"winFrac":0.0213,"rotations":49,"errs":0}
+{"t":8000,"n":8,"alive":1800,"seenDelta":113176103,"counted":113176103,"refound":2431326,"refoundFrac":0.0215,"win":16510845,"winRe":434293,"winFrac":0.0263,"rotations":57,"errs":0}
+{"t":9000,"n":8,"alive":1657,"seenDelta":128379529,"counted":128379529,"refound":2887114,"refoundFrac":0.0225,"win":15203426,"winRe":455788,"winFrac":0.03,"rotations":65,"errs":0}
+{"t":10000,"n":8,"alive":1646,"seenDelta":142501556,"counted":142501556,"refound":3362201,"refoundFrac":0.0236,"win":14122027,"winRe":475087,"winFrac":0.0336,"rotations":72,"errs":0}
+{"t":11000,"n":8,"alive":1800,"seenDelta":159410848,"counted":159410848,"refound":3989410,"refoundFrac":0.025,"win":16909292,"winRe":627209,"winFrac":0.0371,"rotations":80,"errs":0}

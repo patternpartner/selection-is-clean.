@@ -6,7 +6,7 @@ dir: A = engine.html at this commit (TASK_FOUT2 default 0), B = the same with de
 Runs, each ONE field alone on the machine, 1,200 s, from fresh (no profile), in this order:
 default field (bare link): A1 B1 B2 A2 B3 A3 A4 B4; then #long: LA1 LB1 LB2 LA2.
 
-Measures at the final sample (t 1200): F (distinct functions in the field's union); the deep count F x D.ge17/D.n; universes at seven
+Measures at the final sample (t 1200): F (distinct functions in the field's union); the deep count, the sum of D.ge17 over every sample (exact: D is per sample window; fixed before any decision run finished); universes at seven
 inputs or more (OPEN.n). Pairs: (A1,B1) (A2,B2) (A3,B3) (A4,B4).
 
 SHIP (default TASK_FOUT2 1) only if ALL of:

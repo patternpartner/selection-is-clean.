@@ -1,0 +1,2 @@
+[]
+{"digest":"caf7004b","alive":1705,"seen":51574934,"ev":{"reads":40442720,"readHits":34588153,"bareHi":0,"bareHiN":0,"outs":86447836,"paid":76357111,"rebuilds":122,"gReads":5610132,"gWrites":76357111,"refused":7186294,"dirty":0,"trivial":2904431,"glow":0,"glowHits":0,"glowMean":0,"glowPaid":0,"glowNew":0,"lightOut":0,"dilMean":0},"open":{"n":12,"at":[],"hist":[0,0,24,798,6554,9054,9439,10159,10453,11309,13873,22366,1906196],"win":[21020752,17738450],"meanZ":240.7},"errs":0}

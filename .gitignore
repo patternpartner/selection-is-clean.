@@ -138,3 +138,17 @@ lab/port/out-m566d/*.chain.json
 lab/port/out-m566d/*.chain.json.bin
 lab/port/out-m603/*.chain.json*
 lab/port/out-m605/*.chain.json*
+lab/port/out-phone/*.chain.json*
+lab/port/out-m629/*.chain.json*
+lab/port/out-long/fn1.chain.json*
+lab/port/out-long/fn2.chain.json*
+lab/port/out-phone/pn5.chain.json*
+lab/port/out-long/fn3.chain.json*
+lab/port/out-phone/pn6.chain.json*
+lab/port/out-656/*.chain.json*
+lab/port/out-658/*.chain.json*
+lab/port/out-phone/p656A.chain.json*
+lab/port/out-phone/p656B.chain.json*
+lab/port/out-658/set*/*.chain.json*
+lab/port/out-long/fn4.chain.json*
+lab/port/out-660/*.chain.json*

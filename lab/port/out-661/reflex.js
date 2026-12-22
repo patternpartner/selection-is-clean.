@@ -1,0 +1,31 @@
+// #661: does anything read cluster-VM registers 4/5 (the reflex signal)?  ARM=intact|sever|ifill|sfill|shuf|iplant|splant SEED= TICKS= [TASKS=1] node lab/port/out-661/reflex.js
+// sever: the reflex write disabled. ifill/sfill: intact/sever with all registers zeroed after every cluster-VM call (cuts any leakage into
+// other code through the shared vmRegs). shuf: each cluster gets ANOTHER cluster's reflex values (same size, wrong owner: read vs use).
+// iplant/splant: POSITIVE CONTROL, every cluster program first runs op 9 (field deposit) from register 4 at k=1.
+// Counters: cluster-VM calls, instructions reached that read r4/r5 as a source, op 16 reached (reads r4.. implicitly), op 22 reached with
+// its second operand on r4/r5, op 7 from r4/r5, and the living population's mean vmGain and clusterReflexWeight.
+const fs=require('fs'), path=require('path'); const ROOT=path.join(__dirname,'..','..','..');
+require(path.join(ROOT,'harness-env.js')).applyKnobs(globalThis); require(path.join(ROOT,'harness-env.js'))(globalThis);
+let code=fs.readFileSync(path.join(ROOT,'engine.html'),'utf8').match(/<script>([\s\S]*)<\/script>/)[1];
+const ARM=process.env.ARM||'intact';
+function rep(a,b){ const n=code.split(a).length-1; if(n!==1)throw new Error('patch count '+n+' for '+a.slice(0,60)); code=code.replace(a,b); }
+const G="if(crw>0.001&&cl.reflexThreat!==undefined){";
+if(ARM==='sever'||ARM==='sfill'||ARM==='splant') rep(G,"if(false&&crw>0.001&&cl.reflexThreat!==undefined){");
+if(ARM==='shuf'){ rep("vmRegs[4]+=cl.reflexThreat*crw;\n    vmRegs[5]+=cl.reflexTrend*crw;","{ const _c2=clusters[(cIdx+7)%clusters.length]||cl; vmRegs[4]+=(_c2.reflexThreat||0)*crw; vmRegs[5]+=(_c2.reflexTrend||0)*crw; }"); }
+// instrument the cluster loop (the vmStep call after the cluster mode is set)
+const M="__vmMode=VM_CLUS;__vmProg=prog;"; const at=code.indexOf(M); if(at<0||code.indexOf(M,at+1)>=0)throw new Error('cluster mode marker');
+const S="ip=vmStep(op,src,dst,k,si,di,i,j,ip);"; const sAt=code.indexOf(S,at); if(sAt<0)throw new Error('cluster vmStep');
+code=code.slice(0,sAt)+"{ const _R=globalThis.__R; _R.inst++; if(si===4||si===5){ _R.src45++; if(op===7)_R.op7++; } if(op===16)_R.op16++; if(op===22&&((si+1)%__vmRC===4||(si+1)%__vmRC===5))_R.op22++; }"+code.slice(sAt);
+if(ARM==='iplant'||ARM==='splant'){ const L="for(let ip=0,_cs=0;ip<nInst&&_cs<nInst*2;ip++,_cs++){"; const lAt=code.indexOf(L,at); if(lAt<0)throw new Error('loop'); code=code.slice(0,lAt)+"vmStep(9,4,0,1,4,0,i,j,0); "+code.slice(lAt); }
+rep("function executeClusterVM(i,j,sim,d){","function executeClusterVM(i,j,sim,d){ globalThis.__R.calls++; try{ return executeClusterVM_(i,j,sim,d); } finally{ if(globalThis.__RFILL)vmRegs.fill(0); } }\nfunction executeClusterVM_(i,j,sim,d){");
+globalThis.__R={calls:0,inst:0,src45:0,op16:0,op22:0,op7:0}; globalThis.__RFILL=(ARM==='ifill'||ARM==='sfill');
+const Module=require('module'); const m=new Module('/tmp/r661.js'); m.filename='/tmp/r661.js'; m.paths=Module._nodeModulePaths('/tmp');
+m._compile(code+`
+;globalThis.__D=function(ticks){ for(let t=1;t<=ticks;t++){ globalThis.__detMs+=5; try{loop();}catch(e){} }
+  const h=require('crypto').createHash('sha256'); let alive=0,g=0,c=0,ng=0; const f=new Float64Array(4);
+  for(let i=0;i<N;i++){ if(!palive[i])continue; alive++; f[0]=px[i]; f[1]=py[i]; f[2]=pE?pE[i]:0; f[3]=amp[i]; h.update(Buffer.from(f.buffer)); const G=pGenome[i]; if(G){ ng++; g+=G.vmGain||1; c+=G.clusterReflexWeight||0; } }
+  if(typeof TASKS_ON!=='undefined'&&TASKS_ON&&typeof tG!=='undefined'&&tG)h.update(Buffer.from(tG.buffer)); h.update(Buffer.from(field.buffer.slice(0)));
+  f[0]=Math.random(); h.update(Buffer.from(f.buffer));
+  return {arm:process.env.ARM||'intact', seed:process.env.SEED, tasks:!!(typeof TASKS_ON!=='undefined'&&TASKS_ON), digest:h.digest('hex').slice(0,8), alive, clusters:clusters.length, R:globalThis.__R, vmGain:+(g/Math.max(1,ng)).toFixed(3), crw:+(c/Math.max(1,ng)).toFixed(3)}; };
+`,'/tmp/r661.js');
+console.log(JSON.stringify(globalThis.__D(parseInt(process.env.TICKS||'3000',10))));

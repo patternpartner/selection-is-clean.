@@ -1,0 +1,16 @@
+  ok    a fresh universe restores nothing   null
+  first snapshot: {"kind":"gzip","bytes":1681805,"rows":1736,"fp":"yvo9tw:13496","ticks":1139,"genes":243,"progs":1576} at tick 1172, 1800 alive
+  ok    the first autosave stored the population beside the genome   1736 creatures, 243 numeric genes
+  ok    it is gzipped where the browser can   gzip, 1681805 bytes
+  ok    the creatures carry their own programs   1576 distinct programs
+  after reload: pop {"restored":1736,"why":"ok","bytes":6964461}, 1736 alive at tick 2
+  ok    a reload restores the saved creatures   {"restored":1736,"why":"ok","bytes":6964461}
+  ok    the restored count is the snapshot taken with the stored genome   1736 restored, 1736 in the first snapshot read
+  ok    the restored world runs   2 -> 62, 1800 alive
+  ok    functions ever paid carry across the reload instead of restarting   before 6069861 (tick 1035), first row after 7867671 (tick 1152)
+  ok    the history marks the reload with the creatures it brought back   [["boot",29963833,40,0],["boot",29963835,1152,1736]]
+  wrong fingerprint: pop {"restored":0,"why":"not this genome","bytes":6964463,"founders":329}, 352 alive at tick 2
+  ok    a snapshot from a different genome is refused, and founders are spawned   {"restored":0,"why":"not this genome","bytes":6964463,"founders":329}, N 352
+  ok    #reset restores nothing   null
+all 11 ok
+exit 0

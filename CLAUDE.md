@@ -506,6 +506,71 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   must count its own executions. The uncapped grade (`zSum`, `z255`) is now sampled 1 in 8 (`TASK_ZSAMP=1` exact).
   **`#604`: a phone opening the bare link gets `#long`** (small touch screen or under 4 GB reported; `#full` restores the bare default):
   an 18-universe field's page went 3.2 -> 5.6 GB in 24 minutes and still rising; `#long` held 2.2-2.4 GB. `phone-default-test.js`.
+  **`#571` (measuring session): the phone world (`#long`) through a 7.3-hour emulated night (2 cores, 4 GB, 20 reloaded legs): memory peak 2.45 GB
+  and flat, 3 of 3 restored at all 19 reloads, new to each universe per tick 2.08x from legs 3-5 to 18-20 at the 8-input ceiling (ticks per leg
+  0.76x): `#long` stands.** Under `JANK=1` `field-rate.js` reads the union once a leg capped at RCAP (it gains ~3M a leg whatever the world
+  finds), and **SECS must be a multiple of EVERY** or the final read never fires.
+  **`#572` (measuring session): the same phone night on `#622`'s engine: 3.47x `#571` per tick at matched CUMULATIVE ticks (legs 18-20),
+  the table never full (`ev.full` 0 throughout), memory flat at 2.1-2.4 GB, reloads 3 of 3: `#622` stands on the phone.** Compare nights on
+  different hosts at matched cumulative ticks, not matched legs (a faster host puts more ticks, so more age, in a leg).
+  **`#573` (measuring session): the phone night on `#623`'s LOOP: 1.075x `#572` per tick over the same cumulative ticks and about 2x per real
+  hour on one host (LOOP ticks about twice as fast late), `ev.full` 0, memory flat, reloads 3 of 3: LOOP stands on the phone.**
+  **`#574` (measuring session): the phone night on `#625`'s LOOPRD: 1.35x `#573` per tick at matched cumulative ticks (stands as registered),
+  but about 0.78x per REAL HOUR at matched legs on one host: its ticks are dearer. Per tick is not per hour on a phone.**
+  **`#575` (measuring session): per real hour on the phone the SHIPPED `#626` world (LOOPRD, STEPX 8, PAYS 4095) finds 1.49x the `#623` world
+  (mature restarts from both `#573`'s and `#574`'s end states, every A above every B): no change. `#626`'s steps and allowance turned `#574`'s loss round.**
+  **`#576` (measuring session): a fresh default field through a night on `#626`: no paid word over the allowance in any leg (gNew 0), mean
+  paid per creature 44% of 4,095, outputs per creature-tick still rising (46.9 by leg 20), per tick rising all night (3.4k -> 26.0k), no
+  collapse: no change. **A chained field's reload rolls each universe back 200-500 ticks (#633): count a leg's ticks within the leg.**
+  **`#577` (measuring session): the shuffle control over chained legs from `#576`'s end state (12 inputs): the shuffled field's share FALLS,
+  0.81, 0.59, 0.40 of the shipped field's new functions per 22-minute leg (per tick 0.81, 0.44, 0.25) while the shipped rate holds:
+  selected at 66 minutes, and selection is what MAINTAINS the rate. Leg 1 alone (0.81) would have read as not selected.**
+  **`#578` (measuring session, `#640`'s phone part): `TASK_PUB=2` on the phone world over chained legs from `#574`'s end state: B/A 1.150, 1.175,
+  1.057 in the last leg: the phone PASSES (registered >= 1.00), on ticks level with A (unlike `#639`'s 0.63x). B's `collective` universe fell
+  to 979 then 760 creatures (A's held ~1,750) while finding as much: unregistered, undiagnosed.**
+  **`#579` (measuring session, the guard on `#640`): `#578`'s chains extended three legs: no collapse, B/A 1.20, 1.26, 1.27; B's collective
+  decline was a cosmos law trial of a dearer birth (0.25 -> 0.549), judged and reverted in B4, after which it found 1.22x A's. Establishment
+  under `TASK_PUB` 2 about a tenth of the old world's outside one regrowth burst (`#643`). `field-rate.js HIST=1` reads each universe's history rows.**
+  **`#650`: THE COUNT HAS A CONTAMINANT: COIN-FLIP TABLES.** A size grade is largest for noise (#542). Random m-input tables grade 26 56 114 234
+  473 951 1,901 3,809 (m=5..12, `ZNOISE`). Late new functions: nights before LOOP 0.26-0.49 of noise, #576 0.56, #580 (PUB 2) 0.81. On the phone
+  world (8 inputs) under PUB 2, 97-99% of new functions sit above half of noise (node, two seeds; #581's phone night 0.87-0.88); PUB off, 60-79%
+  under. A coin-flip table is new by construction. **Read `tEv.zLo` (new functions under half of noise for their span; also `zQ`, a quarter)
+  beside any count**, and register structured novelty as a ruler for anything that changes what creatures read or build on. `#651`: capping pay
+  at half of noise (`TASK_ZNCAP`) changed nothing; the drift comes through reads.
+  **`#652`: SHIPPED, `TASK_PUB` 0 where `TASK_NMAX` <= 9 (the phone world).** Three phone pairs: structured new functions 13.2x, 14.9x,
+  10.4x; count 0.73-0.76x; ticks 1.33-1.75x; establishment back (4,210-5,707 against 8-28). `TASK_PUB=2` restores (8-input digest 6ab6fff9;
+  new 1cd4ca31). `#653` decides 12 inputs on the same ruler.
+  **`#653`: at 12 inputs PUB stays** (mature restarts: PUB 0 0.76-0.83x the structured). **`#655`: PUB ONLY AT TWELVE INPUTS, SHIPPED
+  (`TASK_PUBN` 11; `=0` restores, `9af50f3003bc`; TASKS digest d3c82224).** Fresh desktop fields at 20 minutes: structured 3.39, 3.58,
+  1.51x, count 0.42-0.54x, inputs held level. **A 20-minute structure gain is not a horizon claim**: the measuring session's `#583` saw
+  the phone world's structured finds per leg fall 125M, 35M, 11M under PUB 0 (grade 0.44 -> 0.86 of noise by leg 3). At 8 inputs a coin
+  flip grades 234 under a pay ceiling of 255, so pay is LARGEST for noise (`#656`).
+  **`#656`: refusing pay at half of noise (`TASK_ZREFUSE` 50, off by default) holds the phone world's structure.** Chained `#long` design
+  pair: today's world's structured finds per leg 125, 41, 10, 11M (as `#583`), refused-noise 273, 277, 276, 282M, deep (under a quarter
+  of noise) flat at ~100M a leg against 1.1-1.3M, count 1.16-1.20x. The night pair (`out-656/PREREG-night.md`) decides it.
+  **`#658b`: REFUSING NOISE, SHIPPED IN THE DESKTOP WORLD (`TASK_ZREFUSE` 50 where `TASK_NMAX` >= 10; `=0` restores, `a85a1ba19ecf`;
+  TASKS digest c1e71539, 12 inputs 03137c5f, 8 inputs unchanged).** Three fresh-field pairs, each leg alone on four cores, legs 3-4
+  (63-84 minutes): deep structured new functions 4.05x, 2.11x, 2.58x, count 1.13x, 1.00x, 1.18x, inputs held level, no collapse. The
+  desktop world was not decaying (#582: structure held all night at 44-47% of what is new); under the rule what is new is all structured
+  from the second leg. The first registration failed on its collapse guard (`#658`): one universe sat under 500 for three legs while the
+  COSMOS trialled a 6.6x dearer birth (#579's mechanism). **A collapse guard must read the law column before it reads the rule.**
+  The two-thirds of shipped-world finds that the rule removes were noise by the ruler; the count did not fall because what is paid instead
+  is new and structured. A night on it is the next measure; the phone world waits for `#584`.
+  **`#580` (measuring session): a fresh default field through a night on `#640`'s engine: no collapse; the slower opening under `TASK_PUB` 2
+  costs nothing (27 of 27 at 12 inputs by leg 12, ahead of `#576` from leg 7); rate per tick 1.89x `#576` at matched cumulative ticks (two
+  hosts); per REAL MINUTE flat at 16-19M from leg 7 (`#647`). Establishment near zero until leg 13, then late and deep. 8.45 billion S.**
+  **`#581` (measuring session): the phone world through a night on `#640`'s engine (PUB 2): per real minute it RISES (registered: +3.7% a leg)
+  from 8.8M to 17.9M by leg 11, then a plateau (legs 11-20 flat at ~16.7M); what is new sits at 0.86-0.90 of a random table's grade all night
+  (`#650`). The baseline for `#583`. `field-rate.js` read lifetime counts as `|0` and wrapped past 2^31 (fixed; unwrap old rows).**
+  **`#583` (measuring session): the phone world through a night on `#652`'s engine (PUB 0): its structured gain is a FIRST-HOUR transient
+  (zLo per leg 125, 35, 11, 10M, then ~5M; grade 0.44 -> 0.86 of noise by leg 3); registered line 1 FADES (0.483, bar 0.5). By legs 18-20 it finds
+  per real minute what `#581` (PUB 2) did. So `#652` changes the first hour, not the night; the decay is the pay rule's (`#656`).**
+  **`#582` (measuring session): a fresh default field through a night on `#655`'s engine: STRUCTURED novelty at 12 inputs does not fall**
+  (zLo per real hour, legs 18-20 against 4-6: 1.003; registered bar 0.5, so no PUB 0 pair at 12 inputs). Count per hour 1.27x, per tick
+  0.94x `#580` at matched ticks (two hosts), late grade 0.55-0.57 of noise against `#580`'s 0.80, no collapse, 27/27 restored at 19 reloads.
+  **`#584` (measuring session): `#656`'s phone night pair: SHIPPED, `TASK_ZREFUSE` 50 wherever a world opens (was `TASK_NMAX` >= 10).**
+  Legs 18-20: zQ 42.8x per tick, 39.1x per minute; count 0.804 (bar 0.8, the trend against B: 1.48x at leg 10); no collapse. Today's phone
+  world decays as `#583` did and B does not. `TASK_ZREFUSE=0` restores (8-input `9a337eef`; new `29cb61e7`, `SEED=11 TICKS=1500 TASK_N0=8`).
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
@@ -514,6 +579,65 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#609`: births ranked by NEW finds only: no, removed.** At the 8-input ceiling 60% of income is re-pay for known functions; ranking on new
   pay alone found 0.82x per hour in a `#long` pair, about 1.15x per tick on 0.72x the ticks, as `#534`'s culling. Harder selection on finders
   makes the tick dearer; judge it per hour.
+  **`#612`-`#618`, nothing shipped:** newborns, mid-life rewrites, roaming, drawing at screen resolution, kin reads, reuse, re-finds.
+  **`#620`: A FOUNDER WITH TWO OUTPUTS, SHIPPED (`TASK_FOUT2` 1).** `#619`'s probe (`probe-progmix.js`) found every fresh world spends
+  ~2,500 ticks evolving OUTPUT from 1.0 to 2.2 a program before its finds jump; the founder now ends with a second NAND and OUTPUT.
+  Fresh default fields alone, 20 minutes: median 1.73x (4 pairs, every B above every A), size 17+ 1.77x, opening level; `#long` 0.963x.
+  **It is a fresh-field and reseed effect**: a 20-minute default field's universes run ~3,300 ticks each (inside the transient), a `#long`
+  universe ~17,000 (past it), and there the founder is level. `TASK_FOUT2=0` restores (`b892f279`); default `51765b15`. The node screen
+  FAILED its registered bar (0.97x on one seed) and the field set was registered afterwards as a new experiment: **a node bar for a
+  field question is a design error, not a verdict** (#397).
+  **`#622`: A LOOP'S STEP CAP AND THE TABLE'S ADMISSION, SHIPPED TOGETHER (`TASK_STEPX` 4, `TASK_RBFULL` 1).** A mature 12-input world
+  whose programs evolve a loop over the task core hit two limits in series: the solo VM's step allowance (2x the program) and the payment
+  table, which admitted new functions only at epoch rebuilds (node: new a window pinned at 2.078M = five rebuilds x 40% of 2^20). Raising
+  the steps alone moved the loss to the table (1.075x); with an immediate rebuild 1.254x. Decision set as within-host PAIRS after two
+  container restarts moved the host mid-set: 1.084 / 1.203 / 1.105 (geo 1.130), depth 0.971, `#long` 0.987. C ticks ~0.85x. Restore with
+  `TASK_STEPX=2 TASK_RBFULL=0` (`8875062e`); new 12-input digest `8179ceb8`. **When restarts come faster than a set, pair runs on one host.**
+  **`#623`: A LOOP OP, SHIPPED (`TASK_LOOP` 1).** A sixth task op that jumps back to instruction 0 on the creature's own run (bounded by
+  #622's step allowance); before it, loops evolved only through op 14 (a jump to a register's value) and one field's universes ranged
+  2.5-14.4 outputs a creature-tick. First registration (20-minute totals) FAILED at geo 1.096; the second, on the last 8 minutes (LOOP's
+  rate rises as loops spread; the shipped world's is flat), passed: 1.337 / 1.241 / 1.309, depth 1.229, `#long` 1.125. `TASK_LOOP=0`
+  restores (`8179ceb8`); 12-input default `0ec9c006`. **`lab/port/field-cpuprof.js`** samples a field's workers with the real profiler
+  (field-phase.js's timers inflate hot small functions). **A change that spreads needs a measure that waits for it.**
+  **`#625`: A LOOP'S READ TURNS ONE SECTOR PER PASS, SHIPPED (`TASK_LOOPRD` 1).** Every pass of a loop asked the same neighbour, so
+  later passes rebuilt the first (#624: eight times the steps, new per output 0.248 -> 0.202). Registered on the count it FAILED
+  (#625d: 1.049, 0.968, while depth rose 1.30x); re-registered with the count of new functions at grade >= 255 primary, all runs new,
+  it passed (#625e: 1.369 / 1.423 / 1.552, count 1.186, `#long` 1.082). `TASK_LOOPRD=0` restores (`0ec9c006`); 12-input default
+  `55f20537`. **Second time in a row a mechanism passed on a measure chosen after its first set failed**: the next one registers both
+  rulers up front.
+  **`#626`: STEPS AND PAYMENTS LIFTED TOGETHER UNDER LOOPRD, SHIPPED (`TASK_STEPX` 8, `TASK_PAYS` 4095).** #624's null (a loop run longer
+  re-read one neighbour) lost its cause with #625, and doubling the steps would overrun the 1,023-payment allowance, so both moved at once.
+  Registered with both rulers first: count 1.353 / 1.307 / 1.421, depth 1.348 / 1.237 / 1.399, `#long` 1.016. `TASK_STEPX=4
+  TASK_PAYS=1023` restores (`55f20537`); 12-input default `09aad8e7`. **A null can expire**: when a later change removes the measured
+  cause of a null, the null is a question again.
+  **`#627`: paying for grade above 255 (`TASK_ZMAX` 1023) drives what is new to 0.8 of a random table's grade with no more found**:
+  the grade is a compression measure, and selecting harder on it selects for noise. The 255 ceiling is a guard, not only a speed-up.
+  Also null: a founder program cap of 32 (programs grow into it; per hour 0.76-0.82x), and a loop's READ wrapping its eight sectors.
+  **`#628`/`#630`: WORKING MEMORY KEPT THROUGH AN OPENING (`TASK_OPENKEEP`): no, removed.** Fresh default fields at 20 minutes: 1.72x the
+  count, 2.55x summed depth (3 of 3 pairs), and the opening guard failed (0.945). That guard read TICK SPEED (every universe past tick
+  2,000 held seven inputs, in both arms), so it was re-registered at 150 minutes behind a phone gate, and the phone gate failed (0.744):
+  ahead while the world opens, behind at its ceiling (new per payment 0.33 against 0.53). **A capacity guard read at a wall time reads
+  tick speed when the arms tick differently; and a change that speeds the opening transient can cost at the ceiling, which the phone
+  world reaches in minutes.** `#629`: `field-rate.js`'s union `F` lost records at every cut of the lifetime record (`incrCheck` missed up
+  to 99%), and its first fix never reached the rig because `sim.worker.js` copies `open` field by field. Fixed; in `#long` F cannot keep up
+  at any fix (7M records a minute against `RCAP` 1M): **rule on `S`, and read `incrCheck` before quoting any `F`.**
+  **`#631`: one neighbour scan for all eight sectors (`TNB_ALL`): byte-identical (0 stale answers in 171M field memo hits), the profile
+  share 20% -> 3%, and NOT shipped**: phone ticks 1.18x and 1.01x (needed 1.05 each) and S 0.83x twice on identical rules, unexplained.
+  **A profile share is not a page speed-up.** `#632`: clearing working memory every 1,000 ticks at the ceiling: 1.34x a tick, 0.72x the
+  ticks, 0.84 per hour in its design pair; removed.
+  **`#633`: A RELOAD LOST 9-20 MINUTES OF A MATURE FIELD, fixed (world byte-identical).** The clock save waited for 300 ticks a BOOT
+  (`tick` restarts at each load, #601b a third time), and with that gate gone every universe's save queued behind the others': all write
+  one IndexedDB store, and a transaction auto-commits only after its worker yields a tick. Now: the clock alone, `tx.commit()` after the
+  put, gzip in one chunk; a mature reload loses a median 19 ticks (was 123, up to 349). `SAVE_WALL_TICKS=300` restores the gate. The
+  lifetime count (`tSeenN`) is saved too (a reload cut it to the bounded record's size). **Chained fields before this lost most of a
+  leg at each reload: read state carried ACROSS legs (cumulative ticks) as an undercount.** Worker `sv` = `field-rate.js` slot column 16.
+  **`#639`-`#640`: A CREATURE SHOWS ITS NEIGHBOURS ONLY WHAT IS NEW, SHIPPED (`TASK_PUB` 2).** A READ copied whatever a neighbour last
+  output, so dirty words (a third to a half of outputs after each opening, spreading by reads) and copies were what neighbours built on.
+  Now an output is published only if it is a function new to the universe; a read that finds none reads the ground. Fresh fields 1.82x and
+  1.71x at 18 minutes (deeper: mean size of what is new 44 against 25-32), mature 12-input pairs 5 of 5 ahead (geo 1.13 and 1.10), the phone
+  over chained legs 1.057 in the last leg. #639's single 20-minute phone gate had failed (0.925): **a one-pair gate reads noise near 1**.
+  Open: one phone universe fell to 760 creatures (#579 watches it with a collapse line), and fresh fields OPEN more slowly. `TASK_PUB=0`
+  restores (`9f92a13ef99b`); digests TASKS `33b7d79c`, 8 inputs `6ab6fff9`, 12 inputs `2d79dabd`.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

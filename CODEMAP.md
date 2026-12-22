@@ -3143,3 +3143,17 @@ layer:
 - **#401:** `renderArt`'s medium loop adds the ground's glow from `tGZ` (formula size per cell, renderer only; written at the payment site, recomputed in `decodePopulation`); `GROUND_GLOW`, `GROUND_DEEP` sit just above `renderArt`.
 - **#402-#404:** `lab/port/sz5.js` (the engine's five-input grade outside the engine); `field-rate.js` `D` (depth of what is new per sample), `PROFILE`/`PORT`/`CHAIN` (chained legs); `lab/port/analyse-depth.js`; `lab/port/long-field.sh`; `lab/port/out-long/long1.chain.json` holds every truth table the long field found.
 - **#406:** `lab/port/long-pair.sh` (one leg of two chained fields side by side, the engine and a copy with one default changed) and `lab/port/analyse-long-pair.js`. The population read at boot and its 4-second race are in `universe.html` (`popFirst`).
+- **#622-#623 (loops):** `TASK_STEPX` (solo VM step allowance, x program length; 4) and `TASK_RBFULL` (rebuild the payment table the moment
+  it is full, in `oSlot`) beside `TASK_HEAD`; `TASK_LOOP` (op `TASK_OP0-1`: on the solo run `vmStep` returns -1, a jump to instruction 0) beside
+  `taskDrawOp`, also drawn by the mind's `draw` mode; `tnbMemo` (#623b) wraps `taskNeighbour` for READ in `taskOpN`. Rigs:
+  `lab/port/field-cpuprof.js` (the DevTools sampling profiler on every worker of a field, raw CDP websocket; self time per function and line,
+  line numbers 18 below engine.html's), `lab/port/probe-loops.js` (outputs carried and executed per program, node).
+- **#625:** `TASK_LOOPRD` and `_loopIt` (passes of the current solo run: reset in `executeSoloVM0`, counted by LOOP in `vmStep`) beside
+  `TASK_LOOP`; READ in `taskOpN` adds the pass count to its sector.
+- **#626:** defaults only (`TASK_STEPX` 8 beside `TASK_HEAD`, `TASK_PAYS` 4095); rigs `lab/port/out-626/`, `lab/port/out-626e/`.
+- **#627-#630:** `lab/port/probe-fate.js` (output fates per window from `tEv`, no draws), `lab/port/probe-passes.js` (READ/OUTPUT/new by loop
+- **#633:** the save path. `engine.html` end of `loop()`: the clock save (`SAVE_WALL_MS`, gated by `SAVE_WALL_TICKS`, default 0, from the boot's first tick); `oSave`/`oLoad` carry `open.sn` (the lifetime count). `sim.worker.js` `popDrain`: one-chunk gzip and `tx.commit()`; `seen()` returns `sv` (saves queued/landed, last landed tick, ms, boot T), recorded by `field-rate.js` as slot column 16. `lab/port/out-633/` (`reload.sh` + `analyse.js`: rollback at one mid-run reload).
+- **#639-#640:** what a creature shows its neighbours. `engine.html` `TASK_PUB` (beside `TASK_KEEPREG`); `taskOpN`'s T_OUTPUT hands off to `taskOutPub()` (defined just before the snapshot functions), which judges the output first and copies it into the published word (`oL`, `tLastE`, `tLastK`) only if it is paid (1) or new to the universe (2, default). Read side unchanged: a stale `tLastE` is a miss and falls to the ground.
+  pass, a wrapper on `taskOpN`); `szb-test.js CAPS=`. `#629`: `oLogShift` (entries `seen5Rotate` has cut off the lifetime record) beside
+  `oLogCut`, returned by `oExport` as `shift` and passed by `sim.worker.js`'s `seen` reply; `field-rate.js` steps its read back by it (`gotSh`,
+  `cutLost`, sample `CL`). `TASK_OPENKEEP` (#628) and `TASK_OPENNEW` (#630) were removed; rigs in `lab/port/out-628/`, `lab/port/out-630/`.
