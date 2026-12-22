@@ -26133,6 +26133,10 @@ function executeClusterVM(i,j,sim,d){
   // deliberately: relocating the injection to registers 0-3 (where evolved code demonstrably looks)
   // would answer the open question by construction instead of letting it play out. The awkward address
   // is the experiment now — does anything ever evolve to read 4/5, live, across real runs.
+  // #661 (Dec 2026): it does, and it does not matter. Today's engine, 3 seeds in two worlds: executed reads of 4/5 on 3 of 6
+  // (up to 398 thousand in 3,000 ticks), and the world bit-identical with the reflex severed or swapped for another cluster's on 6 of 6,
+  // while a planted reader that deposits register 4 into the field diverges on 6 of 6. So the bit-identical result above showed the
+  // signal UNUSED, not unread: cutting a wire can show a signal does nothing; it cannot show that nothing reads it.
   if(crw>0.001&&cl.reflexThreat!==undefined){
     reflexTelemetry.fires++;
     const _reflexNonzero=cl.reflexThreat!==0||cl.reflexTrend!==0;
