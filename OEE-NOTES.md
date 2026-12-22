@@ -35481,3 +35481,11 @@ creatures at the end of leg 4 (others 1,600-1,740): the night's collapse guard w
 to noise, and it is a value rule, not a capacity**: the grade stays mine, and this says that paying for it above the noise line pays
 for noise. Registered night pair, run by the measuring session after #582: `out-656/PREREG-night.md` (zQ per tick and per minute
 in legs 18-20, B/A >= 1.5; count, opening and collapse guards). Desktop worlds: `#657`.
+
+### #657 — THE VALUE RULE AT TWELVE INPUTS (node): holds where the world decays, a horizon miss on the third seed (`out-657/DESIGN.md`)
+Twelve inputs from the start, 4,000 ticks, seeds 11-13: the base world decays to coin flips on two seeds (structured share late 0.21,
+0.26) and not yet on the third (0.96). Where it decays, refusing at half (line 1,904) or a quarter (952) holds deep finds at 9-11M a
+500-tick window against about 1M: 6.3-10.3x per CPU-second. On the seed that had not decayed, half lost (0.57x per CPU-second: a fuller
+grade search on dearer ticks) and a quarter was level (1.18x). By the registered 3-of-3 bar: no 12-input set from this design. The
+quarter line is cheap at 12 and starves at 8 (#656), so one percentage cannot serve a world that crosses both; `#658` tries 50 in a
+fresh desktop field, the transient a viewer sees first.
