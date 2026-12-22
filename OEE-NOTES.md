@@ -35560,3 +35560,6 @@ dips inside a dearer-birth trial only if the rule's arm had no more than two mor
 world a third to a half of what was new was structured (rising through the four legs, 0.17 -> 0.59); under the rule all of it is, and
 the count is as high. The rule removes pay for noise and the pay goes to structure. Not measured: past 84 minutes (a night is next),
 the phone world (`#584` running), a mature field.
+**#658c: removed #651's pay cap (`TASK_ZNCAP`)**, the session's removal beside #658b's addition: it changed nothing measured and #658b's
+refusal does what it was built for. Byte-identical on all four digests (TASKS c1e71539, 12-input 03137c5f, 8-input 1cd4ca31, no TASKS
+19a9b957). Engine 52c3901c4ed8 / sha1 11fbc86a3691.
