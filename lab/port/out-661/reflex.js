@@ -15,7 +15,7 @@ if(ARM==='shuf'){ rep("vmRegs[4]+=cl.reflexThreat*crw;\n    vmRegs[5]+=cl.reflex
 // instrument the cluster loop (the vmStep call after the cluster mode is set)
 const M="__vmMode=VM_CLUS;__vmProg=prog;"; const at=code.indexOf(M); if(at<0||code.indexOf(M,at+1)>=0)throw new Error('cluster mode marker');
 const S="ip=vmStep(op,src,dst,k,si,di,i,j,ip);"; const sAt=code.indexOf(S,at); if(sAt<0)throw new Error('cluster vmStep');
-code=code.slice(0,at)+"if(globalThis.__TR0)globalThis.__TR0(); "+code.slice(at,sAt)+"if(globalThis.__TR)globalThis.__TR(op,si,di,k,prog,ip,nInst,cl,crw); "+"{ const _R=globalThis.__R; _R.inst++; if(si===4||si===5){ _R.src45++; if(op===7)_R.op7++; } if(op===16)_R.op16++; if(op===22&&((si+1)%__vmRC===4||(si+1)%__vmRC===5))_R.op22++; }"+code.slice(sAt);
+code=code.slice(0,at)+"if(globalThis.__TR0)globalThis.__TR0(); "+code.slice(at,sAt)+"if(globalThis.__TR)globalThis.__TR(op,si,di,k,prog,ip,nInst,cl,crw,genome); "+"{ const _R=globalThis.__R; _R.inst++; if(si===4||si===5){ _R.src45++; if(op===7)_R.op7++; } if(op===16)_R.op16++; if(op===22&&((si+1)%__vmRC===4||(si+1)%__vmRC===5))_R.op22++; }"+code.slice(sAt);
 if(ARM==='iplant4'||ARM==='splant4'){ const L="for(let ip=0,_cs=0;ip<nInst&&_cs<nInst*2;ip++,_cs++){"; const lAt=code.indexOf(L,at); if(lAt<0)throw new Error('loop'); code=code.slice(0,lAt)+"vmStep(4,4,0,1,4,0,i,j,0); "+code.slice(lAt); }
 if(ARM==='iplant'||ARM==='splant'){ const L="for(let ip=0,_cs=0;ip<nInst&&_cs<nInst*2;ip++,_cs++){"; const lAt=code.indexOf(L,at); if(lAt<0)throw new Error('loop'); code=code.slice(0,lAt)+"vmStep(9,4,0,1,4,0,i,j,0); "+code.slice(lAt); }
 rep("function executeClusterVM(i,j,sim,d){","function executeClusterVM(i,j,sim,d){ globalThis.__R.calls++; try{ return executeClusterVM_(i,j,sim,d); } finally{ if(globalThis.__RFILL)vmRegs.fill(0); } }\nfunction executeClusterVM_(i,j,sim,d){");
@@ -23,7 +23,8 @@ const T={fate:{},ops:{},progs:new Set(),lin:new Set(),zeroSig:0,sigReads:0}; let
 // taint: a bitmask of registers carrying the value read from r4/r5 in this call. Fates are per read (the read instruction's own op).
 const bump=(o,k)=>{o[k]=(o[k]||0)+1;};
 globalThis.__TR0=()=>{ for(const r of live)bump(T.fate,'unused at end'); taint=0; live=[]; };
-globalThis.__TR=(op,si,di,k,prog,ip,n,cl,crw)=>{ if(!process.env.TRACE)return; const R4=(si===4||si===5);
+globalThis.__TR=(op,si,di,k,prog,ip,n,cl,crw,G)=>{ if(!process.env.TRACE)return; const R4=(si===4||si===5);
+  if(R4&&op>=237&&op<427){ const b=G&&G.boundOpcodes, sl=op-237, at=b&&sl<b.length?(G.userAtoms&&G.userAtoms[b[sl]]):null; bump(T.ops,op); T.progs.add(JSON.stringify(prog.map(x=>[x[0],x[1],x[2]]))); T.lin.add(cl.lineageID||cl.id); T.sigReads++; if(!(crw>0.001&&(cl.reflexThreat||cl.reflexTrend)))T.zeroSig++; bump(T.fate, at?'bound op: atom ran':'bound op: slot empty, no-op'+(b?' (slots '+b.length+')':' (no slots)')); return; }
   const tin=R4||((taint>>si)&1);
   if(R4){ bump(T.ops,op); T.progs.add(JSON.stringify(prog.map(x=>[x[0],x[1],x[2]]))); T.lin.add(cl.lineageID||cl.id); T.sigReads++; if(!(crw>0.001&&(cl.reflexThreat||cl.reflexTrend)))T.zeroSig++;
     if(op===5||op===6){ bump(T.fate,'not a register read (op '+op+')'); return; } }
