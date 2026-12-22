@@ -557,6 +557,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#583` (measuring session): the phone world through a night on `#652`'s engine (PUB 0): its structured gain is a FIRST-HOUR transient
   (zLo per leg 125, 35, 11, 10M, then ~5M; grade 0.44 -> 0.86 of noise by leg 3); registered line 1 FADES (0.483, bar 0.5). By legs 18-20 it finds
   per real minute what `#581` (PUB 2) did. So `#652` changes the first hour, not the night; the decay is the pay rule's (`#656`).**
+  **`#582` (measuring session): a fresh default field through a night on `#655`'s engine: STRUCTURED novelty at 12 inputs does not fall**
+  (zLo per real hour, legs 18-20 against 4-6: 1.003; registered bar 0.5, so no PUB 0 pair at 12 inputs). Count per hour 1.27x, per tick
+  0.94x `#580` at matched ticks (two hosts), late grade 0.55-0.57 of noise against `#580`'s 0.80, no collapse, 27/27 restored at 19 reloads.
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);

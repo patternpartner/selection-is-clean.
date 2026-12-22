@@ -35513,3 +35513,39 @@ container restart cut leg 14, which was rerun from the autosave on v4990 (2.10 G
 - This is the evidence behind #656 (the engine session): at 8 inputs pay is largest for noise (a coin flip grades 234 under a 255 ceiling), so
   structure decays under either publishing rule; `TASK_ZREFUSE` (no pay near noise) held the structured rate flat in #656's design pair.
 - No collapse; 19 of 19 reloads restored all 3 universes; 5.90 billion S.
+
+## #582 (measuring session): a fresh default field through a night on #655's engine: STRUCTURED novelty per real hour does NOT fall at 12 inputs
+
+Registered in `lab/port/PREREG-fieldnight18.md` before leg 1 (amended before leg 1 for #655). Engine pinned `/home/user/night18/engine.html`,
+sha1 `f347a11a121f` (git hash-object `a85a1ba19ecf`, main `81729642`: `TASK_PUBN` 11, so PUB acts only once a universe holds 12 inputs).
+A fresh default field (27 universes), alone, 20 chained legs of 1,320 s, `field-night-leg.sh` NAME=fn3, one host all night (kernel
+`6.18.44-fc-v4990`, Xeon 2.10 GHz, logged per leg in `out-long/fn3.host`). Per leg, sums over universes of that leg's `ev` since boot.
+
+| leg | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 19 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S (new) | 133.4M | 281.2M | 345.7M | 367.4M | 280.7M | 281.2M | 388.6M | 446.4M | 435.1M | 375.8M | 400.4M | 378.1M | 399.2M | 401.6M |
+| new a tick | 3,573 | 7,868 | 10,776 | 14,506 | 12,784 | 13,701 | 24,094 | 29,309 | 31,031 | 32,112 | 32,168 | 34,007 | 34,093 | 34,871 |
+| zLo (under half of noise) | 20.4M | 109.0M | 185.2M | 171.2M | 158.8M | 204.0M | 253.3M | 256.4M | 237.2M | 189.0M | 179.3M | 167.4M | 178.9M | 189.1M |
+| zQ (under a quarter) | 2.2M | 24.2M | 68.8M | 64.4M | 73.0M | 96.3M | 117.7M | 137.6M | 108.6M | 89.4M | 90.9M | 84.3M | 92.0M | 96.1M |
+| mean grade (noise at 12: 3,809) | 21 | 43 | 82 | 199 | 309 | 458 | 1,368 | 1,777 | 1,899 | 2,006 | 2,135 | 2,182 | 2,168 | 2,112 |
+| inputs held | 5-7 | 6-8 | 7-9 | 8-10 | 9-11 | 10-12 | 11-12 | 12 (27) | 12 | 12 | 12 | 12 | 12 | 12 |
+
+- **Registered line 1: zLo per real hour, legs 18-20 against legs 4-6: 535.3M / 534.0M = 1.003. Not below 0.5x: no PUB 0 night pair at
+  12 inputs is called for.** S per real hour held as well (1.269x), so the field is not drifting to noise at 12 inputs on this engine.
+  Equal leg lengths, so per hour is per leg.
+- **Against the night's own legs 1-3 (the engine session's request; PUB switches on inside the night):** zLo 1.70x, zQ 2.86x; zQ against
+  legs 4-6 1.165x. The structured count rises while universes open and then sits at 170-260M a leg; zLo's SHARE of S falls (61% in legs 4-6,
+  44-47% in legs 18-20) because S rises while zLo holds.
+- **Line 2 (reported): S per tick against #580 at matched cumulative ticks.** #580 ended at 315,613 cumulative ticks, before #582's legs
+  18-20 (323,797 on), so the latest window inside #580's run is #582's legs 14-16: **0.940x** (32,177 against 34,240 a tick; legs 13-15
+  0.949, 15-17 0.938). Two hosts (#580 on v3140), so a replicate's spread, not a test.
+- **What is new sits further from noise than on #580's engine.** Late mean grade 2,112-2,182, 0.55-0.57 of a random 12-input table, against
+  #580's 3,037-3,068 (0.80) in the same legs (#580 had no zLo counter; its engine ran PUB 2 from tick 0). #655's PUB-0-until-12-inputs
+  opening leaves the 12-input field at about 0.56 of noise all night, at 0.94x the count per tick. A mean is not a count (#485): read with
+  zLo, not instead of it.
+- **Establishment** (raw, an upper bound on fresh innovation, #601f): 8,128 and 9,790 in legs 2-3 while universes open, then 407-2,366 a
+  leg at the ceiling, mostly deep (estD 271-1,880).
+- **No collapse:** no universe under 1,000 at any leg's final read (lowest 1,197); 19 of 19 reloads restored 27 of 27. Page peak 9.9 GB.
+  7.26 billion S in 7.9 hours.
+- Next (registered in `lab/port/out-656/PREREG-night.md`, running from 14:44 UTC as #584): the #656 phone night pair, A (main) against
+  B (`TASK_ZREFUSE` 50), both at once on CPU 0,1 and 2,3.
