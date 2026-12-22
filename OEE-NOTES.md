@@ -35614,3 +35614,5 @@ Asked by a reader of an old build: has anything started reading the cluster VM's
 r4/r5 are read (6,645 to 398,296 executed reads), and on all 6 the world is bit-identical with the reflex severed or swapped for another
 cluster's. A planted reader that deposits r4 into the field at full strength makes intact and severed diverge on 6 of 6, so the null is not
 hollow. Zeroing every register after each cluster call changes nothing (no leakage). The ladder for this signal: DELIVERED, READ, not USED.
+Engine session's digests on #584's engine (f3f11bbc1adc / sha1 ff8666fd9b92): TASKS c1e71539, 12 inputs 03137c5f, no TASKS 19a9b957 (all
+unchanged), and 8 inputs by `TASKS=1 TASK_NMAX=8 SEED=11 TICKS=2500` (a world that starts at five and opens to eight) cb245da6, was 1cd4ca31.
