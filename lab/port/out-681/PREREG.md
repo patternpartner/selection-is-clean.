@@ -82,3 +82,9 @@ half hour and sit at their own cap (0.6-0.9 of creatures). So part of the edge i
 | old pay 126>189 | 1.19 / 1.13 / 1.13 | 1.06 / 1.06 / 1.09 | 1.12 / 1.08 / 1.04 |
 The adapting verdict survives it (above 1.05 in 3 of 3 under the new pay, 2 of 3 under the old), the size does not. **From here the ruler is earnings per unit of running
 time, with the raw figure beside it**, same thresholds; p5, p6 and the night are read that way. A longer program is a real gain for its creature; it is not a cleverer one.
+
+## RESULT, third pair by takeover: LATER WINS, 3 of 3 (36 of 36 contests over three pairs and two fields)
+## THE CONTROL FOR ALL OF IT (registered 21:40 UTC, before it ran): X = f679-B (63 minutes), Y = f680-B (the same field after 63 more minutes with every payment sent to a random
+living creature), `earn.sh`, label ps; the contest itself pays normally.
+If later creatures are better because selection made them so, an hour WITHOUT selection must not improve them: per unit of running time at or below 1.05 in 2 of 3 universes =
+the gain is adaptation. Above 1.05 in 2 of 3 = something other than selection (drift in length, the save, the instrument) makes "later" win, and every result above is withdrawn.
