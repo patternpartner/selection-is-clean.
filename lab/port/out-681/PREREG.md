@@ -88,3 +88,7 @@ time, with the raw figure beside it**, same thresholds; p5, p6 and the night are
 living creature), `earn.sh`, label ps; the contest itself pays normally.
 If later creatures are better because selection made them so, an hour WITHOUT selection must not improve them: per unit of running time at or below 1.05 in 2 of 3 universes =
 the gain is adaptation. Above 1.05 in 2 of 3 = something other than selection (drift in length, the save, the instrument) makes "later" win, and every result above is withdrawn.
+
+## RESULT, the control: ADAPTATION. An hour with random payment left creatures earning 0.0005, 0.005 and 0.001 of what their ancestors earn (needed: at or below 1.05)
+Payments per creature 0.007-0.026x, each worth 0.06-0.21x; nulls 0.96-0.99; 12 of 12 runs. Lengths barely moved (0.99, 1.11, 1.07), so length alone buys nothing. Computing ops
+fell from 0.72-0.76 of a program to 0.33-0.44. **Selection is not only what improves these creatures, it is what keeps them working**: without it the ability decays within an hour.
