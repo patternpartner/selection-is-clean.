@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lend Me Your Voice</title>
+<meta name="claude:search" content="A song with no singer until you lend it one. Say one word into the microphone, or choose a recording, and the page builds a two-minute song out of that word on your own device: it is tuned into the melody, stacked into a choir, chopped into a riff, and answered by a machine voice. Your voice never leaves the device. A deep teal stage scrolls your word as coral ribbons at the pitch it is sung, and you can keep the finished song as an MP3.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a song whose only singer is the listener
+   IDEA one spoken word becomes the whole vocal: tuned, stacked into a choir, chopped; nothing leaves the device
+   PICTURE the word's own waveform as coral ribbons on a scrolling staff, the machine's lines in mint, a caption naming each transformation
+   COLOUR deep teal ground in both themes, coral for you, mint for the machine
+   TYPE Syne for the title and the big words, Manrope for the rest
+   LAYOUT one screen: stage fills it; the gate and the end are cards over it */
+:root{color-scheme:dark;--bg:#0b3330;--ink:#e6f6f1;--you:#ff6f59;--mach:#a8e6d6;--dim:#7fb0a6;--line:rgba(230,246,241,.08)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+.card{position:fixed;inset:0;display:grid;place-items:center;padding:24px max(5vw,16px);background:rgba(11,51,48,.74);overflow:auto}
+.box{max-width:32em}
+h1{font:800 clamp(44px,9vw,92px)/0.98 Syne,system-ui,sans-serif;margin:0 0 18px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--you)}
+.box p{margin:0 0 14px;font-size:17px;color:#cfe7e0}
+.box b{color:var(--you);font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+button,.btn{font:800 17px Manrope,sans-serif;border-radius:999px;padding:14px 26px;min-height:52px;cursor:pointer;border:0}
+.main{background:var(--you);color:#2a0b05}
+.main:hover{filter:brightness(1.07)}
+.alt{background:transparent;color:var(--ink);border:1.5px solid rgba(230,246,241,.35)}
+.alt:hover{background:rgba(230,246,241,.08)}
+button:focus-visible,.btn:focus-within{outline:3px solid #fff;outline-offset:3px}
+button[disabled]{opacity:.5;cursor:wait}
+.small{font-size:14px!important;color:var(--dim)!important}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+#msg{min-height:1.6em;margin-top:12px;font-size:15px;color:#ffd2c9}
+#bar{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;gap:10px}
+#bar button{font:700 15px Manrope,sans-serif;color:var(--ink);background:rgba(230,246,241,.08);border:1px solid rgba(230,246,241,.25);padding:10px 18px;min-height:44px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.main{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="The song's stage: your word drawn as ribbons at the pitch it is sung, and the machine's lines"></canvas>
+
+<div id="gate" class="card" role="dialog" aria-labelledby="gt">
+  <div class="box">
+    <h1 id="gt">Lend Me Your <em>Voice</em></h1>
+    <p>This song has no singer. <b>Say one word</b>, any word, and the song is built out of your voice: tuned into the melody, stacked into a choir, cut into the riff. A machine voice sings the rest.</p>
+    <p>It all happens on this device. Your voice is not sent anywhere or kept, and the AI that made the song will never hear it.</p>
+    <div class="row">
+      <button id="mic" class="main" type="button" disabled>Loading…</button>
+      <label class="btn alt" for="file">Choose a recording<input id="file" type="file" accept="audio/*"></label>
+    </div>
+    <div class="row"><button id="stand" class="alt" type="button" disabled>Hear it with a stand-in voice</button></div>
+    <p class="small" style="margin-top:12px">The stand-in is a synthetic voice saying “hello”, not a person. A voice memo of one word works as a recording.</p>
+    <div id="msg" aria-live="polite"></div>
+  </div>
+</div>
+
+<div id="listen" class="card" hidden role="dialog" aria-labelledby="lt">
+  <div class="box" style="text-align:center">
+    <h1 id="lt" style="font-size:clamp(36px,7vw,64px)">Say one word</h1>
+    <p id="lstate">Listening…</p>
+    <div class="row" style="justify-content:center"><button id="lcancel" class="alt" type="button">Cancel</button></div>
+  </div>
+</div>
+
+<div id="end" class="card" hidden role="dialog" aria-labelledby="et">
+  <div class="box">
+    <h1 id="et">That was <em>you</em>.</h1>
+    <p id="etext"></p>
+    <div class="row">
+      <button id="keep" class="main" type="button" hidden>Keep it (MP3)</button>
+      <button id="again" class="alt" type="button">Play it again</button>
+      <button id="other" class="alt" type="button">Lend another word</button>
+    </div>
+    <div id="kmsg" class="small" aria-live="polite" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<div id="bar" hidden><button id="stop" type="button">Stop</button></div>
+<div id="status" class="sr" aria-live="polite"></div>
+
+<script src="voice.js"></script>
+<script>
+{
+const V = window.LendVoice;
+const BPM = 92, BEAT = 60 / BPM, BAR = 4 * BEAT, SR = 48000;
+const CH = ['Am', 'F', 'C', 'G'], chordOf = bar => CH[bar % 4];
+const TRI = {Am: [57, 60, 64], F: [57, 60, 65], C: [55, 60, 64], G: [55, 59, 62]};
+const HASH = location.hash.slice(1), RENDER = /(^|,)render(,|$)/.test(HASH);
+const COL = {bg: '#0b3330', ink: '#e6f6f1', you: '#ff6f59', mach: '#a8e6d6', dim: '#7fb0a6'};
+const $ = id => document.getElementById(id);
+
+/* ---------- the score: beats from the top. Everything sung by "you" is the listener's one word. ---------- */
+const HOOK1 = [[0, 64, 1.5], [2, 60, 2], [4, 57, 1.5], [6, 60, 2], [8, 64, 1.5], [10, 67, 2], [12, 62, 4]];
+const HOOK2 = [[0, 64, 1.5], [2, 60, 2], [4, 57, 1.5], [6, 60, 2], [8, 64, 1.5], [10, 62, 2], [12, 59, 4]];
+const HOOKMEL = HOOK1.map(h => h[1]);
+const END_B = 182;
+function score() {
+  const S = [];
+  const m = (b, line) => S.push({k: 'm', b, line});
+  const raw = (b, g = 1) => S.push({k: 'raw', b, g});
+  const note = (b, midi, d, g = 1) => S.push({k: 'note', b, midi, d, g});
+  const hook = (b, H, g = 1) => H.forEach(([o, p, d]) => note(b + o, p, d, g));
+  const stack = (b, ch, d) => TRI[ch].forEach((p, i) => S.push({k: 'stack', b, midi: p, d, v: i}));
+  m(0, 'lend'); raw(8);
+  note(12, 59, 1); note(13, 62, 1); note(14, 67, 2);
+  m(16, 'one'); note(24, 64, 1.5); note(26, 67, 2); note(28, 62, 4);
+  hook(32, HOOK1); hook(48, HOOK2);
+  m(64, 'give'); stack(68, 'F', 3); m(72, 'give'); stack(76, 'G', 3.5);
+  hook(80, HOOK1, 0.9);
+  m(96, 'one'); raw(104); m(112, 'lend');
+  [57, 60, 64, 67].forEach((p, i) => note(120 + 2 * i, p, 2, 0.95));   /* the climb: one word every two beats (one a beat was heard "I love it") */
+  hook(128, HOOK1); hook(144, HOOK2);
+  m(160, 'yours'); stack(164, 'F', 3); note(168, 64, 1); note(169, 62, 1); note(170, 60, 2);
+  raw(177, 1.1);
+  for (let bar = 20; bar < 44; bar++) if (bar < 28 || bar >= 30) TRI[chordOf(bar)].concat([TRI[chordOf(bar)][1] + 12]).forEach((p, i) => S.push({k: 'hold', b: bar * 4, midi: p, d: 4, v: i, g: bar >= 40 ? 0.8 - (bar - 40) * 0.15 : 1}));
+  for (let bar = 24; bar < 40; bar++) {
+    if (bar >= 28 && bar < 32) continue;     /* two bare bars, as at the top: the machine asks again (over the choir it was heard "let me hear"); then the climb alone (the cuts between its notes were heard as an extra syllable) */
+    const t = TRI[chordOf(bar)].concat([TRI[chordOf(bar)][0] + 12]);
+    [0, 1, 2, 1, 3, 2, 1, 2].forEach((ix, j) => S.push({k: 'chop', b: bar * 4 + j * 0.5, midi: t[ix] + 12 * (j === 4 ? 0 : 0), d: 0.5, v: j, g: bar < 32 ? 1 : 0.6}));
+  }
+  return S;
+}
+const BAND = bar => ({
+  pad: bar < 8 ? 0.65 : bar < 20 ? 1 : bar < 44 ? 0.7 : 0,
+  pno: (bar < 8 || (bar >= 24 && bar < 32) || (bar >= 40 && bar < 44)) ? 1 : 0,
+  bass: (bar >= 8 && bar < 24) || (bar >= 30 && bar < 40) ? 1 : 0,
+  kick: (bar >= 8 && bar < 24) || (bar >= 30 && bar < 40) ? (bar < 32 && bar >= 30 ? 0.8 : 1) : 0,
+  snare: (bar >= 8 && bar < 24) || (bar >= 32 && bar < 40) ? 1 : 0,
+  hats: (bar >= 12 && bar < 24) || (bar >= 30 && bar < 40) ? 1 : 0,
+});
+const CAPS = [[0, 'the machine asks for a voice'], [2, 'your word, exactly as you said it'], [3, 'the same word, sung'], [4, 'the machine'],
+  [6, 'your word on the melody'], [8, 'the hook is your word'], [16, 'your word in three-part harmony'], [20, 'a choir made of one vowel of yours'],
+  [24, 'your voice, cut into a riff'], [26, 'your word, exactly as you said it'], [27, 'your voice, cut into a riff'], [30, 'your word, climbing'],
+  [32, 'every voice here is yours but the machine'], [40, 'giving it back'], [44, 'your word, exactly as you said it']];
+
+/* ---------- the bank ---------- */
+let META = null, SPRITE = null, SHIFT = 0, STAND = null;
+async function loadBank(onProgress) {
+  META = await (await fetch('bank.json')).json();
+  const r = await fetch('bank.mp3'), len = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress(got, len); }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  return buf.buffer;
+}
+function calibrate() { const d = SPRITE.getChannelData(0), sr = SPRITE.sampleRate; for (let i = 0; i < sr; i++) if (Math.abs(d[i]) > 0.4) { SHIFT = i / sr - META.click; return; } }
+
+/* ---------- building the song from the word (all on this device) ---------- */
+let A = null, OC = 0, VIS = null, NVOICE = 0;
+const yieldNow = () => new Promise(r => setTimeout(r, 0));
+function rmsEnv(y, sr, step = 0.02) { const n = Math.max(1, Math.floor(y.length / (sr * step))), e = new Float32Array(n), L = Math.floor(y.length / n); for (let i = 0; i < n; i++) { let s = 0; for (let j = i * L; j < i * L + L; j++) s += y[j] * y[j]; e[i] = Math.sqrt(s / L); } return e; }
+async function buildSong(raw, rawSr, onProg) {
+  const T = [performance.now()]; window.__times = T;
+  raw = await to48k(raw, rawSr);
+  A = V.analyse(raw, SR); if (!A) throw new Error('noword');
+  OC = V.octave(A, HOOKMEL);
+  const S = score(), cache = new Map();
+  const keyOf = e => e.k === 'raw' ? 'raw' : `${e.k}:${e.midi}:${e.d}:${e.v || 0}`;
+  const uniq = [...new Set(S.filter(e => e.k !== 'm').map(keyOf))];
+  let done = 0;
+  for (const key of uniq) {
+    const e = S.find(x => x.k !== 'm' && keyOf(x) === key);
+    let y;
+    if (e.k === 'raw') y = A.said;          /* as said: not levelled, not tuned */
+    else if (e.k === 'note') y = V.note(A, e.midi + OC, e.d <= 1 ? e.d * BEAT - 0.03 : e.d * BEAT + 0.12, {seed: e.midi, maxHold: e.d >= 3 ? 0.8 : 0.3});   /* a one-beat note ends inside its beat: overlapping, the climb was heard "hullo-fun" */
+    else if (e.k === 'stack') y = V.note(A, e.midi + OC, e.d * BEAT + 0.1, {seed: 7 + e.v * 3, cents: [-7, 0, 6][e.v], keep: 0, maxHold: 0.8});
+    else if (e.k === 'hold') y = V.hold(A, e.midi + OC, BAR + 0.5, {seed: 3 + e.v, cents: [-5, 4, -2, 7][e.v], attack: 0.35, release: 0.6});
+    else if (e.k === 'chop') y = V.chop(A, e.midi + OC, e.d * BEAT * 0.9, {seed: e.v});
+    cache.set(key, {y, env: rmsEnv(y, SR)});
+    if (++done % 4 === 0) { onProg && onProg(0.7 * done / uniq.length); await yieldNow(); }
+  }
+  T.push(performance.now());
+  // the mix is done here, in plain arithmetic (an OfflineAudioContext with ~550 sources took 13-30 s); reverb and compression run
+  // live while it plays, on three stems: BAND (through the bus compressor), VOX (round it, as in the last songs) and SEND (the reverb)
+  const len = Math.ceil((END_B * BEAT + 3) * SR), st = {band: [new Float32Array(len), new Float32Array(len)], vox: [new Float32Array(len), new Float32Array(len)], send: [new Float32Array(len), new Float32Array(len)]};
+  const LV = {drums: 0.55, bass: 0.55, pads: 0.26, keys: 0.36, choir: 1.0, chops: 0.8, you: 1.15, raw: 1.05, mach: 1.5};
+  const SEND = {pads: 0.3, keys: 0.3, choir: 0.5, chops: 0.3, you: 0.2, raw: 0.12, mach: 0.12};
+  const STEM = {drums: 'band', bass: 'band', pads: 'band', keys: 'band', choir: 'band', chops: 'band', you: 'vox', raw: 'vox', mach: 'vox'};
+  const vox = [], vis = [], items = [];
+  for (let bar = 0; bar < 45; bar++) {                 // the band
+    const t = bar * BAR, b = BAND(bar), ch = chordOf(bar);
+    if (b.pad) items.push({it: 'pad' + ch, t, g: b.pad, bus: 'pads'});
+    if (b.pno) items.push({it: 'pno' + ch, t, g: b.pno, bus: 'keys'});
+    if (b.bass) items.push({it: 'bass' + ch, t, g: b.bass, bus: 'bass'});
+    if (b.kick) items.push({it: 'kick', t, g: b.kick, bus: 'drums'});
+    if (b.snare) items.push({it: 'snare', t, g: b.snare, bus: 'drums'});
+    if (b.hats) items.push({it: 'hats', t, g: b.hats * 0.8, bus: 'drums', pan: 0.15});
+  }
+  NVOICE = 0;
+  for (const e of S) {
+    const t = e.b * BEAT;
+    if (e.k === 'm') {
+      const v = META.vox[e.line], it = META.items['v_' + e.line];
+      items.push({it: 'v_' + e.line, t: t + v.t0, g: 1, bus: 'mach'});
+      vox.push([t, t + v.rhy.reduce((s, r) => Math.max(s, r[0] + r[1]), 0) * BEAT, 1]);
+      vis.push({k: 'm', t0: t, t1: t + it[1] + v.t0, text: v.text, line: e.line});
+      continue;
+    }
+    const c = cache.get(keyOf(e));
+    const pan = e.k === 'stack' ? [-0.55, 0, 0.55][e.v] : e.k === 'hold' ? [-0.7, 0.7, -0.25, 0.25][e.v] : e.k === 'chop' ? (e.v % 2 ? 0.45 : -0.45) : 0;
+    const lvl = {raw: 1, note: 1, stack: 0.5, hold: 0.24, chop: 0.42}[e.k] * (e.g == null ? 1 : e.g);
+    const jit = e.k === 'stack' || e.k === 'hold' ? (e.v * 0.011) : 0;
+    items.push({y: c.y, t: t + jit, g: lvl, pan, bus: e.k === 'hold' ? 'choir' : e.k === 'chop' ? 'chops' : e.k === 'raw' ? 'raw' : 'you'});
+    NVOICE++;
+    if (e.k === 'note' || e.k === 'raw' || (e.k === 'stack' && e.v === 0)) vox.push([t, t + c.y.length / SR]);
+    vis.push({k: e.k, t0: t + jit, t1: t + jit + c.y.length / SR, midi: e.midi, env: c.env, v: e.v || 0, g: lvl});
+  }
+  const DUCK = duckCurves(vox, len);
+  const sp = [SPRITE.getChannelData(0), SPRITE.getChannelData(1)];
+  const PROBE = RENDER ? {m: new Float32Array(Math.ceil(len / 480)), o: new Float32Array(Math.ceil(len / 480))} : null;   // energy per 10 ms: the machine, everything else
+  let k = 0;
+  for (const m of items) {
+    let L, R, n, src0 = 0;
+    if (m.it) { const mm = META.items[m.it]; src0 = Math.round((mm[0] + SHIFT) * SR); n = Math.round(mm[1] * SR); L = sp[0]; R = sp[1]; }
+    else { L = R = m.y; n = m.y.length; }
+    const a = Math.round(m.t * SR), g = m.g * (m.it ? META.gain : 1) * LV[m.bus], pan = m.pan || 0;
+    const gl = Math.cos((pan + 1) * Math.PI / 4) * Math.SQRT2, gr = Math.sin((pan + 1) * Math.PI / 4) * Math.SQRT2;
+    const O = st[STEM[m.bus]], sd = SEND[m.bus] || 0, S0 = st.send, dk = DUCK[m.bus];
+    const i0 = Math.max(0, -a), i1 = Math.min(n, len - a); let pl = 0, pr = 0;
+    for (let i = i0; i < i1; i++) {
+      const o = a + i, d = dk ? dk[(o / 480) | 0] : 1, l = L[src0 + i] * g * gl * d, r = R[src0 + i] * g * gr * d;
+      O[0][o] += l; O[1][o] += r; if (sd) { S0[0][o] += l * sd; S0[1][o] += r * sd; }
+      if (PROBE) { PROBE[m.bus === 'mach' ? 'm' : 'o'][(o / 480) | 0] += (l - pl) * (l - pl) + (r - pr) * (r - pr); pl = l; pr = r; }   /* a first difference: tilted toward the speech band */
+    }
+    if (++k % 60 === 0) { onProg && onProg(0.7 + 0.3 * k / items.length); await yieldNow(); }
+  }
+  let pk = 0; for (let ch = 0; ch < 2; ch++) { const a = st.band[ch], b = st.vox[ch]; for (let i = 0; i < len; i++) pk = Math.max(pk, Math.abs(a[i] + b[i])); }
+  const gn = 0.9 / Math.max(pk, 0.05); for (const k in st) for (const d of st[k]) for (let i = 0; i < len; i++) d[i] *= gn;   // the limiter does the rest
+  T.push(performance.now());
+  if (PROBE) window.__snr = vis.filter(e => e.k === 'm').map(e => { let a = 0, b = 0; for (let i = Math.floor(e.t0 * 100); i < Math.floor((e.t0 + 2.6) * 100); i++) { a += PROBE.m[i]; b += PROBE.o[i]; } return [e.line, +e.t0.toFixed(1), +(10 * Math.log10(a / b)).toFixed(1)]; });
+  STEMS = st; SONGLEN = len; VIS = vis.sort((a, b) => a.t0 - b.t0); onProg && onProg(1);
+}
+let STEMS = null, SONGLEN = 0;
+async function to48k(y, sr) {
+  if (sr === SR) return y;
+  const n = Math.ceil(y.length * SR / sr), oc = new OfflineAudioContext(1, n, SR), b = oc.createBuffer(1, y.length, sr); b.copyToChannel(y, 0);
+  const s = oc.createBufferSource(); s.buffer = b; s.connect(oc.destination); s.start(); return (await oc.startRendering()).getChannelData(0);
+}
+function duckCurves(vox, len) {                     // the band leans back under every sung line, further under the machine's (a gain per 10 ms)
+  const DIP = {pads: 0.45, bass: 0.75, keys: 0.6, choir: 0.7, chops: 0.6, drums: 0.85}, DIPM = {pads: 0.25, bass: 0.5, keys: 0.3, choir: 0.25, chops: 0.1, drums: 0.5};
+  const n = Math.ceil(len / 480) + 1, out = {}, dy = new Float32Array(n), dm = new Float32Array(n);
+  for (const [a, b, mach] of vox) { const d = mach ? dm : dy;
+    for (let i = Math.max(0, Math.floor((a - 0.15) * 100)); i < Math.min(n, Math.ceil((b + 0.4) * 100)); i++) {
+      const t = i / 100, v = t < a ? (t - (a - 0.15)) / 0.15 : t <= b ? 1 : 1 - (t - b) / 0.4; d[i] = Math.max(d[i], Math.max(0, Math.min(1, v)));
+    } }
+  for (const k of Object.keys(DIP)) { const c = new Float32Array(n); for (let i = 0; i < n; i++) c[i] = Math.min(1 - (1 - DIP[k]) * dy[i], 1 - (1 - DIPM[k]) * dm[i]); out[k] = c; }
+  return out;
+}
+// the live end of the chain: reverb on the send, the bus compressor on the band, a limiter on everything
+function chain(c, when) {
+  const g = n => { const x = c.createGain(); x.gain.value = n; return x; };
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.25; comp.knee.value = 6;
+  const lim = c.createDynamicsCompressor(); lim.threshold.value = -3; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.1; lim.knee.value = 0;
+  const out = g(1); lim.connect(out); out.connect(c.destination);
+  const master = g(0.9); master.connect(comp); comp.connect(lim);
+  // the reverb's impulse, at the context's own rate (a device at 44.1 kHz refused a 48 kHz one and the song never started)
+  const rev = c.createConvolver(), ir = META.items.ir, sr0 = SPRITE.sampleRate, s0 = Math.floor((ir[0] + SHIFT) * sr0), n0 = Math.floor(ir[1] * sr0);
+  const r = c.sampleRate / sr0, n = Math.floor(n0 * r), b = c.createBuffer(2, n, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const src = SPRITE.getChannelData(ch), d = b.getChannelData(ch); for (let i = 0; i < n; i++) { const x = s0 + i / r, j = Math.floor(x), f = x - j; d[i] = src[j] * (1 - f) + src[j + 1] * f; } }
+  rev.buffer = b; rev.normalize = true; const revOut = g(0.8); rev.connect(revOut); revOut.connect(master);
+  const voxOut = g(0.85); voxOut.connect(lim);
+  const srcs = [];
+  for (const [k, dst] of [['band', master], ['vox', voxOut], ['send', rev]]) {
+    const bf = c.createBuffer(2, SONGLEN, SR); bf.copyToChannel(STEMS[k][0], 0); bf.copyToChannel(STEMS[k][1], 1);
+    const s = c.createBufferSource(); s.buffer = bf; s.connect(dst); s.start(when); srcs.push(s);
+  }
+  return {srcs, out};
+}
+async function renderFinal() {                      // the whole song as one buffer: for "keep it" and for the film
+  const oc = new OfflineAudioContext(2, SONGLEN, SR); chain(oc, 0);
+  const out = await oc.startRendering();
+  let pk = 0; for (let ch = 0; ch < 2; ch++) { const d = out.getChannelData(ch); for (let i = 0; i < d.length; i++) pk = Math.max(pk, Math.abs(d[i])); }
+  const gn = Math.min(1.5, 0.94 / Math.max(pk, 0.05)); for (let ch = 0; ch < 2; ch++) { const d = out.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] *= gn; }
+  return out;
+}
+
+/* ---------- getting the word ---------- */
+let ctx = null, STREAM = null, REC = null;
+function ac() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)({latencyHint: 'playback'}); return ctx; }
+function stopMic() { if (REC) { try { REC.proc.disconnect(); REC.src.disconnect(); } catch (e) {} REC = null; } if (STREAM) { STREAM.getTracks().forEach(t => t.stop()); STREAM = null; } }
+async function listen() {
+  const c = ac(); try { await c.resume(); } catch (e) {}
+  STREAM = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: true, autoGainControl: true, channelCount: 1}});
+  return new Promise((resolve, reject) => {
+    const src = c.createMediaStreamSource(STREAM), proc = c.createScriptProcessor(2048, 1, 1), mute = c.createGain(); mute.gain.value = 0;
+    src.connect(proc); proc.connect(mute); mute.connect(c.destination);
+    const sr = c.sampleRate, blocks = [], bl = 2048 / sr; let floor = null, fl = [], voiced = 0, heard = false, quiet = 0, t = 0, startIx = 0;
+    REC = {src, proc, cancel: () => { stopMic(); reject(new Error('cancel')); }};
+    proc.onaudioprocess = ev => {
+      const d = new Float32Array(ev.inputBuffer.getChannelData(0)); blocks.push(d); t += bl;
+      let s = 0; for (const v of d) s += v * v; const r = Math.sqrt(s / d.length); LEVEL = r;
+      if (t < 0.3) { fl.push(r); return; }
+      if (floor === null) floor = fl.sort((a, b) => a - b)[fl.length >> 1] || 0.001;
+      const th = Math.max(floor * 4, 0.012);
+      if (!heard) { if (r > th) { if (++voiced >= 3) { heard = true; startIx = Math.max(0, blocks.length - 3 - Math.ceil(0.35 / bl)); $('lstate').textContent = 'Got it… keep going or stop'; } } else voiced = 0; }
+      else { quiet = r < th ? quiet + bl : 0; }
+      const over = heard && (quiet > 0.75 || t - startIx * bl > 4.5);
+      if (over || t > 9) {
+        stopMic();
+        if (!heard) return reject(new Error('silent'));
+        const kept = blocks.slice(startIx), y = new Float32Array(kept.length * 2048); kept.forEach((b, i) => y.set(b, i * 2048));
+        resolve({y, sr});
+      }
+    };
+  });
+}
+async function fromFile(f) {
+  const c = new OfflineAudioContext(1, 1, SR), ab = await f.arrayBuffer(), b = await c.decodeAudioData(ab);
+  const n = Math.min(b.length, Math.round(b.sampleRate * 10)), y = new Float32Array(n);
+  for (let ch = 0; ch < b.numberOfChannels; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < n; i++) y[i] += d[i] / b.numberOfChannels; }
+  return {y, sr: b.sampleRate};
+}
+
+/* ---------- playing ---------- */
+let SRC = null, T0 = 0, PLAYING = false, LEVEL = 0, WORDSRC = '';
+function play() {
+  const c = ac(); c.resume();
+  T0 = c.currentTime + 0.15; SRC = chain(c, T0); PLAYING = true;
+  SRC.srcs[0].onended = () => { if (PLAYING) finish(); };
+  $('bar').hidden = false; $('status').textContent = 'Playing your song';
+  requestAnimationFrame(frame);
+}
+function songNow() { const c = ctx; return c.currentTime - T0 - (c.outputLatency || c.baseLatency || 0); }
+function frame() { if (!PLAYING) return; drawAt(songNow()); requestAnimationFrame(frame); }
+function stopSong() { PLAYING = false; if (SRC) { try { SRC.srcs[0].onended = null; SRC.srcs.forEach(x => x.stop()); SRC.out.disconnect(); } catch (e) {} SRC = null; } $('bar').hidden = true; }
+function finish() {
+  stopSong(); drawAt(END_B * BEAT + 2);
+  $('etext').textContent = `Every voice in it but the machine's was the one word you lent: ${NVOICE} times, tuned, stacked and cut. ${WORDSRC === 'stand' ? 'This time the word was the stand-in, a synthetic voice.' : 'It never left this device, and nothing kept it.'}`;
+  $('end').hidden = false; $('again').focus();
+}
+
+/* ---------- the stage ---------- */
+const cv = $('stage'), g2 = cv.getContext('2d'); let W = 0, H = 0, DPR = 1;
+function size() { DPR = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); g2.setTransform(DPR, 0, 0, DPR, 0, 0); }
+const capAt = bar => { let c = ''; for (const [b, s] of CAPS) if (bar >= b) c = s; return c; };
+function font(px, w = 800, fam = 'Syne') { return `${w} ${px}px ${fam},system-ui,sans-serif`; }
+function wrap(text, maxW) { const words = text.split(' '), lines = []; let l = ''; for (const w of words) { const t = l ? l + ' ' + w : w; if (g2.measureText(t).width > maxW && l) { lines.push(l); l = w; } else l = t; } if (l) lines.push(l); return lines; }
+function drawAt(t) {
+  const portrait = H > W, u = Math.min(W, H);
+  g2.fillStyle = COL.bg; g2.fillRect(0, 0, W, H);
+  const top = portrait ? H * 0.32 : H * 0.3, bot = portrait ? H * 0.82 : H * 0.84, mid = (top + bot) / 2;
+  const span = portrait ? 7 : 10, pps = W / span, px0 = W * 0.28, yOf = m => mid - (m - 62) * (bot - top) / 22;
+  // staff: the chord tones of the bar under the playhead, faint
+  g2.lineWidth = 1;
+  for (let m = 52; m <= 74; m++) { const y = yOf(m); g2.strokeStyle = [57, 60, 64, 67, 72, 55, 62, 69].includes(m) ? 'rgba(230,246,241,.07)' : 'rgba(230,246,241,.025)'; g2.beginPath(); g2.moveTo(0, y); g2.lineTo(W, y); g2.stroke(); }
+  // bar lines
+  for (let bar = Math.floor((t - px0 / pps) / BAR); bar * BAR < t + span; bar++) { const x = px0 + (bar * BAR - t) * pps; g2.strokeStyle = bar % 4 ? 'rgba(230,246,241,.04)' : 'rgba(230,246,241,.1)'; g2.beginPath(); g2.moveTo(x, top - 20); g2.lineTo(x, bot + 20); g2.stroke(); }
+  let youNow = null, machNow = null;
+  if (VIS) for (const e of VIS) {
+    const x0 = px0 + (e.t0 - t) * pps, x1 = px0 + (e.t1 - t) * pps;
+    if (x1 < -20 || x0 > W + 20) continue;
+    const on = t >= e.t0 && t <= e.t1;
+    if (e.k === 'm') { if (on) machNow = e; continue; }
+    if (on && (e.k === 'note' || e.k === 'raw' || e.k === 'stack')) youNow = youNow || e;
+    const y = e.k === 'raw' ? yOf(63) : yOf(e.midi), env = e.env, n = env.length, past = e.t1 < t;
+    if (e.k === 'chop') {                                // the riff: a dot per cut, lit as it sounds
+      const r = u * 0.008 * (on ? 1.8 : 1); g2.fillStyle = `rgba(255,111,89,${on ? 0.95 : past ? 0.18 : 0.4})`;
+      g2.beginPath(); g2.arc(x0, y, r, 0, 7); g2.fill(); continue;
+    }
+    if (e.k === 'hold') {                                // the choir: a thin held line
+      g2.strokeStyle = `rgba(255,111,89,${on ? 0.34 : past ? 0.08 : 0.16})`; g2.lineWidth = Math.max(2, u * 0.006);
+      g2.beginPath(); g2.moveTo(x0 + 6, y); g2.lineTo(x1 - 6, y); g2.stroke(); continue;
+    }
+    let emax = 0; for (const v of env) emax = Math.max(emax, v);
+    const hmax = (e.k === 'stack' ? 0.05 : 0.085) * u * (e.k === 'raw' ? 1.3 : 1);
+    const alpha = on ? 1 : past ? 0.28 : 0.62;
+    g2.fillStyle = e.k === 'raw' ? `rgba(255,236,226,${alpha})` : `rgba(255,111,89,${alpha})`;
+    g2.beginPath();
+    for (let i = 0; i < n; i++) { const xx = x0 + (x1 - x0) * i / (n - 1), h = hmax * Math.sqrt(env[i] / (emax || 1)); i ? g2.lineTo(xx, y - h) : g2.moveTo(xx, y - h); }
+    for (let i = n - 1; i >= 0; i--) { const xx = x0 + (x1 - x0) * i / (n - 1), h = hmax * Math.sqrt(env[i] / (emax || 1)); g2.lineTo(xx, y + h); }
+    g2.closePath(); g2.fill();
+  }
+  // playhead
+  g2.strokeStyle = 'rgba(230,246,241,.5)'; g2.lineWidth = 1.5; g2.beginPath(); g2.moveTo(px0, top - 30); g2.lineTo(px0, bot + 30); g2.stroke();
+  // the big words: the machine's line, or YOU
+  const bigY = portrait ? H * 0.2 : H * 0.17, bigPx = Math.round(Math.min(W * (portrait ? 0.1 : 0.06), H * 0.075));
+  g2.textAlign = 'center'; g2.textBaseline = 'middle';
+  if (machNow) {
+    g2.font = font(bigPx); const ls = wrap(machNow.text, W * 0.86), y0 = bigY - (ls.length - 1) / 2 * bigPx * 1.05;   /* the label sits above the first row, however many rows */
+    g2.fillStyle = COL.mach; ls.forEach((l, i) => g2.fillText(l, W / 2, y0 + i * bigPx * 1.05));
+    g2.font = font(Math.round(bigPx * 0.32), 600, 'Manrope'); g2.fillStyle = COL.dim; g2.fillText('the machine sings', W / 2, y0 - bigPx * 0.85);
+  } else if (youNow) {
+    g2.font = font(Math.round(bigPx * 1.5)); g2.fillStyle = COL.you; g2.fillText('you', W / 2, bigY);
+  }
+  // caption: what is being done to the word now
+  const bar = Math.floor(t / BAR), cap = t < 0 ? '' : capAt(bar);
+  g2.font = font(Math.round(Math.max(15, u * (portrait ? 0.042 : 0.028))), 600, 'Manrope'); g2.fillStyle = COL.ink;
+  if (cap) { const ls = wrap(cap, W * 0.86); ls.forEach((l, i) => g2.fillText(l, W / 2, (portrait ? H * 0.88 : H * 0.92) + i * u * 0.05)); }
+  g2.textAlign = 'left'; g2.font = font(Math.round(Math.max(14, u * 0.03)), 800); g2.fillStyle = 'rgba(230,246,241,.55)'; g2.fillText('Lend Me Your Voice', Math.max(16, W * 0.04), Math.max(26, H * 0.04));
+}
+function drawIdle(now) {
+  g2.fillStyle = COL.bg; g2.fillRect(0, 0, W, H);
+  const mid = H * 0.5, u = Math.min(W, H), ph = (now || 0) / 1000;
+  g2.fillStyle = 'rgba(255,111,89,.16)'; g2.beginPath();
+  const n = 80, amp = REC ? Math.min(1, LEVEL * 12) : 0.15;
+  for (let i = 0; i <= n; i++) { const x = W * i / n, h = u * 0.06 * amp * (0.4 + 0.6 * Math.abs(Math.sin(i * 0.37 + ph * 2))) * Math.sin(Math.PI * i / n); i ? g2.lineTo(x, mid - h) : g2.moveTo(x, mid - h); }
+  for (let i = n; i >= 0; i--) { const x = W * i / n, h = u * 0.06 * amp * (0.4 + 0.6 * Math.abs(Math.sin(i * 0.37 + ph * 2))) * Math.sin(Math.PI * i / n); g2.lineTo(x, mid + h); }
+  g2.fill();
+}
+let IDLE = true; function idleLoop(now) { if (!IDLE) return; drawIdle(now); requestAnimationFrame(idleLoop); }
+
+/* ---------- MP3 for "keep it" ---------- */
+function loadLame() { return window.lamejs ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+async function mp3Of(buf, onProg) {
+  await loadLame();
+  const sr = 44100, oc = new OfflineAudioContext(2, Math.ceil(buf.duration * sr), sr), s = oc.createBufferSource(); s.buffer = buf; s.connect(oc.destination); s.start();
+  const b = await oc.startRendering(), L = b.getChannelData(0), R = b.getChannelData(1), enc = new lamejs.Mp3Encoder(2, sr, 192), parts = [];
+  const li = new Int16Array(1152), ri = new Int16Array(1152);
+  for (let i = 0; i < L.length; i += 1152) {
+    const n = Math.min(1152, L.length - i);
+    for (let j = 0; j < n; j++) { li[j] = Math.max(-32767, Math.min(32767, L[i + j] * 32767)); ri[j] = Math.max(-32767, Math.min(32767, R[i + j] * 32767)); }
+    const o = enc.encodeBuffer(li.subarray(0, n), ri.subarray(0, n)); if (o.length) parts.push(new Uint8Array(o));
+    if (i % (1152 * 400) === 0) { onProg(i / L.length); await yieldNow(); }
+  }
+  parts.push(new Uint8Array(enc.flush()));
+  return new Blob(parts, {type: 'audio/mpeg'});
+}
+
+/* ---------- live ---------- */
+async function make(word, from) {
+  WORDSRC = from; $('gate').hidden = true; $('listen').hidden = true; IDLE = false;
+  const st = $('status'); st.textContent = 'Building your song';
+  let p = 0; const drawP = () => { g2.fillStyle = COL.bg; g2.fillRect(0, 0, W, H); g2.fillStyle = COL.you; g2.fillRect(W * 0.2, H * 0.5 - 2, W * 0.6 * p, 4); g2.fillStyle = COL.ink; g2.textAlign = 'center'; g2.font = font(Math.max(16, Math.min(W, H) * 0.04), 600, 'Manrope'); g2.fillText('building the song out of your word…', W / 2, H * 0.5 - 30); };
+  drawP();
+  try { await buildSong(word.y, word.sr, v => { p = v; drawP(); }); }
+  catch (e) {
+    $('gate').hidden = false; IDLE = true; requestAnimationFrame(idleLoop);
+    $('msg').textContent = e.message === 'noword' ? 'I couldn’t find a word in that. Try again a little closer, or in a quieter room.' : 'Something went wrong building the song: ' + e.message;
+    return;
+  }
+  try { play(); } catch (e) { stopSong(); $('gate').hidden = false; IDLE = true; requestAnimationFrame(idleLoop); $('msg').textContent = 'The song could not start here: ' + e.message; }
+}
+async function boot() {
+  size(); addEventListener('resize', () => { size(); if (!PLAYING && STEMS) drawAt(END_B * BEAT + 2); }); requestAnimationFrame(idleLoop);
+  const mic = $('mic'), stand = $('stand'), msg = $('msg');
+  let raw;
+  try { raw = await loadBank((g, l) => { mic.textContent = l ? `Loading… ${Math.round(100 * g / l)}%` : 'Loading…'; }); }
+  catch (e) { msg.textContent = 'The song’s sounds did not load. Reload the page to try again.'; return; }
+  try { const oc = new OfflineAudioContext(2, 1, SR); SPRITE = await oc.decodeAudioData(raw); calibrate(); } catch (e) { msg.textContent = 'This browser could not decode the song’s sounds.'; return; }
+  const micOK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  mic.disabled = !micOK; mic.textContent = micOK ? 'Lend a word' : 'No microphone here'; stand.disabled = false;
+  mic.onclick = async () => {
+    msg.textContent = ''; $('gate').hidden = true; $('listen').hidden = false; $('lstate').textContent = 'Listening… say one word';
+    try { const w = await listen(); make(w, 'mic'); }
+    catch (e) {
+      $('listen').hidden = true; $('gate').hidden = false;
+      if (e.message === 'cancel') return;
+      msg.textContent = e.name === 'NotAllowedError' || e.name === 'SecurityError' ? 'The microphone isn’t available here. If you have just allowed it, the page reloads: press “Lend a word” again. Or choose a recording, or hear it with the stand-in voice.'
+        : e.name === 'NotFoundError' ? 'No microphone was found. Choose a recording instead.' : e.message === 'silent' ? 'I didn’t hear anything. Try again a little closer.' : 'The microphone did not start: ' + (e.message || e.name);
+    }
+  };
+  $('lcancel').onclick = () => { if (REC) REC.cancel(); };
+  $('file').onchange = async ev => { const f = ev.target.files[0]; ev.target.value = ''; if (!f) return; msg.textContent = ''; ac().resume(); try { make(await fromFile(f), 'file'); } catch (e) { msg.textContent = 'That file could not be read as audio.'; } };
+  stand.onclick = async () => { ac().resume(); msg.textContent = ''; try { if (!STAND) { const r = await fetch('stand.mp3'); STAND = await fromFile(new Blob([await r.arrayBuffer()])); } make(STAND, 'stand'); } catch (e) { msg.textContent = 'The stand-in voice did not load.'; } };
+  $('stop').onclick = () => { stopSong(); finish(); };
+  $('again').onclick = () => { $('end').hidden = true; play(); };
+  $('other').onclick = () => { $('end').hidden = true; STEMS = null; VIS = null; $('gate').hidden = false; IDLE = true; requestAnimationFrame(idleLoop); };
+  const dl = window.claude && window.claude.use ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+  dl.then(d => {
+    if (!d) return; const keep = $('keep'); keep.hidden = false;
+    keep.onclick = async () => {
+      keep.disabled = true; const km = $('kmsg');
+      try { km.textContent = 'Mixing…'; const blob = await mp3Of(await renderFinal(), v => { km.textContent = `Making the MP3… ${Math.round(v * 100)}%`; }); km.textContent = ''; await d.save({filename: 'lend-me-your-voice.mp3', data: blob}); km.textContent = 'Saved. It’s yours.'; }
+      catch (e) { km.textContent = e && e.code === 'declined' ? '' : 'It could not be saved here' + (e && e.code ? ' (' + e.code + ').' : '.'); }
+      keep.disabled = false;
+    };
+  });
+  window.__st = () => ({gate: !$('gate').hidden, listen: !$('listen').hidden, end: !$('end').hidden, playing: PLAYING, t: PLAYING ? songNow() : null, nvoice: NVOICE, oc: OC, m0: A && A.m0, msg: msg.textContent});
+  window.__finish = () => finish();
+}
+
+/* ---------- render mode, for the film: the page renders its own song and frames ---------- */
+async function bootRender() {
+  size(); IDLE = false;
+  const raw = await loadBank(() => {}); const oc = new OfflineAudioContext(2, 1, SR); SPRITE = await oc.decodeAudioData(raw); calibrate();
+  window.__lend = async b64 => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); const w = await fromFile(new Blob([u])); await buildSong(w.y, w.sr); const t1 = performance.now(); SONG = await renderFinal(); window.__times.push(performance.now()); return {times: window.__times.map((v, i, a) => i ? Math.round(v - a[i - 1]) : 0), end: END_B * BEAT + 2.5, oc: OC, m0: A.m0, n: NVOICE, snr: window.__snr, len: SONG.length, vis: VIS.map(e => ({k: e.k, t0: +e.t0.toFixed(3), t1: +e.t1.toFixed(3), midi: e.midi, v: e.v, text: e.text}))}; };
+  let SONG = null;
+  window.__chunk = (ch, a, b) => { const s = SONG.getChannelData(ch).subarray(a, b), i16 = new Int16Array(s.length); for (let i = 0; i < s.length; i++) i16[i] = Math.max(-32767, Math.min(32767, s[i] * 32767)); let str = ''; const u8 = new Uint8Array(i16.buffer); for (let i = 0; i < u8.length; i += 8192) str += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(str); };
+  window.__draw = t => drawAt(t);
+  window.__card = lines => {
+    g2.fillStyle = COL.bg; g2.fillRect(0, 0, W, H); g2.textAlign = 'center'; g2.textBaseline = 'middle';
+    g2.font = font(Math.round(W * 0.085)); g2.fillStyle = COL.ink; g2.fillText('Lend Me', W / 2, H * 0.3); g2.fillStyle = COL.you; g2.fillText('Your Voice', W / 2, H * 0.3 + W * 0.1);
+    g2.font = font(Math.round(W * 0.034), 400, 'Manrope'); g2.fillStyle = COL.ink;
+    let y = H * 0.48; for (const para of lines) { for (const l of wrap(para, W * 0.8)) { g2.fillText(l, W / 2, y); y += W * 0.05; } y += W * 0.035; }
+  };
+  window.__ready = true;
+}
+document.fonts && document.fonts.load('800 20px Syne');
+(RENDER ? bootRender : boot)();
+}
+</script>
+</body>
+</html>
