@@ -1,1 +1,7 @@
 {"t":500,"n":8,"newSpan6":392483,"eitherKnown":0.569,"bothKnown":0.151,"deepHalfKnown":0.38,"bothNew":0.431,"allEither":0.541,"allBoth":0.14,"setN":395196,"deepN":355949,"deepEither":0.587,"deepBoth":0.151}
+{"t":1000,"n":8,"newSpan6":850550,"eitherKnown":0.183,"bothKnown":0.026,"deepHalfKnown":0.125,"bothNew":0.817,"allEither":0.17,"allBoth":0.025,"setN":1246268,"deepN":371361,"deepEither":0.366,"deepBoth":0.056}
+{"t":1500,"n":8,"newSpan6":2299265,"eitherKnown":0.083,"bothKnown":0.006,"deepHalfKnown":0.057,"bothNew":0.917,"allEither":0.074,"allBoth":0.005,"setN":3545914,"deepN":472996,"deepEither":0.273,"deepBoth":0.026}
+{"t":2000,"n":8,"newSpan6":4860268,"eitherKnown":0.128,"bothKnown":0.016,"deepHalfKnown":0.086,"bothNew":0.872,"allEither":0.137,"allBoth":0.022,"setN":8356968,"deepN":1617735,"deepEither":0.362,"deepBoth":0.065}
+{"t":2500,"n":8,"newSpan6":5747836,"eitherKnown":0.127,"bothKnown":0.016,"deepHalfKnown":0.087,"bothNew":0.873,"allEither":0.148,"allBoth":0.026,"setN":14009012,"deepN":1848789,"deepEither":0.399,"deepBoth":0.08}
+{"t":3000,"n":8,"newSpan6":6081734,"eitherKnown":0.124,"bothKnown":0.016,"deepHalfKnown":0.083,"bothNew":0.876,"allEither":0.162,"allBoth":0.032,"setN":19930612,"deepN":2008738,"deepEither":0.422,"deepBoth":0.097}
+{"digest":"4af1af8b"}

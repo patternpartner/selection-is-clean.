@@ -35667,6 +35667,9 @@ worlds, 3,500 ticks: shipped 16-19% have a recorded half (both 3%), slowly risin
 the novelty. Selected novelty is mostly new at its top split, not two recorded parts joined. **A ruler that asks "was this part seen" needs
 its own record: the engine's lifetime record is bounded.** The first design (opening worlds) had no control: shuffled worlds never open.
 Led to #668 (a MUX op).
+**Split by depth (`probe-build3.js`): the deep third of what is new (grade under a quarter of noise) has a recorded half 36-44% of the
+time and rising; the rest 2.5-5% (both halves ~0.1%).** Depth here comes with building on recorded parts; the shallow two-thirds is built
+from nothing the world kept. zQ is the count of the part of novelty that builds.
 
 ### #668 — a MUX task op: no, removed (`out-668/`, node design)
 From #667: a choice between two known words costs four NANDs, so a cheap one might let the world join recorded parts. Seventh task op,

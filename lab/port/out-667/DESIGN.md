@@ -22,3 +22,10 @@ to 3,500, rising slowly as the record grows (38-39M keys; a false "known" is ~1%
 so forgetting was a small part. Shuffled: 0.58-0.63, both 0.15-0.19, ~30-70k new a window. In absolute numbers the shipped world makes
 ~1.2M new functions a window on a recorded half against ~25k, so it builds on its record ~50x more, but 81% of what it finds is new at its
 top split: most novelty is not two recorded parts joined.
+
+## Fourth read: split by depth (probe-build3.js), fixed 8 inputs, 3,000 ticks
+Shipped SEED 11 / 13 from tick 2,000: of the DEEP new functions (grade under a quarter of noise for their span, a third of what is new),
+36-44% have a recorded top-input half (6-10% both), rising slowly (0.409 -> 0.435; 0.273 -> 0.422 from tick 1,500). Of the REST, 2.5-5%
+(both ~0.1%). Shuffled: deep 0.63 (both 0.21) on 40-50k new a window, nearly all of its novelty deep. So in the selected world depth comes
+with building on recorded parts and the shallow two-thirds is built from nothing recorded; ~1.0M deep functions a window on a recorded half
+against ~25k shuffled.
