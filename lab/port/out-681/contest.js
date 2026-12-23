@@ -3,13 +3,19 @@
 //   X=a.json Y=b.json HOME=X|Y TICKS=1500 SEED=1 node contest.js      SWAPTAG=1: a null, both halves from X, tags at random
 const fs=require('fs'), path=require('path'), ROOT=path.join(__dirname,'..','..','..'); const E=process.env;
 require(ROOT+'/harness-env.js').applyKnobs(globalThis); require(ROOT+'/harness-env.js')(globalThis);
-const rd=f=>{ const r=JSON.parse(fs.readFileSync(f,'utf8')); return {g:r.g,G:JSON.parse(r.g),P:JSON.parse(r.p)}; };
+// the germline is stored packed: the engine unpacks it (DUMP mode, a child process), cached beside the save
+if(E.DUMP){ const r=JSON.parse(fs.readFileSync(E.DUMP,'utf8')); globalThis.localStorage={getItem:k=>k==='selection_genome'?r.g:null,setItem(){},removeItem(){},key:()=>null,length:0};
+  const M=require('module'), m=new M('/tmp/contest-dump.js'); m.filename='/tmp/contest-dump.js'; m.paths=M._nodeModulePaths('/tmp');
+  m._compile(fs.readFileSync(E.INDEX||ROOT+'/engine.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1]+`\n;globalThis.__G=JSON.stringify({t:genome.totalTicks,g:genome});`,'/tmp/contest-dump.js');
+  fs.writeFileSync(E.DUMP.replace(/\.json$/,'.germ'),globalThis.__G); process.exit(0); }
+const rd=f=>{ const gf=f.replace(/\.json$/,'.germ'); if(!fs.existsSync(gf))require('child_process').execFileSync(process.execPath,[__filename],{env:{...E,DUMP:f},stdio:['ignore','ignore','inherit']});
+  const r=JSON.parse(fs.readFileSync(f,'utf8')), D=JSON.parse(fs.readFileSync(gf,'utf8')); return {g:r.g,G:D.g,P:JSON.parse(r.p)}; };
 const X=rd(E.X), Y=E.SWAPTAG?X:rd(E.Y), home=E.HOME==='Y'?Y:X; let h=(+E.SEED||1)*2654435761>>>0; const rnd=()=>{ h=Math.imul(h^(h>>>15),2246822519)>>>0; h=Math.imul(h^(h>>>13),3266489917)>>>0; h=(h^(h>>>16))>>>0; return h/4294967296; };
 const pick=(n,k)=>{ const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a.slice(0,k); };
 const half=Math.floor(Math.min(X.P.rows.length,Y.P.rows.length,1700)/2), out={v:1,ticks:home.P.ticks,W:home.P.W,H:home.P.H,DIMS:home.P.DIMS,MEM:home.P.MEM,rows:[],nk:[],genes:[],obj:{},world:home.P.world,run:[]};
 out.nk=[...new Set([...X.P.nk,...Y.P.nk])]; const okeys=[...new Set([...Object.keys(X.P.obj),...Object.keys(Y.P.obj),'vmProgram'])]; for(const k of okeys)out.obj[k]={t:[],i:[]}; const tabs={}; const tags=[];
 const order=[]; const put=(S,tag,idx)=>{ const at=new Map(S.P.nk.map((k,q)=>[k,q])); for(const r of idx){ const R=S.P.rows[r].slice(); R[0]*=out.W/S.P.W; R[1]*=out.H/S.P.H; R[7]=tag*100000+R[7]; if(R[16]>=0){ out.run.push(S.P.run[R[16]]); R[16]=out.run.length-1; }
-    order.push({R,tag,G:out.nk.map(k=>at.has(k)?S.P.genes[r][at.get(k)]:null),o:okeys.map(k=>{ const o=S.P.obj[k], j=o?o.i[r]:-1; return j>=0?o.t[j]:(S.G[k]!==undefined?S.G[k]:null); })}); } };
+    order.push({R,tag,G:out.nk.map(k=>{ const v=at.has(k)?S.P.genes[r][at.get(k)]:null; return v===null&&typeof S.G[k]==='number'?S.G[k]:v; }),o:okeys.map(k=>{ const o=S.P.obj[k], j=o?o.i[r]:-1; return j>=0?o.t[j]:(S.G[k]!==undefined?S.G[k]:null); })}); } };
 if(E.SWAPTAG){ const a=pick(X.P.rows.length,2*half); put(X,0,a.slice(0,half)); put(X,1,a.slice(half)); } else { put(X,0,pick(X.P.rows.length,half)); put(Y,1,pick(Y.P.rows.length,half)); }
 if(!E.KEEPSTORE){ const sh=pick(order.length,order.length), st=order.map(c=>[c.R[2],c.R[3],c.R[4],c.R[14]]); order.forEach((c,q)=>{ [c.R[2],c.R[3],c.R[4],c.R[14]]=st[sh[q]]; }); }   // amplitude, age, store, provision: one pool dealt to both halves
 for(const q of pick(order.length,order.length)){ const c=order[q]; out.rows.push(c.R); out.genes.push(c.G); tags.push(c.tag); okeys.forEach((k,n)=>{ const v=c.o[n]; if(v&&typeof v==='object'){ const s=k+JSON.stringify(v); if(tabs[s]===undefined){ tabs[s]=out.obj[k].t.length; out.obj[k].t.push(v); } out.obj[k].i.push(tabs[s]); } else out.obj[k].i.push(-1); }); }
