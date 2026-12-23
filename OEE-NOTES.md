@@ -35608,3 +35608,34 @@ What the night shows, beyond the rule:
   that held.
 - From leg 11, two of B's three universes held a cosmos law of a CHEAPER birth (birth cost 0.01, against 0.25), the opposite of the dearer
   trial behind #658's dip. Not a guard; recorded because it is in the arm that shipped.
+
+## #585 (measuring session): the desktop field through a night on #658b's engine (pay refused near noise): the structured gain HOLDS over a night, at no count cost
+
+Registered in `lab/port/PREREG-fieldnight19.md` before leg 1. Engine main `c9da0125` (sha1 `4cc396279100`, git hash-object
+`72d9966ee225`; `TASK_ZREFUSE` 50 at 12 inputs), pinned in `/home/user/night19/engine.html`. #582's design exactly: a fresh default
+field (27 universes), alone, 20 chained legs of 1,320 s, NAME=fn4. Read against #582 (fn3, engine `f347a11a121f`, the night before, the
+same design). **A container restart cut leg 11 at 02:33 UTC and moved the field from host v4990 (2.10 GHz) to v5705 (2.30 GHz).** The
+cut samples are in `out-long/fn4-leg11-cut.jsonl` and leg 11 was rerun from the autosave (27 of 27 restored). As registered, the lines
+are therefore read per tick at matched cumulative ticks. Per leg (equal lengths) is given beside them.
+
+| leg | 1 | 2 | 3 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 19 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| #585 zQ | 5.0M | 92.0M | 175.9M | 195.3M | 186.2M | 155.9M | 179.3M | 215.0M | 212.4M | 235.0M | 240.7M | 223.6M | 237.6M |
+| #582 zQ | 2.2M | 24.2M | 68.8M | 64.4M | 96.3M | 117.7M | 137.6M | 108.6M | 89.4M | 90.9M | 84.3M | 92.0M | 96.1M |
+| #585 S | 153.9M | 337.7M | 435.6M | 427.7M | 341.9M | 267.7M | 303.9M | 348.3M | 334.7M | 387.8M | 397.4M | 384.1M | 401.5M |
+| #582 S | 133.4M | 281.2M | 345.7M | 367.4M | 281.2M | 388.6M | 446.4M | 435.1M | 375.8M | 400.4M | 378.1M | 399.2M | 401.6M |
+| ticks #585 / #582 | 44.6k / 37.3k | 37.8k / 35.7k | 30.8k / 32.1k | 24.9k / 25.3k | 17.8k / 20.5k | 10.3k / 16.1k | 10.0k / 15.2k | 10.6k / 14.0k | 9.7k / 11.7k | 10.9k / 12.4k | 10.6k / 11.1k | 10.4k / 11.7k | 10.4k / 11.5k |
+
+- **Line 1 (structure): zQ per tick, legs 18-20, at matched cumulative ticks (292,841-324,324): 22,293 against 7,144 = 3.12x** (per leg
+  2.58x). At least 1.5: **the desktop default holds over a night.** No change; #658b's horizon (84 minutes) extends to 7.9 hours. zQ rose
+  through the night (legs 18-20 1.22x the night's own legs 4-6), where #582's fell from leg 10.
+- **Line 2 (count): new functions per tick at matched ticks 1.156x (per leg 1.003x). At least 0.8: no count cost over a night.**
+- **The count DID dip mid-night, and it was ticks.** At legs 7-10, while universes opened to 12 inputs, this field ran 0.64-0.74x #582's
+  ticks a leg and its count fell to 0.68-0.88x. Per tick it stayed level or ahead (1.04-1.20x) throughout. Its ticks flattened at about
+  10,300 a leg from leg 8, on either host, while #582's kept falling to the same level by leg 17. The likely cost is the refusal's grade
+  search: past five inputs a function is graded up to half of noise (about 1,900 at 12) instead of stopping at the pay ceiling of 255.
+  That is not measured here. A reading taken at legs 7-10 alone would have called a count cost that the night does not show.
+- **What is new is near all structured, by construction:** zLo equals S (only functions under half of noise are paid), and the late
+  mean grade is 819-889, 0.22-0.23 of a random 12-input table, against #582's 0.55-0.57.
+- No universe under 1,000 at any final read (lowest 1,515); every reload restored 27 of 27, including the rerun after the restart.
+  Establishment (raw, #601f) 596-2,750 a leg at the ceiling, mostly deep. 6.95 billion S in 7.9 hours.
