@@ -16,3 +16,13 @@ Checks that the instrument sees anything. The night's pairs (legs 2, 5, 8, 11, 1
 Consecutive saves (three legs apart) from leg 5 on. **Continuing adaptation**: LATER WINS in at least four of the five pairs. **Adaptation ends**: at
 most one of the last three. Else mixed. What each leads to: continuing = the claim gains a measure that a count cannot give, and the next work is what drives
 it; ended = novelty runs without adaptation, and the next mechanism must give creatures something that moves (each other), not another pay shape.
+
+## RESULT, first pair (63 against 126 minutes): LATER WINS, 3 of 3 universes, 12 of 12 contests
+Later share at 250 ticks 0.75-0.80, at 500 ticks 0.94-0.97, 1.00 by 750-1,000 in both homes. The earlier half had 0-87 births against about 6,000. Nulls 0.37-0.67
+at 1,500 ticks (band 0.690 logits). All valid. **The ruler SATURATES**: a wipe-out reads the same whether the edge is small or large.
+## AMENDED before any later save was contested (19:15 UTC, leg 5 of the night not yet read)
+- The verdict rule stands. Beside it, the EDGE: logit of the later share at tick 500 (this pair: about 3.0). An edge that shrinks pair by pair to the nulls'
+  size at 500 is adaptation ending, even while later still wins at 1,500.
+- What carries it, exploratory: PART=prog (X's creatures running Y's programs) and PART=body (Y's creatures running X's programs), 750 ticks, one seed each.
+- The same field is carried on here (`more.sh`, legs 4 to 6), giving 126 against 147, 168 and 189 minutes.
+- **A win here is fitness in this world, not depth or novelty**: births go to the highest recent income (#530), so it says later programs earn more per creature.
