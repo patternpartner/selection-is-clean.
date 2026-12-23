@@ -17,3 +17,7 @@ does not rise within a leg. One run.
 By inputs held at 21 minutes: 6 inputs 0.85 (21 universes), 7 inputs 0.61 (5), 8 inputs 0.60 (1); earlier, 6 inputs 0.83-0.96. The mature
 12-input field: 0.019. (Deep estimates above 1 are the sampled estimator's variance: one sampled half can carry thousands of functions.)
 Building on recorded parts is the common case at 6-8 inputs and rare at 12. One field each.
+
+## smoke.sh slice 1/3 after the sim.worker.js change: 23 ok, 1 failing (reach-test's "#178: not just a copy of the slot count")
+Pre-existing: the engine before #671 fails the same row with the same values (slots [1] atoms [1]); the row has flipped by engine before
+(OEE-NOTES #220f sorting). Not caused here.
