@@ -35690,3 +35690,6 @@ explanation offered for a null is a claim too, and here it lasted twenty minutes
 #667's question, sampled (1 key in 256) and per load, as ev counters a field rig reads (`bN`, `bH`, `bdN`, `bdH`). Calibrated against the
 exact probe: 0.279 against 0.287 for deep functions' halves, 0.135 against 0.137 for all. For the measuring session's next night: does the
 share rise over hours?
+**Read in fields (one each): the share of halves recorded within a load falls with width**: a fresh desktop field 0.85 at six inputs,
+0.61 at seven, 0.60 at eight; a mature 12-input field 0.019, flat through 21 minutes. At the ceiling new functions are rarely built on
+what the world itself paid for. The deep split is empty past nine inputs (the grade stops at 255; a quarter of noise at 12 is 952).

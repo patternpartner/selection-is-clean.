@@ -12,3 +12,8 @@ accumulates), hold, or fall?
 Per universe 0.000-0.057. At 12 inputs the deep split is empty: the engine's grade stops at 255 and a quarter of noise is 952, so bdN = bN.
 Against the 8-input node world (~0.29 within 1,500 ticks, rising) building on recorded halves at 12 inputs is about fifteen times rarer and
 does not rise within a leg. One run.
+
+## Fresh desktop field (alone, 1,300 s): the share of halves recorded within the load FALLS WITH WIDTH
+By inputs held at 21 minutes: 6 inputs 0.85 (21 universes), 7 inputs 0.61 (5), 8 inputs 0.60 (1); earlier, 6 inputs 0.83-0.96. The mature
+12-input field: 0.019. (Deep estimates above 1 are the sampled estimator's variance: one sampled half can carry thousands of functions.)
+Building on recorded parts is the common case at 6-8 inputs and rare at 12. One field each.
