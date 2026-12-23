@@ -11149,6 +11149,22 @@ function oLeanCheck(){ if(oLeanOn||TASK_LEAN0||!TASK_KEEPREG||!oCanOn||tNin!==TA
 // world's own count, no table). Node worlds opened inputs and found as much as table-graded ones; a FIELD found 0.33 of the shipped
 // field's functions on half the ticks, opened nothing in 25 minutes and was shallower by the table's ruler. The table pays better.
 const oWin={paid:0,top:0,at:0}, oOpenAt=[];   // the opening window; the tick each input opened at (a readout)
+/* #671: THE BUILDING RULER IN THE ENGINE (counters only; draws nothing; off by default). #667's probe: split each new function of span >= 6
+   on its top input and ask whether each half was ever recorded. Here the record is a SAMPLE (keys whose mixed hash falls in 1 of 2^TASK_BPSH)
+   and is NOT saved, so a reading covers one load (one leg of a chained field): tEv.bN/bH count new functions and their halves found in the
+   sample (bH x 2^TASK_BPSH / (2 x bN) estimates the share of halves recorded within the load); bdN/bdH the same for the deep ones (grade under
+   a quarter of noise for their span). Read leg against leg of equal length. */
+const TASK_BPROBE=(__tk('__TASK_BPROBE',0)|0)!==0, TASK_BPSH=Math.max(0,Math.min(16,__tk('__TASK_BPSH',8)|0)); let bpT=null, bpN=0;
+function bpIn(k){ return (Math.imul(k|0,0x9E3779B1)>>>(32-TASK_BPSH))===0; }
+function bpHas(k){ if(bpT===null)return false; const M=bpT.length-1; k=(k>>>0)||1; let h=(Math.imul(k,0x85EBCA6B)>>>0)&M; while(true){ const v=bpT[h]; if(v===0)return false; if(v===k)return true; h=(h+1)&M; } }
+function bpPut(k){ if(bpT===null)bpT=new Uint32Array(1<<16); if(bpN>bpT.length*0.5){ const o=bpT; bpT=new Uint32Array(o.length*2); bpN=0; for(let x=0;x<o.length;x++)if(o[x]!==0)bpPut(o[x]); }
+  const M=bpT.length-1; k=(k>>>0)||1; let h=(Math.imul(k,0x85EBCA6B)>>>0)&M; while(true){ const v=bpT[h]; if(v===k)return; if(v===0){ bpT[h]=k; bpN++; return; } h=(h+1)&M; } }
+function bpSpan(arr,off,mm){ let w=1<<(mm-5); while(mm>5){ const h=w>>1; let eq=true; for(let x=0;x<h;x++) if(arr[off+x]!==arr[off+x+h]){ eq=false; break; } if(!eq)break; mm--; w=h; } return mm; }
+function bProbe(K,Z){ const src=oFLz>=0?oW:oF, off=oFLz>=0?oFLz:0; const mm=bpSpan(src,off,tNin);
+  if(mm>=6){ const h=1<<(mm-6), m0=bpSpan(src,off,mm-1), m1=bpSpan(src,off+h,mm-1), k0=oKeyAt(src,off,m0), k1=oKeyAt(src,off+h,m1);
+    let f=0; if(bpIn(k0)&&bpHas(k0))f++; if(bpIn(k1)&&bpHas(k1))f++; tEv.bN=(tEv.bN|0)+1; tEv.bH=(tEv.bH|0)+f;
+    if(Z<ZNOISE[mm]/4){ tEv.bdN=(tEv.bdN|0)+1; tEv.bdH=(tEv.bdH|0)+f; } }
+  if(bpIn(K))bpPut(K); }
 function oLog(k,z,m){ if(oLogN>=oLogK.length){ const a=new Uint32Array(oLogN*2), b=new Uint8Array(oLogN*2), c=new Uint8Array(oLogN*2); a.set(oLogK); b.set(oLogZ); c.set(oLogM); oLogK=a; oLogZ=b; oLogM=c; } oLogK[oLogN]=k; oLogZ[oLogN]=z; oLogM[oLogN]=m; oLogN++; }
 // #512 (removed by #521): TASK_ACT, a birth gate read off a creature's published word at its own sensors. Selected toward "mostly yes" and
 // cost novelty: a choice whose best answer does not depend on others is a constraint, not a niche (OEE-NOTES #512). probe-act.js ran it.
@@ -11358,7 +11374,7 @@ function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o
   if(m>5){ const h=1<<(m-6); let lo=0, hi=0xFFFFFFFF; for(let x=0;x<h;x++){ lo|=oF[x]; hi&=oF[h+x]; } if(lo===0&&hi===0xFFFFFFFF){ tEv.trivial++; iTriv[i]++; return; } }   // a bare input past the fifth
   if(tPE[i]===e&&(TASK_PAYS===1||tPN[i]>=TASK_PAYS)){ if(TASK_GNEW&&tG!==null&&!seen5Has(key))groundNew(i,key,m,WD,e); return; } const T=oSlot(key,m); if(T<0)return; const _gl=oGl!==null&&oGl[kD]===1;
   if(tPE[i]!==e){ tPE[i]=e; tPN[i]=1; } else tPN[i]++; tLastK[i]=T; oZE+=(TASK_SZ[T]-oZE)/500; oWin.paid++; if(oC[T]===tNin)oWin.top++;
-  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,Math.min(255,TASK_SZ[T]),oC[T]); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; { const zr=m>=5?ZNOISE[m]:1; if(oZ0V<0.5*zr)tEv.zLo=(tEv.zLo|0)+oZ0W; if(oZ0V<0.25*zr)tEv.zQ=(tEv.zQ|0)+oZ0W; } } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
+  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,Math.min(255,TASK_SZ[T]),oC[T]); if(TASK_BPROBE)bProbe(key,Math.min(255,TASK_SZ[T])); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; { const zr=m>=5?ZNOISE[m]:1; if(oZ0V<0.5*zr)tEv.zLo=(tEv.zLo|0)+oZ0W; if(oZ0V<0.25*zr)tEv.zQ=(tEv.zQ|0)+oZ0W; } } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
   if(tG!==null){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=TASK_SZ[T]; if(OWM===WD)oCpy(oG,b,oF,0,WD); else for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; }
   if(__taskOnPay!==null)__taskOnPay(i,T,kD); tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; if(REPL_RANK)rPay(P,g); const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
   if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let n=0; for(let q=0;q<4;q++) if(tK[kD*4+q]>=0)n++; if(n){ const tx=TASK_TROPH*g/n; for(let q=0;q<4;q++){ const k=tK[kD*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
@@ -11376,7 +11392,7 @@ function taskOutPub(i,kD,D,e,WD,o){   /* #639: TASK_PUB's output: judged first, 
     if(oCanOn){ let v=0; for(let q=0;q<32;q++){ const k=oRow[q]; v|=((oW[D+(k>>>5)]>>>(k&31))&1)<<q; } tLast[i]=v>>>0; } else tLast[i]=oW[D]; tLastK[i]=T; }
   const _gl=oGl!==null&&oGl[kD]===1;
   if(tPE[i]!==e){ tPE[i]=e; tPN[i]=1; } else tPN[i]++; oZE+=(TASK_SZ[T]-oZE)/500; oWin.paid++; if(oC[T]===tNin)oWin.top++;
-  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,Math.min(255,TASK_SZ[T]),oC[T]); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; { const zr=m>=5?ZNOISE[m]:1; if(oZ0V<0.5*zr)tEv.zLo=(tEv.zLo|0)+oZ0W; if(oZ0V<0.25*zr)tEv.zQ=(tEv.zQ|0)+oZ0W; } } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
+  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,Math.min(255,TASK_SZ[T]),oC[T]); if(TASK_BPROBE)bProbe(key,Math.min(255,TASK_SZ[T])); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; { const zr=m>=5?ZNOISE[m]:1; if(oZ0V<0.5*zr)tEv.zLo=(tEv.zLo|0)+oZ0W; if(oZ0V<0.25*zr)tEv.zQ=(tEv.zQ|0)+oZ0W; } } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
   if(tG!==null){ const c=sunCell(i), b=c*OWM, sA=oFLz>=0?oW:oF, so=oFLz>=0?oFLz:0; tG[c]=key; tGZ[c]=TASK_SZ[T]; if(OWM===WD)oCpy(oG,b,sA,so,WD); else for(let x=0;x<OWM;x++)oG[b+x]=sA[so+(x&(WD-1))]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; }
   if(__taskOnPay!==null){ oFNeed(); __taskOnPay(i,T,kD); } tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; if(REPL_RANK)rPay(P,g); const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
   if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let n=0; for(let q=0;q<4;q++) if(tK[kD*4+q]>=0)n++; if(n){ const tx=TASK_TROPH*g/n; for(let q=0;q<4;q++){ const k=tK[kD*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }

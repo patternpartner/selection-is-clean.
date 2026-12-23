@@ -645,6 +645,12 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **A 21-minute mature run cannot read establishment** (600-1,000 ticks a universe). `#661`: the cluster reflex (registers 4/5) is
   ADDRESSED and not READ: the evolved instructions naming it are bound opcodes with empty slots; **a counter keyed on an instruction's source
   field counts addressing, not reading.**
+  **`#667`: A RULER FOR BUILDING (`lab/port/out-667/probe-build4.js`, world-identical).** Split each new function on its top input and
+  ask whether a half was ever recorded (the probe keeps its own record: the engine's `TASK_SEENMAX` forgets in ~1,000 ticks at 8 inputs).
+  In the 8-input world the deep third of what is new (under a quarter of noise) has a recorded half 36-44% of the time, rising; the rest
+  2.5-5%. The halves deep functions reuse are 95-97% deep. Shuffled worlds reuse more (58-63%) on a fiftieth of the novelty. `#668` (a MUX
+  op) and `#670` (refusing pay at a quarter of noise: deep per CPU-second 0.16-0.51x) both failed in node; `#670`'s first explanation
+  ("the shallow ones are stepping stones") was refuted by the same probe within the hour: **an explanation of a null is a claim too.**
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

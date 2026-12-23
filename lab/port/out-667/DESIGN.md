@@ -29,3 +29,7 @@ Shipped SEED 11 / 13 from tick 2,000: of the DEEP new functions (grade under a q
 (both ~0.1%). Shuffled: deep 0.63 (both 0.21) on 40-50k new a window, nearly all of its novelty deep. So in the selected world depth comes
 with building on recorded parts and the shallow two-thirds is built from nothing recorded; ~1.0M deep functions a window on a recorded half
 against ~25k shuffled.
+
+## Fifth read: the grade of the reused halves (probe-build4.js), fixed 8 inputs, 3,000 ticks
+Of recorded halves reused by deep new functions: 94.8-97.0% deep, 3.0-5.2% between a quarter and a half of noise, 0.000 above (SEED 11,
+12). Deep builds on deep. This refutes #670's first explanation (stepping stones).
