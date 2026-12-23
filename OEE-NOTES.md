@@ -35849,3 +35849,8 @@ from long chains of heard words**, where node at 8 inputs (the engine session's 
 the time but are a two-hundredth of what is new. So the deep fraction's fall over #586's night (0.33 to 0.19) is at least mostly the 7+
 kind's own deep rate, since there is almost nothing else left to shift away from; the leg cannot say how the mix stood earlier in the
 night (the counters were off).
+
+**#677 ruled: more piles.** The measuring session's leg on its seven-hour field (#587): 0.994 of what is new comes from registers holding seven or more
+heard words, in all three universes. Against the fresh field's first leg the deep share fell 0.095 and the larger share of piles is about 0.86 of
+that (another field on another host, so the exact split is rough; the 0.76 to 0.994 is not). A pile is no shallower at seven hours than at
+one. **An old phone world has almost stopped answering what it hears; it only adds to what it already holds.**
