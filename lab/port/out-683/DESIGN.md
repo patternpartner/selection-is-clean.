@@ -26,3 +26,9 @@ for 0.41x the payments. And that too has an end: u1 is at 983 payments of 1,023 
 Reading of a gap in the rule (zQ at or above 1 with the share failing was not written down): taken as "between", so the earnings step decides whether this is carried on.
 **A limit of that step, noted before it is read**: B's creatures come from a world with another cap, so B's first hour is adaptation to a NEW rule and a win there is expected. Only a second hour under the same
 rule could show that improvement goes on. So: no gain in B = drop; a gain in B = three more legs for both arms and the step between legs 3 and 6 decides.
+
+## The earnings step (252 to 315 minutes), each arm under its own cap: GAIN IN B, so three more legs for both
+Raw / per unit of running time, collective, u0, u1. A: 1.233, 1.155, 1.048 / 1.164, 0.970, 1.013 (one of three above 1.05: not adapting by #681's rule). B: 1.048, 1.140, 1.202 / 1.119, 1.002, 1.207
+(two of three). In B payments per creature FELL (0.84-0.93) and each was worth more (1.19-1.36). As noted above, a first hour under a new rule is expected to show this.
+**Decides at leg 6 (registered 23:30 UTC)**: the step from leg 3 to leg 6 inside each arm. B is carried to fresh fields if at least two of its universes are above 1.05 BOTH raw and per unit, and more of
+them than in A. Else DROP the cap and keep what it taught. My expectation: B stalls too, against its own ceiling (1,023 payments, already 0.8-0.9 of them new).
