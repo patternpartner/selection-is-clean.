@@ -35729,3 +35729,25 @@ function). Creatures build by NAND of read words (#391: 91-97% of new functions 
 NAND(a,b) are NAND(a0,b0) and NAND(a1,b1), recorded only if that narrower combination was itself paid. So a low share at 12 inputs says
 new functions are not cofactor joins of recorded ones; it does not say they are not built from what neighbours made. Do not read #671 as
 "no building at the ceiling".
+
+### #673 — a universe's novelty is its creatures hearing each other (`out-673/`; the user's cut, older and with two controls)
+The user brought a two-seed, 250-tick cut from another instance: make every neighbour READ miss, and turn the ground off as well. Repeated on
+today's engine (node, 3,000 ticks, SEED 11-13; then restarts of a mature 12-input field, 21 minutes, one run each):
+
+| what a READ can reach | node, x intact | mature field, x intact |
+|---|---|---|
+| a random stranger, and the ground | 0.93, 1.12, 0.96 | not run |
+| the ground only | 0.15, 0.28, 0.44 | 0.62 (0.86 in the last four minutes) |
+| only the reader's own last word | 0.005, 0.011, 0.003 | not run |
+| nothing | 0.00004, 0.001, 0.00005 | 0.05 |
+
+- **It is each other, not extra material**: the reader's own word is a word like any other, and it is worth a hundredth or less.
+- **It is not nearness** (node, 3,000 ticks; #674 asks over hours).
+- **A deaf world can look healthy**: node seed 12 and the mature field held a full population on 1.12x and 1.39x the PAYMENTS. Neither heads
+  nor payments are a reading of novelty.
+- **A mature field deafened is not a young deaf one.** It fell to under 1% at once and then a few of 27 universes began to find alone (one
+  went from 12 thousand to 4.3 million new functions in ten minutes); young deaf worlds never did in 3,000 ticks. One field; why is open.
+- The engine pays for what reading makes possible, so THAT it matters is by design; the size, and the two controls, are the finding. Nothing
+  here says a creature means what it publishes.
+- **Before running a second world as a second test, check it is a different world**: the "desktop" node arms were byte-identical to the
+  phone's (the two differ only past eight inputs), and fifteen runs decided nothing.
