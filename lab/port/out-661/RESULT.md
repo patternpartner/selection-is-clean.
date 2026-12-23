@@ -19,3 +19,9 @@ On 3 of 6 seed-worlds the signal IS read (up to 398 thousand executed reads in 3
 signal severed or replaced by another cluster's: read, not used. A correction to my first reading of the code: cluster programs copy the
 germline's instructions, which the germline pick replaces with an evolved creature's program, so readers do arrive; "no variation operator
 can make one" was false. What the reads feed is not yet traced (a register later overwritten, or an action scaled by 0.0015 that rounds out).
+
+## #661b (correction): addressed, not read
+Op-4 planted reader (through the 0.0015 scaling): intact != severed on 6 of 6, so rounding does not hide the signal.
+Value traces (digests equal to the untraced runs): of the executed instructions naming r4/r5, all but 699 are bound opcodes (238 / 421 / 426)
+whose slot holds no atom (no-ops); the 699 are op 2 on one seed-world, whose product is unused at program end. Programs carrying them: 22, 233,
+38 (as many lineages). So: DELIVERED, ADDRESSED, not READ. The table's "executed reads" column above counts addressing.
