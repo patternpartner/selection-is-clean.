@@ -92,3 +92,18 @@ the gain is adaptation. Above 1.05 in 2 of 3 = something other than selection (d
 ## RESULT, the control: ADAPTATION. An hour with random payment left creatures earning 0.0005, 0.005 and 0.001 of what their ancestors earn (needed: at or below 1.05)
 Payments per creature 0.007-0.026x, each worth 0.06-0.21x; nulls 0.96-0.99; 12 of 12 runs. Lengths barely moved (0.99, 1.11, 1.07), so length alone buys nothing. Computing ops
 fell from 0.72-0.76 of a program to 0.33-0.44. **Selection is not only what improves these creatures, it is what keeps them working**: without it the ability decays within an hour.
+
+## RESULT, the third step (189 against 252 minutes): NOT ADAPTING by the rule. The gain halves every hour
+Per unit of running time, collective / u0 / u1 (raw earnings in brackets):
+| step | | geometric mean |
+|---|---|---|
+| 63>126 | 1.085 / 1.473 / 1.325 (1.241 / 1.633 / 1.503) | 1.28 (1.45) |
+| 126>189 | 1.080 / 1.209 / 1.082 (1.150 / 1.335 / 1.170) | 1.12 (1.22) |
+| 189>252 | 1.022 / 1.084 / 0.976 (1.080 / 1.166 / 1.040) | 1.03 (1.09) |
+One universe of three above 1.05 at the last step (two needed). 63>252 measured 1.608 / 2.550 / 1.755 raw against products of 1.541 / 2.542 / 1.829 (0.96-1.04): cumulative, no cycle.
+What still rises is program length (1.06-1.08 an hour). New functions did not fall with it (275-312 million a leg, 43-49% deep): **novelty goes on after adaptation has nearly stopped.**
+One field; #590's night gives five steps on another.
+## Same limit, or three local peaks? (registered 21:58 UTC, before it ran)
+The three universes at 252 minutes against EACH OTHER (label x: u0/collective, u1/collective, u0/u1), both homes, two seeds, per unit of running time.
+- Some universe beats another by more than 1.10: the losers stopped below a height this same world allows: LOCAL PEAKS. Next: what would let a lineage cross (creatures moving between universes).
+- All three pairs within 1.05 of even: a SHARED CEILING, set by the world's rule. Next: a target that moves with the population. Between: unclear, no design follows from it.
