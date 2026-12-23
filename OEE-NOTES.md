@@ -35772,3 +35772,12 @@ neighbourhood keeps a line of building together"): steadier company did not buil
 field is three universes: **one phone pair cannot resolve a 15-20% difference in totals**, so #674's 0.86 is a lead too. The share of new functions
 that is deep held far better: 0.363 and 0.363 in the two base arms, 0.269 with strangers, 0.270 with a kept partner. Read after the fact; a
 ruler to register next time, not a verdict here.
+
+### #676 — what a new function was made from (`out-676/probe-heard.js`, world-identical), and publishing only deep words (field pair running)
+8 inputs, SEED 11/12/13, ticks 600-1,200. A new function is deep (under a quarter of a coin flip's grade for its span) 0.87, 0.88, 0.86 of the
+time when every word heard into its register was deep; 0.41, 0.41, 0.37 when none was; **0.18, 0.13, 0.16 when the two were mixed**. Of live words
+heard, 0.26, 0.28, 0.13 are deep. A within-world split, so free of the arm-to-arm spread #675 measured. Confound: a mix is at least two words, so
+"mixing kinds spoils depth" and "joining more words spoils depth" are not separated here.
+**The node design (TASK_PUB=3: only a paid, deep word is published; everything is still paid) FAILED its registered rule**: deep per second
+against today 1.84, 2.32, 2.26, but against the control (publish any paid word) 1.68, 1.63, 1.08 with 1.3 needed on all three. Taken to a phone
+field pair as a new experiment, registered with a higher bar (1.5x). The published words are chosen by the same grade the ruler reads.
