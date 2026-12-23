@@ -1,1 +1,3 @@
 {"t":500,"n":8,"newSpan6":77404,"eitherKnown":0.623,"bothKnown":0.167,"deepHalfKnown":0.414,"bothNew":0.377}
+{"t":1000,"n":8,"newSpan6":65745,"eitherKnown":0.666,"bothKnown":0.209,"deepHalfKnown":0.458,"bothNew":0.334}
+{"t":1500,"n":8,"newSpan6":37199,"eitherKnown":0.656,"bothKnown":0.198,"deepHalfKnown":0.451,"bothNew":0.344}
