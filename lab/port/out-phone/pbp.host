@@ -1,3 +1,4 @@
 leg 1 2026-12-23T06:59:06 6.18.44-fc-v5705 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 77736f38414a
 note: leg 1 page loaded the pre-#671 sim.worker.js (the main merge that carries bN/bH/bdN/bdH landed at ~06:59, after boot), so leg 1 has no ruler counters; read-only change, world unaffected; legs 2+ carry them
 leg 2 2026-12-23T07:22:19 6.18.44-fc-v5705 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 77736f38414a
+leg 3 2026-12-23T07:44:41 6.18.44-fc-v5705 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 77736f38414a
