@@ -9,3 +9,11 @@ at the cap; in #590, where it peaks at a quarter of noise, u1's rose 0.40 to 0.6
 - Between: zQ 0.8-1.0x: only the earnings step can carry it on; without a gain there, drop.
 **Expected cost**: the count. Words past the limit go to the ground unpaid and uncounted, so S must fall, and is reported and not ruled on here (a ship would need it argued).
 **Known trap**: #545-#626 lifted this allowance five times and each lift raised the count; those tests could not see what the limit does to what is selected.
+
+## Leg 1 (outside the rule), and AN AMENDMENT made 22:40 UTC, before legs 2-3 exist
+B over A: count 0.62, deep 0.74, under an eighth 0.92, building share 1.14; deep share 0.51 against 0.42. New per payment u1 0.49 against 0.34, collective 0.56 against 0.35.
+**B's u0 fell to 298 creatures inside a LAW TRIAL**: the cosmos is trying BIRTH_ENERGY_COST at 1.443 (from 0.25) there, begun early in this leg; A's u0 is trying another law. 99.9% of
+B's income still overflows the store, so the cap does not starve births. It is #579's and #658's contaminant (a random draw, not the arm).
+- So the pair is read on the two universes without a birth-price trial in either arm (**u1 and collective**) as well as on all three; the rule's lines apply to the two. The guard "no universe under
+  500" applies to them too. If either of these two, in either arm, starts a birth-price trial, the pair is void and run again with that law held.
+- Any later set holds that law still in both arms from the start.
