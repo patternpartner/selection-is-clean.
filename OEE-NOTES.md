@@ -35690,3 +35690,11 @@ explanation offered for a null is a claim too, and here it lasted twenty minutes
 #667's question, sampled (1 key in 256) and per load, as ev counters a field rig reads (`bN`, `bH`, `bdN`, `bdH`). Calibrated against the
 exact probe: 0.279 against 0.287 for deep functions' halves, 0.135 against 0.137 for all. For the measuring session's next night: does the
 share rise over hours?
+**Read in fields (one each): the share of halves recorded within a load falls with width**: a fresh desktop field 0.85 at six inputs,
+0.61 at seven, 0.60 at eight; a mature 12-input field 0.019, flat through 21 minutes. At the ceiling new functions are rarely built on
+what the world itself paid for. The deep split is empty past nine inputs (the grade stops at 255; a quarter of noise at 12 is 952).
+**What this ruler counts, and what it does not:** reuse as a top-input COFACTOR (a half of the truth table that is itself a recorded
+function). Creatures build by NAND of read words (#391: 91-97% of new functions are built on words read off neighbours), and the halves of
+NAND(a,b) are NAND(a0,b0) and NAND(a1,b1), recorded only if that narrower combination was itself paid. So a low share at 12 inputs says
+new functions are not cofactor joins of recorded ones; it does not say they are not built from what neighbours made. Do not read #671 as
+"no building at the ceiling".
