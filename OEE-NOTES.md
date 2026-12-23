@@ -35889,3 +35889,14 @@ against 0.14) instead of walking on to noise.
 **Its weak point, checked**: the pay's peak is the ruler's line. Under an EIGHTH of noise, where the pay is already falling away from the peak, node
 reads 1.57x and 1.69x (`hist.js`). The building ruler, which the pay does not read, is in the decision set (`out-679/PREREG.md`).
 **Two arms from one saved state** (`lab/port/own-net.py`) agreed leg after leg where #674-#676's separately grown pairs swung: use it first.
+
+### #679 — SHIPPED: pay falls away toward noise in the phone world (`TASK_ZTENT` 1 where `TASK_NMAX` <= 9; `out-679/PREREG.md`)
+Three pairs, registered first: deep new functions 1.77x (a seven-hour field, #588), 1.85x (fresh, here), 1.59x (fresh, #589), geometric mean 1.73;
+count 1.07, 1.40, 1.05; under an EIGHTH of noise 1.67x, 1.79x; the building share, which the pay does not read, 1.02x and 1.15x; no universe
+under 1,561. `TASK_ZTENT=0` restores (8-input digest 29cb61e7; new f5092ac7); the desktop world and the world without TASKS are unchanged.
+- **What moved**: with the old pay the deep share slid with age in every field read (0.38 to 0.20 over #586's night); with the new one it rose over
+  an hour in all of them. As many functions come from piles of heard words; the piles hold structure (0.33-0.36 deep against 0.14-0.19).
+- **The price**: a fresh field's first 21 minutes are behind (deep 0.76x, 0.95x; count 0.70x, 0.86x, both pairs).
+- **The stake is the night** (#590, running): deep share in legs 18-20 at least 0.7x legs 3-5 and no collapse, or it reverts.
+- **How it was found**: three guesses about who is heard failed (#674-#676); asking what each new function was MADE OF (#676's probe, #677's counter)
+  found the piles, and asking why selection chose them found the pay. The world was doing what it was paid to do.

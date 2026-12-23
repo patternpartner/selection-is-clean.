@@ -666,6 +666,18 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   world: reads reach only the ground 0.15-0.44x, only the reader's OWN last word 0.003-0.011x, nothing 0.00004-0.001x, a random STRANGER in
   place of the neighbour 0.93-1.12x. A mature 12-input field deafened fell to 0.05x on 1.39x the PAYMENTS and a full population (ground only
   0.62x): **heads and payments do not read novelty.** Phone and desktop node worlds are the same world until a ninth input opens: do not run both.
+  **`#674`-`#676`, nothing shipped: who and what a creature hears** (a stranger; a partner it keeps; only deep words published). Today's phone
+  world against itself differs by 1.2x over legs 2-3 and 1.7x (deep) in leg 1: **a separately grown phone pair cannot resolve 15-20%. Start both
+  arms from ONE saved field** (`lab/port/own-net.py` gives each arm its own network namespace, so both can use the port it was saved on).
+  **`#677`: WHERE THE PHONE WORLD'S DEPTH WENT.** New functions made from a register that piles up seven or more heard words: 0.76 of what is new in a
+  fresh field, 0.994 at seven hours (#587), deep 0.14-0.20 of the time against 0.5-0.6 from one or two words. A creature can start afresh
+  (READ, INPUT, COPY overwrite); it was not paid to. `TASK_WPROBE` counts it, off.
+  **`#679`: PAY THAT FALLS AWAY TOWARD NOISE, SHIPPED IN THE PHONE WORLD (`TASK_ZTENT` 1 where `TASK_NMAX` <= 9).** Pay grew with the grade right up to
+  the refusal line, so the best-paid function was the last one before noise; it now peaks at a quarter of a coin flip's grade and falls to 1 at a
+  half, and nothing is refused (#670 refused, and lost the income). Three pairs: deep 1.77x, 1.85x, 1.59x, under an eighth 1.67x, 1.79x, count
+  1.05-1.40x, building 1.02x, 1.15x. A fresh field's first 21 minutes are BEHIND (deep 0.76x, 0.95x). `TASK_ZTENT=0` restores (8-input digest
+  `29cb61e7`; new `f5092ac7`). #590's night decides whether it stays. **When a world drifts somewhere, look at what the pay's largest value sits
+  beside.** Under ZTENT a slot's `TASK_SZ` is its PAY: read `gradeOf()` for the grade.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
