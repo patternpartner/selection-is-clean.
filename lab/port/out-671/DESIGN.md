@@ -21,3 +21,6 @@ Building on recorded parts is the common case at 6-8 inputs and rare at 12. One 
 ## smoke.sh slice 1/3 after the sim.worker.js change: 23 ok, 1 failing (reach-test's "#178: not just a copy of the slot count")
 Pre-existing: the engine before #671 fails the same row with the same values (slots [1] atoms [1]); the row has flipped by engine before
 (OEE-NOTES #220f sorting). Not caused here.
+## smoke.sh slice 2/3: 22 ok, 2 failing inside the suite (pool-test "refuses its neighbours" 0 vs 0; layers-test's two timing rows 40 vs 29)
+Alone: pool-test 27/1 (a different row), then 28/0, 28/0; the engine before #671 28/0, 28/0. layers-test alone 49/0 on both. Throughput rows
+under the suite's own load, as CLAUDE.md records; not caused by the sim.worker.js change.
