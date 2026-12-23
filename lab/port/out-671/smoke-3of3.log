@@ -9,4 +9,8 @@
   harness-bridge.js          ok
   harness-attractor.js       ok
   harness-strata.js          ok
-  harness-orphans.js         
+  harness-orphans.js         ok
+  harness-variance.js        ok
+  bench-pairs.js             ok
+  harness-opexec.js          ok
+  vm-equiv.js                
