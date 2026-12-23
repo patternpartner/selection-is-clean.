@@ -25,3 +25,9 @@ A = today, B = TASK_PUB 3 with TASK_PUBN 7 (so it acts at eight inputs only; the
   one pair against PUB1.
 - deep < 1.1x: no, stop.
 - between: one more pair with the cores swapped, pooled, the same two lines, then stop either way.
+
+## FIELD RESULT: no; stopped
+Legs 2-3 pooled, B/A: count 0.70x, deep 0.79x (line 1.1), establishment 0.08x, ticks 0.77x and 0.67x; deep share 0.301 -> 0.340.
+## THE CONFOUND, SETTLED (words-11/12/13.txt): "mixing kinds spoils depth" is FALSE
+Every "deep and shallow mixed" function came from a register holding seven or more heard words. Runs of 7+ ALL-shallow words are as shallow
+(0.10, 0.13) as mixed ones (0.13-0.18). 1-2 words: all deep 0.85-0.88, all shallow 0.36-0.44. What spoils depth is joining without end.
