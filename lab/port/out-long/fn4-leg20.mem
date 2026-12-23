@@ -1,3 +1,6 @@
 5 total=2931 2144:--type=renderer 229:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 114:--type=utility 99:--type=renderer 88:--type=gpu-process 70:--type=renderer 
 10 total=4163 3371:--type=renderer 214:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 114:--type=utility 99:--type=renderer 86:--type=gpu-process 70:--type=renderer 
 15 total=4231 3437:--type=renderer 214:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 114:--type=utility 99:--type=renderer 89:--type=gpu-process 70:--type=renderer 
+20 total=4951 4150:--type=renderer 214:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 114:--type=utility 99:--type=renderer 97:--type=gpu-process 70:--type=renderer 
+25 total=5809 5010:--type=renderer 214:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 114:--type=utility 99:--type=renderer 97:--type=gpu-process 70:--type=renderer 
+30 total=6171 5362:--type=renderer 214:/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome 114:--type=utility 100:--type=gpu-process 99:--type=renderer 70:--type=renderer 
