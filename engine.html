@@ -11066,11 +11066,10 @@ const TASK_LOOP=TASKS_ON&&(__tk('__TASK_LOOP',1)|0)!==0;
    around itself instead of asking one neighbour on every pass. A program that has not looped reads as before. SHIPPED at 1 (#625e: late
    deep count 1.369 / 1.423 / 1.552, count 1.186, #long 1.082; #625d's count-primary set failed first at 1.049 / 0.968). TASK_LOOPRD=0 restores. */
 const TASK_LOOPRD=TASK_LOOP&&(__tk('__TASK_LOOPRD',1)|0)!==0; let _loopIt=0;
-/* #667: TASK_MUX=1 adds a seventh task op, MUX (op TASK_OP0-2): dst = x ? dst : src, bit by bit, x the input at the INPUT counter (which then
-   advances as INPUT advances it). #667's probe: in the shipped 8-input world only 16-19% of new functions have a top-input half that the
-   world ever recorded (shuffled world 58-63%), and a choice between two known words costs four NANDs in four registers. Off by default. */
-let TASK_MUX=false;   /* set where TASK_OPEN is defined */
-function taskDrawOp(){ return Math.random()<TASK_DRAWP?(TASK_MUX?TASK_OP0-2+((Math.random()*7)|0):TASK_LOOP?TASK_OP0-1+((Math.random()*6)|0):TASK_OP0+((Math.random()*5)|0)):Math.floor(Math.random()*OPCODE_DRAW); }   // only called under TASKS
+/* #668 (tested, removed): a MUX task op (dst = x ? dst : src, x the input at the INPUT counter), from #667's ruler (16-19% of new functions
+   have a recorded top-input half). Node design, 8 inputs, 4,000 ticks, 3 seeds: count 1.37 / 1.43 / 0.54x, deep structured per CPU-second
+   1.07 / 0.89 / 0.70x, below its registered 1.3x on 3 of 3. */
+function taskDrawOp(){ return Math.random()<TASK_DRAWP?(TASK_LOOP?TASK_OP0-1+((Math.random()*6)|0):TASK_OP0+((Math.random()*5)|0)):Math.floor(Math.random()*OPCODE_DRAW); }   // only called under TASKS
 // the threshold-free readouts (#345): effective number of functions over the whole income vector, and every function with income >= 10 per mille of the total
 // #438 - TASK_OPEN=1 (five-input TASKS only): THE WORLD OPENS ITS OWN INPUTS. SHIPPED as the TASKS default (PREREG-open.md: with payments
 // shuffled no node world opened a sixth input in 16,000 ticks, 3 of 3; one 150-minute pair of fields found 1.27x the functions on 0.94x
@@ -11086,7 +11085,6 @@ function taskDrawOp(){ return Math.random()<TASK_DRAWP?(TASK_MUX?TASK_OP0-2+((Ma
 // looser with every input. TASK_NMAX (12) is what the machine affords (a 4,096-bit word), not a rule of the world. The word arrays
 // are sized to the inputs a universe HOLDS (OWM words a word) and are rebuilt wider when one opens, so a young universe pays nothing.
 const TASK_OPEN=TASKS_ON&&TASK_IN===5&&(__tk('__TASK_OPEN',0)|0)!==0, TASK_NMAX=TASK_OPEN?Math.max(5,Math.min(14,__tk('__TASK_NMAX',12)|0)):5;   /* #515: settable to 13-14 (a universe's word arrays are ~15 MB at 12 inputs, ~58 MB at 14; oRow's 16-bit rows allow 16); default 12 */
-TASK_MUX=TASK_LOOP&&TASK_OPEN&&(__tk('__TASK_MUX',0)|0)!==0;   /* #667 */
 // #507 SHIPPED (PREREG-openp.md): the opening bar is 30% (was 50%). In #504's eight-hour field nine of 27 universes held six inputs all
 // night with opening shares of 0.23-0.45, and found 50 new functions a tick against 255-463 at eight to ten inputs. Restarted with the
 // bar at 30%, the field found 1.068x (13.30 against 12.45 million per 1,300 s, three runs against five; six-input universes 9 -> 1-4).
@@ -11337,11 +11335,6 @@ function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o
       oW[D+x]=(~(a0&s0))>>>0; oJ[D+x]=(none&(ja|js))>>>0; oD[D+x]=((both&da&ds)|(fa&~fs&da)|(fs&~fa&ds)|(none&(da|ds)))>>>0; }
     if(kS!==kD) for(let q=0;q<4;q++){ const k=tK[kS*4+q]; if(k<0)continue; let has=false, free=-1; for(let r=0;r<4;r++){ if(tK[kD*4+r]===k)has=true; if(tK[kD*4+r]<0&&free<0)free=r; } if(!has&&free>=0)tK[kD*4+free]=k; }
     if(oGl!==null&&oGl[kS])oGl[kD]=1; return; }
-  if(t===6){ if(tIc[i]>=tNin)tIc[i]=0; const b=tIc[i]*OWM, I=oCanOn?oInC:oIn; tIc[i]=(tIc[i]+1)%tNin; tEv.mux=(tEv.mux|0)+1;   /* #667: MUX, dst = x ? dst : src */
-    if(oLeanOn){ for(let x=0;x<WD;x++){ const v=I[b+x]; oW[D+x]=((v&oW[D+x])|(~v&oW[S+x]))>>>0; } }
-    else for(let x=0;x<WD;x++){ const v=I[b+x]; oW[D+x]=((v&oW[D+x])|(~v&oW[S+x]))>>>0; oJ[D+x]=((v&oJ[D+x])|(~v&oJ[S+x]))>>>0; oD[D+x]=((v&oD[D+x])|(~v&oD[S+x]))>>>0; }
-    if(kS!==kD) for(let q=0;q<4;q++){ const k=tK[kS*4+q]; if(k<0)continue; let has=false, free=-1; for(let r=0;r<4;r++){ if(tK[kD*4+r]===k)has=true; if(tK[kD*4+r]<0&&free<0)free=r; } if(!has&&free>=0)tK[kD*4+free]=k; }
-    if(oGl!==null&&oGl[kS])oGl[kD]=1; return; }
   if(t===2){ if(oLeanOn){ oCpy(oW,D,oW,S,WD); } else if(WD>=32){ oCpy(oW,D,oW,S,WD); oCpy(oJ,D,oJ,S,WD); oCpy(oD,D,oD,S,WD); } else for(let x=0;x<WD;x++){ oW[D+x]=oW[S+x]; oJ[D+x]=oJ[S+x]; oD[D+x]=oD[S+x]; } for(let q=0;q<4;q++)tK[kD*4+q]=tK[kS*4+q]; if(oGl!==null)oGl[kD]=oGl[kS]; return; }   // T_COPY
   if(t===3&&TASK_GLOW&&(Math.abs(src|0)&8)){ tEv.reads++; if((TASK_GLOW===2?taskLight(i,kD,D,e,WD):taskGlow(i,kD,D,e,WD))>0){ const q=o+tRdI[i]; tRd[q]=oHash(oW,D,false); tRdE[q]=e; tRdI[i]=(tRdI[i]+1)&3; } return; }   // #451: look at the light
   if(t===3){ const a=tnbMemo(i,(Math.abs(src|0)+(TASK_LOOPRD?_loopIt:0))&7), hit=a>=0&&tLastE[a]===e; tEv.reads++; if(oGl!==null)oGl[kD]=0;
@@ -11559,7 +11552,7 @@ class EngineMind{
     for(let k=0;k<16&&op===o0&&rg===r0;k++){
       if(this.MODE==='uniform'){ op=(this.rnd()*this.NOPS)|0; rg=(this.rnd()*this.NREG)|0; }
       // #431: 'draw' writes the operation as a TASKS mutation draws it (taskDrawOp's mix, from the mind's own stream), registers uniform
-      else if(this.MODE==='draw'){ op=(TASKS_ON&&this.rnd()<TASK_DRAWP)?(TASK_MUX?TASK_OP0-2+((this.rnd()*7)|0):TASK_LOOP?TASK_OP0-1+((this.rnd()*6)|0):TASK_OP0+((this.rnd()*5)|0)):(this.rnd()*this.NOPS)|0; rg=(this.rnd()*this.NREG)|0; }
+      else if(this.MODE==='draw'){ op=(TASKS_ON&&this.rnd()<TASK_DRAWP)?(TASK_LOOP?TASK_OP0-1+((this.rnd()*6)|0):TASK_OP0+((this.rnd()*5)|0)):(this.rnd()*this.NOPS)|0; rg=(this.rnd()*this.NREG)|0; }
       else { this.forward(this.ctx(t,2*i),false); op=this.sample(false); this.forward(this.ctx(t,2*i,op),true); rg=this.sample(true); } }
     if(op===o0&&rg===r0)rg=(rg+1+((this.rnd()*(this.NREG-1))|0))%this.NREG;
     if(op<0)op=(this.rnd()*this.NOPS)|0;
@@ -25615,8 +25608,7 @@ case 427:{ // #218a GENE_AUTHOR — the genome grows a coordinate it did not hav
 }
 const __vmOpsTab=[vmOps0,vmOps1,vmOps2,vmOps3,vmOps4,vmOps5,vmOps6,vmOps7,vmOps8,vmOps9,vmOps10,vmOps11,vmOps12,vmOps13,vmOps14,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOpsNone,vmOps26];
 function vmStep(op,src,dst,k,si,di,i,j,ip){
-    if(TASK_LOOP&&op===TASK_OP0-1){ if(__vmMode!==VM_SOLO)return ip; _loopIt++; return -1; }
-    if(TASK_MUX&&op===TASK_OP0-2){ if(__vmMode===VM_SOLO)taskOpN(6,src,dst,i); return ip; }   /* #667: MUX */   /* #623: LOOP; #625: counts its passes */
+    if(TASK_LOOP&&op===TASK_OP0-1){ if(__vmMode!==VM_SOLO)return ip; _loopIt++; return -1; }   /* #623: LOOP; #625: counts its passes */
     if(op===REPL_INERT){ if(__on225!==null&&op===225&&__vmMode!==VM_SOLO&&localRes[i]>=0.3&&j>=0&&j<N&&pProg[j])__on225(i,0); return ip; }   // #273: the inert control (-1 unless a rig sets REPL_INERT under REPL); #322: would-have-copied hook
     if(!__vmAbsent[__vmMode][op]){ const _vo=__vmOpsTab[op>>4]; if(_vo!==undefined) ip=_vo(op,src,dst,k,si,di,i,j,ip); }   // #251: dispatch to the chunk that holds op
     // === #199 - SELFWRITE. Handled here rather than as a switch case because 429 sits ABOVE the

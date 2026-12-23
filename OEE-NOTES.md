@@ -35667,3 +35667,9 @@ worlds, 3,500 ticks: shipped 16-19% have a recorded half (both 3%), slowly risin
 the novelty. Selected novelty is mostly new at its top split, not two recorded parts joined. **A ruler that asks "was this part seen" needs
 its own record: the engine's lifetime record is bounded.** The first design (opening worlds) had no control: shuffled worlds never open.
 Led to #668 (a MUX op).
+
+### #668 — a MUX task op: no, removed (`out-668/`, node design)
+From #667: a choice between two known words costs four NANDs, so a cheap one might let the world join recorded parts. Seventh task op,
+dst = x ? dst : src. Node, 8 inputs, 4,000 ticks: count 1.37 / 1.43 / 0.54x, deep structured per CPU-second 1.07 / 0.89 / 0.70x, below the
+registered 1.3x on all three. More of the same count is what a cheaper join buys; it is not deeper. `digest.js` now prints `ev.mux`-style
+counters only where they exist (`mux` stays 0 in today's engine).
