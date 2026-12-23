@@ -35679,6 +35679,9 @@ counters only where they exist (`mux` stays 0 in today's engine).
 
 ### #670 — refusing pay at a quarter of noise (phone world): no, by far (`out-670/`, node design)
 From #667's split (the shallow two-thirds of what is new is built from nothing recorded): stop paying it. Deep new functions per
-CPU-second 0.18 / 0.51 / 0.16x, count 0.06-0.19x. **The shallow paid functions are the stepping stones the deep ones are built on**:
-a part being shallow does not make it useless to what is built from it. Read with #667: "built from nothing kept" describes a function's
-own parts, not whether it becomes a part.
+CPU-second 0.18 / 0.51 / 0.16x, count 0.06-0.19x. ~~**The shallow paid functions are the stepping stones the deep ones are built on**:
+a part being shallow does not make it useless to what is built from it.~~ **FALSE, measured the same hour (`probe-build4.js`, 2 seeds):
+of the recorded halves that deep new functions reuse, 95-97% are themselves deep (under a quarter of noise for their span), 3-5% between a
+quarter and a half, none above.** Deep builds on deep (partly by construction: a function's grade is about the sum of its halves'). So
+the quarter line did not starve depth of parts; what it removed is two-thirds of the payments, the income that pays for births. An
+explanation offered for a null is a claim too, and here it lasted twenty minutes.
