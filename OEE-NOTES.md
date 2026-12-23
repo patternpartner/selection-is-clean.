@@ -35907,3 +35907,7 @@ registered line 0.6); count 0.51, 0.06, 0.00. **One leg would have read "partly 
 minutes on what selection had already built. The paid arm, 63 to 126 minutes old, held its deep share (0.46, 0.35, 0.44); its building share
 (0.23, 0.18, 0.20) is below what it was in its first hour (0.53, 0.30, 0.28), so **the new pay buys structure and has not been shown to stop the
 fading of building**. Read that in #590's night before claiming more.
+
+#679's suite, on engine bb358990a8f6: `substrate-test` 264/0 at 900, default and 40 ticks and with `FOUND=0` at 900 and 40. `smoke.sh` in three slices 70 ok, 3 failing;
+the three re-run alone against `main`'s engine: `reach-test`'s #178 row fails on seed 1 and passes on seed 2 on BOTH engines (not this change);
+`layers-test` (two speed rows) and `mind-test` (one universe with no learning reading yet) pass 2 of 2 on both, so load inside the suite.
