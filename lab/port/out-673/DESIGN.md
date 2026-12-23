@@ -8,3 +8,6 @@ A measurement, not a candidate default: no rule moves the engine. Read S (distin
 Two controls added before any number was read. **echo**: a READ returns the reader's own last word, no ground: is it each other, or any extra
 word to work with? **far**: a READ asks a random living creature, not the neighbour: does it matter that they are near? If echo is about as
 low as deaf, what is lost in a deaf world is OTHERS, not material.
+Mature: M-intact is #672's A1 (today's world, ruler on and world-identical, same host v5705, 167.2M new functions, zQ 128.5M); M-ground and
+M-deaf restart the same saved field with the cut, alone, 1,300 s. A mature creature already holds words in its registers and deep programs,
+so the question is whether hearing is needed only to START a rich world or to KEEP it going.
