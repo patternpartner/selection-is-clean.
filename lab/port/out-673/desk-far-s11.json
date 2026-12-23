@@ -1,0 +1,2 @@
+{"digest":"cb40b153","alive":1670,"seen":17553756,"ev":{"bN":0,"bH":0,"bdN":0,"bdH":0,"zRef":1052320,"zLo":6695286,"zQ":1775973,"zN":17557511,"reads":50955032,"readHits":49860751,"bareHi":0,"bareHiN":0,"outs":101361046,"paid":54428601,"rebuilds":45,"gReads":726245,"gWrites":54428601,"refused":4874509,"dirty":36443115,"trivial":4562501,"glow":0,"glowHits":0,"glowMean":0,"glowPaid":0,"glowNew":0,"lightOut":0,"dilMean":0},"open":{"n":8,"at":[1000,2000,3000],"hist":[0,2,33,287,5484,40857,223811,2221240,1147,0,0,0,0],"win":[20574,1948],"meanZ":35.1},"errs":0}
+{"secs":267}
