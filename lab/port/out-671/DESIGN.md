@@ -24,3 +24,4 @@ Pre-existing: the engine before #671 fails the same row with the same values (sl
 ## smoke.sh slice 2/3: 22 ok, 2 failing inside the suite (pool-test "refuses its neighbours" 0 vs 0; layers-test's two timing rows 40 vs 29)
 Alone: pool-test 27/1 (a different row), then 28/0, 28/0; the engine before #671 28/0, 28/0. layers-test alone 49/0 on both. Throughput rows
 under the suite's own load, as CLAUDE.md records; not caused by the sim.worker.js change.
+## smoke.sh slice 3/3: 25 ok, 0 failing. Whole pass after #671: 70 ok; the 3 failures inside the suite pass alone or are pre-existing.
