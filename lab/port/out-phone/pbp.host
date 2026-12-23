@@ -19,3 +19,5 @@ leg 17 2026-12-23T12:58:15 6.18.44-fc-v5705 Model name: Intel(R) Xeon(R) Process
 leg 18 2026-12-23T13:20:45 6.18.44-fc-v5705 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 77736f38414a
 leg 19 2026-12-23T13:43:10 6.18.44-fc-v5705 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 77736f38414a
 leg 20 2026-12-23T14:05:31 6.18.44-fc-v5705 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 77736f38414a
+note: leg 21 is #587 (not part of #586's pools): engine = main cee1f0e8 (sha1 21c5c8c58a39) with TASK_WPROBE and TASK_BPROBE defaults 1, sha1 61e034462a48; #586's engine kept as engine-586.html
+leg 21 2026-12-23T14:28:11 6.18.44-fc-v5705 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine 61e034462a48

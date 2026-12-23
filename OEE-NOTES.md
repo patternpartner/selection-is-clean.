@@ -35797,3 +35797,35 @@ deep share in the two comparisons, just under the registered half; the rest is d
 right up to the refusal line, so the best-paid function is the last one before noise. #678 (`TASK_ZTENT`, off) changes the shape of pay and
 nothing else, from one saved field in both arms (`lab/port/own-net.py`: each arm in its own network namespace, so both can use the port the
 field was saved on).
+
+## #586 (measuring session): the phone world through a night on the building ruler: reuse of recorded cofactors FALLS, and record size does not explain it
+
+Registered in `lab/port/PREREG-phonenight7.md` before leg 1 (proposed by the engine session, #671; amended after leg 6 with a reported
+line for record size). The phone world (`#long`, 3 universes, 8 inputs) on main `9ec161a4`'s engine (sha1 `1a8e320d1008`, `TASK_ZREFUSE`
+50) with only `TASK_BPROBE`'s default flipped on (`/home/user/pbp/engine-586.html`, sha1 `77736f38414a`). One fresh field, alone on
+CPU 0,1, 20 chained legs of 1,320 s, host v5705 throughout. **Leg 1 has no ruler counters**: its page loaded the worker from before #671
+(the main merge that carries them landed two minutes after boot); the change is read-only. Legs 2-20 carry them.
+
+What the ruler measures: for each new function of span 6 or more, how many of its two top-input halves are in a sampled record (1 in 256,
+per load) of what the world has paid. **Cofactor reuse, not building in general**: it does not see a NAND of read words (#391's 91-97%).
+
+| leg | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 13 | 15 | 17 | 18 | 19 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| deep-half share | 0.210 | 0.197 | 0.176 | 0.165 | 0.163 | 0.162 | 0.153 | 0.151 | 0.149 | 0.154 | 0.147 | 0.137 | 0.122 | 0.125 |
+| all-functions share | 0.103 | 0.109 | 0.099 | 0.088 | 0.089 | 0.088 | 0.082 | 0.086 | 0.084 | 0.084 | 0.081 | 0.073 | 0.061 | 0.065 |
+| new functions (bN = S) | 440M | 418M | 411M | 352M | 344M | 323M | 351M | 414M | 415M | 495M | 505M | 516M | 430M | 457M |
+| zQ | 153.8M | 139.0M | 128.1M | 103.9M | 102.0M | 93.7M | 92.2M | 103.2M | 100.9M | 106.7M | 110.7M | 105.6M | 83.5M | 86.0M |
+| zQ a tick | 11,532 | 12,647 | 11,894 | 11,420 | 11,267 | 10,748 | 11,278 | 11,637 | 11,695 | 10,306 | 10,854 | 10,230 | 9,856 | 9,515 |
+
+- **Line 1: deep-half share, legs 18-20 pooled 0.129 against legs 3-5 pooled 0.181 = 0.712: FALLS** (bar 0.9). The all-functions share
+  fell the same way (0.672x).
+- **Record size does not explain it (the amended line).** A fit of share on leg and log bN together: -0.0044 a leg with record size held,
+  +0.066 per unit of ln bN. So a larger record does raise the share, as the engine session warned, but the fall is there with it held.
+  Matched record sizes say the same: leg 3 (418M) 0.197, leg 13 (415M) 0.149, leg 19 (430M) 0.122. And the record GREW late (legs
+  15-18 the largest of the night) while the share kept falling.
+- **Guards hold:** zQ per tick in legs 18-20 0.822x legs 3-5 (bar 0.5); all 3 universes at 8 inputs from leg 1; no universe under 500
+  (lowest 1,533); every reload restored 3 of 3. No engine default depends on the line.
+- **What it says, at its rung:** over a night of today's phone world, new deep functions are made less and less from halves the world
+  has itself paid, while the count of new functions holds (418M in leg 3, 430-516M in legs 18-20) and the deep FRACTION of what is new
+  falls (zQ/S 0.33 in leg 3, 0.19-0.20 in legs 18-20). That is not compounding on this ruler. The engine session's #677 reads the deep
+  fraction's fall as a shift toward functions made from 7 or more heard words; the next leg (#587) reads that directly.
