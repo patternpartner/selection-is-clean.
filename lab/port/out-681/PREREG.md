@@ -58,3 +58,7 @@ Set: every pair of saves, three universes, both homes, two seeds, a null per uni
 - **ADAPTING**: E above 1.05 and above every null's distance from 1, in 2 of 3 universes. Slowing: read off E per 63 minutes, no threshold claimed on two steps.
 - **CUMULATIVE**: E(63>189) at least 0.85 of E(63>126) x E(126>189) in 2 of 3 universes. Under 0.85: partly a cycle. Under E(63>126): a cycle.
 - For the night the same: ADAPTING in at least four of the five consecutive pairs = continuing; and leg 5 against leg 20 for CUMULATIVE.
+
+## Next step registered (20:45 UTC): X = after leg 6 (189 minutes), Y = after leg 9 (252 minutes), same field, `earn.sh` (label p5); and 63 against 252 (label p6)
+Same two rules (ADAPTING above 1.05 and the nulls in 2 of 3; CUMULATIVE against the product of the steps). Three steps in one field then show whether the gain per
+63 minutes settles above 1 or runs to it: steps so far 1.449 and 1.216 (geometric means of three universes).
