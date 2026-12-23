@@ -9,3 +9,13 @@ open a 13th input, and does that buy new functions, structured or deep, or estab
 - B opens 13 in most universes and is ahead on S or zQ by > 10% in legs 2-3: register a mature set (3 pairs).
 - B opens but is level or behind: record (width is not the lever at this horizon).
 - B does not open in 63 minutes: record; the opening bar at 12 is the question.
+
+## RESULT (one chained pair, one host, 3 x 21 minutes each, from the same mature 12-input field)
+| leg | S B/A | zQ B/A | ticks B/A | B universes at 13 | est A / B |
+|---|---|---|---|---|---|
+| 1 | 0.74 | 0.78 | 0.99 | 19 of 27 | 0 / 0 |
+| 2 | 0.65 | 0.68 | 0.98 | 27 | 2,451 / 0 |
+| 3 | 0.68 | 0.67 | 0.97 | 27 | 6,168 / 1,794 |
+B opens a thirteenth input at once and stays behind in every leg. In leg 3 B's creatures made 0.76x the outputs (627M against 829M) on as
+many ticks and creatures, and were paid 0.75x: the loss is outputs per creature-tick, not speed or refusal (zRef 0.72x, table never full).
+By the table: B opens but is behind: record. Width is not the lever at this horizon; the 12-input ceiling stays.

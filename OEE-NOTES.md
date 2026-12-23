@@ -35623,3 +35623,11 @@ instruction's source field counts ADDRESSING, not reading**: ops 5 and 6 index a
 ignores it. The rung list for a signal: DELIVERED, ADDRESSED, READ, USED; this one stops at ADDRESSED.
 Engine session's digests on #584's engine (f3f11bbc1adc / sha1 ff8666fd9b92): TASKS c1e71539, 12 inputs 03137c5f, no TASKS 19a9b957 (all
 unchanged), and 8 inputs by `TASKS=1 TASK_NMAX=8 SEED=11 TICKS=2500` (a world that starts at five and opens to eight) cb245da6, was 1cd4ca31.
+
+### #660 — A THIRTEENTH INPUT IN A MATURE FIELD: opens at once, finds less (`out-660/`, design, one chained pair)
+From one mature 12-input field, TASK_NMAX 13 against 12, three chained 21-minute legs each, one arm alone per launch. 19 of 27 universes
+opened a 13th input in the first leg, all 27 by the second. Behind in every leg: count 0.74, 0.65, 0.68; deep 0.78, 0.68, 0.67; ticks
+level. The loss is outputs per creature-tick (0.76x in leg 3), not speed, refusal or a full table. Establishment, which #510 found arrives
+after openings, was 0 in B for two legs against 2,451 in A, then 1,794 against 6,168. So in a mature field more width does not buy innovation
+or novelty at 63 minutes: the 12-input ceiling stays. Why a creature outputs less at 13 is not diagnosed (programs evolved at 12 read a word
+twice as long; a wider space may make their reads land on unestablished words).
