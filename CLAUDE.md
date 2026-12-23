@@ -681,6 +681,14 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   1.05-1.40x, building 1.02x, 1.15x. A fresh field's first 21 minutes are BEHIND (deep 0.76x, 0.95x). `TASK_ZTENT=0` restores (8-input digest
   `29cb61e7`; new `f5092ac7`). #590's night decides whether it stays. **When a world drifts somewhere, look at what the pay's largest value sits
   beside.** Under ZTENT a slot's `TASK_SZ` is its PAY: read `gradeOf()` for the grade.
+  **`#680`: ZTENT's novelty is selected**: with payments sent to random creatures deep finds fell to 0.64, 0.11, 0.01 of the twin over three legs.
+  **`#681`: A RULER FOR ADAPTATION, the time-shift contest (`lab/port/out-681/`)**: creatures of one universe saved at two times share a world, half each, and the later are asked to
+  out-earn the earlier. Later won 36 of 36. The takeover share saturates, so read income per creature-tick over the first 250 ticks, and DIVIDE BY PROGRAM LENGTH (a longer program is given more
+  steps; my first figures were overstated by it). Per unit of running time, one field, hour by hour: 1.28, 1.12, 1.03, 1.05. After an hour of random payment creatures earn under 0.01 of their ancestors.
+  **Novelty per leg held while this fell, so a novelty count does not show adaptation.** From three points I said it halves hourly and was nearly over; the fourth did not agree. Slowed, not shown to end.
+  **`#682`: throughput has a ceiling**: about one paid word per two steps at most; phone fields climb to 0.39-0.46 by hours three to four and stay. Better single births: 3 of 1,380 mutants, no verdict.
+  **`#683` (design pair, running on): 1,023 payments for 4,095 gave the same finds for 0.41x the payments, no deeper** (deep share 1.04x, needed 1.2). Scarce payments select against REPETITION.
+  **Hold BIRTH_ENERGY_COST still in a decision set**: a law trial of it has now spoiled three (#579, #658, #683).
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
