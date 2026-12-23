@@ -35788,3 +35788,12 @@ which is what the rule selects on. The node design had read 1.84-2.32x. Not ship
 SEVEN OR MORE words that is joined into and never overwritten: about half of all new functions, deep 0.13-0.18, and just as shallow when all
 the words were shallow (0.10-0.13). From one or two words: 0.85-0.88 deep if those were deep, 0.36-0.44 if not. **Joining without end spoils
 depth, not mixing kinds.** `TASK_WPROBE` (#677, off, digests unchanged on and off) counts the two kinds in the engine.
+
+### #677 — where the phone world's depth goes as it ages (`out-677/`, counters only; the seven-hour reading is owed)
+In a real phone field 76-85% of new functions come from registers that pile up seven or more heard words (node had said half), and that share
+rises with age: 0.76, 0.79, 0.82 over a fresh field's first hour, 0.82-0.85 in its second. More piles explain 0.48 and 0.49 of the fall in the
+deep share in the two comparisons, just under the registered half; the rest is divided differently by the two fields. Not ruled yet.
+**A creature can already begin a word afresh** (READ, INPUT and COPY overwrite a register): piling is chosen, not forced. Pay grows with the grade
+right up to the refusal line, so the best-paid function is the last one before noise. #678 (`TASK_ZTENT`, off) changes the shape of pay and
+nothing else, from one saved field in both arms (`lab/port/own-net.py`: each arm in its own network namespace, so both can use the port the
+field was saved on).

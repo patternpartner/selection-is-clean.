@@ -9,3 +9,8 @@ What each outcome decides (first leg against the oldest reading, share of the fa
 - (a) half or more: the next mechanism is about endless joining (what ends a register's run).
 - (b) half or more: it is about what is SPOKEN getting shallower.
 - (c) half or more, or none: it is about the grade of long runs; look at the runs themselves.
+
+## RESULT SO FAR (one fresh field legs 1-3, one older field legs 4-6; the seven-hour leg is owed by the measuring session)
+Deep share F 0.295, 0.278, 0.240; M 0.250, 0.225, 0.242. Share of new from 7+ registers F 0.76, 0.79, 0.82; M 0.82, 0.85, 0.84. The fall divided:
+F leg 1 to F leg 3 (0.055): (a) more piles 0.48, (b) 1-6-word kind -0.41 (it got DEEPER), (c) piles shallower 0.93. F leg 1 to M leg 3 (0.053): (a) 0.49,
+(b) 0.50, (c) 0.01. (a) is just under its line both times and is the only part the two agree on. Not ruled until the old field is read.
