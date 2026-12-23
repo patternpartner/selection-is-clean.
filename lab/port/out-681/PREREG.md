@@ -62,3 +62,12 @@ Set: every pair of saves, three universes, both homes, two seeds, a null per uni
 ## Next step registered (20:45 UTC): X = after leg 6 (189 minutes), Y = after leg 9 (252 minutes), same field, `earn.sh` (label p5); and 63 against 252 (label p6)
 Same two rules (ADAPTING above 1.05 and the nulls in 2 of 3; CUMULATIVE against the product of the steps). Three steps in one field then show whether the gain per
 63 minutes settles above 1 or runs to it: steps so far 1.449 and 1.216 (geometric means of three universes).
+
+## RESULT by the earnings edge (20:55 UTC): ADAPTING at hour three, and CUMULATIVE
+| | 63>126 | 126>189 | product | 63>189 measured | ratio | nulls |
+|---|---|---|---|---|---|---|
+| collective | 1.241 | 1.150 | 1.427 | 1.462 | 1.02 | 0.958, 0.963 |
+| u0 | 1.633 | 1.335 | 2.180 | 2.190 | 1.00 | 0.993, 1.026 |
+| u1 | 1.503 | 1.170 | 1.759 | 1.699 | 0.97 | 0.994, 0.999 |
+| geometric mean | 1.449 | 1.216 | 1.762 | 1.759 | 1.00 | |
+The gain per 63 minutes fell in all three. Transitive to within 3% in every universe: no cycle. Old pay, other field, 126>189: 1.19, 1.13, 1.13 (last one 1 run of 4 so far).
