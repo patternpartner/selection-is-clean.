@@ -15,3 +15,10 @@ heard-words counter, B = the same with TASK_ZTENT 1. Both at once, chained legs 
 Reported, not ruled on: the share of new functions from 7+ registers (predicted to FALL in B; if deep rises and this does not, the reason given
 here is wrong), establishment, ticks. The pay rule reads the grade the ruler reads, so the share is partly by construction; the count of deep
 functions a minute is not.
+
+## RESULT: PASSES (deep >= 1.5x, count >= 0.8, none under 500)
+Legs 2-3 pooled B/A: deep 2.25x, count 1.11x, income level (1.02, 1.15), establishment 1.40x, refused as noise 0.28 and 0.26x, least alive 1,609 (A 1,616).
+All three universes ahead in all three legs. Deep share A 0.226, 0.199, 0.179; B 0.344, 0.379, 0.387. The prediction about piles was wrong: their share
+of new is level (0.88 both), their deep rate went from 0.14-0.18 to 0.32-0.36.
+**Is it only the ruler's line?** (hist.js, node, 2 seeds, uncapped grade of every new function): under an EIGHTH of noise, half the line, B/A 1.57x and
+1.69x; no bump under the line in the 16ths. The whole distribution moved.
