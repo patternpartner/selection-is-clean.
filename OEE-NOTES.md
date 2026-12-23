@@ -35685,3 +35685,8 @@ of the recorded halves that deep new functions reuse, 95-97% are themselves deep
 quarter and a half, none above.** Deep builds on deep (partly by construction: a function's grade is about the sum of its halves'). So
 the quarter line did not starve depth of parts; what it removed is two-thirds of the payments, the income that pays for births. An
 explanation offered for a null is a claim too, and here it lasted twenty minutes.
+
+### #671 — the building ruler in the engine (`TASK_BPROBE`, off by default, world-identical on and off)
+#667's question, sampled (1 key in 256) and per load, as ev counters a field rig reads (`bN`, `bH`, `bdN`, `bdH`). Calibrated against the
+exact probe: 0.279 against 0.287 for deep functions' halves, 0.135 against 0.137 for all. For the measuring session's next night: does the
+share rise over hours?
