@@ -15,3 +15,10 @@ to 5,000 ticks (both halves known ~0.01); ~6.3-7.2M new a 500 ticks. Shuffled: 0
 while the shuffled world's record holds its whole history. So the shipped world's low share may be forgetting, not search.
 Third design: probe-build2.js keeps its own unbounded record (open-addressed uint32, 2^27 slots; 32-bit keys, so a false "known" is about
 setN/2^32, ~1% at 40M). Same worlds, 3,500 ticks. World-identical (c1e71539).
+
+## Third design RESULT (unbounded record)
+Shipped, 8 inputs: share of new functions with a recorded top-input half 0.160-0.194 (SEED 11) and 0.161-0.187 (SEED 12) from tick 1,500
+to 3,500, rising slowly as the record grows (38-39M keys; a false "known" is ~1%); both halves 0.028-0.036. The bounded record read 0.12-0.14,
+so forgetting was a small part. Shuffled: 0.58-0.63, both 0.15-0.19, ~30-70k new a window. In absolute numbers the shipped world makes
+~1.2M new functions a window on a recorded half against ~25k, so it builds on its record ~50x more, but 81% of what it finds is new at its
+top split: most novelty is not two recorded parts joined.
