@@ -35643,3 +35643,8 @@ noise everywhere a world opens. So the question was open again. TASK_ZMAX 4095 a
 new identical (0.958, 0.993); the running mean paid grade rose (62 -> 71, 189 -> 254). Under the refusal a higher ceiling neither drifts
 toward noise nor buys anything: the knob is removed and the ceiling stays 255. `#659`'s second refusal line (`TASK_ZREFUSEW`) is removed too
 (0.88x count for 1.20x deep at the ceiling, one run each, below its bar). Both removals byte-identical (four digests).
+
+### #664 — the cluster VM in today's computing world: changes the trajectory, effect unresolved, cost under 1% (`out-664/`)
+After #661 (its reflex registers addressed, not read): does the cluster VM itself still change the computing world? Node, 3 seeds, 3,000
+ticks, the VM's body skipped: every digest differs (it draws), and the count moved 0.56x, 1.27x, 0.72x, inside node's draw-order spread
+(#397), so no direction. In a mature field's profile it is under 1% of the CPU (not in the top 25). Not worth a field pair; left as it is.
