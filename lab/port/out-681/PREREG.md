@@ -49,3 +49,12 @@ the exact halves are what `boot.restored` counts. The second pair is decided by 
 ## RESULT, second pair (another field, 126 against 189 minutes, old pay): LATER WINS (collective and u0 complete, both homes; u1 finishing)
 Later share at 500 ticks 0.90-0.95 (collective), 0.82 (u0), 0.81-0.83 (u1); 0.96-1.00 at 1,500. Nulls at 1,500 0.38-0.65, band 0.637.
 **The old-pay world was still adapting at three hours, while its depth was falling** (#677-#678): fitness and depth are separate things here.
+
+## THE EDGE, replaced 20:30 UTC: income per creature-tick, later over earlier (first 250 ticks)
+Why: under #530's ranking the later half takes nearly EVERY birth, so the share at 500 ticks (about 0.95) is the fastest a takeover can go. It cannot tell a
+small lead from a large one. Income per creature by program tag can. Reading it changes nothing (the share at 250 ticks unchanged in the two repeats made).
+Seen before registering: u0 only, X's home, seed 1: 63>126 1.601; 126>189 1.326; 63>189 2.185 (product 2.12); old pay's 126>189 1.108.
+Set: every pair of saves, three universes, both homes, two seeds, a null per universe (`earn.sh`, `an-earn.js`). E = geometric mean per universe.
+- **ADAPTING**: E above 1.05 and above every null's distance from 1, in 2 of 3 universes. Slowing: read off E per 63 minutes, no threshold claimed on two steps.
+- **CUMULATIVE**: E(63>189) at least 0.85 of E(63>126) x E(126>189) in 2 of 3 universes. Under 0.85: partly a cycle. Under E(63>126): a cycle.
+- For the night the same: ADAPTING in at least four of the five consecutive pairs = continuing; and leg 5 against leg 20 for CUMULATIVE.
