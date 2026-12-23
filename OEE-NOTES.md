@@ -35797,3 +35797,7 @@ deep share in the two comparisons, just under the registered half; the rest is d
 right up to the refusal line, so the best-paid function is the last one before noise. #678 (`TASK_ZTENT`, off) changes the shape of pay and
 nothing else, from one saved field in both arms (`lab/port/own-net.py`: each arm in its own network namespace, so both can use the port the
 field was saved on).
+**#677 ruled: more piles.** The measuring session's leg on its seven-hour field (#587): 0.994 of what is new comes from registers holding seven or more
+heard words, in all three universes. Against the fresh field's first leg the deep share fell 0.095 and the larger share of piles is about nine
+tenths of that (another field on another host, so the exact split is rough; the 0.76 to 0.994 is not). A pile is no shallower at seven hours than at
+one. **An old phone world has almost stopped answering what it hears; it only adds to what it already holds.**
