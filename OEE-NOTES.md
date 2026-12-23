@@ -35936,3 +35936,16 @@ fading of building**. Read that in #590's night before claiming more.
 #679's suite, on engine bb358990a8f6: `substrate-test` 264/0 at 900, default and 40 ticks and with `FOUND=0` at 900 and 40. `smoke.sh` in three slices 70 ok, 3 failing;
 the three re-run alone against `main`'s engine: `reach-test`'s #178 row fails on seed 1 and passes on seed 2 on BOTH engines (not this change);
 `layers-test` (two speed rows) and `mind-test` (one universe with no learning reading yet) pass 2 of 2 on both, so load inside the suite.
+
+### #681 — THE TIME-SHIFT CONTEST: are later creatures better? Yes, cumulatively, by selection, and by less each hour (`out-681/`)
+A count of new functions cannot say whether creatures are still improving. So half the creatures of an earlier save and half of a later save of the SAME universe go into one
+world, ages and stores pooled, bodies and programs tagged by side; read who takes over and what each side EARNS per creature. Nulls (one save split at random) 0.96-1.03.
+- **Later wins, 36 of 36 full contests** (63>126 and 126>189 minutes in one field under #679's pay, 126>189 in another under the old pay), in both homes. Programs carry most of it.
+- **The takeover speed saturates** (under #530's ranking the later half takes nearly every birth), so the edge is income per creature-tick; and **a longer program is given
+  proportionally more running time**, so the edge is read per unit of running time. Steps of 63 minutes: 1.28, 1.12, 1.03 (raw 1.45, 1.22, 1.09).
+- **It accumulates**: 63>189 and 63>252 measured directly equal the product of their steps to within 4%, in every universe. Not a cycle.
+- **It is selection**: after an hour with payments sent to random creatures, the later creatures earn 0.0005, 0.005 and 0.001 of their ancestors.
+- **It is running out in that field**: at 189>252 one universe of three passed the 1.05 line (two needed); the oldest in ticks (u1, 59,535) gained nothing per unit of running time.
+  New functions did not fall with it (275-312 million a leg, 43-49% deep). **Novelty goes on after adaptation has nearly stopped**: that is the gap between this world and
+  open-ended evolution, now with a number on it. One field; #590's seven saves test it over a night.
+- Fitness is not depth: the old-pay field kept adapting at three hours while its depth fell.

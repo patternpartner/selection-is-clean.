@@ -107,3 +107,9 @@ One field; #590's night gives five steps on another.
 The three universes at 252 minutes against EACH OTHER (label x: u0/collective, u1/collective, u0/u1), both homes, two seeds, per unit of running time.
 - Some universe beats another by more than 1.10: the losers stopped below a height this same world allows: LOCAL PEAKS. Next: what would let a lineage cross (creatures moving between universes).
 - All three pairs within 1.05 of even: a SHARED CEILING, set by the world's rule. Next: a target that moves with the population. Between: unclear, no design follows from it.
+First reading (per unit): u1 over collective 1.172, u1 over u0 1.131, u0 over collective 1.033; all eight u1 runs ahead. BUT u1 has run 59,535 ticks, the others 30,935 and 31,742.
+**Age check, registered 22:00 UTC before it ran**: u1 as saved at 36,258 ticks (f680-A) against the same two. Still above 1.10 per unit against both: a better lineage, LOCAL PEAKS.
+Within 1.05 or below: only older, and then the others have the same way still to go.
+Age check result: 1.136 over collective, 1.055 over u0 per unit: UNCLEAR by the rule (lineage and age both). No design follows from it. Read again: "per hour" hides ticks. Raw log gain per
+10,000 ticks: u1 0.26, 0.13, 0.04 (to 59,535 ticks); collective 0.24, 0.21, 0.14 and u0 0.55, 0.44, 0.24 (to about 31,000). **u1, the oldest in ticks, has stalled; the other two are
+slowing and may have as far to go as u1 has come.**
