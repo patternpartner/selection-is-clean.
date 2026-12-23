@@ -21,4 +21,8 @@
   harness-nfdsat.js          ok
   harness-lawedge.js         ok
   harness-lawtrial.js        ok
-  lab/port/pophold-test.js   
+  lab/port/pophold-test.js   ok
+  lab/port/open-save-test.js ok
+  lab/port/mindswitch-test.js ok
+
+  25 ok, 0 failing

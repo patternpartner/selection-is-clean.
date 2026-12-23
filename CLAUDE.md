@@ -654,6 +654,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   2.5-5%. The halves deep functions reuse are 95-97% deep. Shuffled worlds reuse more (58-63%) on a fiftieth of the novelty. `#668` (a MUX
   op) and `#670` (refusing pay at a quarter of noise: deep per CPU-second 0.16-0.51x) both failed in node; `#670`'s first explanation
   ("the shallow ones are stepping stones") was refuted by the same probe within the hour: **an explanation of a null is a claim too.**
+  **`#673`: NOVELTY HERE IS CREATURES HEARING EACH OTHER** (the user's cut; node 3 seeds, 3,000 ticks). Distinct functions against the intact
+  world: reads reach only the ground 0.15-0.44x, only the reader's OWN last word 0.003-0.011x, nothing 0.00004-0.001x, a random STRANGER in
+  place of the neighbour 0.93-1.12x. A mature 12-input field deafened fell to 0.05x on 1.39x the PAYMENTS and a full population (ground only
+  0.62x): **heads and payments do not read novelty.** Phone and desktop node worlds are the same world until a ninth input opens: do not run both.
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).

@@ -35729,3 +35729,71 @@ function). Creatures build by NAND of read words (#391: 91-97% of new functions 
 NAND(a,b) are NAND(a0,b0) and NAND(a1,b1), recorded only if that narrower combination was itself paid. So a low share at 12 inputs says
 new functions are not cofactor joins of recorded ones; it does not say they are not built from what neighbours made. Do not read #671 as
 "no building at the ceiling".
+
+### #673 — a universe's novelty is its creatures hearing each other (`out-673/`; the user's cut, older and with two controls)
+The user brought a two-seed, 250-tick cut from another instance: make every neighbour READ miss, and turn the ground off as well. Repeated on
+today's engine (node, 3,000 ticks, SEED 11-13; then restarts of a mature 12-input field, 21 minutes, one run each):
+
+| what a READ can reach | node, x intact | mature field, x intact |
+|---|---|---|
+| a random stranger, and the ground | 0.93, 1.12, 0.96 | not run |
+| the ground only | 0.15, 0.28, 0.44 | 0.62 (0.86 in the last four minutes) |
+| only the reader's own last word | 0.005, 0.011, 0.003 | not run |
+| nothing | 0.00004, 0.001, 0.00005 | 0.05 |
+
+- **It is each other, not extra material**: the reader's own word is a word like any other, and it is worth a hundredth or less.
+- **It is not nearness** (node, 3,000 ticks; #674 asks over hours).
+- **A deaf world can look healthy**: node seed 12 and the mature field held a full population on 1.12x and 1.39x the PAYMENTS. Neither heads
+  nor payments are a reading of novelty.
+- **A mature field deafened is not a young deaf one.** It fell to under 1% at once and then a few of 27 universes began to find alone (one
+  went from 12 thousand to 4.3 million new functions in ten minutes); young deaf worlds never did in 3,000 ticks. One field; why is open.
+- The engine pays for what reading makes possible, so THAT it matters is by design; the size, and the two controls, are the finding. Nothing
+  here says a creature means what it publishes.
+- **Before running a second world as a second test, check it is a different world**: the "desktop" node arms were byte-identical to the
+  phone's (the two differ only past eight inputs), and fifteen runs decided nothing.
+
+### #672 — a MUX op at the 12-input ceiling: no (`out-672/`, one mature restart each)
+#671 predicted a cheap cofactor join would add most where cofactor reuse is rarest. It made such joins slightly commoner (share of halves
+recorded 0.0184 -> 0.0216) and found 0.88x the functions, 0.87x the deep ones. With #668 that is both regimes. **Raising a ruler is not
+raising what the ruler was read beside**: #667's share went with depth in the shipped world; pushing the share did not bring the depth.
+
+### #674 — hearing strangers instead of neighbours: more, and shallower; not shipped (`out-674/`, phone world, one chained pair)
+#673 found strangers level at 3,000 ticks. Over legs 2-3 (22-63 minutes): count 1.17x, DEEP 0.86x, under the registered 0.90, on 1.57x the
+payments. So who is heard does not matter to how much a world finds, and it may matter to how deep. ~~A neighbourhood keeps a line of
+building together that a mixed crowd dilutes.~~ (#675 refuted that, and showed one phone pair cannot resolve 0.86.) Leg 1's 6.5x establishment was not real (leg 3: 0.72x). It would have bought the neighbour
+search back (9% of a phone universe's CPU); depth is not the price to pay for it. **A 3,000-tick reading of "level" hid it.**
+
+### #675 — a creature that keeps listening to someone it has heard: no, removed (`out-675/`, phone world, one chained pair)
+**Why it was tried.** 40 ticks on, the nearest creature in a sector is the same one 9-53% of the time while 96-99.8% of the old ones still live
+within two cells (`probe-pal.js`); #674 had strangers shallower and #614 had stay-at-homes finding more. So: keep the partner. Predicted deeper.
+**What came back.** Legs 2-3: count 1.10x, deep 0.82x, under the registered 0.90. The prediction was wrong, and with it #674's explanation ("a
+neighbourhood keeps a line of building together"): steadier company did not build deeper. That sentence in #674 is struck.
+**The instrument.** Today's world ran twice, in #674 and #675: its own totals differ by 1.21x over legs 2-3 and 1.73x (deep) in leg 1. A phone
+field is three universes: **one phone pair cannot resolve a 15-20% difference in totals**, so #674's 0.86 is a lead too. The share of new functions
+that is deep held far better: 0.363 and 0.363 in the two base arms, 0.269 with strangers, 0.270 with a kept partner. Read after the fact; a
+ruler to register next time, not a verdict here.
+
+### #676 — what a new function was made from (`out-676/probe-heard.js`, world-identical), and publishing only deep words (field pair running)
+8 inputs, SEED 11/12/13, ticks 600-1,200. A new function is deep (under a quarter of a coin flip's grade for its span) 0.87, 0.88, 0.86 of the
+time when every word heard into its register was deep; 0.41, 0.41, 0.37 when none was; **0.18, 0.13, 0.16 when the two were mixed**. Of live words
+heard, 0.26, 0.28, 0.13 are deep. A within-world split, so free of the arm-to-arm spread #675 measured. Confound: a mix is at least two words, so
+"mixing kinds spoils depth" and "joining more words spoils depth" are not separated here.
+**The node design (TASK_PUB=3: only a paid, deep word is published; everything is still paid) FAILED its registered rule**: deep per second
+against today 1.84, 2.32, 2.26, but against the control (publish any paid word) 1.68, 1.63, 1.08 with 1.3 needed on all three. Taken to a phone
+field pair as a new experiment, registered with a higher bar (1.5x). The published words are chosen by the same grade the ruler reads.
+
+**#676's field pair: no.** Legs 2-3: count 0.70x, deep 0.79x, establishment 0.08x, on 0.67-0.77x the ticks; the deep SHARE rose (0.301 to 0.340),
+which is what the rule selects on. The node design had read 1.84-2.32x. Not shipped.
+**And the reason given for it was wrong.** Split by how many heard words went into the register, every "mixed" function came from a register of
+SEVEN OR MORE words that is joined into and never overwritten: about half of all new functions, deep 0.13-0.18, and just as shallow when all
+the words were shallow (0.10-0.13). From one or two words: 0.85-0.88 deep if those were deep, 0.36-0.44 if not. **Joining without end spoils
+depth, not mixing kinds.** `TASK_WPROBE` (#677, off, digests unchanged on and off) counts the two kinds in the engine.
+
+### #677 — where the phone world's depth goes as it ages (`out-677/`, counters only; the seven-hour reading is owed)
+In a real phone field 76-85% of new functions come from registers that pile up seven or more heard words (node had said half), and that share
+rises with age: 0.76, 0.79, 0.82 over a fresh field's first hour, 0.82-0.85 in its second. More piles explain 0.48 and 0.49 of the fall in the
+deep share in the two comparisons, just under the registered half; the rest is divided differently by the two fields. Not ruled yet.
+**A creature can already begin a word afresh** (READ, INPUT and COPY overwrite a register): piling is chosen, not forced. Pay grows with the grade
+right up to the refusal line, so the best-paid function is the last one before noise. #678 (`TASK_ZTENT`, off) changes the shape of pay and
+nothing else, from one saved field in both arms (`lab/port/own-net.py`: each arm in its own network namespace, so both can use the port the
+field was saved on).

@@ -1,0 +1,2 @@
+{"digest":"5d0411b7","alive":1586,"seen":54813,"ev":{"bN":0,"bH":0,"bdN":0,"bdH":0,"zRef":2696491,"zLo":53394,"zQ":13873,"zN":53592,"reads":18919283,"readHits":18294534,"bareHi":0,"bareHiN":0,"outs":36699432,"paid":25615688,"rebuilds":0,"gReads":0,"gWrites":0,"refused":3786629,"dirty":3119050,"trivial":1481574,"glow":0,"glowHits":0,"glowMean":0,"glowPaid":0,"glowNew":0,"lightOut":0,"dilMean":0},"open":{"n":8,"at":[1000,2000,3000],"hist":[0,11,129,713,1608,2979,4745,44574,54],"win":[2507,182],"meanZ":36.74},"errs":0}
+{"secs":156}
