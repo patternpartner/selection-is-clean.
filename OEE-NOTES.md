@@ -35635,3 +35635,11 @@ after openings, was 0 in B for two legs against 2,451 in A, then 1,794 against 6
 or novelty at 63 minutes: the 12-input ceiling stays, on cost per tick, not on what a creature finds per tick.
 **A rig's `K` is a sum of lifetime ticks: a ratio of two arms' K from one saved field reads near 1 whatever the legs ran. Difference it.**
 (`#659`'s "ticks level" survives that check: its three arms' K differ by 232 and 630 on legs of about 15 thousand.)
+
+### #663 — THE PAID GRADE'S CEILING ABOVE 255, now that noise is refused: level; removed (`out-663/`, node)
+#627's null (a ceiling of 1023 pays incompressibility: what is new went to 0.8 of noise) had a cause #584 removed: pay is refused at half of
+noise everywhere a world opens. So the question was open again. TASK_ZMAX 4095 against 255, fresh default worlds, 3 seeds, 6,000 ticks
+(worlds at 10-11 inputs): count 1.01, 1.00, 0.99x; deep structured 0.98, 1.00, 0.95x; per CPU-second 0.95-0.98x; structured share of what is
+new identical (0.958, 0.993); the running mean paid grade rose (62 -> 71, 189 -> 254). Under the refusal a higher ceiling neither drifts
+toward noise nor buys anything: the knob is removed and the ceiling stays 255. `#659`'s second refusal line (`TASK_ZREFUSEW`) is removed too
+(0.88x count for 1.20x deep at the ceiling, one run each, below its bar). Both removals byte-identical (four digests).
