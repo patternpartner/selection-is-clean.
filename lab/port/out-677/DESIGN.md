@@ -17,5 +17,5 @@ F leg 1 to F leg 3 (0.055): (a) more piles 0.48, (b) 1-6-word kind -0.41 (it got
 
 ## RULED, with the seven-hour leg (measuring session #587, another host and field): (a), more piles
 At seven hours 0.994 of new functions come from 7+ registers (0.996 / 0.995 / 0.990 by universe), deep 0.198 of the time; 1-2 words 0.005 of new,
-deep 0.52. Fall in the deep share from the fresh field's first leg to that leg 0.095: more piles 0.9 of it (the division printed in #677's
-notes entry). The piles' own deep rate is flat with age (0.14-0.20); what goes is everything that is not a pile.
+deep 0.52. Fall in the deep share from the fresh field's first leg to that leg 0.095: more piles 0.86 of it (from the older field's legs 1 and 3 all of it: 1.28, 1.03);
+the piles' own deep rate is flat with age (0.14-0.20); what goes is everything that is not a pile.

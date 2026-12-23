@@ -30,3 +30,9 @@ reuse, not building in general.
   - Collapse: a universe under 500 creatures at a leg's final read, with its slot-14 law trial read before anything is put down to the
     rule.
 - **Analysis:** `node lab/port/an-586night.js pbp`.
+- **Amended after leg 6 (the engine session's caution; the rule is unchanged, this is a REPORTED line):** the ruler's record is per load,
+  so it grows with what a leg finds, and a leg that finds fewer functions recognises fewer halves whatever the world does. New
+  functions per leg fell over legs 2-6 (440M to 344M) while the share fell (0.210 to 0.163). The per-minute samples under `JANK=1` carry
+  only ticks and population, not the counters, so the share cannot be read at a matched record size within a leg. Beside line 1 the
+  write-up reports the share against each leg's `bN` across all legs (a fit of share on log bN), and line 1 read only between legs of
+  similar `bN`. A fall that the fit explains by `bN` is read as a shorter memory, not as less reuse.
