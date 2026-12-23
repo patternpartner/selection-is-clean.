@@ -35751,3 +35751,8 @@ today's engine (node, 3,000 ticks, SEED 11-13; then restarts of a mature 12-inpu
   here says a creature means what it publishes.
 - **Before running a second world as a second test, check it is a different world**: the "desktop" node arms were byte-identical to the
   phone's (the two differ only past eight inputs), and fifteen runs decided nothing.
+
+### #672 — a MUX op at the 12-input ceiling: no (`out-672/`, one mature restart each)
+#671 predicted a cheap cofactor join would add most where cofactor reuse is rarest. It made such joins slightly commoner (share of halves
+recorded 0.0184 -> 0.0216) and found 0.88x the functions, 0.87x the deep ones. With #668 that is both regimes. **Raising a ruler is not
+raising what the ruler was read beside**: #667's share went with depth in the shipped world; pushing the share did not bring the depth.
