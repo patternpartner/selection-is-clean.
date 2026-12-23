@@ -6,4 +6,7 @@
   harness-alien-ablate.js    ok
   harness-ablate-reflex.js   ok
   harness-reflex-leaf.js     ok
-  harness-bridge.js          
+  harness-bridge.js          ok
+  harness-attractor.js       ok
+  harness-strata.js          ok
+  harness-orphans.js         
