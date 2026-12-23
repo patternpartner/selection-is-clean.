@@ -571,6 +571,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#584` (measuring session): `#656`'s phone night pair: SHIPPED, `TASK_ZREFUSE` 50 wherever a world opens (was `TASK_NMAX` >= 10).**
   Legs 18-20: zQ 42.8x per tick, 39.1x per minute; count 0.804 (bar 0.8, the trend against B: 1.48x at leg 10); no collapse. Today's phone
   world decays as `#583` did and B does not. `TASK_ZREFUSE=0` restores (8-input `9a337eef`; new `29cb61e7`, `SEED=11 TICKS=1500 TASK_N0=8`).
+  **`#585` (measuring session): the desktop field through a night on `#658b`'s engine: refusing noise HOLDS over a night, at no count cost.**
+  Legs 18-20 against `#582` at matched cumulative ticks (a restart moved the host at leg 11): zQ 3.12x per tick (2.58x per leg), count
+  1.156x per tick (1.003x per leg); zQ rose through the night. The count dipped to 0.68x at legs 7-10 (ticks, while the field opened), then recovered.
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
