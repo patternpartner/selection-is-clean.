@@ -582,6 +582,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#588` (measuring session): `TASK_ZTENT` (pay peaks at a quarter of noise) on `#586`'s seven-hour phone field: PASSES** (legs 2-3 zQ 1.77x
   per minute, count 1.07x, lowest 1,542; the gap widened each leg, 1.26 -> 1.92). 7+ share level, its deep rate up 0.19 -> 0.33. No z8 or
   building ruler in this pair, and the peak sits on zQ's line: pair 1 of `#679`, whose fresh pairs read both.
+  **`#589` (measuring session): `#679`'s pair 3, `TASK_ZTENT` on a FRESH phone field: zQ 1.59x, z8 1.79x, deep-half share 1.15x, count 1.05x**
+  (legs 2-3 pooled; behind in leg 1, 0.95). Under an eighth of noise and on the building ruler it is ahead too, so the gain is not only the
+  tent's peak sitting on zQ's line. The set's verdict pools this with `#588` and the engine session's pair 2.
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);

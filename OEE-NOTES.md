@@ -35890,6 +35890,31 @@ against 0.14) instead of walking on to noise.
 reads 1.57x and 1.69x (`hist.js`). The building ruler, which the pay does not read, is in the decision set (`out-679/PREREG.md`).
 **Two arms from one saved state** (`lab/port/own-net.py`) agreed leg after leg where #674-#676's separately grown pairs swung: use it first.
 
+## #589 (measuring session): #679's pair 3, `TASK_ZTENT` on a FRESH phone field: ahead on every ruler (zQ 1.59x, z8 1.79x, building 1.15x, count 1.05x)
+
+Run as pair 3 of the engine session's #679 decision set (`lab/port/out-679/PREREG.md`, its rule, registered before its first run;
+`lab/port/out-589/PREREG.md` here). A fresh phone field (`#long`), A = `out-679/x-A.html` (sha1 `0e684c5a38a3`, word and building
+counters on) and B = `out-679/x-B.html` (`09fd64c46909`, the same with `TASK_ZTENT` 1), copied unchanged; both arms at once on host
+v5705, SWAP=0 (A on CPU 0,1, B on 2,3, the other way round from the engine session's pair 2), each in its own network namespace on port
+8971 with a fresh profile, three chained legs of 1,260 s. Leg 1's page loaded the worker from before a main merge, so leg 1 has no z8;
+legs 2-3 do (leg 1 is not pooled).
+
+| leg | zN B/A | zQ B/A | z8 B/A | deep-half share A / B | 7+ share A / B | establishment B/A |
+|---|---|---|---|---|---|---|
+| 1 (not pooled) | 0.86 | 0.95 | - | 0.450 / 0.482 | 0.778 / 0.667 | 0.76 |
+| 2 | 1.13 | 1.59 | 1.71 | 0.222 / 0.270 | 0.885 / 0.934 | 1.31 |
+| 3 | 0.99 | 1.58 | 1.89 | 0.229 / 0.247 | 0.905 / 0.967 | 1.59 |
+
+- **Pooled legs 2-3, B/A per real minute: zQ 1.588, zN 1.054, z8 1.788, deep-half share 1.148**; paid 0.970, income 0.978, refused as
+  noise 0.233, establishment 1.419. Both arms at 8 inputs by the end of leg 1; lowest alive in B at any leg's end 1,616.
+- **Against #679's per-pair bars: zQ above 1.2 and count at least 0.85: both hold.** The set's other bars are geometric means over pairs
+  (zQ over all three, z8 and the building share over the two fresh ones), so this pair does not decide it alone.
+- **The two checks the tent's peak needed:** under an EIGHTH of noise, where the pay peak does not sit, B is 1.79x; and the building
+  ruler, which the pay rule does not read, is 1.15x. So the deep gain is not only functions moved across zQ's line, and more structure
+  was not bought with less reuse.
+- **A fresh field starts behind under the tent** (leg 1: zQ 0.95, count 0.86) and is ahead from leg 2. And the 7+ share ROSE in B here
+  (0.93-0.97 against 0.89-0.91), unlike #588's old field (level at 0.995): a young field is still filling with long chains.
+
 ### #679 — SHIPPED: pay falls away toward noise in the phone world (`TASK_ZTENT` 1 where `TASK_NMAX` <= 9; `out-679/PREREG.md`)
 Three pairs, registered first: deep new functions 1.77x (a seven-hour field, #588), 1.85x (fresh, here), 1.59x (fresh, #589), geometric mean 1.73;
 count 1.07, 1.40, 1.05; under an EIGHTH of noise 1.67x, 1.79x; the building share, which the pay does not read, 1.02x and 1.15x; no universe
