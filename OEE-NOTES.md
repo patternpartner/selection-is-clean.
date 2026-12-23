@@ -35900,3 +35900,10 @@ under 1,561. `TASK_ZTENT=0` restores (8-input digest 29cb61e7; new f5092ac7); th
 - **The stake is the night** (#590, running): deep share in legs 18-20 at least 0.7x legs 3-5 and no collapse, or it reverts.
 - **How it was found**: three guesses about who is heard failed (#674-#676); asking what each new function was MADE OF (#676's probe, #677's counter)
   found the piles, and asking why selection chose them found the pay. The world was doing what it was paid to do.
+
+### #680 — the new pay's depth is SELECTED (`out-680/`, both arms from one 63-minute ZTENT field)
+With every payment sent to a random living creature, deep new functions against the paid twin: 0.64, 0.11, 0.01 over three legs (legs 2-3 pooled 0.054,
+registered line 0.6); count 0.51, 0.06, 0.00. **One leg would have read "partly selected"** (#577's lesson again): the shuffled field lives for twenty
+minutes on what selection had already built. The paid arm, 63 to 126 minutes old, held its deep share (0.46, 0.35, 0.44); its building share
+(0.23, 0.18, 0.20) is below what it was in its first hour (0.53, 0.30, 0.28), so **the new pay buys structure and has not been shown to stop the
+fading of building**. Read that in #590's night before claiming more.
