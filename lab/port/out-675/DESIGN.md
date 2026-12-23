@@ -9,3 +9,9 @@ Design pair: the phone world (`#long`), chained legs of 1,260 s, both arms at on
 - deep below 0.90, or count below 0.80: no; remove.
 - between: level; remove (a mechanism that buys nothing is decoration).
 Predicted from #674: deep up, count level or down. If deep falls, the reading that a stable neighbourhood is what builds is wrong.
+
+## RESULT: no; TASK_PAL removed (engine back to e03d20c2b36c exactly)
+Legs 2-3 pooled, partner kept against today: count 1.10x, deep 0.82x (line 0.90), payments 1.36x. Per leg deep 0.65 (leg 1), 0.69, 0.96. The
+prediction (deep up) was wrong. Today's world against itself across #674 and #675, same legs, same host: count 1.21x, deep 1.21x: a phone
+pair's TOTALS cannot resolve 0.82 or #674's 0.86. The SHARE of new functions that is deep is much steadier: base 0.363 and 0.363, strangers 0.269,
+partner 0.270 (chosen after seeing it: a lead, not a ruling).
