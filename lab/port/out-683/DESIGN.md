@@ -17,3 +17,12 @@ B's income still overflows the store, so the cap does not starve births. It is #
 - So the pair is read on the two universes without a birth-price trial in either arm (**u1 and collective**) as well as on all three; the rule's lines apply to the two. The guard "no universe under
   500" applies to them too. If either of these two, in either arm, starts a birth-price trial, the pair is void and run again with that law held.
 - Any later set holds that law still in both arms from the start.
+
+## RESULT, legs 2-3 pooled (u1 and collective; no birth-price trial in either arm): NOT PROMISING, NOT DROPPED
+B over A: deep functions 1.030, count 0.991, **deep share 1.039 (needed 1.2: FAILS)**, building share 1.229, under an eighth 1.194, establishment 1.339, payments 0.409. All three universes: 0.978, 0.995,
+0.983, 1.162, 1.068, 1.811, 0.416.
+**My prediction was wrong**: scarce payments did not turn selection to depth. They turned it against REPETITION: 0.76-0.91 of B's payments are for new functions against 0.28-0.34 of A's. The same finds
+for 0.41x the payments. And that too has an end: u1 is at 983 payments of 1,023 with 0.91 of them new.
+Reading of a gap in the rule (zQ at or above 1 with the share failing was not written down): taken as "between", so the earnings step decides whether this is carried on.
+**A limit of that step, noted before it is read**: B's creatures come from a world with another cap, so B's first hour is adaptation to a NEW rule and a win there is expected. Only a second hour under the same
+rule could show that improvement goes on. So: no gain in B = drop; a gain in B = three more legs for both arms and the step between legs 3 and 6 decides.
