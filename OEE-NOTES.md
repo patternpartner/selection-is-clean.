@@ -35648,3 +35648,8 @@ toward noise nor buys anything: the knob is removed and the ceiling stays 255. `
 After #661 (its reflex registers addressed, not read): does the cluster VM itself still change the computing world? Node, 3 seeds, 3,000
 ticks, the VM's body skipped: every digest differs (it draws), and the count moved 0.56x, 1.27x, 0.72x, inside node's draw-order spread
 (#397), so no direction. In a mature field's profile it is under 1% of the CPU (not in the top 25). Not worth a field pair; left as it is.
+
+### #665 — the phone world one input wider (TASK_NMAX 9 against 8): no (`out-665/`, node design)
+After #660 (width at 12 costs ticks), the cheap end: at 8 inputs words are 256 bits. Node, 3 seeds, 10,000 ticks, last 5,000, per CPU-second:
+deep structured (zQ) 1.17, 0.94, 1.23x; structured (zLo) 0.93, 0.82, 0.99x. Below the design's 1.3x on every seed: not proposed for a phone
+pair. The phone world's ceiling stays at 8.
