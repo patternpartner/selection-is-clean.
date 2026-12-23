@@ -41,3 +41,11 @@ Same rule and edge. Against the first pair (same field, 63 against 126) it asks 
 ## Fourth pair, transitivity: X = f679-B (63 minutes), Y = f681-A after leg 6 (189), X's home only, one seed each
 Progress is cumulative only if 189 beats 63 at least as fast as 126 did (edge no lower than the first pair's by more than 0.5 logits, 2 of 3 universes). If it loses or is
 slower, the later wins are a cycle (each hour beats the last, nothing accumulates), and "still adapting" is not to be read as improving.
+
+## Validity, amended 20:20 UTC (third and fourth pairs not yet read; the second pair's verdict does not depend on it)
+"0.50 at tick 0" was checked after one round of births the engine makes at start-up. One contest (p2, u1, Y's home, seed 1) began at 0.52. The halves are equal by
+construction at restoration (792 and 792); the 212 births before the first count went 128 to 84 to the later half. So the start may read up to 0.53;
+the exact halves are what `boot.restored` counts. The second pair is decided by its other two universes with or without this contest.
+## RESULT, second pair (another field, 126 against 189 minutes, old pay): LATER WINS (collective and u0 complete, both homes; u1 finishing)
+Later share at 500 ticks 0.90-0.95 (collective), 0.82 (u0), 0.81-0.83 (u1); 0.96-1.00 at 1,500. Nulls at 1,500 0.38-0.65, band 0.637.
+**The old-pay world was still adapting at three hours, while its depth was falling** (#677-#678): fitness and depth are separate things here.

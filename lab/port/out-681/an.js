@@ -1,6 +1,6 @@
 // verdict of a contest set: node an.js LABEL
 const fs=require('fs'),L=process.argv[2]||'p1',U=['collective','u0','u1'],D=__dirname+'/'; const lg=p=>Math.log(Math.max(.001,p)/Math.max(.001,1-p)), rd=n=>{ try{ return JSON.parse(fs.readFileSync(D+L+'-'+n+'.json')); }catch(e){ return null; } };
-let band=0,bandB=0,bad=0; const ok=r=>{ if(!r)return false; if(r.errs||r.boot.why!=='ok'||Math.abs(+r.trajProg.split(' ')[0]-.5)>.011){ bad++; return false; } return true; };
+let band=0,bandB=0,bad=0; const ok=r=>{ if(!r)return false; if(r.errs||r.boot.why!=='ok'||Math.abs(+r.trajProg.split(' ')[0]-.5)>.031){ bad++; return false; } return true; };
 for(const u of U)for(const s of [1,2]){ const r=rd('null-'+u+'-'+s); if(!ok(r))continue; band=Math.max(band,Math.abs(lg(r.shareYprog))); bandB=Math.max(bandB,Math.abs(lg(r.shareY))); console.log('null',u,s,r.trajProg,'alive',r.alive.slice(0,3).join('/')); }
 console.log('band',band.toFixed(3),'(body',bandB.toFixed(3)+')'); const V=[];
 for(const u of U){ const m={}; for(const h of ['X','Y']){ const R=[1,2].map(s=>rd('c'+h+'-'+u+'-'+s)).filter(ok); m[h]=R.reduce((t,r)=>t+lg(r.shareYprog),0)/R.length; for(const r of R)console.log(u,'home',h,'seed',r.seed,'later share',r.trajProg,'| body',r.shareY,'cross',r.cross,'alive',r.alive.slice(0,3).join('/'),'births',r.births.slice(0,2).join('/')); }
