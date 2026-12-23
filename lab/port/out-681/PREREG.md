@@ -71,3 +71,14 @@ Same two rules (ADAPTING above 1.05 and the nulls in 2 of 3; CUMULATIVE against 
 | u1 | 1.503 | 1.170 | 1.759 | 1.699 | 0.97 | 0.994, 0.999 |
 | geometric mean | 1.449 | 1.216 | 1.762 | 1.759 | 1.00 | |
 The gain per 63 minutes fell in all three. Transitive to within 3% in every universe: no cycle. Old pay, other field, 126>189: 1.19, 1.13, 1.13 (last one 1 run of 4 so far).
+
+## A CONFOUND FOUND AFTER THE RESULT (21:00 UTC): longer programs are given more running time
+A run may take 8 x its program's length in steps (`TASK_STEPX`), and about 99% of runs use all of it (`capped` against `runs`). Programs lengthen by about one instruction a
+half hour and sit at their own cap (0.6-0.9 of creatures). So part of the edge is length. Divided by the length ratio (`len.js`; collective / u0 / u1):
+| | earns | length | per unit of running time |
+|---|---|---|---|
+| 63>126 | 1.24 / 1.63 / 1.50 | 1.14 / 1.11 / 1.13 | 1.09 / 1.47 / 1.33 |
+| 126>189 | 1.15 / 1.34 / 1.17 | 1.07 / 1.10 / 1.08 | 1.08 / 1.21 / 1.08 |
+| old pay 126>189 | 1.19 / 1.13 / 1.13 | 1.06 / 1.06 / 1.09 | 1.12 / 1.08 / 1.04 |
+The adapting verdict survives it (above 1.05 in 3 of 3 under the new pay, 2 of 3 under the old), the size does not. **From here the ruler is earnings per unit of running
+time, with the raw figure beside it**, same thresholds; p5, p6 and the night are read that way. A longer program is a real gain for its creature; it is not a cleverer one.
