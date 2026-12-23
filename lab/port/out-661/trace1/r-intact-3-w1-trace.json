@@ -1,0 +1,1 @@
+{"arm":"intact","seed":"3","tasks":true,"digest":"5e470b1f","alive":1670,"clusters":10,"R":{"calls":2289741,"inst":15079040,"src45":398296,"op16":0,"op22":0,"op7":0},"vmGain":0.989,"crw":0.162,"trace":{"fate":{"other op 421":397597,"unused at end":699},"ops":{"2":699,"421":397597},"programs":38,"lineages":38,"reads":398296,"readsWithZeroSignal":319947}}
