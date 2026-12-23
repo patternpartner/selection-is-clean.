@@ -13,4 +13,12 @@
   harness-variance.js        ok
   bench-pairs.js             ok
   harness-opexec.js          ok
-  vm-equiv.js                
+  vm-equiv.js                ok
+  harness-novelty.js         ok
+  harness-openup.js          ok
+  harness-sweep.js           ok
+  harness-variant.js         ok
+  harness-nfdsat.js          ok
+  harness-lawedge.js         ok
+  harness-lawtrial.js        ok
+  lab/port/pophold-test.js   
