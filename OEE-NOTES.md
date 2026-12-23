@@ -35945,7 +35945,18 @@ world, ages and stores pooled, bodies and programs tagged by side; read who take
   proportionally more running time**, so the edge is read per unit of running time. Steps of 63 minutes: 1.28, 1.12, 1.03 (raw 1.45, 1.22, 1.09).
 - **It accumulates**: 63>189 and 63>252 measured directly equal the product of their steps to within 4%, in every universe. Not a cycle.
 - **It is selection**: after an hour with payments sent to random creatures, the later creatures earn 0.0005, 0.005 and 0.001 of their ancestors.
+- **CORRECTED by a fourth step (252>315 minutes): raw 1.14, per unit 1.05, the collective alone 1.16 per unit. Slowed to a few percent an hour, unevenly; NOT shown to end.** The next line was
+  written from three steps.
 - **It is running out in that field**: at 189>252 one universe of three passed the 1.05 line (two needed); the oldest in ticks (u1, 59,535) gained nothing per unit of running time.
   New functions did not fall with it (275-312 million a leg, 43-49% deep). **Novelty goes on after adaptation has nearly stopped**: that is the gap between this world and
   open-ended evolution, now with a number on it. One field; #590's seven saves test it over a night.
 - Fitness is not depth: the old-pay field kept adapting at three hours while its depth fell.
+
+### #682 — why the gain slows: a creature's throughput has a ceiling (`out-682/DESIGN.md`)
+Better single births are rarer than 1 in 300 at every age (3 of 1,380 mutants; 4-10% fatal), too rare for the probe to compare ages: no verdict. The logs did say something: a paid word needs an instruction to
+make it and an OUTPUT to say it, so a program can be paid about once in two steps. Paid outputs per step rise from about 0.1 to 0.39-0.46 in #586's, #590's and #681's fields by hours three to
+four and stay there, and creatures then collect 3,500-3,870 of the 4,095 payments an epoch allows. Much of #681's adaptation was programs learning to say more.
+
+### #683 — FEWER PAYMENTS (1,023 for 4,095), a design pair from one saved field: the same finds for 0.41x the payments, no deeper (`out-683/DESIGN.md`; running on)
+Legs 2-3, the two universes without a birth-price trial: count 0.99, deep 1.03, building share 1.23, establishment 1.34. Deep share 1.04 (needed 1.2): FAILED. **Scarce payments select against repetition**: 76-91% of
+payments go to new functions against 28-34%. I predicted depth; the record says thrift. A LAW TRIAL of BIRTH_ENERGY_COST (0.25 to 1.44) took one universe to 298 creatures, the third experiment it has spoiled.

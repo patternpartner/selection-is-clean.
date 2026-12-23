@@ -113,3 +113,8 @@ Within 1.05 or below: only older, and then the others have the same way still to
 Age check result: 1.136 over collective, 1.055 over u0 per unit: UNCLEAR by the rule (lineage and age both). No design follows from it. Read again: "per hour" hides ticks. Raw log gain per
 10,000 ticks: u1 0.26, 0.13, 0.04 (to 59,535 ticks); collective 0.24, 0.21, 0.14 and u0 0.55, 0.44, 0.24 (to about 31,000). **u1, the oldest in ticks, has stalled; the other two are
 slowing and may have as far to go as u1 has come.**
+
+## A FOURTH STEP CORRECTS THE THIRD (252 to 315 minutes, the same field, today's rules; #683's arm A): the gain did not go on halving
+Raw 1.233 / 1.155 / 1.048, per unit 1.164 / 0.970 / 1.013. Geometric means by step: raw 1.45, 1.22, 1.09, **1.14**; per unit 1.28, 1.12, 1.03, **1.05**. By the rule still NOT ADAPTING (one universe of
+three), but the collective's largest step per unit in this field is this one. "Halves every hour" and "nearly run out by hour four" were a curve drawn through three points.
+What the four steps support: fast for two hours, then a few percent an hour, unevenly, one universe moving while others stand. #591's five steps on another field decide between that and an end.
