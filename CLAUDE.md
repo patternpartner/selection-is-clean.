@@ -579,6 +579,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   sizes leg 3 0.197, leg 13 0.149, leg 19 0.122). Count held; the deep fraction of what is new fell (0.33 -> 0.19). Not compounding on this ruler.
   **`#587` (measuring session): one leg after `#586`'s night on `#677`'s word ruler: 99.4% of new functions come from 7+ heard words** (deep
   rate 0.198; from 1-2 words 0.5% of new, deep 0.522). The phone world's late deep fraction is set by the long-chain kind. One leg, one field.
+  **`#588` (measuring session): `TASK_ZTENT` (pay peaks at a quarter of noise) on `#586`'s seven-hour phone field: PASSES** (legs 2-3 zQ 1.77x
+  per minute, count 1.07x, lowest 1,542; the gap widened each leg, 1.26 -> 1.92). 7+ share level, its deep rate up 0.19 -> 0.33. No z8 or
+  building ruler in this pair, and the peak sits on zQ's line: pair 1 of `#679`, whose fresh pairs read both.
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);

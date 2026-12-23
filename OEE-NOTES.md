@@ -35849,3 +35849,27 @@ from long chains of heard words**, where node at 8 inputs (the engine session's 
 the time but are a two-hundredth of what is new. So the deep fraction's fall over #586's night (0.33 to 0.19) is at least mostly the 7+
 kind's own deep rate, since there is almost nothing else left to shift away from; the leg cannot say how the mix stood earlier in the
 night (the counters were off).
+
+## #588 (measuring session): pay shaped as a tent (`TASK_ZTENT`) on #586's seven-hour phone field: PASSES (zQ 1.77x, count 1.07x); pair 1 of #679
+
+Registered in `lab/port/out-588/PREREG.md` before the first decision leg (amended before any sample was read: the 7+ prediction per
+#678, and a caution that the tent's peak sits on zQ's own line). Both arms restarted from COPIES of #586's end state (after #587), both at
+once on host v5705, two cores each, each in its own network namespace on the saved port (`lab/port/own-net.py`): A = main `60c3ab43`
+(sha1 `21c5c8c58a39`) + `TASK_WPROBE` 1 (`70553ca9c1b4`, CPU 0,1); B = the same + `TASK_ZTENT` 1 (`a7eeae42c00a`, CPU 2,3). Three
+chained legs of 1,320 s. A 60 s smoke from a third copy restored 3 of 3 with lifetime ticks continuous.
+
+| leg | A zQ | B zQ | zQ B/A | A S | B S | S B/A | A deep/new | B deep/new | B deep rate of the 7+ kind |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 (settling, not pooled) | 72.8M | 92.0M | 1.26 | 346.8M | 354.3M | 1.02 | 0.210 | 0.260 | 0.258 (A 0.208) |
+| 2 | 61.9M | 100.9M | 1.63 | 312.4M | 327.8M | 1.05 | 0.198 | 0.308 | 0.306 (A 0.197) |
+| 3 | 59.9M | 114.9M | 1.92 | 321.5M | 348.7M | 1.08 | 0.186 | 0.329 | 0.328 (A 0.185) |
+
+- **The rule, legs 2-3 pooled per real minute: zQ B/A 1.771 (per tick 1.753), count 1.067, no universe under 500 (lowest 1,542): PASSES.**
+  Establishment 1.78x, paid 1.02x, income 1.02x, refused as noise 0.25x. Ticks level (5,945-6,110 against 5,960-5,977).
+- **The gap widened every leg** (1.26, 1.63, 1.92): A's deep fraction kept sliding as #586's did (0.210 -> 0.186) while B's rose
+  (0.260 -> 0.329).
+- **Prediction (amended): the 7+ share level (0.995 in both), its deep rate up (0.185 -> 0.328): as #678 found.** The tent does not change
+  how functions are built, only which of them pay.
+- **What it cannot rule out:** the tent's pay peaks at a quarter of noise, which is zQ's own line, so part of the gain could be functions
+  moved from just above the line to just under it. This pair has neither `z8` (under an eighth, newer than its engine) nor the building
+  ruler (off). Those are #679's other two pairs, both fresh fields: the engine session's pair 2, and #589 here.
