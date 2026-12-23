@@ -6,3 +6,6 @@
 {"t":3000,"n":8,"newSpan6":6794775,"eitherKnown":0.131,"bothKnown":0.011,"deepHalfKnown":0.094,"bothNew":0.869}
 {"t":3500,"n":8,"newSpan6":6131839,"eitherKnown":0.136,"bothKnown":0.01,"deepHalfKnown":0.097,"bothNew":0.864}
 {"t":4000,"n":8,"newSpan6":7005851,"eitherKnown":0.128,"bothKnown":0.008,"deepHalfKnown":0.092,"bothNew":0.872}
+{"t":4500,"n":8,"newSpan6":8498787,"eitherKnown":0.087,"bothKnown":0.003,"deepHalfKnown":0.06,"bothNew":0.913}
+{"t":5000,"n":8,"newSpan6":10755827,"eitherKnown":0.039,"bothKnown":0.001,"deepHalfKnown":0.021,"bothNew":0.961}
+{"digest":"a43b9422"}
