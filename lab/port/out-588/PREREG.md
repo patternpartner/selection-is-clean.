@@ -20,3 +20,9 @@ half; nothing paid today is refused, and pay stays indexed to the running mean. 
 - **Reported:** zQ and S per tick; the 7+ share and the deep rate by word count (predicted to FALL in B); the deep-half share; establishment;
   ticks per leg; alive and inputs held.
 - **Analysis:** `node lab/port/out-588/an.js`.
+- **Amended at 14:58 UTC, after leg 1 had started and before any #588 sample was read (the rule is unchanged; this is a REPORTED line):**
+  the engine session's own pair (#678, from a 126-minute field) found the 7+ share did NOT fall under ZTENT (0.849 -> 0.886) while the
+  7+ kind's deep rate rose (0.182 -> 0.315). So the reported prediction here is "7+ share level, its deep rate up", not "7+ share falls".
+  And a caution for reading zQ: ZTENT's pay peaks AT a quarter of noise, which is zQ's own line, so functions moved from just above the
+  line to just under it would read as a zQ gain. The building ruler (`TASK_BPROBE`), which the pay rule does not read, is OFF in both arms
+  here (the run had started); it is to be read in any decision set that follows a pass.
