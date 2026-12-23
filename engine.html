@@ -11066,6 +11066,9 @@ const TASK_LOOP=TASKS_ON&&(__tk('__TASK_LOOP',1)|0)!==0;
    around itself instead of asking one neighbour on every pass. A program that has not looped reads as before. SHIPPED at 1 (#625e: late
    deep count 1.369 / 1.423 / 1.552, count 1.186, #long 1.082; #625d's count-primary set failed first at 1.049 / 0.968). TASK_LOOPRD=0 restores. */
 const TASK_LOOPRD=TASK_LOOP&&(__tk('__TASK_LOOPRD',1)|0)!==0; let _loopIt=0;
+/* #668 (tested, removed): a MUX task op (dst = x ? dst : src, x the input at the INPUT counter), from #667's ruler (16-19% of new functions
+   have a recorded top-input half). Node design, 8 inputs, 4,000 ticks, 3 seeds: count 1.37 / 1.43 / 0.54x, deep structured per CPU-second
+   1.07 / 0.89 / 0.70x, below its registered 1.3x on 3 of 3. */
 function taskDrawOp(){ return Math.random()<TASK_DRAWP?(TASK_LOOP?TASK_OP0-1+((Math.random()*6)|0):TASK_OP0+((Math.random()*5)|0)):Math.floor(Math.random()*OPCODE_DRAW); }   // only called under TASKS
 // the threshold-free readouts (#345): effective number of functions over the whole income vector, and every function with income >= 10 per mille of the total
 // #438 - TASK_OPEN=1 (five-input TASKS only): THE WORLD OPENS ITS OWN INPUTS. SHIPPED as the TASKS default (PREREG-open.md: with payments

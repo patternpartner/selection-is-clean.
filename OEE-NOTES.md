@@ -35659,3 +35659,20 @@ TASK_PUB 2 (neighbours see only what is new) was kept at 12 inputs (#653) before
 found 0.92x the new functions and 0.96x the deep ones on ~1.15x the ticks (more re-pay of known functions, twice as many copies refused).
 No set. **A single 21-minute mature run cannot read establishment**: a universe there runs 600-1,000 ticks and `estRoll` needs a later
 1,000-tick window; any establishment question at the ceiling needs chained legs.
+
+### #667 — is what is new built from what is known? A ruler (`out-667/`, node, world-identical probe)
+`probe-build2.js` splits each new function of span >= 6 on its top input and asks whether each half was ever recorded (its own unbounded
+record; the engine's is bounded by `TASK_SEENMAX` and at 8 inputs forgets in ~1,000 ticks, which confounded the first read). Fixed 8-input
+worlds, 3,500 ticks: shipped 16-19% have a recorded half (both 3%), slowly rising; payments shuffled 58-63% (both 15-19%) on a fiftieth of
+the novelty. Selected novelty is mostly new at its top split, not two recorded parts joined. **A ruler that asks "was this part seen" needs
+its own record: the engine's lifetime record is bounded.** The first design (opening worlds) had no control: shuffled worlds never open.
+Led to #668 (a MUX op).
+**Split by depth (`probe-build3.js`): the deep third of what is new (grade under a quarter of noise) has a recorded half 36-44% of the
+time and rising; the rest 2.5-5% (both halves ~0.1%).** Depth here comes with building on recorded parts; the shallow two-thirds is built
+from nothing the world kept. zQ is the count of the part of novelty that builds.
+
+### #668 — a MUX task op: no, removed (`out-668/`, node design)
+From #667: a choice between two known words costs four NANDs, so a cheap one might let the world join recorded parts. Seventh task op,
+dst = x ? dst : src. Node, 8 inputs, 4,000 ticks: count 1.37 / 1.43 / 0.54x, deep structured per CPU-second 1.07 / 0.89 / 0.70x, below the
+registered 1.3x on all three. More of the same count is what a cheaper join buys; it is not deeper. `digest.js` now prints `ev.mux`-style
+counters only where they exist (`mux` stays 0 in today's engine).
