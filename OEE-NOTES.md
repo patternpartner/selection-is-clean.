@@ -35914,3 +35914,25 @@ legs 2-3 do (leg 1 is not pooled).
   was not bought with less reuse.
 - **A fresh field starts behind under the tent** (leg 1: zQ 0.95, count 0.86) and is ahead from leg 2. And the 7+ share ROSE in B here
   (0.93-0.97 against 0.89-0.91), unlike #588's old field (level at 0.995): a young field is still filling with long chains.
+
+### #679 — SHIPPED: pay falls away toward noise in the phone world (`TASK_ZTENT` 1 where `TASK_NMAX` <= 9; `out-679/PREREG.md`)
+Three pairs, registered first: deep new functions 1.77x (a seven-hour field, #588), 1.85x (fresh, here), 1.59x (fresh, #589), geometric mean 1.73;
+count 1.07, 1.40, 1.05; under an EIGHTH of noise 1.67x, 1.79x; the building share, which the pay does not read, 1.02x and 1.15x; no universe
+under 1,561. `TASK_ZTENT=0` restores (8-input digest 29cb61e7; new f5092ac7); the desktop world and the world without TASKS are unchanged.
+- **What moved**: with the old pay the deep share slid with age in every field read (0.38 to 0.20 over #586's night); with the new one it rose over
+  an hour in all of them. As many functions come from piles of heard words; the piles hold structure (0.33-0.36 deep against 0.14-0.19).
+- **The price**: a fresh field's first 21 minutes are behind (deep 0.76x, 0.95x; count 0.70x, 0.86x, both pairs).
+- **The stake is the night** (#590, running): deep share in legs 18-20 at least 0.7x legs 3-5 and no collapse, or it reverts.
+- **How it was found**: three guesses about who is heard failed (#674-#676); asking what each new function was MADE OF (#676's probe, #677's counter)
+  found the piles, and asking why selection chose them found the pay. The world was doing what it was paid to do.
+
+### #680 — the new pay's depth is SELECTED (`out-680/`, both arms from one 63-minute ZTENT field)
+With every payment sent to a random living creature, deep new functions against the paid twin: 0.64, 0.11, 0.01 over three legs (legs 2-3 pooled 0.054,
+registered line 0.6); count 0.51, 0.06, 0.00. **One leg would have read "partly selected"** (#577's lesson again): the shuffled field lives for twenty
+minutes on what selection had already built. The paid arm, 63 to 126 minutes old, held its deep share (0.46, 0.35, 0.44); its building share
+(0.23, 0.18, 0.20) is below what it was in its first hour (0.53, 0.30, 0.28), so **the new pay buys structure and has not been shown to stop the
+fading of building**. Read that in #590's night before claiming more.
+
+#679's suite, on engine bb358990a8f6: `substrate-test` 264/0 at 900, default and 40 ticks and with `FOUND=0` at 900 and 40. `smoke.sh` in three slices 70 ok, 3 failing;
+the three re-run alone against `main`'s engine: `reach-test`'s #178 row fails on seed 1 and passes on seed 2 on BOTH engines (not this change);
+`layers-test` (two speed rows) and `mind-test` (one universe with no learning reading yet) pass 2 of 2 on both, so load inside the suite.
