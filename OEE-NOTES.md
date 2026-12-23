@@ -35653,3 +35653,9 @@ ticks, the VM's body skipped: every digest differs (it draws), and the count mov
 After #660 (width at 12 costs ticks), the cheap end: at 8 inputs words are 256 bits. Node, 3 seeds, 10,000 ticks, last 5,000, per CPU-second:
 deep structured (zQ) 1.17, 0.94, 1.23x; structured (zLo) 0.93, 0.82, 0.99x. Below the design's 1.3x on every seed: not proposed for a phone
 pair. The phone world's ceiling stays at 8.
+
+### #666 — PUB at the 12-input ceiling after the refusal: still earns its place (`out-666/`, design, one run each)
+TASK_PUB 2 (neighbours see only what is new) was kept at 12 inputs (#653) before noise was refused. Mature restarts, alone, 1,300 s: PUB off
+found 0.92x the new functions and 0.96x the deep ones on ~1.15x the ticks (more re-pay of known functions, twice as many copies refused).
+No set. **A single 21-minute mature run cannot read establishment**: a universe there runs 600-1,000 ticks and `estRoll` needs a later
+1,000-tick window; any establishment question at the ceiling needs chained legs.

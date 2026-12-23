@@ -638,6 +638,13 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   over chained legs 1.057 in the last leg. #639's single 20-minute phone gate had failed (0.925): **a one-pair gate reads noise near 1**.
   Open: one phone universe fell to 760 creatures (#579 watches it with a collapse line), and fresh fields OPEN more slowly. `TASK_PUB=0`
   restores (`9f92a13ef99b`); digests TASKS `33b7d79c`, 8 inputs `6ab6fff9`, 12 inputs `2d79dabd`.
+  **`#659`-`#666`, nothing shipped after the refusal (#584):** at the 12-input ceiling the refusal is near neutral (no rule 1.10x count,
+  0.95x deep); a thirteenth input opens at once and finds 0.65-0.74x a leg, ALL of it ticks (per creature-tick level); a paid ceiling of 4095
+  under the refusal is level; the phone world at 9 inputs is not better per CPU-second; PUB off at 12 is 0.92x. **`field-rate.js`'s `K` and
+  slot column 1 are LIFETIME ticks**: a ratio of two arms' K from one saved field reads ~1 whatever ran; difference them across legs.
+  **A 21-minute mature run cannot read establishment** (600-1,000 ticks a universe). `#661`: the cluster reflex (registers 4/5) is
+  ADDRESSED and not READ: the evolved instructions naming it are bound opcodes with empty slots; **a counter keyed on an instruction's source
+  field counts addressing, not reading.**
   **`#474`: FOUR PAYMENTS, SHIPPED (`TASK_PAYS` 4)**: against two, 8 of 8 ahead, median 1.46x, size 17+ 1.28x. **`#473`: no limit
   doubled the count again and HALVED size 17+** (0.55-0.69, three pairs; not shipped): the limit is a price on breadth, and the size
   guard is what caught it. The shuffle control at two payments: 0.027 (selected).
