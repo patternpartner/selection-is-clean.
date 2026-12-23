@@ -35781,3 +35781,10 @@ heard, 0.26, 0.28, 0.13 are deep. A within-world split, so free of the arm-to-ar
 **The node design (TASK_PUB=3: only a paid, deep word is published; everything is still paid) FAILED its registered rule**: deep per second
 against today 1.84, 2.32, 2.26, but against the control (publish any paid word) 1.68, 1.63, 1.08 with 1.3 needed on all three. Taken to a phone
 field pair as a new experiment, registered with a higher bar (1.5x). The published words are chosen by the same grade the ruler reads.
+
+**#676's field pair: no.** Legs 2-3: count 0.70x, deep 0.79x, establishment 0.08x, on 0.67-0.77x the ticks; the deep SHARE rose (0.301 to 0.340),
+which is what the rule selects on. The node design had read 1.84-2.32x. Not shipped.
+**And the reason given for it was wrong.** Split by how many heard words went into the register, every "mixed" function came from a register of
+SEVEN OR MORE words that is joined into and never overwritten: about half of all new functions, deep 0.13-0.18, and just as shallow when all
+the words were shallow (0.10-0.13). From one or two words: 0.85-0.88 deep if those were deep, 0.36-0.44 if not. **Joining without end spoils
+depth, not mixing kinds.** `TASK_WPROBE` (#677, off, digests unchanged on and off) counts the two kinds in the engine.

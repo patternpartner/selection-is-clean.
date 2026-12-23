@@ -1,0 +1,11 @@
+# #677: where the phone world's depth goes as it ages
+#586's night (legs 1-14 so far): new functions a leg level or rising, the share that is deep 0.38 -> 0.23. #676's probe splits new functions in two
+kinds: from 1-2 heard words (deep 0.36-0.88 of the time) and from registers joined into and never overwritten (7+ words; about half of all
+new functions, deep 0.10-0.18). `TASK_WPROBE` counts both in the engine (off by default, digests unchanged on and off).
+The share is an exact sum of three parts, so its fall can be divided: (a) more of what is new comes from 7+ registers, (b) the 1-2-word kind gets
+shallower, (c) the 7+ kind does.
+Runs: a fresh field legs 1-3, and #676's arm A carried on for legs 4-6; the measuring session is asked for one leg on its seven-hour field.
+What each outcome decides (first leg against the oldest reading, share of the fall):
+- (a) half or more: the next mechanism is about endless joining (what ends a register's run).
+- (b) half or more: it is about what is SPOKEN getting shallower.
+- (c) half or more, or none: it is about the grade of long runs; look at the runs themselves.
