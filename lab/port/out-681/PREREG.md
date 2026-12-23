@@ -33,3 +33,11 @@ creatures 1.00. Programs carry most of it, and in two universes a later body is 
 ## Second pair (registered before it ran, 19:22 UTC): another field, a later hour, TODAY'S OLD PAY
 X = f677-M (about 126 minutes), Y = f678-A (the same field 63 minutes later, about 189 minutes, `TASK_ZTENT=0` throughout; the contest runs with it 0 too). Same rule,
 same edge at 500 ticks. LATER WINS = the first pair was not one field's luck or its youth. EVEN or MIXED = adaptation had already slowed by hour three under the old pay.
+
+## Third pair (registered 19:55 UTC, before its later save exists): the FIRST field again, new pay, X = f680-A (126 minutes), Y = f681-A after leg 6 (189 minutes)
+Same rule and edge. Against the first pair (same field, 63 against 126) it asks whether the edge shrinks with age inside ONE field. The nulls are drawn from X as before.
+- LATER WINS with an edge at 500 ticks at least half of the first pair's (about 3.0): still adapting at much the same pace at hour three.
+- LATER WINS with less than half: slowing. EVEN or worse: ended by hour three on this field.
+## Fourth pair, transitivity: X = f679-B (63 minutes), Y = f681-A after leg 6 (189), X's home only, one seed each
+Progress is cumulative only if 189 beats 63 at least as fast as 126 did (edge no lower than the first pair's by more than 0.5 logits, 2 of 3 universes). If it loses or is
+slower, the later wins are a cycle (each hour beats the last, nothing accumulates), and "still adapting" is not to be read as improving.
