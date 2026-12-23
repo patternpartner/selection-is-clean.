@@ -35759,6 +35759,16 @@ raising what the ruler was read beside**: #667's share went with depth in the sh
 
 ### #674 — hearing strangers instead of neighbours: more, and shallower; not shipped (`out-674/`, phone world, one chained pair)
 #673 found strangers level at 3,000 ticks. Over legs 2-3 (22-63 minutes): count 1.17x, DEEP 0.86x, under the registered 0.90, on 1.57x the
-payments. So who is heard does not matter to how much a world finds, and it does matter to how deep: a neighbourhood keeps a line of
-building together that a mixed crowd dilutes. Leg 1's 6.5x establishment was not real (leg 3: 0.72x). It would have bought the neighbour
+payments. So who is heard does not matter to how much a world finds, and it may matter to how deep. ~~A neighbourhood keeps a line of
+building together that a mixed crowd dilutes.~~ (#675 refuted that, and showed one phone pair cannot resolve 0.86.) Leg 1's 6.5x establishment was not real (leg 3: 0.72x). It would have bought the neighbour
 search back (9% of a phone universe's CPU); depth is not the price to pay for it. **A 3,000-tick reading of "level" hid it.**
+
+### #675 — a creature that keeps listening to someone it has heard: no, removed (`out-675/`, phone world, one chained pair)
+**Why it was tried.** 40 ticks on, the nearest creature in a sector is the same one 9-53% of the time while 96-99.8% of the old ones still live
+within two cells (`probe-pal.js`); #674 had strangers shallower and #614 had stay-at-homes finding more. So: keep the partner. Predicted deeper.
+**What came back.** Legs 2-3: count 1.10x, deep 0.82x, under the registered 0.90. The prediction was wrong, and with it #674's explanation ("a
+neighbourhood keeps a line of building together"): steadier company did not build deeper. That sentence in #674 is struck.
+**The instrument.** Today's world ran twice, in #674 and #675: its own totals differ by 1.21x over legs 2-3 and 1.73x (deep) in leg 1. A phone
+field is three universes: **one phone pair cannot resolve a 15-20% difference in totals**, so #674's 0.86 is a lead too. The share of new functions
+that is deep held far better: 0.363 and 0.363 in the two base arms, 0.269 with strangers, 0.270 with a kept partner. Read after the fact; a
+ruler to register next time, not a verdict here.
