@@ -7,3 +7,7 @@ Read on legs 2-3 pooled (leg 1 is the opening transient), per real minute:
 - B/A >= 1.10 on deep (zQ) with count >= 0.95: register a decision set of three fresh pairs with the same rule.
 - either below 0.90: near matters over time; record, stop.
 - between: level; record, no change (space is the artwork's, and "level" is not a reason to remove it).
+
+## RESULT: nearness matters, for depth. Recorded, stopped
+Legs 2-3 pooled, strangers against neighbours, per real minute: count 1.17x, deep 0.86x (line 0.90), payments 1.57x, outputs 1.66x; ticks
+1.32x and 1.05x. Per leg deep 0.84, 0.88. Establishment 4.1x then 0.72x: leg 2's lead was one universe. One pair.

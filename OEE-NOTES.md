@@ -35756,3 +35756,9 @@ today's engine (node, 3,000 ticks, SEED 11-13; then restarts of a mature 12-inpu
 #671 predicted a cheap cofactor join would add most where cofactor reuse is rarest. It made such joins slightly commoner (share of halves
 recorded 0.0184 -> 0.0216) and found 0.88x the functions, 0.87x the deep ones. With #668 that is both regimes. **Raising a ruler is not
 raising what the ruler was read beside**: #667's share went with depth in the shipped world; pushing the share did not bring the depth.
+
+### #674 — hearing strangers instead of neighbours: more, and shallower; not shipped (`out-674/`, phone world, one chained pair)
+#673 found strangers level at 3,000 ticks. Over legs 2-3 (22-63 minutes): count 1.17x, DEEP 0.86x, under the registered 0.90, on 1.57x the
+payments. So who is heard does not matter to how much a world finds, and it does matter to how deep: a neighbourhood keeps a line of
+building together that a mixed crowd dilutes. Leg 1's 6.5x establishment was not real (leg 3: 0.72x). It would have bought the neighbour
+search back (9% of a phone universe's CPU); depth is not the price to pay for it. **A 3,000-tick reading of "level" hid it.**
