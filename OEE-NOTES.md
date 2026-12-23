@@ -35829,3 +35829,23 @@ per load) of what the world has paid. **Cofactor reuse, not building in general*
   has itself paid, while the count of new functions holds (418M in leg 3, 430-516M in legs 18-20) and the deep FRACTION of what is new
   falls (zQ/S 0.33 in leg 3, 0.19-0.20 in legs 18-20). That is not compounding on this ruler. The engine session's #677 reads the deep
   fraction's fall as a shift toward functions made from 7 or more heard words; the next leg (#587) reads that directly.
+
+## #587 (measuring session): one leg after #586's night, on the word ruler: 99.4% of new functions are made from 7 or more heard words
+
+Asked by the engine session (#677). Leg 21 of #586's field (not part of #586's pools), continued from its end state on the same profile
+and port: main `cee1f0e8`'s engine (sha1 `21c5c8c58a39`) with `TASK_WPROBE` and `TASK_BPROBE` defaults 1 (`/home/user/pbp/engine.html`,
+sha1 `61e034462a48`), 1,320 s, host v5705, 3 of 3 restored. `TASK_WPROBE` counts new and deep new functions by how many heard words were
+joined into the register that made them (1-2, 3-6, 7+). One leg, one field: a reading, not a test.
+
+| words joined | share of new functions | deep (under a quarter of noise) |
+|---|---|---|
+| 1-2 | 0.0052 (2.20M) | 0.522 |
+| 3-6 | 0.0004 (0.17M) | 0.352 |
+| 7 or more | **0.9944** (421.6M) | 0.198 |
+
+Per universe the 7+ share is 0.996, 0.995, 0.990 (deep 0.236, 0.202, 0.151). The leg's deep fraction (zQ/zN) is 0.200, and the deep-half
+share (#671) 0.121, level with #586's last legs. **The phone world at its 8-input ceiling, seven hours in, makes nearly everything new
+from long chains of heard words**, where node at 8 inputs (the engine session's #677) had about half. Words from 1-2 are still deep half
+the time but are a two-hundredth of what is new. So the deep fraction's fall over #586's night (0.33 to 0.19) is at least mostly the 7+
+kind's own deep rate, since there is almost nothing else left to shift away from; the leg cannot say how the mix stood earlier in the
+night (the counters were off).

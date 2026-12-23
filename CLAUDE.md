@@ -577,6 +577,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#586` (measuring session): the phone world through a night on `#671`'s building ruler: cofactor reuse FALLS** (deep-half share
   legs 18-20 / 3-5: 0.712, bar 0.9), and record size does not explain it (with record size held the share falls 0.0044 a leg; at matched
   sizes leg 3 0.197, leg 13 0.149, leg 19 0.122). Count held; the deep fraction of what is new fell (0.33 -> 0.19). Not compounding on this ruler.
+  **`#587` (measuring session): one leg after `#586`'s night on `#677`'s word ruler: 99.4% of new functions come from 7+ heard words** (deep
+  rate 0.198; from 1-2 words 0.5% of new, deep 0.522). The phone world's late deep fraction is set by the long-chain kind. One leg, one field.
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
