@@ -26,3 +26,10 @@ at 1,500 ticks (band 0.690 logits). All valid. **The ruler SATURATES**: a wipe-o
 - What carries it, exploratory: PART=prog (X's creatures running Y's programs) and PART=body (Y's creatures running X's programs), 750 ticks, one seed each.
 - The same field is carried on here (`more.sh`, legs 4 to 6), giving 126 against 147, 168 and 189 minutes.
 - **A win here is fitness in this world, not depth or novelty**: births go to the highest recent income (#530), so it says later programs earn more per creature.
+
+## Parts of the first pair (exploratory, one seed each, 750 ticks; nulls at 750: 0.46-0.57)
+Later share, collective / u0 / u1: X's creatures running Y's PROGRAMS 0.82, 0.78, 0.98; Y's creatures running X's programs 0.66, 0.09, 0.27; whole later
+creatures 1.00. Programs carry most of it, and in two universes a later body is worse with an earlier program: they fit each other.
+## Second pair (registered before it ran, 19:22 UTC): another field, a later hour, TODAY'S OLD PAY
+X = f677-M (about 126 minutes), Y = f678-A (the same field 63 minutes later, about 189 minutes, `TASK_ZTENT=0` throughout; the contest runs with it 0 too). Same rule,
+same edge at 500 ticks. LATER WINS = the first pair was not one field's luck or its youth. EVEN or MIXED = adaptation had already slowed by hour three under the old pay.
