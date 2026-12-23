@@ -10,3 +10,4 @@ leg 7 2026-12-23T19:23:24 6.18.44-fc-v5705 Model name: Intel(R) Xeon(R) Processo
 leg 8 2026-12-23T19:45:55 6.18.44-fc-v5705 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine b7e323ee1eb0
 snapshot: profile copied to /home/user/p590-snap/leg08 after leg 8 (20:08:31)
 leg 9 2026-12-23T20:08:40 6.18.44-fc-v5705 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine b7e323ee1eb0
+leg 10 2026-12-23T20:31:00 6.18.44-fc-v5705 Model name: Intel(R) Xeon(R) Processor @ 2.30GHz engine b7e323ee1eb0
