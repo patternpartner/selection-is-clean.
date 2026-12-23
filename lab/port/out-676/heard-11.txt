@@ -1,0 +1,8 @@
+{"seed":"11","sites":6,"seen":7361203,"alive":1628,"inputs":8,"tot":6250249,"deep":0.36,"readsDeep":{"ground":0.376,"live":0.256,"groundOfReads":0.197}}
+   nothing heard          {"ofNew":0,"deepShare":0,"ofDeep":0}
+   live only              {"ofNew":0.42,"deepShare":0.52,"ofDeep":0.607}
+   ground only            {"ofNew":0.061,"deepShare":0.736,"ofDeep":0.125}
+   both                   {"ofNew":0.519,"deepShare":0.186,"ofDeep":0.267}
+   heard deep only        {"ofNew":0.157,"deepShare":0.868,"ofDeep":0.379}
+   heard deep + shallow   {"ofNew":0.533,"deepShare":0.184,"ofDeep":0.273}
+   heard shallow only     {"ofNew":0.309,"deepShare":0.405,"ofDeep":0.348}
