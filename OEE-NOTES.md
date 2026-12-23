@@ -35627,7 +35627,11 @@ unchanged), and 8 inputs by `TASKS=1 TASK_NMAX=8 SEED=11 TICKS=2500` (a world th
 ### #660 — A THIRTEENTH INPUT IN A MATURE FIELD: opens at once, finds less (`out-660/`, design, one chained pair)
 From one mature 12-input field, TASK_NMAX 13 against 12, three chained 21-minute legs each, one arm alone per launch. 19 of 27 universes
 opened a 13th input in the first leg, all 27 by the second. Behind in every leg: count 0.74, 0.65, 0.68; deep 0.78, 0.68, 0.67; ticks
-level. The loss is outputs per creature-tick (0.76x in leg 3), not speed, refusal or a full table. Establishment, which #510 found arrives
+level. ~~The loss is outputs per creature-tick (0.76x in leg 3), not speed, refusal or a full table.~~ **CORRECTED (`#662`): the loss
+is TICKS.** The rig's `K` and slot column 1 are LIFETIME ticks, so a leg's ticks are the difference between leg ends: B ran 0.78x and 0.77x
+A's ticks in legs 2-3 (12.8k and 12.4k against 16.3k and 16.1k summed over universes), and per creature-tick the two are level (outputs 29.0
+against 29.2, paid 24.0 against 24.2, deep 0.89x; `out-660/width-eff.js`). A 13-input word is twice the bits, and the tick pays for it. Establishment, which #510 found arrives
 after openings, was 0 in B for two legs against 2,451 in A, then 1,794 against 6,168. So in a mature field more width does not buy innovation
-or novelty at 63 minutes: the 12-input ceiling stays. Why a creature outputs less at 13 is not diagnosed (programs evolved at 12 read a word
-twice as long; a wider space may make their reads land on unestablished words).
+or novelty at 63 minutes: the 12-input ceiling stays, on cost per tick, not on what a creature finds per tick.
+**A rig's `K` is a sum of lifetime ticks: a ratio of two arms' K from one saved field reads near 1 whatever the legs ran. Difference it.**
+(`#659`'s "ticks level" survives that check: its three arms' K differ by 232 and 630 on legs of about 15 thousand.)
