@@ -3240,3 +3240,104 @@ it sings, stay thirty seconds, the next hook bred from the kept one, Stop: all o
 NOT CHECKED: by ear; Safari; a second real listener on the shared pool (empty at publish); whether people stay at all.
 Lyric sheet: `video/lyrics/if-you-stay.txt`.
 Backed up: library/finals/stay/{if-you-stay.mp4,.wav, bank.mp3, bank.json, plan.json, audience.json}.
+
+### Is Anybody Here (`video/here/`: `bank.py`, `is-anybody-here.html`, `sync-test.js`, `live-test.js`, `capture.js`, `film.py`; a live page at https://claude.ai/artifact/RCW6piNKSG6so6514AtJx7 (private until shared) and `out/here/is-anybody-here.mp4`, 3:16, 1080x1920, $0 of Modal)
+The eleventh single ("keep pushing"): A SONG THAT ONLY EXISTS BETWEEN DEVICES. Out of the Noise was selected by my rules, You'll Never
+Hear This Again by novelty, If You Stay by one listener's attention at a time. This one is made by the people who are listening AT ONCE:
+every device that has the page open plays only its own part, in step with the others, so no single speaker ever plays the whole song.
+Alone, a device asks "is anybody here?" and nothing answers (the answer lines are silence, drawn on screen as dashed ghosts, "nobody
+here to sing this"), then sings "nobody's here". A second device answers "I'm here" / "I hear you" and brings the bass and drums, and
+"nobody's here" becomes "we're all here". Every device that joins adds a voice: the answers and the last held "here" are a chord with
+one note per answering device, so the harmony counts the room. The lyric is the mechanism, as in If You Stay.
+- THE SCORE (in the page): one 16-bar cycle at 84 bpm, Dm Bb F C. The first device to press play holds the clock and plays the question,
+  the riff, and a piano wherever no pads are under it. The answering devices share bass, kick, snare+hats and pads (one answerer takes all
+  four; from four answerers one each; past that a device adds only its voice, six harmony voices, then they repeat). Who plays what is a
+  pure function of (my place, how many are playing), so every device can also draw what every other device is doing, and duck its band
+  under a line ANOTHER device sings. Parts change the moment the count changes; the band waits two bars at the top of each cycle.
+- THE CLOCK (the hard part): the `room` capability's PRESENCE (anyone admitted may set it; event topics are Editor-only by default). A
+  joining device pings the clock holder through its presence; the holder answers in its own presence with NTP's four times, the two
+  arrivals taken from the room's own `updatedAt` stamps so neither side's frame delay counts; the device keeps 40 answers and averages
+  the offsets of those within 15 ms of the fastest round trip. Audio is scheduled through `getOutputTimestamp()` (the sample heard now),
+  so each device's own output delay is corrected (Bluetooth on some browsers: not checked). The holder leaving hands the clock to the
+  earliest remaining device on the clock it already had; two pressing play at once resolve to the earlier wall-clock start. The screen
+  tells each device its own bound ("in step with the first device to within about N ms", half the fastest round trip).
+- `sync-test.js` (a stand-in room over BroadcastChannel between real browser tabs, clocks skewed by up to 5.1 s, per-sender delay and
+  jitter, order kept like a relay): five tabs, then the holder closed. 60 ms + up to 40 ms jitter each way: every clock within 2-10 ms of
+  the holder, 4 runs; 100 + 80: within 10 ms; 150 + 200 (brutal): within 38 ms, which fails the rig's 15 ms line and is printed as such.
+  CAUGHT on the way: (1) on a slow network a new ping left before the last answer came back and NO answer ever matched (followers fell
+  back to their own clocks, seconds apart): one ping in flight at a time. (2) A follower that could not sync started a second clock and
+  then fought the first: a device now never starts a clock while someone holds one. (3) Stamping the answer when the holder's frame got to
+  it, not when the ping arrived: up to 77 ms of error at the brutal setting, 38 ms with `updatedAt`.
+- EARS (whisper small per sung line, the film's offline mix of every device): every line 5 of 5 sung whole first; "nobody here" was heard
+  as an obscenity 4 of 5, so "nobody's here". Then the mix, 41/53 key words -> 53/53 in three steps: (1) the band ducks under any sung
+  line (pads x0.35, bass and drums x0.7, piano x0.6), wherever it is sung; (2) the lone answer ("I'm here" -> "I'll cheer you on") was
+  masked by the FIRST device's piano chord on exactly its notes (A, C): piano voiced an octave down; (3) under a five-device band the
+  question was heard "is everybody here": the band now waits two bars. Unseen room (3,3,5,5,7,7,2,1 devices per half-cycle): 58/58.
+  Heard as a question and its answer together, 21/21 and 28/28.
+LESSON (new, the mix): a part that masks a voice can be on ANOTHER device. When parts are split, the masking is still in the room.
+LESSON (new, the form): a song can be distributed. The clock is the instrument, and it needs its own rig before the music does.
+THE FILM is a room filling up, one device per half-cycle plan 1,1,2,2,3,4,5,6 (mine), seen from outside: every device's part mixed into
+one track with a pan per device, which no listener on the page will ever hear. The end card says so. 5,879 frames, 196 s, -10.0 LUFS, peak 0.89, 22 MB;
+the master heard whole (53/53 key words, 21/21 question-and-answer pairs).
+`live-test.js` (390 and 1280 px): alone with no room (the part for one), two tabs in a stand-in room (the second sees the first playing,
+joins as answer 1, sings "I'm here"; the first counts one again when it stops): all ok.
+NOT CHECKED: by ear; the real room (needs two signed-in devices of the artifact's organization: a public link cannot join the room);
+real network delay; Safari; Bluetooth output delay; a phone with its screen off; more than a handful of devices.
+Lyric sheet: `video/lyrics/is-anybody-here.txt`.
+Backed up: library/finals/here/{is-anybody-here.mp4, .wav, bank.mp3, bank.json, plan.json}.
+
+### Lend Me Your Voice (`video/lend/`: `voice.js`, `bank.py`, `lend-me-your-voice.html`, `capture.js`, `film.py`, `live-test.js`; a living page at https://claude.ai/artifact/AfAVevtTSZRuaeMt2UHFgQ (private until shared) and `out/lend/lend-me-your-voice.mp4`, 2:10, 1080x1920, $0 of Modal)
+The twelfth single ("keep pushing"): A SONG WHOSE ONLY SINGER IS THE LISTENER. The ladder so far: Out of the Noise was selected by my
+rules, You'll Never Hear This Again by novelty, If You Stay by one listener's attention, Is Anybody Here by the listeners present at once.
+This one is made OF the listener. The page asks for one word (the microphone, or a recording chosen as a file, or a stand-in voice), and
+builds a two-minute song out of it on the listener's own device: the word as said, then tuned onto the melody, stacked into three-part
+harmony, held as a choir made of one of its vowels, cut into a riff. A machine voice (sing.py) sings four lines; every other voice in the
+song is the listener's. Nothing is sent anywhere and nothing is kept: no db, no network after the page loads. "Keep it" makes an MP3 in the
+page (lamejs from cdnjs, loaded only on that press) and hands it to the `downloads` capability (WAV is not on its list).
+- THE ENGINE (`voice.js`, plain JS, about 250 lines): find the word (10 ms loudness, the loudest run of speech, gaps under 0.25 s joined);
+  YIN pitch on a 5 ms hop; a pitch mark on every period; TD-PSOLA (the voice's own periods, re-spaced, so the formants stay the speaker's).
+  A sung note keeps the consonants at their own speed and holds one vowel; the choir holds that vowel alone (a slow two-sine drift around
+  the hold point, so it is a held vowel and not a buzz); the riff is the word's attack. The melody's octave is chosen per voice (people
+  sing a little above their speaking pitch, so the aim is four semitones over it, and going down costs more than up): a low voice sings an
+  octave down. Held notes land within about 10 cents of the note (python YIN on the output, six voices).
+- THE SCORE (in the page): 45 bars, 92 bpm, Am F C G. The machine asks ("just lend me your voice"), the word comes back exactly as said,
+  then sung; the hook is the word on E C / A C / E G / D; "I'll give it back" answered by the word in harmony; a choir of one vowel under
+  the hook; a break where the word is cut into a riff and heard as said again; the machine asks again over two bare bars; the word climbs;
+  the hook with everything; "now it's yours", the word falling, and the word alone as said.
+- SPEED: the first build mixed everything in an OfflineAudioContext with ~550 sources: 29 s on this box before a note played (13 s with no
+  reverb and no compressor, so it was the sources). Now the page mixes the dry parts in plain arithmetic into three stems and runs reverb,
+  bus compressor and limiter live: 0.5 s of voice synthesis + 0.9 s of mixing. `live-test.js`: a spoken word to a playing song in 4.1 s from
+  the click, listening included. The MP3 and the film take one offline render of three stems (5-6 s).
+- CAUGHT: (1) a device whose audio runs at 44.1 kHz refused the 48 kHz reverb impulse and the song never started (headless Chromium here;
+  many real devices): the impulse is resampled to the context's rate, and a failure to start is now a message, not a hang. (2) "Lend me your
+  voice" was heard "let me hear your voice" 10 of 10 sung whole: "just lend me your voice", 18 of 18 over six melodies. "I'll give it back"
+  was "keep it" on three of six melodies: [72,71,69,69]. (3) In the mix the machine sat 16 dB under the band where "I'll give it back" was
+  lost (the page now reports a speech-band ratio per machine line in render mode): the drums duck to 0.5 under the machine's lines, the
+  riff to 0.1, the choir to 0.25. The second "just lend me your voice" was still heard "let me hear" over the choir: two bare bars there,
+  as at the top. (4) A vowel stretched over a second and a half turned "maybe" into "many" and "yes" into "yeah": a sung note now holds its
+  vowel at most 0.3 s longer than spoken (0.8 s on the long last notes); the choir does the long sustains. (5) Notes one beat apart
+  overlapped and the climb was heard "hullo-fun", then "I love it": one word every two beats. (6) A levelling of the word's syllables
+  (a vocal compressor's job) let a quiet second syllable live under the band, but turned the raw "maybe" into "baby": the word "exactly
+  as you said it" is now the unlevelled take.
+- EARS (whisper small, no context, on the page's own offline mix; each machine line whole and each group of the listener's word, pass if
+  the word is heard at least once): on the final build, six stand-in voices (kokoro), 7 machine lines + 16
+  groups of the word each: "hello" 23/23, "maybe" 22/23, "tomorrow" 22/23, "yes" 22/23 ("yeah" once), "banana" 16/23 (heard "buh-nem"
+  sung, right as said), "sunshine" 8/23. All 42 machine lines were heard right. The mastered film: 22/23 (one hook heard "to my, to my").
+  The stand-in "sunshine" (kokoro am_michael) is the failure: its "-shine" is a quarter of "sun"'s loudness and 65 ms long, whisper hears
+  "Sun-Chen", "Sun-jack", "Suncheon", and twice, early on, an obscenity. Even its raw take was misheard in the mix. I stopped tuning the
+  engine to one synthetic voice; a real word said into a microphone is the case that matters and it is not measured.
+LESSON (new, the form): the listener can be the material, not only the audience or the judge. The page's whole vocal is one word it has
+never been told and the AI never hears.
+LESSON (new, the mix): measure the voice against the band in the band that speech lives in. Energy said the machine was fine where whisper
+lost it; the kick and bass carry the energy and mask little.
+THE FILM: the word is "tomorrow", said by a synthetic voice (kokoro am_michael), a stand-in, and the card says so: I have never heard a
+person's voice go through this song. 2:10 (121 s of song + a 9 s card), 3,906 frames at 30 fps, mastered -10.1 LUFS, peak 0.89, 12 MB.
+`live-test.js` (390 and 1280 px, a fake microphone that "says" a stand-in word): 16 of 16 rows ok on the final build: the word to a playing song in 3.9 s from the click, a low voice sung an octave down, the song clock, Stop to the end card, keep hidden outside claude.ai, play again, lend another, a chosen recording, the stand-in (and the end card names it), a broken file, silence, a refused microphone, no page errors.
+NOT CHECKED: by ear; a real person's voice; a real microphone in a room (noise, echo, the page's own music on speakers is not playing while
+it listens, so no echo problem by design); Safari, Firefox, iOS (the microphone capability is off in the Claude mobile apps: a phone uses a
+recording or the stand-in); "keep it" inside claude.ai (the downloads capability is null outside it, so the button was only seen hidden);
+words of four or more syllables (three were: "tomorrow" fine, "banana" weak); languages other than English; a whisper, a shout, a song.
+Lyric sheet: `video/lyrics/lend-me-your-voice.txt`.
+Backed up: library/finals/lend/{lend-me-your-voice.mp4, .wav, bank.mp3, bank.json, stand.mp3, voice.js}.
+The page: the microphone and downloads capabilities are declared. A page that has just been allowed the microphone reloads, so the first press can
+fail with the refusal message: it now says to press again.

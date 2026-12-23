@@ -35639,3 +35639,93 @@ are therefore read per tick at matched cumulative ticks. Per leg (equal lengths)
   mean grade is 819-889, 0.22-0.23 of a random 12-input table, against #582's 0.55-0.57.
 - No universe under 1,000 at any final read (lowest 1,515); every reload restored 27 of 27, including the rerun after the restart.
   Establishment (raw, #601f) 596-2,750 a leg at the ceiling, mostly deep. 6.95 billion S in 7.9 hours.
+### #661 — THE REFLEX REGISTERS (4/5) ARE READ AND NOT USED, with a working positive control (`out-661/RESULT.md`)
+Asked by a reader of an old build: has anything started reading the cluster VM's registers 4/5 since the comment calling that address
+"the experiment now"? Today's engine, two worlds, 3 seeds, 3,000 ticks, counting EXECUTED cluster instructions: on 3 of 6 seed-worlds
+r4/r5 are read (6,645 to 398,296 executed reads), and on all 6 the world is bit-identical with the reflex severed or swapped for another
+cluster's. A planted reader that deposits r4 into the field at full strength makes intact and severed diverge on 6 of 6, so the null is not
+hollow. Zeroing every register after each cluster call changes nothing (no leakage). The ladder for this signal: DELIVERED, READ, not USED.
+**`#661b` CORRECTS THAT: ADDRESSED, NOT READ.** A value trace (world-identical) found every one of those "reads" but 699 is a BOUND opcode
+(238, 421, 426) whose slot holds no atom (genomes carry 0-1 slots): the instruction names r4/r5 and executes nothing. The 699 real reads
+(op 2, one seed-world) multiply into a register nothing uses before the program ends. Most of the addressing instructions ran with the reflex
+at zero anyway. The reading programs are spread (22-233 programs, as many lineages): hitchhikers, not a reader that spread. A planted reader
+through op 4 (the 0.0015-scaled action route) diverges on 6 of 6, so rounding is not what hides it. **A counter that keys on an
+instruction's source field counts ADDRESSING, not reading**: ops 5 and 6 index actions and memory with it, a bound op with an empty slot
+ignores it. The rung list for a signal: DELIVERED, ADDRESSED, READ, USED; this one stops at ADDRESSED.
+Engine session's digests on #584's engine (f3f11bbc1adc / sha1 ff8666fd9b92): TASKS c1e71539, 12 inputs 03137c5f, no TASKS 19a9b957 (all
+unchanged), and 8 inputs by `TASKS=1 TASK_NMAX=8 SEED=11 TICKS=2500` (a world that starts at five and opens to eight) cb245da6, was 1cd4ca31.
+
+### #660 — A THIRTEENTH INPUT IN A MATURE FIELD: opens at once, finds less (`out-660/`, design, one chained pair)
+From one mature 12-input field, TASK_NMAX 13 against 12, three chained 21-minute legs each, one arm alone per launch. 19 of 27 universes
+opened a 13th input in the first leg, all 27 by the second. Behind in every leg: count 0.74, 0.65, 0.68; deep 0.78, 0.68, 0.67; ticks
+level. ~~The loss is outputs per creature-tick (0.76x in leg 3), not speed, refusal or a full table.~~ **CORRECTED (`#662`): the loss
+is TICKS.** The rig's `K` and slot column 1 are LIFETIME ticks, so a leg's ticks are the difference between leg ends: B ran 0.78x and 0.77x
+A's ticks in legs 2-3 (12.8k and 12.4k against 16.3k and 16.1k summed over universes), and per creature-tick the two are level (outputs 29.0
+against 29.2, paid 24.0 against 24.2, deep 0.89x; `out-660/width-eff.js`). A 13-input word is twice the bits, and the tick pays for it. Establishment, which #510 found arrives
+after openings, was 0 in B for two legs against 2,451 in A, then 1,794 against 6,168. So in a mature field more width does not buy innovation
+or novelty at 63 minutes: the 12-input ceiling stays, on cost per tick, not on what a creature finds per tick.
+**A rig's `K` is a sum of lifetime ticks: a ratio of two arms' K from one saved field reads near 1 whatever the legs ran. Difference it.**
+(`#659`'s "ticks level" survives that check: its three arms' K differ by 232 and 630 on legs of about 15 thousand.)
+
+### #663 — THE PAID GRADE'S CEILING ABOVE 255, now that noise is refused: level; removed (`out-663/`, node)
+#627's null (a ceiling of 1023 pays incompressibility: what is new went to 0.8 of noise) had a cause #584 removed: pay is refused at half of
+noise everywhere a world opens. So the question was open again. TASK_ZMAX 4095 against 255, fresh default worlds, 3 seeds, 6,000 ticks
+(worlds at 10-11 inputs): count 1.01, 1.00, 0.99x; deep structured 0.98, 1.00, 0.95x; per CPU-second 0.95-0.98x; structured share of what is
+new identical (0.958, 0.993); the running mean paid grade rose (62 -> 71, 189 -> 254). Under the refusal a higher ceiling neither drifts
+toward noise nor buys anything: the knob is removed and the ceiling stays 255. `#659`'s second refusal line (`TASK_ZREFUSEW`) is removed too
+(0.88x count for 1.20x deep at the ceiling, one run each, below its bar). Both removals byte-identical (four digests).
+
+### #664 — the cluster VM in today's computing world: changes the trajectory, effect unresolved, cost under 1% (`out-664/`)
+After #661 (its reflex registers addressed, not read): does the cluster VM itself still change the computing world? Node, 3 seeds, 3,000
+ticks, the VM's body skipped: every digest differs (it draws), and the count moved 0.56x, 1.27x, 0.72x, inside node's draw-order spread
+(#397), so no direction. In a mature field's profile it is under 1% of the CPU (not in the top 25). Not worth a field pair; left as it is.
+
+### #665 — the phone world one input wider (TASK_NMAX 9 against 8): no (`out-665/`, node design)
+After #660 (width at 12 costs ticks), the cheap end: at 8 inputs words are 256 bits. Node, 3 seeds, 10,000 ticks, last 5,000, per CPU-second:
+deep structured (zQ) 1.17, 0.94, 1.23x; structured (zLo) 0.93, 0.82, 0.99x. Below the design's 1.3x on every seed: not proposed for a phone
+pair. The phone world's ceiling stays at 8.
+
+### #666 — PUB at the 12-input ceiling after the refusal: still earns its place (`out-666/`, design, one run each)
+TASK_PUB 2 (neighbours see only what is new) was kept at 12 inputs (#653) before noise was refused. Mature restarts, alone, 1,300 s: PUB off
+found 0.92x the new functions and 0.96x the deep ones on ~1.15x the ticks (more re-pay of known functions, twice as many copies refused).
+No set. **A single 21-minute mature run cannot read establishment**: a universe there runs 600-1,000 ticks and `estRoll` needs a later
+1,000-tick window; any establishment question at the ceiling needs chained legs.
+
+### #667 — is what is new built from what is known? A ruler (`out-667/`, node, world-identical probe)
+`probe-build2.js` splits each new function of span >= 6 on its top input and asks whether each half was ever recorded (its own unbounded
+record; the engine's is bounded by `TASK_SEENMAX` and at 8 inputs forgets in ~1,000 ticks, which confounded the first read). Fixed 8-input
+worlds, 3,500 ticks: shipped 16-19% have a recorded half (both 3%), slowly rising; payments shuffled 58-63% (both 15-19%) on a fiftieth of
+the novelty. Selected novelty is mostly new at its top split, not two recorded parts joined. **A ruler that asks "was this part seen" needs
+its own record: the engine's lifetime record is bounded.** The first design (opening worlds) had no control: shuffled worlds never open.
+Led to #668 (a MUX op).
+**Split by depth (`probe-build3.js`): the deep third of what is new (grade under a quarter of noise) has a recorded half 36-44% of the
+time and rising; the rest 2.5-5% (both halves ~0.1%).** Depth here comes with building on recorded parts; the shallow two-thirds is built
+from nothing the world kept. zQ is the count of the part of novelty that builds.
+
+### #668 — a MUX task op: no, removed (`out-668/`, node design)
+From #667: a choice between two known words costs four NANDs, so a cheap one might let the world join recorded parts. Seventh task op,
+dst = x ? dst : src. Node, 8 inputs, 4,000 ticks: count 1.37 / 1.43 / 0.54x, deep structured per CPU-second 1.07 / 0.89 / 0.70x, below the
+registered 1.3x on all three. More of the same count is what a cheaper join buys; it is not deeper. `digest.js` now prints `ev.mux`-style
+counters only where they exist (`mux` stays 0 in today's engine).
+
+### #670 — refusing pay at a quarter of noise (phone world): no, by far (`out-670/`, node design)
+From #667's split (the shallow two-thirds of what is new is built from nothing recorded): stop paying it. Deep new functions per
+CPU-second 0.18 / 0.51 / 0.16x, count 0.06-0.19x. ~~**The shallow paid functions are the stepping stones the deep ones are built on**:
+a part being shallow does not make it useless to what is built from it.~~ **FALSE, measured the same hour (`probe-build4.js`, 2 seeds):
+of the recorded halves that deep new functions reuse, 95-97% are themselves deep (under a quarter of noise for their span), 3-5% between a
+quarter and a half, none above.** Deep builds on deep (partly by construction: a function's grade is about the sum of its halves'). So
+the quarter line did not starve depth of parts; what it removed is two-thirds of the payments, the income that pays for births. An
+explanation offered for a null is a claim too, and here it lasted twenty minutes.
+
+### #671 — the building ruler in the engine (`TASK_BPROBE`, off by default, world-identical on and off)
+#667's question, sampled (1 key in 256) and per load, as ev counters a field rig reads (`bN`, `bH`, `bdN`, `bdH`). Calibrated against the
+exact probe: 0.279 against 0.287 for deep functions' halves, 0.135 against 0.137 for all. For the measuring session's next night: does the
+share rise over hours?
+**Read in fields (one each): the share of halves recorded within a load falls with width**: a fresh desktop field 0.85 at six inputs,
+0.61 at seven, 0.60 at eight; a mature 12-input field 0.019, flat through 21 minutes. At the ceiling new functions are rarely built on
+what the world itself paid for. The deep split is empty past nine inputs (the grade stops at 255; a quarter of noise at 12 is 952).
+**What this ruler counts, and what it does not:** reuse as a top-input COFACTOR (a half of the truth table that is itself a recorded
+function). Creatures build by NAND of read words (#391: 91-97% of new functions are built on words read off neighbours), and the halves of
+NAND(a,b) are NAND(a0,b0) and NAND(a1,b1), recorded only if that narrower combination was itself paid. So a low share at 12 inputs says
+new functions are not cofactor joins of recorded ones; it does not say they are not built from what neighbours made. Do not read #671 as
+"no building at the ceiling".

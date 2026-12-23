@@ -1,0 +1,24 @@
+  slice 3/3: rigs 49-73 of 73
+  harness-saturation.js      ok
+  harness-atrophy-probe.js   ok
+  harness-coupling.js        ok
+  harness-coupling-asym.js   ok
+  harness-alien-ablate.js    ok
+  harness-ablate-reflex.js   ok
+  harness-reflex-leaf.js     ok
+  harness-bridge.js          ok
+  harness-attractor.js       ok
+  harness-strata.js          ok
+  harness-orphans.js         ok
+  harness-variance.js        ok
+  bench-pairs.js             ok
+  harness-opexec.js          ok
+  vm-equiv.js                ok
+  harness-novelty.js         ok
+  harness-openup.js          ok
+  harness-sweep.js           ok
+  harness-variant.js         ok
+  harness-nfdsat.js          ok
+  harness-lawedge.js         ok
+  harness-lawtrial.js        ok
+  lab/port/pophold-test.js   

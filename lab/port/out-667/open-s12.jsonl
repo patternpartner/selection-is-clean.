@@ -1,0 +1,4 @@
+{"t":1000,"n":6,"newSpan6":1630,"eitherKnown":0.891,"bothKnown":0.503,"deepHalfKnown":0,"bothNew":0.109}
+{"t":2000,"n":6,"newSpan6":1110410,"eitherKnown":0.876,"bothKnown":0.546,"deepHalfKnown":0,"bothNew":0.124}
+{"t":3000,"n":7,"newSpan6":5865438,"eitherKnown":0.711,"bothKnown":0.255,"deepHalfKnown":0.001,"bothNew":0.289}
+{"t":4000,"n":8,"newSpan6":7304572,"eitherKnown":0.397,"bothKnown":0.115,"deepHalfKnown":0.297,"bothNew":0.603}

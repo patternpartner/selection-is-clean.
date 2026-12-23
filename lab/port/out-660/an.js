@@ -1,0 +1,2 @@
+const fs=require('fs');for(const f of fs.readdirSync('.').filter(f=>/-leg\d\.jsonl$/.test(f)).sort()){const R=fs.readFileSync(f,'utf8').trim().split('\n').map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(r=>r&&r.slots);if(!R.length)continue;const b=R[R.length-1];const s=k=>b.slots.reduce((t,x)=>t+((x[12]&&x[12][k])||0),0);
+console.log(f,'t',b.t,'S',(b.S/1e6).toFixed(1)+'M K',b.K,'zLo',(s('zLo')/1e6).toFixed(1),'zQ',(s('zQ')/1e6).toFixed(1),'est',s('est'),'n13',b.slots.filter(x=>x[10]>=13).length,'min',Math.min(...b.slots.map(x=>x[2])));}

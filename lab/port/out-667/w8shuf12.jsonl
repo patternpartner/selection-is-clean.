@@ -1,0 +1,11 @@
+{"t":500,"n":8,"newSpan6":65505,"eitherKnown":0.608,"bothKnown":0.153,"deepHalfKnown":0.403,"bothNew":0.392}
+{"t":1000,"n":8,"newSpan6":52583,"eitherKnown":0.653,"bothKnown":0.185,"deepHalfKnown":0.453,"bothNew":0.347}
+{"t":1500,"n":8,"newSpan6":48635,"eitherKnown":0.656,"bothKnown":0.202,"deepHalfKnown":0.456,"bothNew":0.344}
+{"t":2000,"n":8,"newSpan6":42242,"eitherKnown":0.647,"bothKnown":0.215,"deepHalfKnown":0.46,"bothNew":0.353}
+{"t":2500,"n":8,"newSpan6":46512,"eitherKnown":0.622,"bothKnown":0.208,"deepHalfKnown":0.444,"bothNew":0.378}
+{"t":3000,"n":8,"newSpan6":41936,"eitherKnown":0.623,"bothKnown":0.209,"deepHalfKnown":0.435,"bothNew":0.377}
+{"t":3500,"n":8,"newSpan6":41724,"eitherKnown":0.624,"bothKnown":0.197,"deepHalfKnown":0.433,"bothNew":0.376}
+{"t":4000,"n":8,"newSpan6":35213,"eitherKnown":0.63,"bothKnown":0.21,"deepHalfKnown":0.447,"bothNew":0.37}
+{"t":4500,"n":8,"newSpan6":32239,"eitherKnown":0.606,"bothKnown":0.202,"deepHalfKnown":0.431,"bothNew":0.394}
+{"t":5000,"n":8,"newSpan6":35427,"eitherKnown":0.531,"bothKnown":0.152,"deepHalfKnown":0.387,"bothNew":0.469}
+{"digest":"ed10f84f"}

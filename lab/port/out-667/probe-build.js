@@ -1,0 +1,26 @@
+// #667: IS WHAT IS NEW BUILT FROM WHAT IS KNOWN? For every new function of span >= 6 (at oLog, the one place a function joins the lifetime
+// record), split it on its top input and ask whether each half (a function of one input fewer, its own span reduced the engine's way) is
+// already in the universe's lifetime record (seen5Has). A world in which new functions increasingly reuse known halves is building; one in
+// which halves are new as often as wholes is searching. Reads only; draws nothing (the digest is printed to check that).
+// SEED= TICKS= EVERY= [TASKS=1 ...] node lab/port/out-667/probe-build.js
+const fs=require('fs'), path=require('path'); const ROOT=path.join(__dirname,'..','..','..');
+require(path.join(ROOT,'harness-env.js')).applyKnobs(globalThis); require(path.join(ROOT,'harness-env.js'))(globalThis);
+let code=fs.readFileSync(path.join(ROOT,'engine.html'),'utf8').match(/<script>([\s\S]*)<\/script>/)[1];
+const A="function oLog(k,z,m){"; if(code.split(A).length!==2)throw new Error('oLog marker');
+code=code.replace(A,A+" if(globalThis.__BL)__BL(); ");
+const Module=require('module'); const m=new Module('/tmp/r667.js'); m.filename='/tmp/r667.js'; m.paths=Module._nodeModulePaths('/tmp');
+m._compile(code+`
+;(function(){ const W={n:0,lo:0,hi:0,either:0,both:0,deepKnown:0,bothNew:0};
+  const span=(arr,off,mm)=>{ let w=1<<(mm-5); while(mm>5){ const h=w>>1; let eq=true; for(let x=0;x<h;x++) if(arr[off+x]!==arr[off+x+h]){ eq=false; break; } if(!eq)break; mm--; w=h; } return mm; };
+  globalThis.__BL=function(){ const src=oFLz>=0?oW:oF, off=oFLz>=0?oFLz:0; const mm=span(src,off,tNin); if(mm<6)return;
+    const h=1<<(mm-6); const m0=span(src,off,mm-1), m1=span(src,off+h,mm-1);
+    const k0=oKeyAt(src,off,m0), k1=oKeyAt(src,off+h,m1); const a=seen5Has(k0), b=seen5Has(k1);
+    W.n++; if(a)W.lo++; if(b)W.hi++; if(a||b)W.either++; if(a&&b)W.both++; if((a&&m0>=6)||(b&&m1>=6))W.deepKnown++; if(!a&&!b)W.bothNew++; };
+  globalThis.__BW=W; })();
+globalThis.__D=function(ticks){ const EV=+(process.env.EVERY||1000); const W=globalThis.__BW;
+  for(let t=1;t<=ticks;t++){ globalThis.__detMs+=5; try{loop();}catch(e){}
+    if(t%EV===0){ const o=TASK_OPEN?oExport():{n:5}; console.log(JSON.stringify({t,n:o.n,newSpan6:W.n,eitherKnown:+(W.either/Math.max(1,W.n)).toFixed(3),bothKnown:+(W.both/Math.max(1,W.n)).toFixed(3),deepHalfKnown:+(W.deepKnown/Math.max(1,W.n)).toFixed(3),bothNew:+(W.bothNew/Math.max(1,W.n)).toFixed(3)})); for(const k in W)W[k]=0; } }
+  const h=require('crypto').createHash('sha256'); const f=new Float64Array(4); for(let i=0;i<N;i++){ if(!palive[i])continue; f[0]=px[i]; f[1]=py[i]; f[2]=pE?pE[i]:0; f[3]=amp[i]; h.update(Buffer.from(f.buffer)); }
+  if(typeof tG!=='undefined'&&tG)h.update(Buffer.from(tG.buffer)); f[0]=Math.random(); h.update(Buffer.from(f.buffer)); console.log(JSON.stringify({digest:h.digest('hex').slice(0,8)})); };
+`,'/tmp/r667.js');
+globalThis.__D(parseInt(process.env.TICKS||'3000',10));
