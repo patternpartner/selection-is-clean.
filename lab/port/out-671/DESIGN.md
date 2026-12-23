@@ -6,3 +6,9 @@ functions 5,095,762 in both; share of deep functions' halves recorded 0.279 (sam
 bdN is small: one sampled half can be reused by thousands). Use: an engine copy with the default at 1, read bdH x 256 / (2 x bdN) leg by leg.
 The question for a night: does the share of what deep functions build on that the world itself recorded RISE over hours (building that
 accumulates), hold, or fall?
+
+## Mature 12-input field (restart of sw601/prof, alone, 1,300 s): share of halves recorded within the load ~0.019, FLAT
+0.0179 at 5 minutes, 0.0200 at 10, 0.0193 at 15, 0.0185 at 21 (168M new functions of span >= 6 read; the in-load record grows throughout).
+Per universe 0.000-0.057. At 12 inputs the deep split is empty: the engine's grade stops at 255 and a quarter of noise is 952, so bdN = bN.
+Against the 8-input node world (~0.29 within 1,500 ticks, rising) building on recorded halves at 12 inputs is about fifteen times rarer and
+does not rise within a leg. One run.
