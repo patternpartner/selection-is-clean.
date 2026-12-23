@@ -35854,3 +35854,15 @@ night (the counters were off).
 heard words, in all three universes. Against the fresh field's first leg the deep share fell 0.095 and the larger share of piles is about 0.86 of
 that (another field on another host, so the exact split is rough; the 0.76 to 0.994 is not). A pile is no shallower at seven hours than at
 one. **An old phone world has almost stopped answering what it hears; it only adds to what it already holds.**
+
+### #678 — PAY THAT FALLS AWAY TOWARD NOISE (`TASK_ZTENT`): 2.25x the deep functions from one saved field; the decision set is running
+**The cause it aims at.** Pay grows with the grade up to the refusal line (half a coin flip's grade) and is nothing past it, so the best-paid
+function is the last one before noise. ZTENT 1: pay peaks at a quarter and falls in a straight line to 1 at a half. Nothing paid is refused, and
+the index to the running mean keeps the total (income 1.02x, 1.15x), which is what #670's cut did not do (it lost two-thirds of all payments).
+**The pair** (`out-678/`, phone world, both arms from ONE 126-minute field, legs 2-3): deep 2.25x, count 1.11x, establishment 1.40x, refused as noise
+0.27x, all three universes ahead in every leg. Today's arm slid (deep share 0.226, 0.199, 0.179); ZTENT's rose (0.344, 0.379, 0.387).
+**Predicted and wrong**: that fewer new functions would come from piles of heard words. As many do (0.88); the piles stopped at structure (deep 0.36
+against 0.14) instead of walking on to noise.
+**Its weak point, checked**: the pay's peak is the ruler's line. Under an EIGHTH of noise, where the pay is already falling away from the peak, node
+reads 1.57x and 1.69x (`hist.js`). The building ruler, which the pay does not read, is in the decision set (`out-679/PREREG.md`).
+**Two arms from one saved state** (`lab/port/own-net.py`) agreed leg after leg where #674-#676's separately grown pairs swung: use it first.
