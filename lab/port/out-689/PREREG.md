@@ -1,4 +1,4 @@
-# #689: AS PROGRAMS GROW, DOES WHAT THEY DO GROW? (registered 05:02 UTC, after two design runs on seed 1, which do not count)
+# #689: AS PROGRAMS GROW, DOES WHAT THEY DO GROW? (registered 04:54 UTC, after two design runs on seed 1, which do not count)
 **Why.** Programs lengthen all night (#591, #686: about 16 to 23+), and length buys running time. If the added instructions carry function, creatures here are growing in functional complexity, which CLAUDE.md says they do
 not (#389, #438c). If not, the growth is padding that buys time.
 **Measure** (`knock.js`): a living creature from the top quarter of earners; each instruction in turn replaced by COPY(0,0), a step that changes nothing, so running time is equal; 20 creatures a knock-out and 12 x 20
