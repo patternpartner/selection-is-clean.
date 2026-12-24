@@ -1,4 +1,4 @@
-# #693: SHORT LIVES, THE DECISION SET (registered 09:31 UTC, before either pair started)
+# #693: SHORT LIVES, THE DECISION SET (registered 09:29 UTC, before either pair started)
 **Why.** #691: lives a fifth as long, 4.6x the generations. From one saved field, two hours: face to face in today's own engine B earned 1.58 of A's at one hour and is ahead at two (1.21, 1.87, third running); legs 4-6 count 1.306,
 deep 0.977, building 1.132. #692's lower pay peak did not help (0.897 deep), so pay stays as it is.
 **Arms**: A today's engine, B onset 25 / rate 0.8 / compaction every 10 ticks (`x-A.html`, `x-B.html`, byte-identical to #691's). Birth price held at 0.25 in both (law trials have spoiled three sets). Phone world (`#long`).
