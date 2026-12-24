@@ -35987,3 +35987,7 @@ four and stay there, and creatures then collect 3,500-3,870 of the 4,095 payment
 ### #683 — FEWER PAYMENTS (1,023 for 4,095), a design pair from one saved field: the same finds for 0.41x the payments, no deeper (`out-683/DESIGN.md`; running on)
 Legs 2-3, the two universes without a birth-price trial: count 0.99, deep 1.03, building share 1.23, establishment 1.34. Deep share 1.04 (needed 1.2): FAILED. **Scarce payments select against repetition**: 76-91% of
 payments go to new functions against 28-34%. I predicted depth; the record says thrift. A LAW TRIAL of BIRTH_ENERGY_COST (0.25 to 1.44) took one universe to 298 creatures, the third experiment it has spoiled.
+
+**#683, leg 6: passes its rule thinly.** Step from hour one to hour two per unit of running time: A 1.036 / 1.244 / 0.899, B 1.086 / 1.062 / 1.031, so two of B's universes above 1.05 on both rulers against one of A's;
+the MEANS are level (1.060, 1.050). Legs 4-6: count 1.06, deep 1.01, building share 0.76, payments 0.40. Face to face, B's creatures earn a third of A's under A's cap and 1.07-1.23 of A's under B's: specialists, not
+better. One of A's universes went backward (0.927 raw), so one universe's step swings by a tenth and the 1.05 line is inside that. Carried to one fresh pair as registered (`#684`, `out-684/PREREG.md`, run as #592); expected to drop.
