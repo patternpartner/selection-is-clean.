@@ -1,0 +1,4 @@
+264  ABROAD  collective 1.265 in_u0-1 1.328  in_u0-2 1.267  in_u1-1 1.233  in_u1-2 1.234
+264  ABROAD  u0         1.550 in_collective-1 1.508  in_collective-2 1.592  in_u1-1 1.517  in_u1-2 1.583
+264  ABROAD  u1         1.333 in_collective-1 1.323  in_collective-2 1.304  in_u0-1 1.331  in_u0-2 1.376
+264  ABROAD  GEO 1.377 of 3

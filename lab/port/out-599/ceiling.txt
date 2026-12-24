@@ -1,0 +1,24 @@
+n02 leg 2 collective ze 36.22 paid/steps 0.263 income/step 9.52 of 29 = 0.328
+n02 leg 2 u0         ze 40.70 paid/steps 0.267 income/step 10.88 of 29 = 0.375
+n02 leg 2 u1         ze 32.71 paid/steps 0.284 income/step 9.29 of 29 = 0.320
+n05 leg 5 collective ze 38.97 paid/steps 0.405 income/step 15.78 of 29 = 0.544
+n05 leg 5 u0         ze 43.85 paid/steps 0.357 income/step 15.67 of 29 = 0.540
+n05 leg 5 u1         ze 43.25 paid/steps 0.438 income/step 18.92 of 29 = 0.653
+n08 leg 8 collective ze 41.02 paid/steps 0.432 income/step 17.71 of 29 = 0.611
+n08 leg 8 u0         ze 44.26 paid/steps 0.431 income/step 19.06 of 29 = 0.657
+n08 leg 8 u1         ze 44.06 paid/steps 0.448 income/step 19.75 of 29 = 0.681
+n11 leg 11 collective ze 42.30 paid/steps 0.401 income/step 16.97 of 29 = 0.585
+n11 leg 11 u0         ze 44.55 paid/steps 0.427 income/step 19.01 of 29 = 0.655
+n11 leg 11 u1         ze 42.18 paid/steps 0.390 income/step 16.46 of 29 = 0.567
+n14 leg 14 collective ze 28.19 paid/steps 0.421 income/step 11.86 of 29 = 0.409
+n14 leg 14 u0         ze 41.87 paid/steps 0.389 income/step 16.28 of 29 = 0.561
+n14 leg 14 u1         ze 36.82 paid/steps 0.303 income/step 11.15 of 29 = 0.385
+n17 leg 17 collective ze 42.07 paid/steps 0.425 income/step 17.88 of 29 = 0.616
+n17 leg 17 u0         ze 39.84 paid/steps 0.387 income/step 15.40 of 29 = 0.531
+n17 leg 17 u1         ze 34.97 paid/steps 0.302 income/step 10.55 of 29 = 0.364
+n20 leg 20 collective ze 41.53 paid/steps 0.415 income/step 17.24 of 29 = 0.594
+n20 leg 20 u0         ze 46.08 paid/steps 0.384 income/step 17.71 of 29 = 0.611
+n20 leg 20 u1         ze 37.57 paid/steps 0.302 income/step 11.34 of 29 = 0.391
+collective after save 3 (n08 17.71): max later 17.88 rise 1.010 holds
+u0         after save 3 (n08 19.06): max later 19.01 rise 0.997 holds
+u1         after save 3 (n08 19.75): max later 16.46 rise 0.833 holds

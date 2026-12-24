@@ -36139,6 +36139,33 @@ new functions 28.8k / 30.9k / 29.3k / 31.6k / 35.9k a tick; a tick costs 1.00 / 
 B's programs carry more of the working parts too (NAND 3.7 against 2.5, READ 1.6 against 1.0, u0, whole programs, not pared). FASTER holds; **the deep guard fails**: legs 2-3 count 1.03, deep 0.87, building 1.14, on 0.60 of the
 creature-ticks by leg 3. What is new sits nearer noise in B. A better climber of the pay finds the pay's faults sooner; #692 (run as #596) asks whether a peak at an eighth of noise cures it. One pair, one saved field, nothing shipped.
 
+## #597 (measuring session): #693's pair N, short lives on FRESH phone fields — stopped after leg 5, as ruled
+Registration `lab/port/out-693/PREREG.md` (engine session, 09:29 UTC). A = today's engine (x-A sha1 16b59a14c3ed), B = lives a fifth as long (x-B 3457fb83e637: `REPL_ONSET` 25, `REPL_SCALE` 0.8, compaction
+every 10 ticks), both from founders, empty profiles, two cores each (`SWAP=0`), machine otherwise idle, one host (v5705), 09:31-11:35 UTC. Read with `out-693/pool.js` (results `out-693/N`).
+| B/A | leg 1 | 2 | 3 | 4 | 5 | legs 1-3 | legs 4-5 |
+|---|---|---|---|---|---|---|---|
+| count | 0.971 | 0.663 | 0.705 | 0.858 | 1.007 | **0.764** | 0.926 |
+| deep | 0.883 | 0.863 | 0.750 | 0.992 | 1.185 | 0.825 | 1.079 |
+| building | 0.865 | 0.745 | 0.712 | 0.845 | 0.837 | 0.791 | 0.841 |
+Establishment 0.21-0.41 every leg; B ran 0.59-0.76 of A's runs. Lowest universe 1,551 (B) and 1,554 (A). **The engine session ruled #693 NOT SHIPPED on line 3** (legs 1-3 count pooled with its pair F
+0.818, needs 0.85; F alone 0.908), so this pair stopped after leg 5 and its contests were not run. Short lives cost a fresh field its first hour and catch up on deep by hours two to three; building stays
+behind throughout. #598 (#695) continues from this pair's arm A after leg 5.
+
+## #598 (measuring session): #695's pair N2, lives shortened in a GROWN phone world — skill in A's engine 1.086 (needs 1.10), finds legs 4-6 under the line
+Registration `lab/port/out-695/PREREG.md` (engine session, 10:58 UTC). Both arms from copies of ONE save: #597's arm A (today's world) after its leg 5, about 105 minutes of a fresh field (lifetime K ~69.3k,
+every universe past 10,000 ticks), to `/home/user/f695-{A,B}/prof`, Singletons removed; the population restored on boot. A = today's engine (x-A sha1 16b59a14c3ed), B = lives a fifth as long (x-B 3457fb83e637).
+Six 21-minute legs, two cores each (`SWAP=0`), machine otherwise idle, one host (v5705), 11:16-13:27 UTC. Results `out-695/N` (`pool.txt`, `contests.txt`).
+| B/A | leg 1 | 2 | 3 | 4 | 5 | 6 | legs 1-3 | legs 4-6 | line |
+|---|---|---|---|---|---|---|---|---|---|
+| count | 0.998 | 1.064 | 0.932 | 0.938 | 0.999 | 0.963 | 0.999 | **0.966** | 1.00 (4-6), 0.85 (1-3) |
+| deep | 0.933 | 1.056 | 1.035 | 0.820 | 0.947 | 1.035 | 1.008 | **0.933** | 0.95 (4-6), 0.85 (1-3) |
+| building | 0.917 | 0.957 | 1.166 | 1.032 | 0.619 | 0.718 | 1.001 | **0.773** | 0.95 (4-6) |
+Under an eighth 0.952 (legs 4-6), establishment 0.48, B ran 0.77 of A's runs. Lowest universe 1,570 (A), 1,598 (B).
+**Skill at leg 6, B's creatures against A's, half and half, both homes, two seeds** (`out-681/n2A`, `n2264`; 30 runs, no errs, nulls 0.996-1.026):
+- in A's own engine: 1.135 / 1.177 / 0.958, **geometric mean 1.086** (line 1.10);
+- at 264 equal steps: 1.487 / 1.219 / 0.985, **1.212** (line 1.05).
+On this pair alone: the change-over hour costs nothing (legs 1-3 at 1.00), but legs 4-6 miss count, deep and building, and skill misses in A's engine. The ruling is the engine session's, pooled with its
+pair F2; by #695's own rule any failure closes shorter lives for this engine. **Ruled by the engine session (13:51 UTC): NOT SHIPPED on line 2** (both pairs pooled, legs 4-6 count 0.979, deep 0.902, building 0.861; legs 1-3 1.015 / 0.995). Shorter lives are closed. One universe (u1) did not improve under short lives in either meeting (0.958, 0.985).
 ### #691, hour two — the lead is kept, not extended (`out-691/PREREG.md`)
 Legs 4-6 pooled: count 1.306, deep 0.977, building 1.132, under an eighth 0.718, establishment 0.750. Face to face in today's engine 1.213 / 1.865 / 1.266 (1.42; 1.58 an hour earlier). Gained in hour two at 264 equal steps: B 1.079, A
 1.076. So short lives bought one large step in the first hour and then climbed like today's world. #692 (run as #596): pay peaking at an eighth, deep 0.897, no. The decision set on fresh fields is #693, running.
@@ -36153,6 +36180,23 @@ creatures live in and are paid by, but the same question applies to them: agains
 Two pairs of fresh phone fields, three legs each (stopped when no later leg could change the verdict). Pooled B/A: count 0.818 (0.85 needed), deep 0.793, under an eighth 0.732, steps 0.85, creature-ticks 0.70. Pair F 0.908, pair N
 0.764. The cost is early: B holds seven inputs where A holds eight at 21 minutes, and its ticks are dearer all along. #691's field was already an hour old when lives were shortened, and there the same legs read 1.02: `#695` tests that
 condition with its own rule and two new pairs, from one saved field each. If it fails, shorter lives are closed.
+
+## #599 (measuring session; the engine session's #696 on a second lineage): on #590's night skill TRAVELS (1.377 in strangers' worlds) and the income ceiling HOLDS from hour three
+Saves: `/home/user/p591` (records from COPIES of `p590-snap` leg02..leg20, 44 to 440 minutes, 66 apart), the ZTENT phone night of #590. No field run. Rule from the engine session's message (13:51 UTC), fixed before
+either part was read: SKILL TRAVELS if the geometric mean is at least 1.15 and above 1 in all three universes; the CEILING HOLDS if no universe's income per step rises more than 10% after the third save.
+**Part 1, the ceiling** (`lab/port/out-599/ceiling.js`, `ceiling.txt`): income per step = the save's `world.open.ze` (pay per payment) x paid/steps (that leg's ev counters, last sample), against 58 x 0.5 = 29.
+| save (min) | 44 | 110 | 176 | 242 | 308 | 374 | 440 |
+|---|---|---|---|---|---|---|---|
+| collective | 9.52 | 15.78 | 17.71 | 16.97 | 11.86 | 17.88 | 17.24 |
+| u0 | 10.88 | 15.67 | 19.06 | 19.01 | 16.28 | 15.40 | 17.71 |
+| u1 | 9.29 | 18.92 | 19.75 | 16.46 | 11.15 | 10.55 | 11.34 |
+After the third save (176 min) the largest later value is 1.010, 0.997 and 0.833 of it: **HOLDS** in all three. Income per step climbs to 0.61-0.68 of the ceiling by hour three and stays there or below (u1 falls to 0.36-0.39;
+the dip at 308 min in two universes is a low `ze` that save, 28.19 and 36.82). paid/steps rose 0.26-0.28 -> 0.43-0.45 by hour three, `ze` 33-41 -> 41-44: both parts of income stopped together.
+**Part 2, skill abroad** (`out-599/set.sh`, `contests.txt`; `out-681/contest.js` with `HOMEF`, from the engine branch; `INDEX=out-686/x-264.html`, 264 equal steps; X = the 44-minute save, Y = the 440-minute save of the
+SAME universe, the home is ANOTHER universe's 440-minute world: two foreign homes a universe, seeds 1 and 2; 12 runs, no errs):
+collective 1.265 (1.233-1.328), u0 1.550 (1.508-1.592), u1 1.333 (1.304-1.376); **geometric mean 1.377, every run above 1.23: SKILL TRAVELS.** The engine session's lineage read 1.75 abroad; this second
+lineage agrees in direction at a smaller size. So late creatures are better in a world none of them grew in, while their income per step had stopped rising hours before: what improves after hour three is
+not the pay a creature can draw from its own world. Note u1: its income per step fell to 0.39 of the ceiling at home, and its late creatures still beat its early ones 1.33x abroad.
 
 ### #696 — ARE LATER CREATURES BETTER, OR ONLY BETTER AT HOME? Better: 1.75x in a stranger's world at equal running time (`lab/port/out-696/PREREG.md`)
 #694's memorisers beat their own past for 1,500 generations and gained nothing on strangers, so the same doubt was put to this engine's creatures. Hour one (63 minutes) against hour eight (504) of one lineage of fields, half and half, in
