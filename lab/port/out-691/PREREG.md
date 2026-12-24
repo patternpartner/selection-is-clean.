@@ -25,3 +25,10 @@ Guards on legs 4-6 pooled as registered (count and deep 0.95, building 0.90, 500
 - Guards hold and B still beats A away (1.03): decision set on fresh fields, short lives as they are; #692's peak joins it only if its own rule says GO.
 - Deep still fails: short lives go to a decision set only together with a pay curve that passes #692. If #692 fails too, short lives wait for one.
 - B no longer ahead away: the lead was a burst; dropped, whatever the guards say.
+
+## Leg 6 (09:52 UTC): the guards hold, B is still ahead away: decision set (`out-693/PREREG.md`)
+Legs 4-6 pooled B/A: count 1.306, deep 0.977, building 1.132, under an eighth 0.718, establishment 0.750, steps 1.024, lowest 1,607.
+Face to face: in A's engine 1.213 / 1.865 / 1.266, **1.420** (1.581 at leg 3); in B's 1.233 / 1.817 / 1.371, 1.454.
+**What each arm gained in the second hour, at 264 equal steps: B 0.973 / 1.168 / 1.105 (1.079), A 0.979 / 1.042 / 1.223 (1.076). THE SAME.** So the lead was made in the first hour (1.59 against 0.97) and carried, not
+extended. Either B ran ahead to where the climb gets hard (#690: one small pump answers the whole task; #682: a pump has a ceiling), or that hour was a one-off release. A steady 4.6x faster climb it is not.
+The two steps in A's engine were stopped unrun: no line of the rule reads them, and the machine was wanted for the fresh pair.
