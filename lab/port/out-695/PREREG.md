@@ -16,3 +16,4 @@ field: A goes on as today, B's lives are short from there. Six legs of 21 minute
 - `draft.patch` checked before leg 4 (SEED=11 TICKS=600): 8 inputs, off f9d43fa9 = engine f9d43fa9; on but before 10,000 ticks f9d43fa9 (same world); on from tick 0 23bfc68e = arm B's constants; 12 inputs 6b82beef = engine. Not applied.
 - The age test reads `genome.totalTicks`, which is saved, so a reload does not make an old world young again.
 - Line 3 (12:35 UTC): F2 count 1.043, deep 0.977; N2 count 0.999, deep 1.008: it holds. F2 leg 4: count 1.027, deep 0.851, building 0.832.
+- Late legs so far (12:57 UTC): F2 leg 4 deep 0.851, leg 5 0.792; N2 leg 4 0.820. Pooled count 0.973, deep 0.820 (0.95 needed). Leg 6 runs because the set is registered.
