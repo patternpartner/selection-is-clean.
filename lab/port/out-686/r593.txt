@@ -1,0 +1,16 @@
+eqn2 collective earns 0.885 (0.915 0.847 0.897 0.881) payments 0.790 each 1.120 null 1.006 runs 4
+eqn2 u0         earns 1.152 (1.161 1.149 1.172 1.127) payments 0.950 each 1.213 null 0.991 runs 4
+eqn2 u1         earns 0.653 (0.624 0.664 0.668 0.657) payments 0.796 each 0.820 null 1.004 runs 4
+eqn2 GEO 0.873 of 3 universes
+eqn6 collective earns 1.022 (1 1.069 1.026 0.995) payments 0.852 each 1.200 null 0.979 runs 4
+eqn6 u0         earns 1.259 (1.248 1.288 1.242 1.258) payments 1.007 each 1.250 null 1.015 runs 4
+eqn6 u1         earns 0.608 (0.586 0.626 0.581 0.642) payments 0.672 each 0.905 null 0.986 runs 4
+eqn6 GEO 0.922 of 3 universes
+eqn1 collective earns 1.104 (1.094 1.121 1.102 1.1) payments 1.036 each 1.066 null 0.979 runs 4
+eqn1 u0         earns 1.073 (1.059 1.077 1.054 1.103) payments 1.039 each 1.033 null 1.015 runs 4
+eqn1 u1         earns 0.894 (0.891 0.889 0.894 0.901) payments 0.874 each 1.023 null 0.986 runs 4
+eqn1 GEO 1.019 of 3 universes
+eqn0 collective earns 1.476 (1.474 1.504 1.509 1.419) payments 1.636 each 0.902 null 0.975 runs 4
+eqn0 u0         earns 1.314 (1.292 1.316 1.306 1.342) payments 1.338 each 0.982 null 0.992 runs 4
+eqn0 u1         earns 1.378 (1.354 1.376 1.362 1.421) payments 1.508 each 0.914 null 1.021 runs 4
+eqn0 GEO 1.388 of 3 universes
