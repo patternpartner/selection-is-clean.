@@ -36060,7 +36060,7 @@ earnings are the ruler and no length division. 60 runs, no errs, nulls 0.975-1.0
 | eqn1 | 110>242 | 1.104 | 1.073 | 0.894 | 1.019 |
 | **eqn2** | **242>374** | **0.885** | **1.152** | **0.653** | **0.873** |
 | eqn6 | 110>440 | 1.022 | 1.259 | 0.608 | 0.922 |
-**TURNED OVER HERE TOO** (the registered step: geometric mean 0.873 under 1.00, and two universes under 1.00). Every run of a universe sits on the same side of 1 (collective 0.847-0.915, u1 0.624-0.668,
+**[WITHDRAWN by #595: at 264 steps this step reads 1.192; 176 steps cut late creatures short.]** **TURNED OVER HERE TOO** (the registered step: geometric mean 0.873 under 1.00, and two universes under 1.00). Every run of a universe sits on the same side of 1 (collective 0.847-0.915, u1 0.624-0.668,
 u0 1.127-1.172). u1 on its own: 0.894, 0.653 and 0.608 over the long step; with #591's dividing it read 0.768, so dividing by length was close and if anything kind to it. u0 alone kept growing (1.07,
 1.15, 1.26 long). By payments and value, the later creatures' losses are mostly fewer payments (eqn2 payments 0.79-0.95, value each 0.82-1.21).
 **With #686 that is two fields that agree**: at equal time skill rises for the first two to four hours and then the later creatures are WORSE than the earlier in two of three universes, while #591's
@@ -36088,3 +36088,16 @@ creatures evolved with longer runs and 176 cuts them short. So "skill turned ove
 
 ### #688 — the decision set for equal running time: WITHDRAWN before it ran (`out-688/PREREG.md`)
 At 264 steps B gained 1.056 over the common ancestors and A 1.105, where 176 read 1.153 and 1.036: each arm is better near the allowance it lived under. What is left is 1.08x the finds on one pair, below what two pairs resolve.
+
+## #595 (measuring session): #593 again at 264 steps — #593's TURNED OVER is WITHDRAWN (it was the ruler)
+The engine session found (#686's correction, 04:54 UTC) that 176 steps cuts late, longer programs short. The same three later contests on the same saves (`/home/user/p591`, from copies of `p590-snap`),
+`INDEX=lab/port/out-686/x-264.html` (sha1 96459be37028: every creature 264 steps), labels `out-681/e264n1`, `e264n2`, `e264n6`; 45 runs, no errs, nulls 0.952-1.010 (`out-686/r595.txt`). Raw earnings:
+| step | minutes | collective | u0 | u1 | geo | at 176 steps (#593) |
+|---|---|---|---|---|---|---|
+| e264n1 | 110>242 | 1.142 | 1.057 | 1.121 | 1.106 | 1.019 |
+| **e264n2** | **242>374** | **1.261** | **1.374** | **0.976** | **1.192** | **0.873** |
+| e264n6 | 110>440 | 1.467 | 1.475 | 1.174 | 1.364 | 0.922 |
+**e264n2's geometric mean is 1.192, at or above 1.00: #593's TURNED OVER is withdrawn, as the engine session's message said it would be.** Two of three universes above 1.25 on the late step and
+u1 level (0.957-1.002); u1's long step, 0.608 at 176 steps, is 1.174 at 264. The night agrees with the engine session's field: at equal running time long enough for everyone, later creatures beat
+earlier through 7.3 hours. #593's table stands as what 176 steps measures, which is mostly the cut. **A fixed allowance shorter than the creatures' own runs is not "equal time": it is a handicap on whoever
+grew longest**, and the late creatures are the ones that grew.
