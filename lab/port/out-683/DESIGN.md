@@ -32,3 +32,15 @@ Raw / per unit of running time, collective, u0, u1. A: 1.233, 1.155, 1.048 / 1.1
 (two of three). In B payments per creature FELL (0.84-0.93) and each was worth more (1.19-1.36). As noted above, a first hour under a new rule is expected to show this.
 **Decides at leg 6 (registered 23:30 UTC)**: the step from leg 3 to leg 6 inside each arm. B is carried to fresh fields if at least two of its universes are above 1.05 BOTH raw and per unit, and more of
 them than in A. Else DROP the cap and keep what it taught. My expectation: B stalls too, against its own ceiling (1,023 payments, already 0.8-0.9 of them new).
+
+## RESULT AT LEG 6: PASSES ITS RULE, THINLY. Carried to a fresh field, as registered
+Leg 3 to leg 6 inside each arm, collective / u0 / u1, raw then per unit of running time:
+| | raw | per unit | above 1.05 on both | geo per unit |
+|---|---|---|---|---|
+| A, 4,095 | 1.046 / 1.284 / 0.927 | 1.036 / 1.244 / 0.899 | one (u0) | 1.050 |
+| B, 1,023 | 1.105 / 1.139 / 1.042 | 1.086 / 1.062 / 1.031 | two | 1.060 |
+Two against one is what the rule asked, so it passes. **The mean gain is the same (1.060 against 1.050)**: the pass is a count over a line, with u0 at 1.062. My expectation (B stalls) was wrong; so
+would be a claim that B adapts faster. A's u1 went BACKWARD (0.927 raw, all four runs 0.92-0.94): a step per universe swings by a tenth or more either way, which the 1.05 line does not allow for.
+Legs 4-6, all three universes, B over A: count 1.062, deep 1.007, under an eighth 0.851, **building share 0.760**, establishment 1.359, runs 1.57, payments 0.398.
+**Face to face at leg 6 (not in the rule)**: B's creatures against A's, same age and ancestor. Under A's cap B's earn 0.33 / 0.35 / 0.41 of A's; under B's cap 1.07 / 1.08 / 1.23. B's are specialists
+in thrift: they announce a quarter as many paid words, each worth 1.2-1.5x. Neither is simply better.
