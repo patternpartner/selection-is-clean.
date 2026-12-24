@@ -35991,3 +35991,8 @@ payments go to new functions against 28-34%. I predicted depth; the record says 
 **#683, leg 6: passes its rule thinly.** Step from hour one to hour two per unit of running time: A 1.036 / 1.244 / 0.899, B 1.086 / 1.062 / 1.031, so two of B's universes above 1.05 on both rulers against one of A's;
 the MEANS are level (1.060, 1.050). Legs 4-6: count 1.06, deep 1.01, building share 0.76, payments 0.40. Face to face, B's creatures earn a third of A's under A's cap and 1.07-1.23 of A's under B's: specialists, not
 better. One of A's universes went backward (0.927 raw), so one universe's step swings by a tenth and the 1.05 line is inside that. Carried to one fresh pair as registered (`#684`, `out-684/PREREG.md`, run as #592); expected to drop.
+
+### #685 — why nothing that travels between universes takes hold: a stock has to be COMMON (`out-685/DESIGN.md`, contests, engine unchanged)
+Universes already send each other whole creatures. Their programs stay 80-96% different (0.05-0.16 at home). A stranger of the same age earns 0.16-0.53 of the locals as one of 17 (12 of 12), 0.51-0.79 as one of 100, 0.74-1.00 of
+300 and 0.88-1.07 at half; paid as often, less each time. Arriving together lifts 100 of them 1.31x (median) and still under the locals. No colony mechanism built. A universe's own later creatures keep their edge as 17 (u0 1.21-1.29),
+so improvement can spread at home. **#681's "running out" is refuted twice** (a fourth step here, five in #591: raw 1.05-1.13 an hour through hour seven, cumulative, most of it longer programs given more steps).

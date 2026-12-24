@@ -14,3 +14,9 @@ Together over scattered 1.05, 1.53, 1.35, 1.70, 1.15, 1.26 (median 1.31; 1.5x in
 **A second question, written 01:32 UTC before any run: can an IMPROVED LOCAL spread when rare?** #683 arm A, leg 6's creatures (later) into leg 3's world, 17 and 100 scattered, two seeds; at half they earned 1.05, 1.28, 0.93.
 If later creatures that win at half earn UNDER 0.9 when rare (u0 and collective, medians), then a universe's own improvement also has to be carried by a crowd, and #681's half-and-half contest overstates what
 a rare improvement is worth. If they earn 1.0 or more, a universe's kin over an hour still speak one language, and the barrier is between stocks only.
+
+## RESULT: A STOCK HAS TO BE COMMON; a colony is NOT built
+At 300 (18% of a world) together over scattered 1.06, 1.10, 0.99, 1.00, 1.10, 1.21 (median 1.08), both near the locals' income (together 0.82-1.05, scattered 0.74-1.00). The deficit goes with NUMBERS more than nearness:
+scattered 17: 0.16-0.53; 100: 0.51-0.79; 300: 0.74-1.00; half: 0.88-1.07. No stock is better than another by enough at the same age for a traveller to be worth much, so moving colonies has little to carry.
+**Rare improved locals**: u0 (1.28 at half) 1.29, 1.21 as 17 and 1.24, 1.22 as 100: full advantage when rare. Collective (1.05 at half) 0.91, 0.74 as 17, 1.07, 0.97 as 100. Median of the four at 17 is 1.06: over an hour a
+universe's kin still speak one language and an improvement can spread alone, with the collective a partial exception. The barrier is between stocks. One field, 250 ticks, two seeds each.

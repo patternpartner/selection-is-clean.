@@ -689,6 +689,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   out-earn the earlier. Later won 36 of 36. The takeover share saturates, so read income per creature-tick over the first 250 ticks, and DIVIDE BY PROGRAM LENGTH (a longer program is given more
   steps; my first figures were overstated by it). Per unit of running time, one field, hour by hour: 1.28, 1.12, 1.03, 1.05. After an hour of random payment creatures earn under 0.01 of their ancestors.
   **Novelty per leg held while this fell, so a novelty count does not show adaptation.** From three points I said it halves hourly and was nearly over; the fourth did not agree. Slowed, not shown to end.
+  **`#591`: over a seven-hour night the gain went on, 1.05-1.13 an hour raw, and gains add up** (hour two's creatures against hour seven's 1.25-1.58). Most of the late gain is LENGTH: a program of n
+  instructions is given 8n steps, so longer earns more and makes every tick dearer; per unit of running time the late steps are 0.97-1.08.
+  **`#685`: a stock must be common to earn**: strangers from another universe earn 0.16-0.53 of the locals as 17 of 1,700 and level at half; universes are separate stocks. Do not build migration without reading it.
   **`#682`: throughput has a ceiling**: about one paid word per two steps at most; phone fields climb to 0.39-0.46 by hours three to four and stay. Better single births: 3 of 1,380 mutants, no verdict.
   **`#683` (design pair, running on): 1,023 payments for 4,095 gave the same finds for 0.41x the payments, no deeper** (deep share 1.04x, needed 1.2). Scarce payments select against REPETITION.
   **Hold BIRTH_ENERGY_COST still in a decision set**: a law trial of it has now spoiled three (#579, #658, #683).
