@@ -36359,3 +36359,25 @@ Arm B makes the circuits matter: INPUT goes on past the bare inputs to the funct
   My own run of it was lost with the container; the measuring session's, on N4's saves, stands for both.
 
 ## #703 — OWN SKILLS AS RAW MATERIAL, JUDGED ON STRUCTURE, FROM FOUNDERS (registered, pairs F5 and N5) (`lab/port/out-703/`)
+
+## #805 (measuring session; #702's pair N4): two parents and own skills as INPUT, six legs — line 1 holds, line 2 fails on count; establishment is fresh but mostly a load effect
+Registration `lab/port/out-702/PREREG.md` (engine session). A = two parents (x-A sha1 9a1c8e27d364, today's world with circuits growing beside it), B = two parents and the creature's own skills after the bare inputs in INPUT
+(x-B 436ec9e5b705). Start: #804's arm A after leg 3, copied to both arms. Six legs of 21 minutes, 16:53-19:02 UTC 24 Dec, two cores an arm, machine otherwise idle, one host. Results `lab/port/out-702/N`. Every leg: 8 inputs in all
+six universes, lifetime ticks continued (151k -> 157.5k in leg 1), lowest B universe 1,499 (leg 4).
+| leg | asks held, A (collective / u0 / u1) | B | B/A count | B/A deep | ticks B/A |
+|---|---|---|---|---|---|
+| 1 | 4.16 / 3.73 / 10.91 | 3.16 / 3.31 / 8.92 | 0.966 | 0.995 | 1.025 |
+| 2 | 7.52 / 7.14 / 17.34 | 6.52 / 7.20 / 15.64 | 0.873 | 1.162 | 1.029 |
+| 3 | 9.24 / 9.51 / 22.91 | 10.08 / 10.46 / 21.46 | 0.850 | 0.925 | 0.937 |
+| 4 | 13.27 / 13.15 / 29.07 | 12.55 / 15.96 / 26.36 | 0.843 | 0.935 | 0.898 |
+| 5 | 16.14 / 14.88 / 33.11 | 16.16 / 18.20 / 29.60 | 0.904 | 1.040 | 0.947 |
+| 6 | 17.83 / 16.23 / 36.85 | 17.76 / 21.81 / 32.39 | 0.927 | 1.215 | 0.947 |
+Legs 4-6 B/A: count 0.891, deep 1.065, under an eighth of noise 2.19, paid 0.922. **Line 1 (grows) holds**: every B universe >= 8 at leg 6, mean 18.29 -> 23.99 (1.31x, >= 1.2). But A, with no link, grew 1.28x: the growth is the
+second parent's. **Line 2 (no harm) fails on count** (0.891 < 0.95). Most of the count loss is ticks (B/A 0.90-0.95 in legs 3-6; new per payment 0.95-0.99). Ruled with F4 by the engine session: B dropped, nothing ships;
+#703 re-registers it on structure from founders.
+**Establishment** (field counters, per universe; legs 2 and 5 read ~0 in u0 and the collective in BOTH arms, the window placement #702 names): from leg 4 B establishes 2-9x A in every universe that reads. **The unbroken probe**
+(`out-702/fresh.js`, the engine session's, on N4's B-L6 saves, each run under both engines, ~3,000-4,300 ticks at three at once; `out-702/N/fresh`): what establishes is FRESH (sampled 1 in 64: 73 fresh, 2 refound, 0 again, both engines).
+But nearly all of it falls in the first two windows after the LOAD (u0 852 / 1,157, u1 278 / 719, collective 401 / 458 under A / B; B/A 1.6-2.0x there), and after that 0-140 a window and level (later windows A 23 / 169 / 1, B 42 / 144 / 1).
+No universe starts with an established pool. So a field leg's establishment, every leg being a reload, is mostly that post-load burst, and B's establishment gain should be read as a load effect until a running universe shows it.
+**My own probe** (`out-702/recycle.js`, the same idea, keyed on births into the bounded set): its JS Map shadow hit 2^24 inside the first 1,000 ticks (a mature 8-input universe pays ~61 million distinct functions a 1,000 ticks); rebuilt on a 2^32-bit
+bitset, it matched an unhooked copy at tick 1,000 (19 / 19 established) and was stopped for the engine session's sampled probe. **A probe's unbounded record must be sampled or a bitset here**: a Map overflow inside the pay hook is swallowed by the engine.
