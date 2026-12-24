@@ -36019,3 +36019,8 @@ Per unit of running time, collective / u0 / u1 (raw in brackets), * = above 1.05
   then a few percent per hour, uneven, with a universe going backward on about one step in five. Nothing here says it ends by 7.3 hours; nothing says it keeps the first hour's pace either.
 - **What this changes:** "adaptation stops after the first hours" is not supported (the last three steps' geometric means are 1.05, 1.08, 1.05 per unit and 1.07-1.13 raw), and "adaptation continues" is not shown by
   the registered rule (3 of 5). With a universe-step swinging by a tenth on four runs, a 1.05 line on three universes resolves the first hour and not the rest. One field, one night, three universes.
+
+### #685 — why nothing that travels between universes takes hold: a stock has to be COMMON (`out-685/DESIGN.md`, contests, engine unchanged)
+Universes already send each other whole creatures. Their programs stay 80-96% different (0.05-0.16 at home). A stranger of the same age earns 0.16-0.53 of the locals as one of 17 (12 of 12), 0.51-0.79 as one of 100, 0.74-1.00 of
+300 and 0.88-1.07 at half; paid as often, less each time. Arriving together lifts 100 of them 1.31x (median) and still under the locals. No colony mechanism built. A universe's own later creatures keep their edge as 17 (u0 1.21-1.29),
+so improvement can spread at home. **#681's "running out" is refuted twice** (a fourth step here, five in #591: raw 1.05-1.13 an hour through hour seven, cumulative, most of it longer programs given more steps).
