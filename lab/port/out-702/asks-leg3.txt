@@ -1,0 +1,6 @@
+A-L3-collective    creatures 1797 generation 56 kinds 1350 | asks held 18.40 best 22 level sum 46.9 | mastered 47 top 5 held by a tenth 25 top 4 | length 91.0 best works 68 of 100
+A-L3-u0            creatures 1648 generation 43 kinds 1191 | asks held 13.35 best 16 level sum 43.3 | mastered 32 top 6 held by a tenth 18 top 5 | length 76.8 best works 43 of 84
+A-L3-u1            creatures 1755 generation 60 kinds 1300 | asks held 15.00 best 16 level sum 43.8 | mastered 40 top 5 held by a tenth 17 top 5 | length 82.8 best works 41 of 70
+B-L3-collective    creatures 1647 generation 54 kinds 1240 | asks held 16.31 best 19 level sum 43.8 | mastered 39 top 4 held by a tenth 18 top 4 | length 89.4 best works 53 of 100
+B-L3-u0            creatures 1648 generation 48 kinds 1224 | asks held 16.71 best 19 level sum 52.3 | mastered 35 top 5 held by a tenth 23 top 5 | length 101.0 best works 48 of 108
+B-L3-u1            creatures 1766 generation 56 kinds 1331 | asks held 17.42 best 19 level sum 54.3 | mastered 41 top 6 held by a tenth 29 top 6 | length 100.4 best works 45 of 93
