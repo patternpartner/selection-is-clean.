@@ -732,6 +732,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#691` (one pair, not shipped): GENERATION TIME WAS HOLDING ADAPTATION BACK.** A parent is 360-420 ticks old at a birth, so a night is about a hundred generations. Lives a fifth as long (`REPL_ONSET` 25, `REPL_SCALE` 0.8, `compact()`
   every 10 ticks) made creatures that earn 1.58 of today's in today's own world after an hour, and 1.59 over their ancestors at equal running time against today's 0.97. Deep finds fell to 0.87. `#541`'s null was on new functions only:
   **a null is a null on the ruler it was read with.**
+  Hour two: both climbed alike (1.08 at equal time), the lead kept (1.42) and count 1.31x, deep 0.98x. **`#693`: from FOUNDERS it was refused**: 0.818 of the first hour's finds over two pairs of fresh fields (0.85 needed); the last
+  inputs open later and ticks are dearer. `#695` (running) shortens lives only once a world has lived 10,000 ticks.
+  **`#694`: a prediction game (matching pennies with inherited strategies) refused in a one-second model, nothing built.** Later strategies beat earlier ones for 1,500 generations and it was memorising: no gain against strangers.
+  **Model a creature-level game first, and test it against strangers and a separately bred line**: "later beats earlier" is true of memorisers too.
 
 ## Every session removes or proves something — not only adds
 

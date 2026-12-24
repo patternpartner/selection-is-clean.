@@ -1,0 +1,11 @@
+10596c10596
+< const REPL_T=0.5, REPL_ONSET=150, REPL_SCALE=0.02;   // #273: a replicator's life is short, so evolution gets generations: median life about 400 ticks at lifespanBias 1
+---
+> const REPL_T=0.5; let REPL_ONSET=150, REPL_SCALE=0.02, COMPACT_N=45;   /* #693: REPL_FAST moves these three */   // #273: a replicator's life is short, so evolution gets generations: median life about 400 ticks at lifespanBias 1
+11132a11133,11134
+> /* #693: REPL_FAST=1 - lives a fifth as long, so 4.6x the generations: a parent is about 80 ticks old at a birth, not 360-420. The dead's slots are freed every 10 ticks, not 45, or births would wait for them. */
+> const REPL_FAST=TASK_OPEN&&(__tk('__REPL_FAST',TASK_NMAX<=9?1:0)|0)!==0; if(REPL_FAST){ REPL_ONSET=25; REPL_SCALE=0.8; COMPACT_N=10; }
+30778c30780
+<   if(tick%45===0)compact();
+---
+>   if(tick%COMPACT_N===0)compact();
