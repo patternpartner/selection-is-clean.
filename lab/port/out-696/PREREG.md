@@ -12,3 +12,4 @@ its stock of words. So "creatures get better" may mean "they fit their own stock
 ## RESULT at equal steps (11:23 UTC): SKILL TRAVELS
 Hour eight against hour one in a foreign universe's world, 264 steps for everyone, four runs a universe, all clean: 1.327 / 2.611 / 1.535, geometric mean **1.746** (1.15 needed, above 1 in all three needed). The two foreign homes agree
 within 5% for each universe. The meeting at home and today's engine are run in the next gaps, beside this and not for the rule.
+**At home, same allowance (11:49 UTC):** 1.323 / 2.588 / 1.496, geometric mean 1.724. Abroad 1.746. The whole gain travels.

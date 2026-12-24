@@ -36158,3 +36158,4 @@ condition with its own rule and two new pairs, from one saved field each. If it 
 #694's memorisers beat their own past for 1,500 generations and gained nothing on strangers, so the same doubt was put to this engine's creatures. Hour one (63 minutes) against hour eight (504) of one lineage of fields, half and half, in
 ANOTHER universe's world (its ground, record and germline), 264 steps for every creature: collective 1.327, u0 2.611, u1 1.535, geometric mean 1.746; two foreign homes and two seeds each, agreeing within 5%. By the registered rule:
 SKILL TRAVELS. What selection has made over a night is not only fit to a universe's own stock of words. Limits: one lineage of fields; both sides bring their own registers, so what stays foreign is the ground and the record.
+The same meeting at home, same allowance: 1.323 / 2.588 / 1.496, geometric mean 1.724, so none of the gain is home advantage.
