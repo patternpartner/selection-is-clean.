@@ -759,7 +759,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   do a thing makes creatures swap skills for ever; pay that ADDS UP makes them collect. They come to do MORE things, no single one harder (#802). Ranked into births it cost the everyday work 8%: **births are one budget; two traits ranked
   together starve each other.** **`#702`: the circuit gets its own parent** (the most able of seven
   askers) and grows beside today's world at no cost, 18-32 things a creature in two hours. Fed back as INPUT it gave count 0.95x and 0.89x, structure under an
-  eighth of noise 1.9x and 2.2x: failed the count rule it was registered on, not shipped. `#703` re-registers it on structure from founders.
+  eighth of noise 1.9x and 2.2x: failed the count rule it was registered on, not shipped. **`#703`: on structure, from founders, it failed too** (count 0.77x, deep 0.79x,
+  deepest 1.02x): the lead was a second hour, not a level. Own skills as raw material are closed.
 
 ## Every session removes or proves something — not only adds
 
