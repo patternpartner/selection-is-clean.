@@ -36050,6 +36050,24 @@ so improvement can spread at home. **#681's "running out" is refuted twice** (a 
 Every creature given 176 steps whatever its length. Geometric means 1.35 (63>126 minutes), 1.13 (126>252), 0.97 (252>378); hour six against hour two met directly 1.18, 1.51 and **0.81** (u1). A program of n instructions
 is given 8n steps, so length buys time whether it is used well or not. `#687` (running): the same world with equal steps for everyone, from one saved field, six legs, decided by meeting face to face.
 
+## #593 (measuring session): #686 on #590's night — at EQUAL RUNNING TIME the night TURNED OVER too
+Registration `lab/port/out-686/PREREG-593.md`. Saves: the records in `/home/user/p591` (n02..n20), each extracted from a COPY of `/home/user/p590-snap/leg02..leg20` (#591; the snapshots themselves never opened),
+saved at about 44, 110, 176, 242, 308, 374 and 440 minutes. Contests by `out-681/earn.sh` with `INDEX=lab/port/out-686/x-eq.html` (sha1 123d489e7d8d: every creature 176 steps whatever its length), so raw
+earnings are the ruler and no length division. 60 runs, no errs, nulls 0.975-1.021. Read with `an-earn.js` (`out-686/r593.txt`).
+| step | minutes | collective | u0 | u1 | geometric mean |
+|---|---|---|---|---|---|
+| eqn0 | 44>110 | 1.476 | 1.314 | 1.378 | 1.388 |
+| eqn1 | 110>242 | 1.104 | 1.073 | 0.894 | 1.019 |
+| **eqn2** | **242>374** | **0.885** | **1.152** | **0.653** | **0.873** |
+| eqn6 | 110>440 | 1.022 | 1.259 | 0.608 | 0.922 |
+**TURNED OVER HERE TOO** (the registered step: geometric mean 0.873 under 1.00, and two universes under 1.00). Every run of a universe sits on the same side of 1 (collective 0.847-0.915, u1 0.624-0.668,
+u0 1.127-1.172). u1 on its own: 0.894, 0.653 and 0.608 over the long step; with #591's dividing it read 0.768, so dividing by length was close and if anything kind to it. u0 alone kept growing (1.07,
+1.15, 1.26 long). By payments and value, the later creatures' losses are mostly fewer payments (eqn2 payments 0.79-0.95, value each 0.82-1.21).
+**With #686 that is two fields that agree**: at equal time skill rises for the first two to four hours and then the later creatures are WORSE than the earlier in two of three universes, while #591's
+per-unit and raw readings never fell as far (length buys time). Novelty in the night (#590) did not fall with it. One night, three universes; what it changes is what is said about #686's one field.
+
 ### #687 — EQUAL RUNNING TIME (176 steps for every creature, for 8 x length): passes its rule on one pair from a 378-minute field; decision set registered (`out-687/PREREG.md`, `out-688/PREREG.md`)
 #593 found #686's turn-over in a second field (242>374 minutes 0.873 at equal steps). With equal time while it evolves: legs 4-6 B/A count 1.084, deep 1.084, building 1.097, on 0.923x the steps. At equal steps B's creatures
 earn 1.110 / 1.220 / 1.223 of A's, and in today's engine 0.809 / 1.014 / 0.995. Against their common ancestors B gained 1.153 (all three universes), A 1.036. One pair. The decision: a fresh field and #590's night field.
+**CORRECTED within the hour: the turn-over is largely the ruler.** #686's last step (252>378 minutes) at 264 steps, above anyone's own allowance, reads 1.071 (0.886 / 1.247 / 1.114) where 176 steps read 0.974 (u1 0.862). Late
+creatures evolved with longer runs and 176 cuts them short. So "skill turned over" in #686 and #593 is NOT shown (the collective alone still falls), and #687's 176-step readings favour the arm that lived at 176.
