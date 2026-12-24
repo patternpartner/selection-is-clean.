@@ -719,6 +719,12 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   price) is weaker for it. **Design in a field**: it sums 31 universes and one engine's fields vary by about 15%, so ONE pair of
   fields showed what six node worlds could not. Decide there too; the two regimes match in area since `#396`.
 
+  **`#689`-`#690`: an instruction whose loss costs nothing is not one that does nothing.** Single knock-outs called two thirds of a late program idle; all of those off together left a fifth of the income. The smallest working version of
+  a creature went 10 to 13 instructions over eight hours, mostly more OUTPUTs: at every age it is `READ, NAND, OUT, NAND, OUT, LOOP`. The depth is in the words passed; one small pump answers the whole task.
+  **`#691` (one pair, not shipped): GENERATION TIME WAS HOLDING ADAPTATION BACK.** A parent is 360-420 ticks old at a birth, so a night is about a hundred generations. Lives a fifth as long (`REPL_ONSET` 25, `REPL_SCALE` 0.8, `compact()`
+  every 10 ticks) made creatures that earn 1.58 of today's in today's own world after an hour, and 1.59 over their ancestors at equal running time against today's 0.97. Deep finds fell to 0.87. `#541`'s null was on new functions only:
+  **a null is a null on the ruler it was read with.**
+
 ## Every session removes or proves something — not only adds
 
 This project grew by accretion: 32k lines, ~270 genes, 427 opcodes (9 carry 90% of all instructions), the

@@ -36093,3 +36093,8 @@ task**: what is left for a creature to evolve is to pump faster, which has a cei
 ### #691 — HOW LONG IS A GENERATION? 363-421 ticks at a birth; lives a fifth as long give 4.6x the generations for almost nothing (node; the field pair is running, `lab/port/out-691/PREREG.md`)
 `gen.js`, one universe of a four-hour field, 600 ticks: parent's age 363 / 219 / 130 / 79 / 44; births a tick 4.1 / 8.1 / 13.8 / 23.8 / 46.3; living 1,660-1,690 throughout; income a creature-tick 46.2 / 48.3 / 46.7 / 50.8 / 52.0;
 new functions 28.8k / 30.9k / 29.3k / 31.6k / 35.9k a tick; a tick costs 1.00 / 1.04 / 1.07 / 1.10 / 1.16.
+
+**#691, the field pair at leg 3 (63 minutes from one saved field; running on to leg 6).** Lives a fifth as long. Income per creature-tick, geometric mean of three universes, four runs each: B against A 1.58 in A's OWN engine
+(1.25 / 2.19 / 1.44) and 1.52 in B's; over the common ancestors B 1.99 and 2.02, A 1.32 and 1.25; at 264 equal steps B 1.59, A 0.97. So in that hour today's world gained by length alone and short lives gained in work per step.
+B's programs carry more of the working parts too (NAND 3.7 against 2.5, READ 1.6 against 1.0, u0, whole programs, not pared). FASTER holds; **the deep guard fails**: legs 2-3 count 1.03, deep 0.87, building 1.14, on 0.60 of the
+creature-ticks by leg 3. What is new sits nearer noise in B. A better climber of the pay finds the pay's faults sooner; #692 (run as #596) asks whether a peak at an eighth of noise cures it. One pair, one saved field, nothing shipped.
