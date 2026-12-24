@@ -36357,5 +36357,10 @@ Arm B makes the circuits matter: INPUT goes on past the bare inputs to the funct
   says there that its ruler was chosen after these two pairs.
 - **Establishment cannot be read off a field leg**: it counts in 1,000-tick windows and a leg gives a universe 1,400-2,700 ticks, so a leg reads near 0 in either arm by where the windows fall. `fresh.js` runs a saved universe on without a break instead.
   My own run of it was lost with the container; the measuring session's, on N4's saves, stands for both.
+- **ESTABLISHMENT IS NO RULER FOR A CHAINED FIELD: it is mostly the reload.** The measuring session ran N4's three universes on without a break (`out-702/N/fresh`). Per 1,000 ticks: 280-1,160 in the first full window after the load, then 0-140 for the
+  rest of the run, in both engines; B/A 1.6-2.0x in the burst and level after it. Read in the engine: a snapshot keeps programs, ground, circuits and the lifetime record, but not the words in creatures' registers nor the payment table. So at every
+  load the whole population starts again from the bare inputs together, makes the same early words together, and these pass 50 payments. #702's "establishment 2-9x" is a load effect.
+- **And "fresh" is not shown.** The probe found 73 of 75 sampled establishments not paid earlier IN ITS OWN RUN. The burst comes first in that run, and the lifetime set holds 4 million of the hundreds of millions a universe has found, so words found
+  long ago and forgotten would read as fresh there. Every per-leg establishment figure of a chained field (#565 on) carries this.
 
 ## #703 — OWN SKILLS AS RAW MATERIAL, JUDGED ON STRUCTURE, FROM FOUNDERS (registered, pairs F5 and N5) (`lab/port/out-703/`)
