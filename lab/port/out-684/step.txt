@@ -1,0 +1,9 @@
+A collective raw 1.258 len 1.223 per unit 1.028 null 1.000 runs 4 (per run 1.045 1.010 1.061 0.997)
+A u0         raw 1.557 len 1.189 per unit 1.309 null 1.018 runs 4 (per run 1.297 1.308 1.312 1.319)
+A u1         raw 1.164 len 1.192 per unit 0.977 null 0.992 runs 4 (per run 0.980 0.971 0.989 0.966)
+A MEAN STEP per unit 1.095 raw 1.316 of 3 universes
+B collective raw 1.044 len 1.048 per unit 0.996 null 0.993 runs 4 (per run 1.014 0.992 0.991 0.988)
+B u0         raw 1.133 len 1.031 per unit 1.099 null 1.009 runs 4 (per run 1.094 1.110 1.085 1.107)
+B u1         raw 1.100 len 1.147 per unit 0.960 null 1.003 runs 4 (per run 0.960 0.964 0.971 0.943)
+B MEAN STEP per unit 1.016 raw 1.092 of 3 universes
+B 1.016 against A + 0.05 = 1.145 -> DROP (mean step)

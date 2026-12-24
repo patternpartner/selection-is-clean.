@@ -36020,6 +36020,27 @@ Per unit of running time, collective / u0 / u1 (raw in brackets), * = above 1.05
 - **What this changes:** "adaptation stops after the first hours" is not supported (the last three steps' geometric means are 1.05, 1.08, 1.05 per unit and 1.07-1.13 raw), and "adaptation continues" is not shown by
   the registered rule (3 of 5). With a universe-step swinging by a tenth on four runs, a 1.05 line on three universes resolves the first hour and not the rest. One field, one night, three universes.
 
+## #592 (measuring session; the engine session's #684): a payment cap of 1,023 on a FRESH phone field — DROP, on the mean step alone, with every field guard passed
+Registration `lab/port/out-684/PREREG.md` (A = today's engine x-A.html sha1 16b59a14c3ed, 4,095 payments; B = x-B.html 52adb55e241c, 1,023; BIRTH_ENERGY_COST held at 0.25 in both). Six 21-minute legs, both arms
+side by side under `own-net.py`, two cores each, from empty profiles, all on one host (kernel v5705, `legN.host`), 01:17-03:24 UTC. Profiles copied after legs 3 and 6; #681's contest, leg 3 against leg 6,
+inside each arm under its own engine (`/home/user/p592/run.sh`, labels `out-681/r592A`, `r592B`; 30 runs, no errs; nulls 0.992-1.018).
+
+**The field (legs 4-6 pooled, `out-684/pool46.js`, B/A):** count 1.219, deep (zQ) 1.426, under an eighth 1.022, building (deep-half share) 0.972, establishment 0.931; payments 0.419, income 0.546.
+Lowest B universe at a leg's end 1,596 (all six universes in both arms 1,546-1,795 throughout). Per leg the building share was 0.82, 0.95, 1.17 (legs 4, 5, 6): leg 4 alone would have dropped it.
+Every field line passes: building 0.972 (needs 0.85), deep 1.426 (0.95), count 1.219 (0.90), no universe under 500.
+
+**The mean step (`out-684/step.js`, per unit of running time, leg 3 against leg 6, about 63 minutes):**
+| | collective | u0 | u1 | geometric mean (raw) |
+|---|---|---|---|---|
+| A | 1.028 | 1.309 | 0.977 | **1.095** (1.316) |
+| B | 0.996 | 1.099 | 0.960 | **1.016** (1.092) |
+B needed 1.145 (A + 0.05) and is 1.016: **DROP**, as the registration expected. One universe in each arm went backward on the step (u1: A's 0.966-0.989 in all four runs, B's 0.943-0.971).
+Program length grew less under the cap (B 1.03-1.15 against A 1.19-1.22), so B's creatures also gained less raw (1.09 against 1.32).
+
+**What this says.** The cap finds MORE and deeper functions in the field (1.22x, 1.43x, the design pair said level) on 0.42x the payments: thrift again (#683: new per paid 0.92-0.93 under B against
+0.31-0.36 under A at leg 6). And its creatures improve LESS over the same hour. So the two rulers split: the cap buys novelty per payment and costs adaptation. By the registered rule the adaptation ruler decides,
+so the cap is dropped and no second pair runs. One fresh pair; the mean-step line sits inside a universe-step's ~0.1 swing (#591), which made it lean toward DROP, and it was not close here (0.079 short of A alone).
+
 ### #685 — why nothing that travels between universes takes hold: a stock has to be COMMON (`out-685/DESIGN.md`, contests, engine unchanged)
 Universes already send each other whole creatures. Their programs stay 80-96% different (0.05-0.16 at home). A stranger of the same age earns 0.16-0.53 of the locals as one of 17 (12 of 12), 0.51-0.79 as one of 100, 0.74-1.00 of
 300 and 0.88-1.07 at half; paid as often, less each time. Arriving together lifts 100 of them 1.31x (median) and still under the locals. No colony mechanism built. A universe's own later creatures keep their edge as 17 (u0 1.21-1.29),
