@@ -10,3 +10,9 @@ file has said since #438 that organisms do not grow and need not (about 16 instr
 4. SEEN: it is drawn. A viewer can see that a universe's creatures have grown between one hour and the next, without a panel, and drawing it costs under 2% of ticks.
 - All four: ships as the phone world's default (`TASK_ASK=0` restores).  1 fails: a first-hours climb, not growth; kept as a draft, not shipped.  2 fails: drift; removed.  3 or 4 fails: mended if it is speed, size or drawing, and read again.
 **The claim if it ships, in full**: inherited, selected growth in the number of different functions an organism does for as long as measured (3.5 hours). NOT that any one thing gets harder (#802: it does not), and NOT that the words get any richer for it.
+
+## Results as they come (nothing ruled until all four lines are in)
+- Line 1, F5's arm A: asks held 31.1 / 33.0 / 48.0 at leg 5, 38.7 / 42.1 / 59.7 at leg 8, 43.6 / 47.3 / 64.3 at leg 10: 1.38x, three of three above leg 8. HOLDS for F5; N5 to come.
+- Line 3, digests equal at 5 and 8 inputs (f828ee74, f9d43fa9). Speed, both from copies of F5's arm A after leg 10, `x-draw.html` over the shipped engine: creature-ticks 1.013, ticks 1.018, new 0.995, deep 0.996 (this includes the drawing, line 4's cost).
+  Snapshot as it is stored (gzipped): 1.018 / 1.028 / 1.045x, before the lifetime record that is stored beside it, which only lowers the ratio. Ungzipped 1.09-1.14x.
+- Line 4: drawn, `drawing.png`. The first version obeyed `#cleanart`, which every field universe runs under, and never showed in a field.
