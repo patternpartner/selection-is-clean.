@@ -1,0 +1,12 @@
+# #704: ORGANISMS THAT GROW, AT NO COST (registered 24 Dec 21:20 UTC; F5 legs 1-5 and N5 legs 1-2 seen, no leg from 6 on)
+**What it is**: arm A of #702 and #703, whatever becomes of arm B. The world of words is today's, byte for byte. Beside it each creature inherits a circuit of its own, the world asks for functions put together from what a tenth of the living can already
+do, and a newborn's circuit comes from the most able of seven asking for a birth that tick. Nothing it does reaches the words, so it cannot raise or lower what a universe finds. **What it would add to the artwork** is something it has never had: this
+file has said since #438 that organisms do not grow and need not (about 16 instructions at every age, #690). These do.
+**Why it is not decoration**: circuits have their own heirs, and who has them is decided by what a circuit does. It decides nothing about who is born into the world of words, and the notes must say so.
+**Rule**
+1. GOES ON GROWING, read on arm A of F5 and N5 as they come: asks held a creature at leg 10, in the mean over universes, at least 1.25x leg 5 in each pair, and higher at leg 10 than at leg 8 in at least 5 of the 6 universes.
+2. IT IS THE ASKING: a copy with nothing paid (`TASK_ASKB=0`, so the parent is a random asker and only drift is left), from founders, holds under a tenth of the paid arm's asks at the same leg (leg 3 is enough).
+3. FREE: TASKS digests at 5 and 8 inputs equal the shipped engine's; a reload brings back every circuit; in one field pair against the shipped engine, creature-ticks at least 0.97x; a universe's saved snapshot at most 1.1x.
+4. SEEN: it is drawn. A viewer can see that a universe's creatures have grown between one hour and the next, without a panel, and drawing it costs under 2% of ticks.
+- All four: ships as the phone world's default (`TASK_ASK=0` restores).  1 fails: a first-hours climb, not growth; kept as a draft, not shipped.  2 fails: drift; removed.  3 or 4 fails: mended if it is speed, size or drawing, and read again.
+**The claim if it ships, in full**: inherited, selected growth in the number of different functions an organism does for as long as measured (3.5 hours). NOT that any one thing gets harder (#802: it does not), and NOT that the words get any richer for it.
