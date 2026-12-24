@@ -36153,3 +36153,8 @@ creatures live in and are paid by, but the same question applies to them: agains
 Two pairs of fresh phone fields, three legs each (stopped when no later leg could change the verdict). Pooled B/A: count 0.818 (0.85 needed), deep 0.793, under an eighth 0.732, steps 0.85, creature-ticks 0.70. Pair F 0.908, pair N
 0.764. The cost is early: B holds seven inputs where A holds eight at 21 minutes, and its ticks are dearer all along. #691's field was already an hour old when lives were shortened, and there the same legs read 1.02: `#695` tests that
 condition with its own rule and two new pairs, from one saved field each. If it fails, shorter lives are closed.
+
+### #696 — ARE LATER CREATURES BETTER, OR ONLY BETTER AT HOME? Better: 1.75x in a stranger's world at equal running time (`lab/port/out-696/PREREG.md`)
+#694's memorisers beat their own past for 1,500 generations and gained nothing on strangers, so the same doubt was put to this engine's creatures. Hour one (63 minutes) against hour eight (504) of one lineage of fields, half and half, in
+ANOTHER universe's world (its ground, record and germline), 264 steps for every creature: collective 1.327, u0 2.611, u1 1.535, geometric mean 1.746; two foreign homes and two seeds each, agreeing within 5%. By the registered rule:
+SKILL TRAVELS. What selection has made over a night is not only fit to a universe's own stock of words. Limits: one lineage of fields; both sides bring their own registers, so what stays foreign is the ground and the record.

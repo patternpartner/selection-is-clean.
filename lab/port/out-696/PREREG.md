@@ -8,3 +8,7 @@ its stock of words. So "creatures get better" may mean "they fit their own stock
 - under 1.05: what they gained was fit to their own stock; every adaptation line in CLAUDE.md gets that sentence.
 - between: PARTLY; the share that travels is reported.
 **Limit**: the two sides bring their own registers and soon fill the place with their own words, so a foreign home fades within an epoch or two; the ground and the record are what stay foreign.
+
+## RESULT at equal steps (11:23 UTC): SKILL TRAVELS
+Hour eight against hour one in a foreign universe's world, 264 steps for everyone, four runs a universe, all clean: 1.327 / 2.611 / 1.535, geometric mean **1.746** (1.15 needed, above 1 in all three needed). The two foreign homes agree
+within 5% for each universe. The meeting at home and today's engine are run in the next gaps, beside this and not for the rule.

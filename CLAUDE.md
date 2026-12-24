@@ -733,6 +733,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   inputs open later and ticks are dearer. `#695` (running) shortens lives only once a world has lived 10,000 ticks.
   **`#694`: a prediction game (matching pennies with inherited strategies) refused in a one-second model, nothing built.** Later strategies beat earlier ones for 1,500 generations and it was memorising: no gain against strangers.
   **Model a creature-level game first, and test it against strangers and a separately bred line**: "later beats earlier" is true of memorisers too.
+  **`#696`: THIS WORLD'S CREATURES PASS THAT TEST.** Hour eight against hour one, in another universe's world, at equal running time: 1.75x the income (1.33 / 2.61 / 1.54; one lineage of fields). The gain is skill that travels, not fit to
+  their own stock (`contest.js HOMEF=`).
 
 ## Every session removes or proves something — not only adds
 
