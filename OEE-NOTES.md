@@ -36159,3 +36159,11 @@ condition with its own rule and two new pairs, from one saved field each. If it 
 ANOTHER universe's world (its ground, record and germline), 264 steps for every creature: collective 1.327, u0 2.611, u1 1.535, geometric mean 1.746; two foreign homes and two seeds each, agreeing within 5%. By the registered rule:
 SKILL TRAVELS. What selection has made over a night is not only fit to a universe's own stock of words. Limits: one lineage of fields; both sides bring their own registers, so what stays foreign is the ground and the record.
 The same meeting at home, same allowance: 1.323 / 2.588 / 1.496, geometric mean 1.724, so none of the gain is home advantage.
+
+### #695 — LIVES THAT SHORTEN ONLY IN A GROWN-UP WORLD: NOT SHIPPED, and shorter lives are CLOSED (`lab/port/out-695/PREREG.md`)
+Two pairs from saved fields (63 and 105 minutes old), six legs each. Legs 1-3 level (count 1.015, deep 0.995); legs 4-6 count 0.979, deep 0.902, building 0.861 (1.00 / 0.95 / 0.95 needed). #691's design pair had read 1.306 and 0.977 on the
+same legs: one pair again overstated. Programs grow under fast turnover, ticks get dearer, and a field runs in real time.
+
+### #697 — EVERY UNIVERSE IS ONE KIND OF CREATURE, AND A SECOND KIND WOULD BUY NOTHING (`lab/port/out-697/`)
+`kinds.js` on twelve saves, hours one to eight: near-copies of one program, effective number of kinds 1.00-1.19 (once 1.65). Before building anything to keep kinds apart: hour-eight creatures of two universes together in a third, against each
+alone there, 27 runs: count 0.990 and deep 1.001 of the sum of the parts. Different creatures neither help nor hinder each other. One kind takes all because there is no second job: every creature senses the same inputs, everywhere.

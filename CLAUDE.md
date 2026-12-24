@@ -730,11 +730,13 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   every 10 ticks) made creatures that earn 1.58 of today's in today's own world after an hour, and 1.59 over their ancestors at equal running time against today's 0.97. Deep finds fell to 0.87. `#541`'s null was on new functions only:
   **a null is a null on the ruler it was read with.**
   Hour two: both climbed alike (1.08 at equal time), the lead kept (1.42) and count 1.31x, deep 0.98x. **`#693`: from FOUNDERS it was refused**: 0.818 of the first hour's finds over two pairs of fresh fields (0.85 needed); the last
-  inputs open later and ticks are dearer. `#695` (running) shortens lives only once a world has lived 10,000 ticks.
+  inputs open later and ticks are dearer. `#695`: shortened only in a grown-up world, two pairs: count 0.979, deep 0.902 in legs 4-6. **Shorter lives are closed** (`#691`'s one design pair had read 1.31).
   **`#694`: a prediction game (matching pennies with inherited strategies) refused in a one-second model, nothing built.** Later strategies beat earlier ones for 1,500 generations and it was memorising: no gain against strangers.
   **Model a creature-level game first, and test it against strangers and a separately bred line**: "later beats earlier" is true of memorisers too.
   **`#696`: THIS WORLD'S CREATURES PASS THAT TEST.** Hour eight against hour one, in another universe's world, at equal running time: 1.75x the income (1.33 / 2.61 / 1.54; one lineage of fields). The gain is skill that travels, not fit to
   their own stock (`contest.js HOMEF=`).
+  **`#697`: EVERY UNIVERSE IS ONE KIND OF CREATURE** (effective kinds 1.0-1.2 at every hour, `lab/port/out-697/kinds.js`), **and two kinds together find exactly the sum of their parts** (0.990 count, 1.001 deep): there is no second job.
+  Do not build a diversity keeper before the world has something for a second kind to do. A kind's finds per creature-tick repeat to 1-3% in 250-tick contests.
 
 ## Every session removes or proves something — not only adds
 

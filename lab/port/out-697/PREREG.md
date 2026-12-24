@@ -8,3 +8,10 @@ Expected for the mix = each kind's creature-ticks in the mix times that kind's o
 - under 1.05 on both: VARIETY BUYS NOTHING HERE. Kinds would then have to be argued for on their own, not for novelty, and no mechanism is built on this evidence.
 - between: one more pair of seeds, then rule.
 **Limit**: two kinds from two universes also bring two stocks of words, and a gain could be the stocks meeting, once. If VARIETY PAYS, the follow-up is the same programs over one stock (`PART=prog`) before anything is built.
+
+## RESULT (13:34 UTC): VARIETY BUYS NOTHING HERE
+27 clean runs. OVER, count / deep: collective + u0 in u1 0.992 / 1.019; collective + u1 in u0 0.999 / 1.001; u0 + u1 in collective 0.979 / 0.983. **Geometric mean 0.990 / 1.001**, under an eighth 1.057. Two kinds find the sum of what each
+finds alone, to a percent. No mechanism for keeping kinds apart is built on this evidence.
+**What it says about the world**: creatures neither help nor hinder each other by being different. Every one senses the same inputs, wants the same thing and hears whoever is near; the space of functions is too large for two kinds to get in
+each other's way, and nothing one kind makes is needed by the other. That is why one kind takes all: there is no second job.
+**A tool gained**: a kind's finds per creature-tick repeat to 1-3% over seeds in 250 ticks, from saved creatures.
