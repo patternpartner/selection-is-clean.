@@ -11,3 +11,8 @@ A = today (a run may take 8 x its program's length in steps). B = 176 steps for 
 **DROP otherwise**, naming the line. A pair spoiled by the machine (a restart moving hosts mid-pair) is run again whole.
 Reported and not ruled on: F's first legs (a fresh program of 16 instructions gets 176 steps for 128, so B's early ticks are dearer); an eighth, establishment, program length in B; the face-off.
 **Expected**: N passes. F is the open one: skill rises in both arms in a field's first hours, so line 1 may fail on A growing as fast. If it ships, the next night runs on it and asks whether skill still turns over.
+
+# WITHDRAWN 04:52 UTC, before either pair ran
+Line 1 measured both arms at 176 steps, which is B's home. At 264 steps, longer than anyone's own allowance, B's creatures gained 1.056 over the common ancestors and A's 1.105; face to face about level (1.043, 1.017 so far).
+So the adaptation half of #687 is home advantage, and what remains is 1.08x the finds, which two pairs cannot tell from one field's luck (an A/A pair has read 0.84). Six hours of two machines would not have settled it.
+No knob was added to the engine. What stays from it: length buys time, equal steps cost the finds nothing on one pair (0.92x the steps).

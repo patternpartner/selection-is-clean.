@@ -36071,3 +36071,6 @@ per-unit and raw readings never fell as far (length buys time). Novelty in the n
 earn 1.110 / 1.220 / 1.223 of A's, and in today's engine 0.809 / 1.014 / 0.995. Against their common ancestors B gained 1.153 (all three universes), A 1.036. One pair. The decision: a fresh field and #590's night field.
 **CORRECTED within the hour: the turn-over is largely the ruler.** #686's last step (252>378 minutes) at 264 steps, above anyone's own allowance, reads 1.071 (0.886 / 1.247 / 1.114) where 176 steps read 0.974 (u1 0.862). Late
 creatures evolved with longer runs and 176 cuts them short. So "skill turned over" in #686 and #593 is NOT shown (the collective alone still falls), and #687's 176-step readings favour the arm that lived at 176.
+
+### #688 — the decision set for equal running time: WITHDRAWN before it ran (`out-688/PREREG.md`)
+At 264 steps B gained 1.056 over the common ancestors and A 1.105, where 176 read 1.153 and 1.036: each arm is better near the allowance it lived under. What is left is 1.08x the finds on one pair, below what two pairs resolve.
