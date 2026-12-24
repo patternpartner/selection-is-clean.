@@ -1,5 +1,6 @@
 // #681: THE TIME-SHIFT CONTEST. Half the creatures from save X, half from save Y of the same universe, in HOME's world (its ground, record,
 // germline). Every creature carries a tag (0 X, 1 Y) that its children inherit and nothing reads. Prints Y's share over time.
+//   HOMEF=third.json: neither side is at home - the ground, record and germline of another universe (#696)
 //   X=a.json Y=b.json HOME=X|Y TICKS=1500 SEED=1 node contest.js      SWAPTAG=1: a null, both halves from X, tags at random
 const fs=require('fs'), path=require('path'), ROOT=path.join(__dirname,'..','..','..'); const E=process.env;
 require(ROOT+'/harness-env.js').applyKnobs(globalThis); require(ROOT+'/harness-env.js')(globalThis);
@@ -10,7 +11,7 @@ if(E.DUMP){ const r=JSON.parse(fs.readFileSync(E.DUMP,'utf8')); globalThis.local
   fs.writeFileSync(E.DUMP.replace(/\.json$/,'.germ'),globalThis.__G); process.exit(0); }
 const rd=f=>{ const gf=f.replace(/\.json$/,'.germ'); if(!fs.existsSync(gf))require('child_process').execFileSync(process.execPath,[__filename],{env:{...E,DUMP:f},stdio:['ignore','ignore','inherit']});
   const r=JSON.parse(fs.readFileSync(f,'utf8')), D=JSON.parse(fs.readFileSync(gf,'utf8')); return {g:r.g,G:D.g,P:JSON.parse(r.p)}; };
-const X=rd(E.X), Y=E.SWAPTAG?X:rd(E.Y), home=E.HOME==='Y'?Y:X; let h=(+E.SEED||1)*2654435761>>>0; const rnd=()=>{ h=Math.imul(h^(h>>>15),2246822519)>>>0; h=Math.imul(h^(h>>>13),3266489917)>>>0; h=(h^(h>>>16))>>>0; return h/4294967296; };
+const X=rd(E.X), Y=E.SWAPTAG?X:rd(E.Y), home=E.HOMEF?rd(E.HOMEF):E.HOME==='Y'?Y:X; let h=(+E.SEED||1)*2654435761>>>0; const rnd=()=>{ h=Math.imul(h^(h>>>15),2246822519)>>>0; h=Math.imul(h^(h>>>13),3266489917)>>>0; h=(h^(h>>>16))>>>0; return h/4294967296; };
 const pick=(n,k)=>{ const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a.slice(0,k); };
 const half=Math.floor(Math.min(X.P.rows.length,Y.P.rows.length,1700)/2), out={v:1,ticks:home.P.ticks,W:home.P.W,H:home.P.H,DIMS:home.P.DIMS,MEM:home.P.MEM,rows:[],nk:[],genes:[],obj:{},world:home.P.world,run:[]};
 out.nk=[...new Set([...X.P.nk,...Y.P.nk])]; const okeys=[...new Set([...Object.keys(X.P.obj),...Object.keys(Y.P.obj),'vmProgram'])]; for(const k of okeys)out.obj[k]={t:[],i:[]}; const tabs={}; const tags=[];
