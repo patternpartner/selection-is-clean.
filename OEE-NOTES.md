@@ -36049,3 +36049,7 @@ so improvement can spread at home. **#681's "running out" is refuted twice** (a 
 ### #686 — later against earlier at EQUAL RUNNING TIME: skill grew for four hours, then turned over (`out-686/DESIGN.md`, contests, engine unchanged)
 Every creature given 176 steps whatever its length. Geometric means 1.35 (63>126 minutes), 1.13 (126>252), 0.97 (252>378); hour six against hour two met directly 1.18, 1.51 and **0.81** (u1). A program of n instructions
 is given 8n steps, so length buys time whether it is used well or not. `#687` (running): the same world with equal steps for everyone, from one saved field, six legs, decided by meeting face to face.
+
+### #687 — EQUAL RUNNING TIME (176 steps for every creature, for 8 x length): passes its rule on one pair from a 378-minute field; decision set registered (`out-687/PREREG.md`, `out-688/PREREG.md`)
+#593 found #686's turn-over in a second field (242>374 minutes 0.873 at equal steps). With equal time while it evolves: legs 4-6 B/A count 1.084, deep 1.084, building 1.097, on 0.923x the steps. At equal steps B's creatures
+earn 1.110 / 1.220 / 1.223 of A's, and in today's engine 0.809 / 1.014 / 0.995. Against their common ancestors B gained 1.153 (all three universes), A 1.036. One pair. The decision: a fresh field and #590's night field.

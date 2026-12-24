@@ -15,3 +15,8 @@ Guards, legs 4-6 pooled B/A: count 1.084, deep 1.084, building 1.097, lowest 1,5
 **What that may only mean**: in today's engine A's are ahead (collective 0.81 so far), so each side may simply suit the rule it lived under, as in #683. So, before the decision set, and not part of the rule (written before the
 runs): each arm against its COMMON ANCESTORS at equal steps. If B's gained (geometric mean at least 1.05) and A's did not (1.00 or under), equal time restores what #686 and #593 saw turn over. If B's did not gain either,
 the head-to-head win is A's loss, not B's progress, and the decision set must say so.
+
+## RESULT: PASSES. To a decision set (`out-688/PREREG.md`)
+In today's engine B's creatures earn 0.809 / 1.014 / 0.995 of A's (geo 0.935): two of three are level even there, on less time than A's longer programs are given.
+Against their common ancestors at equal steps: **B 1.121 / 1.065 / 1.282 (1.153); A 1.058 / 0.958 / 1.098 (1.036)**. B gained in all three. A gained a little, so the line written above ("A's did not, 1.00 or under") is NOT met:
+A did not turn over in these two hours; it grew at a third of B's rate or less. One pair, one field.
