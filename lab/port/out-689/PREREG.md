@@ -10,3 +10,7 @@ unchanged copies, among ordinary residents, 250 ticks. NEEDED = income under 0.9
 - Else: PARTLY, with the share of added length that is needed.
 **Leads to**: GROW, the claim is made for one field and the same goes to #590's night. PADDING, the next mechanism is about what length is given for free, and depth of circuit, not length, is what must be paid.
 **Limits**: a single knock-out misses instructions that back each other up, so NEEDED is a floor; three creatures a universe; income only, over 250 ticks. Design runs: hour one 9 of 14, hour eight 10 of 24.
+
+## AMENDMENT 05:08 UTC, with 24 of 63 runs read: the birth half of NEEDED is undefined for a parent that never asks
+Three creatures came out needing every instruction (18/18, 20/20, 25/25). Their unchanged copies asked for no birth in the 250 ticks, so "under half the requests" compared nothing with nothing. The birth clause now counts only
+where the median knock-out still asks at least half as often as the unchanged. The income clause and every line of the rule are as they were; the income count alone is printed beside the ruling.
