@@ -36198,6 +36198,23 @@ collective 1.265 (1.233-1.328), u0 1.550 (1.508-1.592), u1 1.333 (1.304-1.376); 
 lineage agrees in direction at a smaller size. So late creatures are better in a world none of them grew in, while their income per step had stopped rising hours before: what improves after hour three is
 not the pay a creature can draw from its own world. Note u1: its income per step fell to 0.39 of the ceiling at home, and its late creatures still beat its early ones 1.33x abroad.
 
+## #800 (measuring session; #701's model part): A WORLD THAT ASKS — a night is enough, growth goes on, and stepping stones matter (all three reads pass)
+Registration `lab/port/out-701/PREREG-model.md` (engine session, 14:25 UTC). `lab/port/bench/asks.c` built here with `gcc -O3 -march=native -lm`; seeds 21-26, `P=1700 TRUNC=.1 EV=1 COST=0 TH=10 B=.03 SDN=.15 M=512
+CAPL=1000 MU=.002 INS=.2 DEL=.1 DUP=.05 R=4`, GENS=100 and 1000, MODE 0 (asks from what creatures can do), 1 (drift), 2 (depth-matched asks from bare inputs). 36 runs, all ten report lines each
+(`lab/port/out-800/g*-m*-s*.txt`; reads `rule.js`, `rule.txt`). No browser, no field; about 20 minutes of processor.
+| seed | night: does, MODE 0 / 1 | ten nights, does tenth 5 -> 10 | best working 5 -> 10 | top level MODE 0 / 2 / 1 |
+|---|---|---|---|---|
+| 21 | 27.1 / 0.8 | 79.0 -> 104.8 (1.33) | 204 -> 321 (1.57) | 7 / 6 / 2 |
+| 22 | 24.7 / 0.7 | 72.6 -> 99.2 (1.37) | 220 -> 182 (0.83) | 12 / 7 / 2 |
+| 23 | 22.5 / 0.8 | 60.0 -> 87.9 (1.47) | 147 -> 291 (1.98) | 11 / 7 / 2 |
+| 24 | 28.7 / 0.7 | 76.9 -> 96.9 (1.26) | 227 -> 294 (1.30) | 10 / 6 / 2 |
+| 25 | 33.3 / 0.6 | 81.0 -> 103.5 (1.28) | 289 -> 355 (1.23) | 13 / 6 / 2 |
+| 26 | 19.4 / 0.7 | 70.9 -> 99.0 (1.40) | 189 -> 299 (1.58) | 8 / 8 / 2 |
+- **A NIGHT IS ENOUGH: PASS (6/6).** At 100 generations MODE 0 creatures hold 19.4-33.3 asks each, 24-56x the drift arm's 0.6-0.8.
+- **GROWTH GOES ON: PASS (5/6).** "A creature does" rose 1.26-1.47x from the fifth tenth to the last on every seed; "best working" 1.23-1.98x on five, and fell (0.83) on seed 22.
+- **STEPPING STONES MATTER: YES (5/6).** MODE 0's top level at 1,000 generations is 7-13 against MODE 2's 6-8 (tied at 8 on seed 26); drift stays at 2.
+Beside the verdict, what it does not say: the TOP LEVEL itself mostly stops by the third to fifth tenth (by tenth: 6,6,7,7... / 9,10,10,10,11,12... / 10,11,11...; only seed 25 rose late, 11 -> 13 in tenths 8-9). What keeps
+growing over ten nights is breadth (how many asks a creature does) and the best single creature, not the height of the ladder. In the model only; the engine version is the engine session's.
 ### #696 — ARE LATER CREATURES BETTER, OR ONLY BETTER AT HOME? Better: 1.75x in a stranger's world at equal running time (`lab/port/out-696/PREREG.md`)
 #694's memorisers beat their own past for 1,500 generations and gained nothing on strangers, so the same doubt was put to this engine's creatures. Hour one (63 minutes) against hour eight (504) of one lineage of fields, half and half, in
 ANOTHER universe's world (its ground, record and germline), 264 steps for every creature: collective 1.327, u0 2.611, u1 1.535, geometric mean 1.746; two foreign homes and two seeds each, agreeing within 5%. By the registered rule:
@@ -36224,3 +36241,42 @@ paid words a step 0.37-0.45 of about 0.5. Together about 62% of the best possibl
 ### #700 — THE PHONE WORLD ON A PAGE, A NIGHT IN HALF A MINUTE: adaptation ENDS in it (`lab/port/bench/`)
 A C model with the engine's ops, grade, tent and pools and nothing else reproduces the pump, its pay (42-45 of 58), its throughput (0.43-0.48) and the padding. Run for 750 generations, four seeds: at equal steps later creatures stop beating
 earlier ones after 450-550 generations. A real night is about a hundred. So the slow gain of our nights is a climb to a top, not a ladder without one; a stronger claim needs a world that keeps asking for more of a creature.
+
+## #801 (measuring session; #701's height test): dropping stale asks lifts the ladder ONCE and then it stops — THE LADDER GROWS TALLER: FAIL
+Registration `lab/port/out-701/PREREG-height.md` (engine session, 14:40 UTC; engine branch cc403cb4). `asks.c` with the new knob OLDG (an ask unmet for g generations is dropped). **Check first: OLDG=0 reproduces
+#800 byte for byte** (`g100-m0-s21` and `g1000-m2-s24`, `cmp` identical). #800's argument line throughout. Results `lab/port/out-801` (`d-*` design, `x-*` decision, `rule.js`, `rule.txt`).
+**Design** (seeds 1, 11, GENS=1000, MODE=0), top level by tenth:
+| OLDG | seed 1 | seed 11 | does at end |
+|---|---|---|---|
+| 0 | 9,11,12,12,12... 12 | 6,7,7,7,7,8...8 | 106.4 / 101.9 |
+| 20 | 12,22,26,26... 26 | 12,13,13... 13 | 75.2 / 49.9 |
+| 60 | 9,11,13,14,15,15,16,16,16,16 | 6,8,10,12,12,12,12,13,13,14 | 98.2 / 86.8 |
+| 200 | 9,11,12,13,14,15,15,15,15,15 | 6,7,8,8,9,10,11,11,12,12 | 94.8 / 99.2 |
+| 600 | 9,11,12,12,12,12,13,13,13,13 | 6,7,7,7,7,8...8 | 95.8 / 97.1 |
+**Picked, as written: OLDG=20** (mean last top 19.5; next 60 at 15). Beside it: 20 stops by the third tenth on both seeds; 60 and 200 were still climbing at the end.
+**Decision** (seeds 31-36, GENS=2000), top level by tenth:
+| seed | OLDG=20 | OLDG=0 | MODE=2 at OLDG=20 | does: 20 / 0 / MODE=2 |
+|---|---|---|---|---|
+| 31 | 15 x10 | 10,11,11... 11 | 13,16,18,19,19,21,21,21,23,23 | 74.4 / 112.4 / 58.2 |
+| 32 | 18 x10 | 10,11,12,12... 12 | 9,11,15,17,21,22,22,24,26,26 | 51.1 / 115.0 / 51.1 |
+| 33 | 17,19 x9 | 7,8,8,8,8,9... 9 | 10,17,17,21,22,22,24,24,24,25 | 74.0 / 110.9 / 61.1 |
+| 34 | 15,25 x9 | 7 x10 | 13,15,17,17,19,19,21,23,24,25 | 86.7 / 114.1 / 49.0 |
+| 35 | 15 x10 | 8,8,8,9... 9 | 11,13,15,15,16,16,17,17,17,17 | 57.0 / 107.8 / 39.9 |
+| 36 | 16,18 x9 | 8,8,8,8,9... 9 | 13,16,19,20,20,22,23,23,23,23 | 90.5 / 117.0 / 54.5 |
+- Last tenth above the fifth: **0 of 6** (needed 5). Above OLDG=0's last: 6 of 6. "A creature does" 0.640 of OLDG=0's on the mean (needed 0.8). **FAIL** on two of the three lines.
+- So OLDG=20 makes the ladder TALLER AT ONCE (15-25 against 7-12, reached in the first tenth) and then FLAT for 1,800 generations, on a third less breadth. As registered: the asking world grows wide and not tall.
+- **Beside the verdict, unregistered and the most interesting line here: MODE=2 at OLDG=20 (asks from bare inputs, no stepping stones) climbs through all ten tenths on 6 of 6 seeds** (to 17-26, above
+  MODE=0 at OLDG=20 on 5 of 6), on less breadth (40-61). With stale asks dropped, the arm that cannot build on what creatures do is the one that keeps getting taller. This reverses #800's stepping-stone line
+  in this setting and is one design reading, not a result: it says the stop is in how MODE=0 composes its asks (from what is already mastered), not only in the stale list.
+
+## #701 — A WORLD THAT ASKS: a ladder made in the run (model passed, engine pair running) (`lab/port/bench/asks.c`, `lab/port/out-701/`)
+**From** #690 (one small pump answers every task), #699 (its ladder has a top) and #700 (a night is a climb to it). **The design**: each creature also inherits a circuit of its own, run on the bare inputs and never on another creature's
+words. The world asks for particular functions; when a tenth of the living do two things, it asks for the two put together. No table grades it.
+- **Shared pay does not collect skills.** With each ask a pool split among all who do it (this world's rule everywhere else), creatures hold about five skills for ever and swap one for another: a rare skill always pays best. Mutation
+  rate, registers and list length did not change that. **Pay that adds up does**: 5 -> 149 held and a working length of 353, still rising at 10,000 generations.
+- **On the engine's own budget** (1,700 creatures, births to the best tenth, noise on the ranking, a founder that makes one NAND) a night's 100 generations give 19-33 held against 0.6-0.8 when nobody is paid, 6 of 6 unseen seeds (#800).
+- **But wide, not tall** (#800's side note, #801). An unmet ask was never dropped, so hard ones filled the list; dropping them (my reading of the code) lifts the top at once and it then stops again: FAILED, 0 of 6. The label "level" counts how an ask was
+  put together, not how hard it is; the ruler from here is how many instructions one ask needs (`PREREG-tall.md`, #802 running).
+- **In the engine** (`patch.py`, a copy; off and unpaid both give today's digest f9d43fa9; a saved world reloads with every circuit exact). The reload test caught a start-up flag that never fired: births had already drawn from the
+  mechanism's own generator, so its "first time" test read false.
+- Pair F3 (from a 189-minute field), legs 1-2 of 6: finds 1.005, deep 1.010; creatures hold 0.9-1.8 asks against 0.3-0.8 unpaid. A leg is about 2,500 ticks a universe, six or seven generations.

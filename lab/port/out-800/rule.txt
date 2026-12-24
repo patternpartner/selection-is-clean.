@@ -1,0 +1,7 @@
+seed 21 | night: MODE0 does 27.1 MODE1 0.8 ok | ten nights MODE0 does 79->104.8 (1.33) best 204->321 (1.57) ok | top MODE0 7 MODE2 6 MODE1 2 ok | top by tenth MODE0 6,6,7,7,7,7,7,7,7,7
+seed 22 | night: MODE0 does 24.7 MODE1 0.7 ok | ten nights MODE0 does 72.6->99.2 (1.37) best 220->182 (0.83) - | top MODE0 12 MODE2 7 MODE1 2 ok | top by tenth MODE0 9,10,10,10,11,12,12,12,12,12
+seed 23 | night: MODE0 does 22.5 MODE1 0.8 ok | ten nights MODE0 does 60->87.9 (1.47) best 147->291 (1.98) ok | top MODE0 11 MODE2 7 MODE1 2 ok | top by tenth MODE0 10,11,11,11,11,11,11,11,11,11
+seed 24 | night: MODE0 does 28.7 MODE1 0.7 ok | ten nights MODE0 does 76.9->96.9 (1.26) best 227->294 (1.30) ok | top MODE0 10 MODE2 6 MODE1 2 ok | top by tenth MODE0 8,9,10,10,10,10,10,10,10,10
+seed 25 | night: MODE0 does 33.3 MODE1 0.6 ok | ten nights MODE0 does 81->103.5 (1.28) best 289->355 (1.23) ok | top MODE0 13 MODE2 6 MODE1 2 ok | top by tenth MODE0 11,11,11,11,11,11,11,12,13,13
+seed 26 | night: MODE0 does 19.4 MODE1 0.7 ok | ten nights MODE0 does 70.9->99 (1.40) best 189->299 (1.58) ok | top MODE0 8 MODE2 8 MODE1 2 - | top by tenth MODE0 7,8,8,8,8,8,8,8,8,8
+A NIGHT IS ENOUGH: 6/6 PASS   GROWTH GOES ON: 5/6 PASS   STEPPING STONES MATTER: 5/6 YES

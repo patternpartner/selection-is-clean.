@@ -1,0 +1,10 @@
+    100 mastered    36 top level   3 | now done by a tenth: 25 asks, mean level 1.7, top 3 | a creature does 15.6, length 118, best working 62
+    200 mastered    60 top level   5 | now done by a tenth: 35 asks, mean level 1.9, top 5 | a creature does 25.6, length 177, best working 99
+    300 mastered    75 top level   5 | now done by a tenth: 38 asks, mean level 1.9, top 5 | a creature does 35.0, length 242, best working 123
+    400 mastered    85 top level   6 | now done by a tenth: 52 asks, mean level 2.0, top 6 | a creature does 42.1, length 317, best working 139
+    500 mastered    95 top level   6 | now done by a tenth: 56 asks, mean level 2.0, top 6 | a creature does 51.2, length 353, best working 167
+    600 mastered   101 top level   6 | now done by a tenth: 66 asks, mean level 1.9, top 6 | a creature does 58.6, length 395, best working 181
+    700 mastered   106 top level   6 | now done by a tenth: 69 asks, mean level 2.0, top 6 | a creature does 63.3, length 402, best working 196
+    800 mastered   115 top level   6 | now done by a tenth: 81 asks, mean level 2.0, top 6 | a creature does 65.5, length 449, best working 206
+    900 mastered   118 top level   6 | now done by a tenth: 79 asks, mean level 2.1, top 6 | a creature does 70.2, length 483, best working 210
+   1000 mastered   120 top level   6 | now done by a tenth: 81 asks, mean level 2.0, top 6 | a creature does 74.7, length 513, best working 245

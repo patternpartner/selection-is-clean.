@@ -1,0 +1,10 @@
+    200 mastered   100 top level  15 | now done by a tenth: 59 asks, mean level 8.4, top 14 | a creature does 48.2, length 330, best working 136
+    400 mastered   140 top level  25 | now done by a tenth: 85 asks, mean level 12.8, top 25 | a creature does 67.8, length 421, best working 159
+    600 mastered   141 top level  25 | now done by a tenth: 92 asks, mean level 12.5, top 25 | a creature does 74.7, length 460, best working 144
+    800 mastered   141 top level  25 | now done by a tenth: 97 asks, mean level 12.3, top 25 | a creature does 77.3, length 511, best working 234
+   1000 mastered   141 top level  25 | now done by a tenth: 102 asks, mean level 12.0, top 25 | a creature does 79.8, length 536, best working 140
+   1200 mastered   141 top level  25 | now done by a tenth: 105 asks, mean level 11.8, top 25 | a creature does 84.2, length 561, best working 181
+   1400 mastered   141 top level  25 | now done by a tenth: 107 asks, mean level 11.7, top 25 | a creature does 84.3, length 590, best working 227
+   1600 mastered   141 top level  25 | now done by a tenth: 108 asks, mean level 11.5, top 25 | a creature does 86.4, length 624, best working 241
+   1800 mastered   141 top level  25 | now done by a tenth: 109 asks, mean level 11.5, top 25 | a creature does 84.6, length 635, best working 258
+   2000 mastered   141 top level  25 | now done by a tenth: 111 asks, mean level 11.6, top 25 | a creature does 86.7, length 662, best working 243
