@@ -36299,3 +36299,31 @@ words. The world asks for particular functions; when a tenth of the living do tw
 - **In the engine** (`patch.py`, a copy; off and unpaid both give today's digest f9d43fa9; a saved world reloads with every circuit exact). The reload test caught a start-up flag that never fired: births had already drawn from the
   mechanism's own generator, so its "first time" test read false.
 - Pair F3 (from a 189-minute field), legs 1-2 of 6: finds 1.005, deep 1.010; creatures hold 0.9-1.8 asks against 0.3-0.8 unpaid. A leg is about 2,500 ticks a universe, six or seven generations.
+
+## #803 (measuring session; design for #701's engine arm, model only): calibrating the model to the engine's F3, and what grows fastest
+Asked by the engine session (15:38 UTC) as design, not a verdict. `lab/port/bench/asks.c` (engine branch bd8c51ce build), #800's line except where named, MODE=0. Results `lab/port/out-803` (`a-*`, `b-*`, `a.js`/`a.txt`,
+`b.js`/`b.txt`; `b-lines.txt` is the exact argument line of every (b) run). asks.c has no TEN knob (fixed at 10), so GENS=20 reports at generations 2, 4, ..., 20: "13" is the mean of 12 and 14.
+**(a) Calibration** against the engine's F3 (asks a creature holds: about 1.2 at ~13 generations, 1.7 at ~20), seeds 51-56, GENS=20:
+| SDN | TRUNC .1 (13 / 20) | TRUNC .3 | TRUNC .6 |
+|---|---|---|---|
+| .15 | 0.96 / 2.08 | 0.80 / 1.55 | 0.63 / 0.87 |
+| .4 | 0.60 / 0.83 | 0.55 / 0.60 | 0.48 / 0.43 |
+| .8 | 0.48 / 0.62 | 0.47 / 0.53 | 0.41 / 0.40 |
+| 1.5 | 0.52 / 0.40 | 0.46 / 0.45 | 0.45 / 0.42 |
+Closest: SDN .15 with TRUNC .1 or .3, the strongest selection on the grid; the engine sits between them (ahead of both at 13, between them at 20). Every noisier or wider cell is far behind: as far as this model can say,
+the engine selects about as hard as the model's strongest cell, not more weakly.
+**(b) What grows fastest** (SDN .15, GENS=100; "a creature does" at 40 and 100, mean and worst of six seeds):
+| TRUNC | B | mutation | gen 40 mean (worst) | gen 100 mean (worst) |
+|---|---|---|---|---|
+| .1 | .03 | today | 9.00 (7.2) | 25.20 (21.6) |
+| .1 | .03 | MU .005 INS .4 DEL .2 DUP .1 | 12.52 (11.4) | 27.70 (23.9) |
+| .1 | .03 | MU .002 INS .4 DEL .1 DUP .1 | 12.62 (10.3) | 28.65 (21.9) |
+| .1 | .1 | today | 17.02 (14.0) | 36.53 (30.4) |
+| .1 | .1 | MU .005 INS .4 DEL .2 DUP .1 | 16.43 (15.5) | 31.27 (29.7) |
+| .1 | .1 | MU .002 INS .4 DEL .1 DUP .1 | 20.47 (17.4) | 41.07 (33.4) |
+| .1 | .3 | today | 17.47 (13.6) | 39.68 (34.2) |
+| .1 | .3 | MU .005 INS .4 DEL .2 DUP .1 | 19.50 (15.1) | 32.30 (29.8) |
+| .1 | .3 | MU .002 INS .4 DEL .1 DUP .1 | **22.82 (18.3)** | **43.28 (37.2)** |
+| .3 | .03 / .1 / .3 | (same three) | 7.4-15.5 (5.5-13.5) | 20.6-32.6 (16.5-27.9) |
+Fastest: TRUNC .1, B .3, MU .002 INS .4 DEL .1 DUP .1 (1.72x today's line at 100 generations, worst seed 37.2 against 21.6). The ordering is the same in both TRUNC cells: a larger B helps most (B .03 -> .1
+is the big step), more insertion and duplication at today's MU helps, and a higher MU with more deletion helps early and costs by 100 generations. Design readings, six seeds; no rule was registered for them.

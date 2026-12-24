@@ -1,0 +1,4 @@
+// #803(b): "a creature does" at generations 40 and 100, mean and worst seed (51-56), SDN .15, TRUNC .1 and .3, B x mutation set.
+const fs=require('fs'),S=[51,52,53,54,55,56],m=a=>a.reduce((s,x)=>s+x,0)/a.length,MU={m1:'today (MU .002 INS .2 DEL .1 DUP .05)',m2:'MU .005 INS .4 DEL .2 DUP .1',m3:'MU .002 INS .4 DEL .1 DUP .1'};
+for(const tr of ['.1','.3']){ console.log(`TRUNC ${tr}`); for(const b of ['.03','.1','.3'])for(const k of ['m1','m2','m3']){ const v=S.map(s=>{ const L=fs.readFileSync(`${__dirname}/b-tr${tr}-b${b}-${k}-s${s}.txt`,'utf8').trim().split('\n'), g=l=>+l.match(/a creature does ([\d.]+)/)[1]; return [g(L[3]),g(L[9])]; });
+  console.log(`  B ${b.padEnd(4)} ${MU[k].padEnd(36)} | gen40 mean ${m(v.map(x=>x[0])).toFixed(2)} worst ${Math.min(...v.map(x=>x[0])).toFixed(1)} | gen100 mean ${m(v.map(x=>x[1])).toFixed(2)} worst ${Math.min(...v.map(x=>x[1])).toFixed(1)}`); } }

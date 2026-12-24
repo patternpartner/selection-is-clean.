@@ -1,0 +1,10 @@
+     10 mastered     3 top level   2 | now done by a tenth:  3 asks, mean level 1.7, top 2 | a creature does 1.4, length 10, best working 7 | instructions one ask needs: mean 4.0, tallest 4
+     20 mastered     8 top level   4 | now done by a tenth:  7 asks, mean level 2.3, top 4 | a creature does 3.8, length 25, best working 18 | instructions one ask needs: mean 5.5, tallest 7
+     30 mastered    21 top level   7 | now done by a tenth: 17 asks, mean level 3.8, top 7 | a creature does 7.8, length 41, best working 22 | instructions one ask needs: mean 8.9, tallest 14
+     40 mastered    32 top level   7 | now done by a tenth: 19 asks, mean level 4.2, top 7 | a creature does 10.7, length 59, best working 44 | instructions one ask needs: mean 8.7, tallest 14
+     50 mastered    52 top level   8 | now done by a tenth: 20 asks, mean level 4.5, top 7 | a creature does 13.4, length 69, best working 50 | instructions one ask needs: mean 7.8, tallest 14
+     60 mastered    62 top level   8 | now done by a tenth: 32 asks, mean level 5.2, top 8 | a creature does 16.3, length 82, best working 57 | instructions one ask needs: mean 9.1, tallest 17
+     70 mastered    70 top level   8 | now done by a tenth: 26 asks, mean level 5.0, top 8 | a creature does 18.7, length 101, best working 74 | instructions one ask needs: mean 9.8, tallest 20
+     80 mastered    75 top level   9 | now done by a tenth: 30 asks, mean level 5.3, top 9 | a creature does 21.7, length 129, best working 84 | instructions one ask needs: mean 10.0, tallest 23
+     90 mastered    80 top level   9 | now done by a tenth: 40 asks, mean level 4.8, top 9 | a creature does 25.4, length 152, best working 89 | instructions one ask needs: mean 9.7, tallest 23
+    100 mastered    87 top level   9 | now done by a tenth: 51 asks, mean level 4.8, top 9 | a creature does 28.3, length 168, best working 94 | instructions one ask needs: mean 8.7, tallest 20
