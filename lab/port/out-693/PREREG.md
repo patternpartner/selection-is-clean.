@@ -13,3 +13,7 @@ other cores).
 **Known cost, named now**: functions under an eighth of noise read 0.72 in #691's legs 4-6 and establishment 0.75. Neither is ruled on; both are reported beside the verdict.
 **Trap**: fresh arms are separate stocks and a stranger does worse when rare (#685), so meetings are half and half, in both homes.
 **Expected**: a pass on 1; 2 is close on deep.
+
+## RULED 10:57 UTC, after three legs of both pairs: NOT SHIPPED, on line 3
+Legs 1-3 pooled over F and N, B/A: **count 0.818 (0.85 needed)**, deep 0.793, under an eighth 0.732, on 0.85 of the steps and 0.70 of the creature-ticks. F alone 0.908, N alone 0.764. From founders, short lives open the seventh and
+eighth inputs later (F leg 1: 7/8/7 against 8/8/8) and tick slower. No later leg can turn line 3, so both pairs are stopped here (N in leg 5). N's leg 4: count 0.858, deep 0.992. Line 1 (skill) was not read.
