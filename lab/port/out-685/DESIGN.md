@@ -7,3 +7,10 @@ runs, and gone or going by 1,500 ticks. The null (17 locals tagged) 0.95-1.10. S
 - NEIGHBOURS if at 100, together/scattered is at least 1.5x in 5 of 6 AND together earns at least 0.75 of the locals (median). Next would be travellers that arrive as a COLONY, a field pair.
 - NOT NEIGHBOURS if together/scattered is under 1.2x (median). Then what a rare stranger lacks is not nearby kin (the ground, the payment pools), and a colony is not built.
 - Between: extend to 300 creatures before deciding.
+
+## At 100: BETWEEN, so extended to 300 as registered
+Together over scattered 1.05, 1.53, 1.35, 1.70, 1.15, 1.26 (median 1.31; 1.5x in 2 of 6). Together earns 0.68-0.96 of the locals (median 0.90). Scattered 0.51-0.79. As 17 together: 0.23-0.93, scattered 0.16-0.53.
+**They are paid as OFTEN as the locals (0.92-1.05) and LESS each time (0.53-0.81 scattered, 0.67-1.01 together).** Nearby kin help and are not the whole of it.
+**A second question, written 01:32 UTC before any run: can an IMPROVED LOCAL spread when rare?** #683 arm A, leg 6's creatures (later) into leg 3's world, 17 and 100 scattered, two seeds; at half they earned 1.05, 1.28, 0.93.
+If later creatures that win at half earn UNDER 0.9 when rare (u0 and collective, medians), then a universe's own improvement also has to be carried by a crowd, and #681's half-and-half contest overstates what
+a rare improvement is worth. If they earn 1.0 or more, a universe's kin over an hour still speak one language, and the barrier is between stocks only.
