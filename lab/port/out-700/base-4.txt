@@ -1,0 +1,13 @@
+ 1200 len 10.1 paid/step 0.183 payE 41.1 new/run   4.2 deep/run   1.9 new/paid 0.34 out 0.31 ref 0.29  OOORNOINLx
+ 2400 len 12.2 paid/step 0.349 payE 42.7 new/run  10.1 deep/run   4.9 new/paid 0.34 out 0.47 ref 0.18  OOORNOONLxLxNx
+ 3600 len 14.2 paid/step 0.368 payE 43.2 new/run  13.5 deep/run   5.8 new/paid 0.35 out 0.46 ref 0.14  OOOORNOINLxOxRI
+ 4800 len 16.1 paid/step 0.403 payE 42.4 new/run  13.9 deep/run   6.7 new/paid 0.28 out 0.48 ref 0.10  OOOOORNOINLxxxCR
+ 6000 len 17.7 paid/step 0.447 payE 43.7 new/run  17.2 deep/run   8.8 new/paid 0.29 out 0.52 ref 0.08  OOOOORNOINLxxxLxxL
+ 7200 len 22.2 paid/step 0.436 payE 43.5 new/run  18.8 deep/run   8.4 new/paid 0.27 out 0.52 ref 0.09  OOOONORNOOINLxLxxxxxNCx
+ 8400 len 25.0 paid/step 0.463 payE 44.7 new/run  22.9 deep/run  11.8 new/paid 0.25 out 0.53 ref 0.06  OOOONORNOOINLxxxxxxxxxxxx
+ 9600 len 25.0 paid/step 0.465 payE 42.1 new/run  22.9 deep/run  11.8 new/paid 0.25 out 0.53 ref 0.07  OOOONORNOOINLxIxxxxxxxxxx
+10800 len 25.8 paid/step 0.459 payE 42.7 new/run  23.0 deep/run  11.8 new/paid 0.25 out 0.53 ref 0.07  OOOONORNOOINxLxxCxIxxxxLxx
+12000 len 27.1 paid/step 0.432 payE 43.3 new/run  25.0 deep/run  12.2 new/paid 0.27 out 0.50 ref 0.07  OOOONORxNOOINLxxRxxxxOxxxxx
+over the tenth before (own steps): 1.06 1.36 1.19 1.07 1.18 1.14 0.92 1.01 1.03
+over the tenth before (160 steps):  0.99 1.21 1.20 0.97 1.10 0.98 0.94 1.02 0.99
+last over each (160 steps):         60.28 1.45 1.43 1.26 1.06 1.11 0.97 0.91 0.99 0.95

@@ -1,0 +1,12 @@
+// #697: IS A UNIVERSE ONE KIND OF CREATURE OR SEVERAL? Reads saved populations only (no engine). Distance = edit distance between two programs' op sequences over the longer length.
+//   node kinds.js SAVE.json...    kinds = groups at average linkage under CUT (0.35); eff = effective number of groups (inverse Simpson); near/far = median distance within / between
+const fs=require('fs'), CUT=+process.env.CUT||.35, K=+process.env.K||160; const n={421:'L',422:'I',423:'N',424:'C',425:'R',426:'O'};
+const ed=(a,b)=>{ let p=Array.from({length:b.length+1},(_,i)=>i); for(let i=1;i<=a.length;i++){ const q=[i]; for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=q; } return p[b.length]/Math.max(a.length,b.length,1); };
+let h=7; const rnd=()=>{ h=(h+0x6D2B79F5)>>>0; let t=Math.imul(h^(h>>>15),1|h); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; };
+for(const f of process.argv.slice(2)){ const P=JSON.parse(JSON.parse(fs.readFileSync(f,'utf8')).p), o=P.obj.vmProgram, pr=[]; P.rows.forEach((r,i)=>{ const p=r[16]>=0?P.run[r[16]]:(o&&o.i[i]>=0?o.t[o.i[i]]:null); if(p)pr.push(p); });
+  const s=pr.map(p=>p.map(x=>n[x[0]]||'x').join('')), full=pr.map(p=>p.map(x=>x.slice(0,3).join(',')).join(';')), cnt=a=>{ const m={}; a.forEach(x=>m[x]=(m[x]||0)+1); return Object.values(m).sort((x,y)=>y-x); }, cs=cnt(s), cf=cnt(full);
+  const S=Array.from({length:Math.min(K,s.length)},()=>s[Math.floor(rnd()*s.length)]), D=S.map(a=>S.map(b=>ed(a,b))); let G=S.map((_,i)=>[i]); const av=(a,b)=>{ let t=0; for(const i of a)for(const j of b)t+=D[i][j]; return t/(a.length*b.length); };
+  for(;;){ let best=CUT,bi=-1,bj=-1; for(let i=0;i<G.length;i++)for(let j=0;j<i;j++){ const d=av(G[i],G[j]); if(d<best){ best=d; bi=i; bj=j; } } if(bi<0)break; G[bj]=G[bj].concat(G[bi]); G.splice(bi,1); }
+  G.sort((a,b)=>b.length-a.length); const w=[],b=[]; G.forEach((g,x)=>g.forEach(i=>G.forEach((q,y)=>q.forEach(j=>{ if(i<j)(x===y?w:b).push(D[i][j]); })))); const med=a=>a.length?a.sort((x,y)=>x-y)[a.length>>1].toFixed(2):'-';
+  const mode=g=>{ const m={}; g.forEach(i=>m[S[i]]=(m[S[i]]||0)+1); return Object.entries(m).sort((x,y)=>y[1]-x[1])[0][0]; };
+  console.log(f.split('/').pop().replace('.json','').padEnd(20),'n',s.length,'distinct',cf.length,'(op order',cs.length+')','top share',(cf[0]/s.length).toFixed(2),'| groups',G.length,'eff',(1/G.reduce((a,g)=>a+(g.length/S.length)**2,0)).toFixed(2),'within',med(w),'between',med(b),'|',G.slice(0,3).map(g=>(g.length/S.length*100).toFixed(0)+'% '+mode(g)).join('  ')); }
