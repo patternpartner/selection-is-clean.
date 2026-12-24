@@ -15,3 +15,6 @@ console.log('consecutive adapting',na,'of 5; late (q3-q5)',late,'->',na>=4?'CONT
 let cum=0; for(const u of U){ const prod=steps.reduce((p,q)=>p*(res[q][u]?res[q][u].raw:NaN),1), m=res.q6[u]?res.q6[u].raw:NaN, ok=m>=0.85*prod; if(ok)cum++; console.log('cumulative',u,'q6 raw',m.toFixed(3),'product',prod.toFixed(3),'ratio',(m/prod).toFixed(3),ok?'ok':''); }
 console.log('CUMULATIVE',cum>=2?'yes':'no','('+cum+'/3)');
 for(const q of [...steps,'q6','q0'])console.log(q,'geo raw',gm(U.map(u=>res[q][u]?res[q][u].raw:1)).toFixed(3),'per unit',gm(U.map(u=>res[q][u]?res[q][u].pu:1)).toFixed(3));
+// the engine session's request (00:51 UTC): a universe-step under 0.95 per unit in ALL its runs (a step backward)
+for(const [q,a,b] of P)for(const u of U){ const R=['X','Y'].flatMap(h=>[1,2].map(s=>rd(q+'-e'+h+'-'+u+'-'+s))).filter(Boolean); if(R.length<4)continue; const l=L(b,u)/L(a,u), v=R.map(r=>r.earn[1].perCreature/l);
+  if(v.every(x=>x<0.95))console.log('BACKWARD',q,u,'per unit in all runs',v.map(x=>x.toFixed(3)).join(' ')); }
