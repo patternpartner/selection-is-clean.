@@ -36150,3 +36150,19 @@ every 10 ticks), both from founders, empty profiles, two cores each (`SWAP=0`), 
 Establishment 0.21-0.41 every leg; B ran 0.59-0.76 of A's runs. Lowest universe 1,551 (B) and 1,554 (A). **The engine session ruled #693 NOT SHIPPED on line 3** (legs 1-3 count pooled with its pair F
 0.818, needs 0.85; F alone 0.908), so this pair stopped after leg 5 and its contests were not run. Short lives cost a fresh field its first hour and catch up on deep by hours two to three; building stays
 behind throughout. #598 (#695) continues from this pair's arm A after leg 5.
+
+## #598 (measuring session): #695's pair N2, lives shortened in a GROWN phone world — skill in A's engine 1.086 (needs 1.10), finds legs 4-6 under the line
+Registration `lab/port/out-695/PREREG.md` (engine session, 10:58 UTC). Both arms from copies of ONE save: #597's arm A (today's world) after its leg 5, about 105 minutes of a fresh field (lifetime K ~69.3k,
+every universe past 10,000 ticks), to `/home/user/f695-{A,B}/prof`, Singletons removed; the population restored on boot. A = today's engine (x-A sha1 16b59a14c3ed), B = lives a fifth as long (x-B 3457fb83e637).
+Six 21-minute legs, two cores each (`SWAP=0`), machine otherwise idle, one host (v5705), 11:16-13:27 UTC. Results `out-695/N` (`pool.txt`, `contests.txt`).
+| B/A | leg 1 | 2 | 3 | 4 | 5 | 6 | legs 1-3 | legs 4-6 | line |
+|---|---|---|---|---|---|---|---|---|---|
+| count | 0.998 | 1.064 | 0.932 | 0.938 | 0.999 | 0.963 | 0.999 | **0.966** | 1.00 (4-6), 0.85 (1-3) |
+| deep | 0.933 | 1.056 | 1.035 | 0.820 | 0.947 | 1.035 | 1.008 | **0.933** | 0.95 (4-6), 0.85 (1-3) |
+| building | 0.917 | 0.957 | 1.166 | 1.032 | 0.619 | 0.718 | 1.001 | **0.773** | 0.95 (4-6) |
+Under an eighth 0.952 (legs 4-6), establishment 0.48, B ran 0.77 of A's runs. Lowest universe 1,570 (A), 1,598 (B).
+**Skill at leg 6, B's creatures against A's, half and half, both homes, two seeds** (`out-681/n2A`, `n2264`; 30 runs, no errs, nulls 0.996-1.026):
+- in A's own engine: 1.135 / 1.177 / 0.958, **geometric mean 1.086** (line 1.10);
+- at 264 equal steps: 1.487 / 1.219 / 0.985, **1.212** (line 1.05).
+On this pair alone: the change-over hour costs nothing (legs 1-3 at 1.00), but legs 4-6 miss count, deep and building, and skill misses in A's engine. The ruling is the engine session's, pooled with its
+pair F2; by #695's own rule any failure closes shorter lives for this engine. One universe (u1) did not improve under short lives in either meeting (0.958, 0.985).

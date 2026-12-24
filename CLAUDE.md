@@ -601,6 +601,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#595` (measuring session): `#593` at 264 steps: its TURNED OVER is WITHDRAWN.** The late step 242>374 min reads 1.261 / 1.374 / 0.976 (geo 1.192, was 0.873 at 176); 110>440 1.364. On the night too,
   later creatures beat earlier at equal running time through 7.3 hours once the allowance covers everyone's own runs.
   **`#596` (measuring session, `#692`'s design pair): fast lives with pay peaking at an eighth of noise: NOT GO** (legs 2-3 C/B deep 0.90, building 0.90, count 0.95; needed 1.25 / 0.95). The peak stays at a quarter.
+  **`#597` (measuring session, `#693`'s pair N): short lives on fresh fields cost the first hour** (legs 1-3 count 0.76x, deep 0.83x; stopped after leg 5 as ruled; `#693` NOT SHIPPED on that line).
+  **`#598` (measuring session, `#695`'s pair N2): short lives switched on in a grown world: the change-over is free (legs 1-3 count 1.00, deep 1.01) but legs 4-6 miss** (count 0.97, deep 0.93, building 0.77)
+  **and skill misses in today's engine** (1.086, needs 1.10; at 264 equal steps 1.212). The ruling pools it with the engine session's pair F2.
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);

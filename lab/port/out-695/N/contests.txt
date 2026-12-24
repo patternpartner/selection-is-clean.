@@ -1,0 +1,8 @@
+n2A collective earns 1.135 (1.12 1.119 1.16 1.141) payments 1.047 each 1.084 null 1.005 runs 4
+n2A u0         earns 1.177 (1.191 1.169 1.179 1.168) payments 1.117 each 1.053 null 0.996 runs 4
+n2A u1         earns 0.958 (0.925 0.964 0.961 0.983) payments 1.057 each 0.906 null 1.008 runs 4
+n2A GEO 1.086 of 3 universes
+n2264 collective earns 1.487 (1.511 1.518 1.445 1.474) payments 1.062 each 1.400 null 1 runs 4
+n2264 u0         earns 1.217 (1.219 1.188 1.234 1.229) payments 0.974 each 1.250 null 0.997 runs 4
+n2264 u1         earns 0.985 (0.965 1.002 0.962 1.011) payments 1.007 each 0.978 null 1.026 runs 4
+n2264 GEO 1.212 of 3 universes
