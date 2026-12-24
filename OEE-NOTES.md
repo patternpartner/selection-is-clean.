@@ -36279,4 +36279,7 @@ words. The world asks for particular functions; when a tenth of the living do tw
   put together, not how hard it is; the ruler from here is how many instructions one ask needs (`PREREG-tall.md`, #802 running).
 - **In the engine** (`patch.py`, a copy; off and unpaid both give today's digest f9d43fa9; a saved world reloads with every circuit exact). The reload test caught a start-up flag that never fired: births had already drawn from the
   mechanism's own generator, so its "first time" test read false.
+- **WIDE, NOT TALL: ruled (#802).** By instructions needed, joining two mastered things with stale asks dropped was the tallest of seven ways to compose asks (40 on the two design seeds) and did not go on rising on unseen seeds (1.2x needed on 5 of 6;
+  0 of 6), nor stand above the plain rule (3 of 6). As registered, no more tuning of how asks are made. #801's arm that "climbed" was the lowest of all by this ruler: its label rose and the work did not. What a creature gains here is MORE things it
+  can do. Not tested: whether one eight-input function can need much more than the 30-60 instructions seen.
 - Pair F3 (from a 189-minute field), legs 1-2 of 6: finds 1.005, deep 1.010; creatures hold 0.9-1.8 asks against 0.3-0.8 unpaid. A leg is about 2,500 ticks a universe, six or seven generations.
