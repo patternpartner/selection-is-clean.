@@ -36333,6 +36333,15 @@ the engine selects about as hard as the model's strongest cell, not more weakly.
 Fastest: TRUNC .1, B .3, MU .002 INS .4 DEL .1 DUP .1 (1.72x today's line at 100 generations, worst seed 37.2 against 21.6). The ordering is the same in both TRUNC cells: a larger B helps most (B .03 -> .1
 is the big step), more insertion and duplication at today's MU helps, and a higher MU with more deletion helps early and costs by 100 generations. Design readings, six seeds; no rule was registered for them.
 
-## #702 — TWO PARENTS, TWO SKILLS (registered, pair F4 running) (`lab/port/out-702/`)
-A birth takes its program from the earner, exactly as today, and its circuit from the most able of seven creatures asking for a birth that tick. Today's world byte for byte, circuits growing 2.7x faster than under #701 in node. Arm B makes the
-circuits matter: INPUT goes on past the bare inputs to the functions the creature's own circuit does.
+## #702 — TWO PARENTS, TWO SKILLS (both pairs ruled: nothing shipped) (`lab/port/out-702/`, `out-702/N` for #805)
+A birth takes its program from the earner, exactly as today, and its circuit from the most able of seven creatures asking for a birth that tick. Today's world byte for byte, circuits growing beside it at no cost to it.
+Arm B makes the circuits matter: INPUT goes on past the bare inputs to the functions the creature's own circuit does.
+- **Two parents fix #701's trade.** Asks held a creature at leg 6: 25.9 / 27.2 / 24.2 (F4) and 17.8 / 21.8 / 32.4 (N4), against #701's 3.8-8.0, still rising 1.3x over two legs. Arm A, where circuits do nothing, grew as fast (30.2 / 21.5 / 24.3), so
+  the growth comes from the second parent and not from the link.
+- **The link, legs 4-6, B/A:** F4 count 0.950, deep 1.109, under an eighth of noise 1.87x. N4 count 0.891, deep 1.065, under an eighth 2.19x. The rule asked for count 0.95: F4 held by 0.0002, N4 failed. **Nothing ships.**
+- **The registration ruled on the wrong thing.** #650 says to rule on structure where a change alters what creatures build on; this one does, and I ruled on count. That is not mended on fields already seen: #703 registers it again, from founders, and
+  says there that its ruler was chosen after these two pairs.
+- **Establishment cannot be read off a field leg**: it counts in 1,000-tick windows and a leg gives a universe 1,400-2,700 ticks, so a leg reads near 0 in either arm by where the windows fall. `fresh.js` runs a saved universe on without a break instead.
+  My own run of it was lost with the container; the measuring session's, on N4's saves, stands for both.
+
+## #703 — OWN SKILLS AS RAW MATERIAL, JUDGED ON STRUCTURE, FROM FOUNDERS (registered, pairs F5 and N5) (`lab/port/out-703/`)

@@ -1,4 +1,4 @@
-# #703: OWN SKILLS AS RAW MATERIAL, JUDGED ON STRUCTURE, FROM FOUNDERS (registered 24 Dec 19:30 UTC, before leg 1)
+# #703: OWN SKILLS AS RAW MATERIAL, JUDGED ON STRUCTURE, FROM FOUNDERS (registered 24 Dec 19:22 UTC, before leg 1)
 **This follows a failure.** #702 ruled this same arm B on count: F4 0.950 (held by 0.0002), N4 0.891 (failed), and nothing shipped. In both, new functions under an eighth of a coin flip's grade were ahead (1.87x, 2.19x) and under a quarter
 level to ahead (1.11x, 1.07x). #650 had already said to rule on structure where a change alters what creatures build on (#652 shipped at count 0.73-0.76x); I did not. So the ruler here was chosen after seeing those pairs, which is why
 none of their fields count and both pairs start again from founders.
