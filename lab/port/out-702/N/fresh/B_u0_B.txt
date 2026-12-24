@@ -1,0 +1,6 @@
+{"start":1,"alive":1672,"inputs":8,"boot":1675,"established":0}
+{"t":286,"est":297,"estD":159,"fresh":3,"refound":0,"again":0,"freshD":3,"refoundD":0,"againD":0,"sample":164048,"errs":0}
+{"t":1286,"est":1157,"estD":388,"fresh":19,"refound":0,"again":0,"freshD":4,"refoundD":0,"againD":0,"sample":728525,"errs":0}
+{"t":2286,"est":64,"estD":61,"fresh":1,"refound":0,"again":0,"freshD":1,"refoundD":0,"againD":0,"sample":1220995,"errs":0}
+{"t":3286,"est":22,"estD":22,"fresh":0,"refound":0,"again":0,"freshD":0,"refoundD":0,"againD":0,"sample":1722024,"errs":0}
+{"t":4286,"est":20,"estD":20,"fresh":0,"refound":0,"again":0,"freshD":0,"refoundD":0,"againD":0,"sample":2249471,"errs":0}
