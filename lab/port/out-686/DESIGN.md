@@ -17,3 +17,8 @@ While raw income under today's rule rose in every one of these steps' averages (
 two steps. So late on the collective got slightly worse at the work and earned more; u1 got worse and earned no more. (First written here as true of both. It is true of one.)
 Dividing by length (#681) and giving equal steps agree in direction and not always in size (252 > 378 per unit, by dividing: collective about 1.21, here 0.96): use equal steps for any claim about skill.
 One field. A longer program under equal steps passes through itself fewer times, so its later READs reach fewer neighbours: part of what is measured is that.
+
+## #593 (the measuring session, #590's night): TURNED OVER THERE TOO
+Geometric means at 176 steps: 44>110 1.388, 110>242 1.019, **242>374 0.873** (0.885 / 1.152 / 0.653), 110>440 met directly 0.922 (1.022 / 1.259 / 0.608). Two fields, the same shape, u0 the exception in both.
+**A weakness of both, to check (written 03:56 UTC, before the run)**: late creatures evolved with 8 x their own length, up to 200 steps and more, so 176 cuts THEIR runs short and not their ancestors'. If the turn-over is that cut,
+an allowance above anyone's (264 steps) should remove it. Run: #686's 252>378 again at 264 steps. ROBUST if the geometric mean is still under 1.00; a CUT if it is 1.05 or more; else say it is unclear.
