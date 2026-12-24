@@ -36282,4 +36282,9 @@ words. The world asks for particular functions; when a tenth of the living do tw
 - **WIDE, NOT TALL: ruled (#802).** By instructions needed, joining two mastered things with stale asks dropped was the tallest of seven ways to compose asks (40 on the two design seeds) and did not go on rising on unseen seeds (1.2x needed on 5 of 6;
   0 of 6), nor stand above the plain rule (3 of 6). As registered, no more tuning of how asks are made. #801's arm that "climbed" was the lowest of all by this ruler: its label rose and the work did not. What a creature gains here is MORE things it
   can do. Not tested: whether one eight-input function can need much more than the 30-60 instructions seen.
-- Pair F3 (from a 189-minute field), legs 1-2 of 6: finds 1.005, deep 1.010; creatures hold 0.9-1.8 asks against 0.3-0.8 unpaid. A leg is about 2,500 ticks a universe, six or seven generations.
+- **Pair F3, six legs: NOT SHIPPED, both lines fail.** Asks held a creature at leg 6: 3.75 / 4.62 / 7.99 (4 needed in every universe; unpaid 0.37 / 1.04 / 0.37), circuits 35-53 instructions long against 14-19, growing faster each leg. But legs 4-6
+  found 0.917 of the twin's new functions and 0.930 of the deep ones, falling each leg, on level ticks: new functions per creature-tick went 0.995, 0.996, 0.962, 0.909, 0.895. **Births are one budget**: selection spent on circuits was taken from the
+  everyday work, whose twin went on improving. #803 set the model to the engine first and found it close (births behave like the best tenth to three tenths with little noise), against my reading that 3% a skill was lost in luck.
+## #702 — TWO PARENTS, TWO SKILLS (registered, pair F4 running) (`lab/port/out-702/`)
+A birth takes its program from the earner, exactly as today, and its circuit from the most able of seven creatures asking for a birth that tick. Today's world byte for byte, circuits growing 2.7x faster than under #701 in node. Arm B makes the
+circuits matter: INPUT goes on past the bare inputs to the functions the creature's own circuit does.
