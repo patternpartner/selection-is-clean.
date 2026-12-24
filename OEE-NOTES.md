@@ -36180,3 +36180,20 @@ creatures live in and are paid by, but the same question applies to them: agains
 Two pairs of fresh phone fields, three legs each (stopped when no later leg could change the verdict). Pooled B/A: count 0.818 (0.85 needed), deep 0.793, under an eighth 0.732, steps 0.85, creature-ticks 0.70. Pair F 0.908, pair N
 0.764. The cost is early: B holds seven inputs where A holds eight at 21 minutes, and its ticks are dearer all along. #691's field was already an hour old when lives were shortened, and there the same legs read 1.02: `#695` tests that
 condition with its own rule and two new pairs, from one saved field each. If it fails, shorter lives are closed.
+
+## #599 (measuring session; the engine session's #696 on a second lineage): on #590's night skill TRAVELS (1.377 in strangers' worlds) and the income ceiling HOLDS from hour three
+Saves: `/home/user/p591` (records from COPIES of `p590-snap` leg02..leg20, 44 to 440 minutes, 66 apart), the ZTENT phone night of #590. No field run. Rule from the engine session's message (13:51 UTC), fixed before
+either part was read: SKILL TRAVELS if the geometric mean is at least 1.15 and above 1 in all three universes; the CEILING HOLDS if no universe's income per step rises more than 10% after the third save.
+**Part 1, the ceiling** (`lab/port/out-599/ceiling.js`, `ceiling.txt`): income per step = the save's `world.open.ze` (pay per payment) x paid/steps (that leg's ev counters, last sample), against 58 x 0.5 = 29.
+| save (min) | 44 | 110 | 176 | 242 | 308 | 374 | 440 |
+|---|---|---|---|---|---|---|---|
+| collective | 9.52 | 15.78 | 17.71 | 16.97 | 11.86 | 17.88 | 17.24 |
+| u0 | 10.88 | 15.67 | 19.06 | 19.01 | 16.28 | 15.40 | 17.71 |
+| u1 | 9.29 | 18.92 | 19.75 | 16.46 | 11.15 | 10.55 | 11.34 |
+After the third save (176 min) the largest later value is 1.010, 0.997 and 0.833 of it: **HOLDS** in all three. Income per step climbs to 0.61-0.68 of the ceiling by hour three and stays there or below (u1 falls to 0.36-0.39;
+the dip at 308 min in two universes is a low `ze` that save, 28.19 and 36.82). paid/steps rose 0.26-0.28 -> 0.43-0.45 by hour three, `ze` 33-41 -> 41-44: both parts of income stopped together.
+**Part 2, skill abroad** (`out-599/set.sh`, `contests.txt`; `out-681/contest.js` with `HOMEF`, from the engine branch; `INDEX=out-686/x-264.html`, 264 equal steps; X = the 44-minute save, Y = the 440-minute save of the
+SAME universe, the home is ANOTHER universe's 440-minute world: two foreign homes a universe, seeds 1 and 2; 12 runs, no errs):
+collective 1.265 (1.233-1.328), u0 1.550 (1.508-1.592), u1 1.333 (1.304-1.376); **geometric mean 1.377, every run above 1.23: SKILL TRAVELS.** The engine session's lineage read 1.75 abroad; this second
+lineage agrees in direction at a smaller size. So late creatures are better in a world none of them grew in, while their income per step had stopped rising hours before: what improves after hour three is
+not the pay a creature can draw from its own world. Note u1: its income per step fell to 0.39 of the ceiling at home, and its late creatures still beat its early ones 1.33x abroad.
