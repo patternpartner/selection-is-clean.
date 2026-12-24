@@ -36082,3 +36082,14 @@ The check, written before it ran: switch off EVERY instruction found idle, toget
 **An instruction whose loss costs nothing is not an instruction that does nothing.** Two that stand in for each other are both idle by a single knock-out, and the undercount grows with length: 15.8 "idle" at the end that carry
 four fifths of the income between them. An amendment on the way, disclosed in the file with 24 of 63 read: the birth half of the measure was 0 against 0 for creatures that never asked for a birth in 250 ticks.
 #690 asks it directly: the smallest version of each creature that still earns 0.93 of its income.
+
+### #690 — THE SMALLEST WORKING VERSION OF A CREATURE: PARTLY bigger, and mostly more OUTPUTs (`lab/port/out-690/`)
+24 creatures (63, 126, 378, 504 minutes; two a universe an age), pared greedily to the fewest instructions that keep 0.93 of the income, running time kept: 10.2, 12.0, 14.2, 13.2 of 15.5, 17.3, 22.0, 23.8 (the smallest
+versions keep 0.93-0.97 on a last run). Late minus early +1.50 / +3.50 / +2.75, mean +2.58 on +6.5 length: PARTLY by the rule (+3 needed), so no claim that creatures grow.
+**What a creature is, at every age**: `READ a neighbour, NAND, OUT, NAND, OUT, NAND, OUT, LOOP`. One READ throughout; NAND 2.3 to 3.2; OUTPUT 5.2 to 7.3, often the same register twice running. The same skeleton stands in
+each universe at one hour and at eight (READ0>1 ... NAND1>0 ... NAND2>0 ... LOOP in u0). **So the depth of what is computed is in the words passed between creatures (#389, #438c), and one small pump is the answer to the whole
+task**: what is left for a creature to evolve is to pump faster, which has a ceiling (#682). Extra length beyond the smallest version is spare parts and running time.
+
+### #691 — HOW LONG IS A GENERATION? 363-421 ticks at a birth; lives a fifth as long give 4.6x the generations for almost nothing (node; the field pair is running, `lab/port/out-691/PREREG.md`)
+`gen.js`, one universe of a four-hour field, 600 ticks: parent's age 363 / 219 / 130 / 79 / 44; births a tick 4.1 / 8.1 / 13.8 / 23.8 / 46.3; living 1,660-1,690 throughout; income a creature-tick 46.2 / 48.3 / 46.7 / 50.8 / 52.0;
+new functions 28.8k / 30.9k / 29.3k / 31.6k / 35.9k a tick; a tick costs 1.00 / 1.04 / 1.07 / 1.10 / 1.16.
