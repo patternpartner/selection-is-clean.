@@ -35914,3 +35914,31 @@ legs 2-3 do (leg 1 is not pooled).
   was not bought with less reuse.
 - **A fresh field starts behind under the tent** (leg 1: zQ 0.95, count 0.86) and is ahead from leg 2. And the 7+ share ROSE in B here
   (0.93-0.97 against 0.89-0.91), unlike #588's old field (level at 0.995): a young field is still filling with long chains.
+
+## #590 (measuring session): the phone world through a night on `TASK_ZTENT` 1: STAYS (deep share 0.996x, where the old pay's night fell to 0.6x)
+
+Rule registered by the engine session at the foot of `lab/port/out-679/PREREG.md` before this run (`lab/port/PREREG-phonenight8.md` here).
+One fresh `#long` field, 20 chained legs of 1,320 s, `phone-night-leg.sh` NAME=p590, CPU 0,1, host v5705 (2.30 GHz) for all 20 legs, as
+#586. Engine `1656ca74`'s (sha1 `f15dcec87039`, `TASK_ZTENT` 1 by default in the phone world) with `TASK_WPROBE` and `TASK_BPROBE` on:
+`/home/user/p590/engine.html`, sha1 `b7e323ee1eb0`, as registered. Every reload restored 3 of 3; lowest population at any leg's end 1,596.
+Profile snapshots after legs 2, 5, 8, 11, 14, 17 and 20 in `/home/user/p590-snap/legNN` for the engine session's contests (#591).
+
+| leg | 1 | 2 | 3 | 5 | 8 | 10 | 12 | 14 | 16 | 18 | 19 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| deep share (zQ/zN) | 0.404 | 0.502 | 0.438 | 0.453 | 0.433 | 0.431 | 0.477 | 0.479 | 0.452 | 0.452 | 0.429 | 0.432 |
+| #586 (old pay), same leg | 0.379 | 0.350 | 0.333 | 0.295 | 0.290 | 0.262 | 0.249 | 0.231 | 0.233 | 0.205 | 0.194 | 0.188 |
+| zQ | 78.9M | 183.9M | 159.0M | 137.8M | 122.0M | 155.1M | 197.7M | 151.8M | 149.3M | 161.8M | 164.6M | 197.9M |
+| building (deep-half) share | 0.390 | 0.269 | 0.269 | 0.221 | 0.231 | 0.265 | 0.261 | 0.195 | 0.193 | 0.210 | 0.221 | 0.225 |
+| ticks | 16.5k | 12.8k | 11.3k | 8.6k | 7.8k | 9.3k | 9.5k | 6.3k | 6.1k | 6.2k | 6.5k | 7.9k |
+
+- **The line: deep share legs 18-20 pooled over legs 3-5 pooled = 0.996 (bar 0.7), no universe under 500: STAYS.** The fallback was not
+  needed (it read 1.91: deep count per minute in legs 18-20 against #586's, same host kind).
+- **The old pay's decay does not happen under the tent.** #586's deep share fell every leg, 0.333 -> 0.188 (0.6x); this night's held at
+  0.41-0.48 from leg 2 to leg 20. zQ legs 18-20 524M against legs 3-5 443M (1.18x); new functions 1,200M against 1,010M.
+- **Reported:** the building share 0.249 (legs 3-5) -> 0.219 (legs 18-20), 0.879x, against #586's 0.181 -> 0.129 (0.712x): it falls less,
+  and sits higher at every leg. z8 64.4M -> 58.1M (0.0637 -> 0.0484 of what is new). The 7+ share 0.81 (leg 1) -> 0.96 (leg 3) -> 0.99 from
+  leg 12, its deep rate 0.43-0.45 late (#587 on the old pay: 0.198). Establishment 3,841 (legs 3-5) -> 3,194 (legs 18-20).
+- **Legs 1-2, separately:** leg 1 deep share 0.404 against #586's 0.379, count 195M against 296M (behind, as both fresh #679 pairs were);
+  leg 2 already 0.502 against 0.350.
+- Ticks fell from 16.5k to about 6k a leg by leg 14, then rose to 7.9k by leg 20 on the same host.
+- 6.86 billion new functions in 7.4 hours.
