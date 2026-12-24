@@ -20,3 +20,5 @@ file has said since #438 that organisms do not grow and need not (about 16 instr
   hours. `x-ship.html` (`build.py`, sha1 0aea36c63c08) gives the law back, drops what #701-#703 tried (skill ranked into births, own skills in INPUT) and is on only where a world stops at nine inputs or fewer. Line 3's speed is read again on it
   ("speed 2", same saved field, cores swapped) and that reading is the one that rules; digests and a reload are read on it too.
 - Line 2, leg 1: random asker 0.33 / 0.34 / 0.46 and 0.29 / 0.31 / 0.22 asks held, against F5's 12.6 / 11.9 / 21.6 at the same leg.
+- **LINE 1 HOLDS in both pairs.** N5's arm A: 30.5 / 35.5 / 47.3 at leg 5, 39.5 / 42.3 / 54.0 at leg 8, 44.5 / 46.5 / 56.2 at leg 10: 1.300x (leg 10 rerun from leg 9's profiles after a container restart, on a slower host). Six of six universes above leg 8.
+  It slows: about 5% a leg over legs 8-10 against about 10% over legs 4-6, in part because a field's ticks a leg fall.
