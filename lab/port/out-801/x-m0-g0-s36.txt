@@ -1,0 +1,3 @@
+    200 mastered    95 top level   8 | now done by a tenth: 59 asks, mean level 4.9, top 8 | a creature does 49.0, length 274, best working 136
+    400 mastered   131 top level   8 | now done by a tenth: 86 asks, mean level 5.0, top 8 | a creature does 70.8, length 391, best working 161
+    600 mastered   166 top level   8 | now done by a tenth: 106 asks, mean level 5.1, top 8 | a creature does 87.4, length 531, best working 174
