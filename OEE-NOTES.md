@@ -36065,3 +36065,12 @@ u0 1.127-1.172). u1 on its own: 0.894, 0.653 and 0.608 over the long step; with 
 1.15, 1.26 long). By payments and value, the later creatures' losses are mostly fewer payments (eqn2 payments 0.79-0.95, value each 0.82-1.21).
 **With #686 that is two fields that agree**: at equal time skill rises for the first two to four hours and then the later creatures are WORSE than the earlier in two of three universes, while #591's
 per-unit and raw readings never fell as far (length buys time). Novelty in the night (#590) did not fall with it. One night, three universes; what it changes is what is said about #686's one field.
+
+### #687 — EQUAL RUNNING TIME (176 steps for every creature, for 8 x length): passes its rule on one pair from a 378-minute field; decision set registered (`out-687/PREREG.md`, `out-688/PREREG.md`)
+#593 found #686's turn-over in a second field (242>374 minutes 0.873 at equal steps). With equal time while it evolves: legs 4-6 B/A count 1.084, deep 1.084, building 1.097, on 0.923x the steps. At equal steps B's creatures
+earn 1.110 / 1.220 / 1.223 of A's, and in today's engine 0.809 / 1.014 / 0.995. Against their common ancestors B gained 1.153 (all three universes), A 1.036. One pair. The decision: a fresh field and #590's night field.
+**CORRECTED within the hour: the turn-over is largely the ruler.** #686's last step (252>378 minutes) at 264 steps, above anyone's own allowance, reads 1.071 (0.886 / 1.247 / 1.114) where 176 steps read 0.974 (u1 0.862). Late
+creatures evolved with longer runs and 176 cuts them short. So "skill turned over" in #686 and #593 is NOT shown (the collective alone still falls), and #687's 176-step readings favour the arm that lived at 176.
+
+### #688 — the decision set for equal running time: WITHDRAWN before it ran (`out-688/PREREG.md`)
+At 264 steps B gained 1.056 over the common ancestors and A 1.105, where 176 read 1.153 and 1.036: each arm is better near the allowance it lived under. What is left is 1.08x the finds on one pair, below what two pairs resolve.
