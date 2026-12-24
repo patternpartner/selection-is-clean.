@@ -1,0 +1,10 @@
+     10 mastered     1 top level   1 | now done by a tenth:  1 asks, mean level 1.0, top 1 | a creature does 0.9, length 8, best working 1
+     20 mastered     4 top level   1 | now done by a tenth:  4 asks, mean level 1.0, top 1 | a creature does 1.5, length 16, best working 3
+     30 mastered     7 top level   2 | now done by a tenth:  5 asks, mean level 1.4, top 2 | a creature does 3.5, length 25, best working 13
+     40 mastered    17 top level   2 | now done by a tenth: 14 asks, mean level 1.4, top 2 | a creature does 5.3, length 42, best working 18
+     50 mastered    18 top level   2 | now done by a tenth: 12 asks, mean level 1.3, top 2 | a creature does 7.4, length 55, best working 27
+     60 mastered    23 top level   3 | now done by a tenth: 15 asks, mean level 1.5, top 3 | a creature does 9.2, length 65, best working 21
+     70 mastered    25 top level   3 | now done by a tenth: 15 asks, mean level 1.5, top 3 | a creature does 10.8, length 80, best working 29
+     80 mastered    29 top level   4 | now done by a tenth: 15 asks, mean level 1.9, top 4 | a creature does 12.4, length 82, best working 43
+     90 mastered    29 top level   4 | now done by a tenth: 16 asks, mean level 1.8, top 4 | a creature does 13.4, length 91, best working 34
+    100 mastered    29 top level   4 | now done by a tenth: 18 asks, mean level 1.7, top 4 | a creature does 15.0, length 99, best working 42

@@ -36197,3 +36197,21 @@ SAME universe, the home is ANOTHER universe's 440-minute world: two foreign home
 collective 1.265 (1.233-1.328), u0 1.550 (1.508-1.592), u1 1.333 (1.304-1.376); **geometric mean 1.377, every run above 1.23: SKILL TRAVELS.** The engine session's lineage read 1.75 abroad; this second
 lineage agrees in direction at a smaller size. So late creatures are better in a world none of them grew in, while their income per step had stopped rising hours before: what improves after hour three is
 not the pay a creature can draw from its own world. Note u1: its income per step fell to 0.39 of the ceiling at home, and its late creatures still beat its early ones 1.33x abroad.
+
+## #800 (measuring session; #701's model part): A WORLD THAT ASKS — a night is enough, growth goes on, and stepping stones matter (all three reads pass)
+Registration `lab/port/out-701/PREREG-model.md` (engine session, 14:25 UTC). `lab/port/bench/asks.c` built here with `gcc -O3 -march=native -lm`; seeds 21-26, `P=1700 TRUNC=.1 EV=1 COST=0 TH=10 B=.03 SDN=.15 M=512
+CAPL=1000 MU=.002 INS=.2 DEL=.1 DUP=.05 R=4`, GENS=100 and 1000, MODE 0 (asks from what creatures can do), 1 (drift), 2 (depth-matched asks from bare inputs). 36 runs, all ten report lines each
+(`lab/port/out-800/g*-m*-s*.txt`; reads `rule.js`, `rule.txt`). No browser, no field; about 20 minutes of processor.
+| seed | night: does, MODE 0 / 1 | ten nights, does tenth 5 -> 10 | best working 5 -> 10 | top level MODE 0 / 2 / 1 |
+|---|---|---|---|---|
+| 21 | 27.1 / 0.8 | 79.0 -> 104.8 (1.33) | 204 -> 321 (1.57) | 7 / 6 / 2 |
+| 22 | 24.7 / 0.7 | 72.6 -> 99.2 (1.37) | 220 -> 182 (0.83) | 12 / 7 / 2 |
+| 23 | 22.5 / 0.8 | 60.0 -> 87.9 (1.47) | 147 -> 291 (1.98) | 11 / 7 / 2 |
+| 24 | 28.7 / 0.7 | 76.9 -> 96.9 (1.26) | 227 -> 294 (1.30) | 10 / 6 / 2 |
+| 25 | 33.3 / 0.6 | 81.0 -> 103.5 (1.28) | 289 -> 355 (1.23) | 13 / 6 / 2 |
+| 26 | 19.4 / 0.7 | 70.9 -> 99.0 (1.40) | 189 -> 299 (1.58) | 8 / 8 / 2 |
+- **A NIGHT IS ENOUGH: PASS (6/6).** At 100 generations MODE 0 creatures hold 19.4-33.3 asks each, 24-56x the drift arm's 0.6-0.8.
+- **GROWTH GOES ON: PASS (5/6).** "A creature does" rose 1.26-1.47x from the fifth tenth to the last on every seed; "best working" 1.23-1.98x on five, and fell (0.83) on seed 22.
+- **STEPPING STONES MATTER: YES (5/6).** MODE 0's top level at 1,000 generations is 7-13 against MODE 2's 6-8 (tied at 8 on seed 26); drift stays at 2.
+Beside the verdict, what it does not say: the TOP LEVEL itself mostly stops by the third to fifth tenth (by tenth: 6,6,7,7... / 9,10,10,10,11,12... / 10,11,11...; only seed 25 rose late, 11 -> 13 in tenths 8-9). What keeps
+growing over ten nights is breadth (how many asks a creature does) and the best single creature, not the height of the ladder. In the model only; the engine version is the engine session's.
