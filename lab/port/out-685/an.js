@@ -1,0 +1,2 @@
+const fs=require('fs');const g={};for(const f of fs.readdirSync(__dirname)){const m=f.match(/^(\w+)-(.*)-(\d+)\.json$/);if(!m)continue;const s=fs.readFileSync(__dirname+'/'+f,'utf8');if(!s)continue;const r=JSON.parse(s);((g[m[2]]=g[m[2]]||{})[m[1]]=g[m[2]][m[1]]||[]).push(r)}
+for(const k of Object.keys(g).sort())console.log(k.padEnd(26),Object.keys(g[k]).sort().map(l=>l+': '+g[k][l].map(r=>r.earn[1].perCreature+' ('+r.trajProg.split(' ').pop()+')').join(' ')).join('   '));
