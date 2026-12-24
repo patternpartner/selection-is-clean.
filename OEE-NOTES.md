@@ -36125,3 +36125,13 @@ new functions 28.8k / 30.9k / 29.3k / 31.6k / 35.9k a tick; a tick costs 1.00 / 
 (1.25 / 2.19 / 1.44) and 1.52 in B's; over the common ancestors B 1.99 and 2.02, A 1.32 and 1.25; at 264 equal steps B 1.59, A 0.97. So in that hour today's world gained by length alone and short lives gained in work per step.
 B's programs carry more of the working parts too (NAND 3.7 against 2.5, READ 1.6 against 1.0, u0, whole programs, not pared). FASTER holds; **the deep guard fails**: legs 2-3 count 1.03, deep 0.87, building 1.14, on 0.60 of the
 creature-ticks by leg 3. What is new sits nearer noise in B. A better climber of the pay finds the pay's faults sooner; #692 (run as #596) asks whether a peak at an eighth of noise cures it. One pair, one saved field, nothing shipped.
+
+### #691, hour two — the lead is kept, not extended (`out-691/PREREG.md`)
+Legs 4-6 pooled: count 1.306, deep 0.977, building 1.132, under an eighth 0.718, establishment 0.750. Face to face in today's engine 1.213 / 1.865 / 1.266 (1.42; 1.58 an hour earlier). Gained in hour two at 264 equal steps: B 1.079, A
+1.076. So short lives bought one large step in the first hour and then climbed like today's world. #692 (run as #596): pay peaking at an eighth, deep 0.897, no. The decision set on fresh fields is #693, running.
+
+### #694 — A PREDICTION GAME AS A PROBLEM NO SINGLE CREATURE SOLVES: two designs refused in a model, nothing built (`lab/port/out-694/DESIGN.md`)
+Aim: #690's pump answers the whole task, so give creatures one whose best answer depends on the others: matching pennies, strategies inherited, the ground as an archive of the dead. A model of a page, a second a run.
+Strategies as tables: they circle against neighbours; against an archive that never forgets, later beat earlier for 1,500 generations (0.66-0.77), and it was MEMORY OF THE ARCHIVE: no trend against strangers, a fall against a separately
+bred line. Strategies as programs with lasting registers: 1 seed of 6 climbs against strangers (4 needed). **"Later beats earlier" is not skill until strangers say so too**; our own contests (#681) meet it by being held in the world the
+creatures live in and are paid by, but the same question applies to them: against strangers from another universe the late creatures have not been tested.

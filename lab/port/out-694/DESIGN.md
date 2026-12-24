@@ -27,3 +27,8 @@ fourth to sixth by 0.02 or more (still climbing late).
 - It reaches 0.58 but stops climbing: skill has a ceiling in this game too; look at what sets it (REG, CAP) before any engine work.
 - 3 or fewer: seed 2 was luck; the game is dropped.
 - HOF 0 climbing as often: the archive is not needed, build the simpler one.
+
+## RESULT (10:35 UTC): DROPPED by the rule. One seed of six climbs
+Skill (last three tenths against strangers), archive arm, seeds 11-16: 0.575, 0.533, **0.613**, 0.499, 0.531, 0.570; 0.58 needed on four. No archive: 0.551, 0.508, 0.564, 0.523, 0.562, 0.576. Seed 2 was luck.
+Programs grew to the cap (48) in both arms, so length says nothing about skill here either. Tables circle or memorise; programs learn once in a while and lose it. Two designs refused for about five minutes of processor time.
+**What stays**: test a creature-level game in a model with (1) strangers it was never bred on, (2) a separate line, before building it. "Later beats earlier" was true of the memorisers.

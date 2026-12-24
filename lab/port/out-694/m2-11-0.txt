@@ -1,0 +1,3 @@
+P2 {"SEED":11,"HOF":0,"REG":8,"G":400} length 9 10 27 35 37 44 46 47 47 46
+  strangers, by tenth 0.523 0.505 0.501 0.532 0.606 0.488 0.488 0.620 0.523 0.510 | late half over early half 0.511
+  seconds 10
