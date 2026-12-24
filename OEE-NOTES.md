@@ -36363,4 +36363,11 @@ Arm B makes the circuits matter: INPUT goes on past the bare inputs to the funct
 - **And "fresh" is not shown.** The probe found 73 of 75 sampled establishments not paid earlier IN ITS OWN RUN. The burst comes first in that run, and the lifetime set holds 4 million of the hundreds of millions a universe has found, so words found
   long ago and forgotten would read as fresh there. Every per-leg establishment figure of a chained field (#565 on) carries this.
 
-## #703 — OWN SKILLS AS RAW MATERIAL, JUDGED ON STRUCTURE, FROM FOUNDERS (registered, pairs F5 and N5) (`lab/port/out-703/`)
+## #703 — OWN SKILLS AS RAW MATERIAL, JUDGED ON STRUCTURE, FROM FOUNDERS: FAILED, closed (`lab/port/out-703/`)
+#702's arm B again on new fields, ruled this time on structure with count as a floor. Pair F5, legs 6-10: count 0.772 (0.80 needed), deep 0.789 (0.95), under an eighth of noise 1.022 (1.10). It failed all three lines, and the rule needs each pair, so it is closed.
+- **The lead on the deepest functions was a second hour, not a level**: 0.92, 1.21, 1.50, 1.11, 1.02, 0.87, 1.09, 0.90, 1.10, 1.31 by leg. #702 had read 1.9-2.2x in fields that had grown for hours without the link and had it switched on.
+- It costs speed (creature-ticks 0.82-0.97x) and new functions per payment (0.89-0.93x). The measuring session's pair was behind by more (count 0.49-0.61x in legs 2-5).
+- So changing the ruler after #702 did not rescue anything: the mechanism fails on count and on structure.
+
+## #704 — ORGANISMS THAT GROW, AT NO COST (registered, running) (`lab/port/out-704/`)
+Arm A of the same pairs: circuits with their own parent, fed back into nothing, the world of words byte for byte today's.

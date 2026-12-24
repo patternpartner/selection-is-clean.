@@ -14,3 +14,8 @@ none of their fields count and both pairs start again from founders.
 (`out-702/fresh.js`, on N4's saves) is read separately and cannot rescue or sink this rule.
 **A lost machine**: a pair cut by a new container is ruled on what it has if at least eight legs are done (legs 6-8, line 3 read as legs 7-8 over 5-6), else it is run again from founders and the cut legs are only reported.
 **Said beside any result**: part of a gain in simple-for-their-span functions may be mechanical (a creature's own circuit functions are themselves simple). If B ships, the control is B with circuits unpaid (drift).
+
+## RULED 23:05 UTC on pair F5: FAILS. B is closed (count and deep must hold in EACH pair, so N5 cannot change it)
+- Legs 6-10, B/A: count 0.772 (0.80 needed), deep 0.789 (0.95 needed in each pair), deepest 1.022 (1.10 needed in each pair). By leg, deepest: 0.92, 1.21, 1.50, 1.11, 1.02, 0.87, 1.09, 0.90, 1.10, 1.31.
+- N5 legs 1-5: count 0.87, 0.54, 0.49, 0.53, 0.61; it runs to leg 10 for #704, which reads its arm A.
+- Why: a tick is dearer (creature-ticks 0.82-0.97x) and a payment is new less often (0.89-0.93x). #702's 1.9-2.2x on the deepest came from a link switched on in a grown field; grown with it from founders the lead is a second hour, not a level.
