@@ -590,6 +590,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   share 0.879x (old 0.712x). Snapshots after legs 2, 5, 8, 11, 14, 17, 20 for the time-shift contests (`#591`).
   **`#591` (measuring session): time-shift contests on `#590`'s night (seven saves, 66-minute steps): MIXED by `#681`'s rule (3 of 5 steps adapting, 2 of the late 3), CUMULATIVE (2 of 3).**
   Per unit of running time the first hour is 1.34, then 1.00, 0.97, 1.05, 1.08, 1.05; raw earnings never fell over the night (1.25-1.58x). One universe's per-unit falls are its programs growing 1.63x. Neither ended nor shown to continue.
+  **`#592` (measuring session, `#684`'s gate): a cap of 1,023 payments on a fresh phone field: DROPPED on the mean step** (adaptation per unit of running time, leg 3 to 6: 1.016 against 4,095's
+  1.095, needed +0.05), with every field guard passed (legs 4-6: count 1.22x, deep 1.43x, building 0.97x, on 0.42x the payments). The cap buys novelty per payment and costs adaptation; the rule let adaptation decide.
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
