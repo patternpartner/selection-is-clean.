@@ -22,3 +22,12 @@ In a long program the same work may be shared by more instructions, each worth u
 (63, 126, 378, 504 minutes, the same 36 creatures), 50 copies against 6 x 50 unchanged.
 - PADDING STANDS if the late creatures (378, 504) keep at least 0.85 of their income on average.
 - SPREAD THIN if they keep under 0.70: the added instructions do work and NEEDED undercounts it; the ruling above is withdrawn. Between: say how much each half is.
+
+### Read (05:36 UTC): SPREAD THIN. PADDING IS WITHDRAWN.
+```
+  63 min n 9 len 15.3 | switched off (<10% each) 4.8 income 0.545 taken out 0.463 | (<5% each) 3.6 income 0.877 taken out 0.726 | per run 0.999 0.725 0.999 0.082 0.888 0.078 1.009 0.06 0.063
+ 126 min n 9 len 17.4 | switched off (<10% each) 7.0 income 0.490 taken out 0.390 | (<5% each) 4.1 income 0.889 taken out 0.746 | per run 0.392 1.011 0.946 0.079 0.081 0.987 0.588 0.283 0.045
+ 378 min n 9 len 22.1 | switched off (<10% each) 12.1 income 0.511 taken out 0.391 | (<5% each) 8.9 income 0.865 taken out 0.649 | per run 0.737 0.728 0.784 0.533 0.129 0.28 0.486 0.403 0.517
+ 504 min n 9 len 23.8 | switched off (<10% each) 15.8 income 0.204 taken out 0.138 | (<5% each) 11.0 income 0.549 taken out 0.407 | per run 0.283 0.62 0.749 0 0 0.113 0.014 0.014 0.046
+```
+Late creatures keep well under 0.70 with every idle instruction off together, so single knock-outs undercount what does work. The youngest fall too (0.55), so the undercount is at every age and larger late. #690 asks it properly.
