@@ -9,3 +9,7 @@ each other up. So the question is asked directly: how few instructions does the 
 **Leads to**: GROW, working parts increase over a night here: the claim is made for one field, CLAUDE.md's "organisms do not grow" is corrected, and it is repeated on #590's night. THEY DO NOT, length is time and spare parts, and the
 next mechanism has to pay for depth of circuit. PARTLY, seeds 4 onward are added before anything is claimed.
 **Limits**: greedy, so SMALLEST is an upper bound at every age, and a longer program has more orders to get stuck in; income only; two creatures a universe an age.
+
+## Added 05:50 UTC with 7 of 24 done: what would have to hold before GROW is claimed
+A longer program gives a greedy paring more places to get stuck, so SMALLEST could rise with length alone. If the rule says GROW, the 12 creatures of 63 and 504 minutes are pared twice more in RANDOM order (blocks of three at a
+time, then singles), and the smallest of the three parings is taken for each. GROW is claimed only if the difference between 504 and 63 minutes on that smallest is still at least +2 and positive in all three universes.

@@ -1,0 +1,13 @@
+// #690's second paring, in RANDOM order (ORDER=1,2): blocks of three first, then singles; each run tries the blocks (or singles) that remain, each alone on top of what is off,
+// then joins the ones that passed one after another in random order, keeping the longest joined prefix >= KEEP.
+// #690: THE SMALLEST WORKING VERSION of a creature. Start from #689's single knock-outs. Repeat: order what is left by its single knock-out income (given
+// everything already off), switch off growing prefixes of that order in one run, keep the longest prefix with income >= KEEP; then singles again. Stop when no
+// further instruction can go. FROM=#689 result, X=save, SEED.  Resumable: state is written after every run.
+const fs=require('fs'),cp=require('child_process'),E=process.env,K=JSON.parse(fs.readFileSync(E.FROM)),KEEP=+E.KEEP||0.93,OUT=E.OUT; let S; try{ S=JSON.parse(fs.readFileSync(OUT)); }catch(e){ S={from:E.FROM.split('/').pop(),len:K.len,off:[],kept:1,rounds:[],singles:K.w,done:false}; }
+const go=off=>{ const r=JSON.parse(cp.execFileSync(process.execPath,[__dirname+'/pare.js'],{env:{...E,OFF:JSON.stringify(off)},maxBuffer:1<<26,stdio:['ignore','pipe','inherit']})); if(JSON.stringify(r.prog)!==JSON.stringify(K.prog))throw new Error('another parent'); return r; }, save=()=>fs.writeFileSync(OUT,JSON.stringify(S));
+let h=(+E.ORDER||1)*7919+K.len*31+(+E.SEED)*104729; const rnd=()=>{ h=Math.imul(h^(h>>>15),2246822519)>>>0; h=(h+0x6D2B79F5)>>>0; let t=Math.imul(h^(h>>>14),3266489917)>>>0; return ((t^(t>>>13))>>>0)/4294967296; }; const shuf=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+let size=S.size||3; for(let round=0;round<8&&!S.done;round++){ const left=shuf([...Array(K.len).keys()].filter(i=>!S.off.includes(i))), B=[]; for(let i=0;i<left.length;i+=size)B.push(left.slice(i,i+size));
+  const r=go(B.map(b=>S.off.concat(b))), ok=B.filter((b,q)=>r.w[q]>=KEEP); if(!ok.length){ if(size===1){ S.done=true; } else size=1; S.size=size; save(); continue; }
+  const r2=go(ok.map((_,k)=>S.off.concat(...ok.slice(0,k+1)))); let k=0; r2.w.forEach((x,q)=>{ if(x>=KEEP)k=q+1; }); if(k===0)k=1; S.off=S.off.concat(...ok.slice(0,k)); S.kept=r2.w[k-1]; S.rounds.push({size,B,w:r.w,j:r2.w,k}); save(); }
+if(!S.off.length)S.check=1; else { const r=JSON.parse(cp.execFileSync(process.execPath,[__dirname+'/pare.js'],{env:{...E,OFF:JSON.stringify([S.off,S.off,S.off,S.off]),C:'25'},maxBuffer:1<<26,stdio:['ignore','pipe','inherit']})); S.check=+(r.w.reduce((a,b)=>a+b,0)/4).toFixed(3); }
+S.min=K.len-S.off.length; S.done=true; save();
