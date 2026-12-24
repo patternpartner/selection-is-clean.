@@ -16,3 +16,7 @@ file has said since #438 that organisms do not grow and need not (about 16 instr
 - Line 3, digests equal at 5 and 8 inputs (f828ee74, f9d43fa9). Speed, both from copies of F5's arm A after leg 10, `x-draw.html` over the shipped engine: creature-ticks 1.013, ticks 1.018, new 0.995, deep 0.996 (this includes the drawing, line 4's cost).
   Snapshot as it is stored (gzipped): 1.018 / 1.028 / 1.045x, before the lifetime record that is stored beside it, which only lowers the ratio. Ungzipped 1.09-1.14x.
 - Line 4: drawn, `drawing.png`. The first version obeyed `#cleanart`, which every field universe runs under, and never showed in a field.
+- **A flaw in the speed leg above, found while building the shipping version**: `x-draw.html` holds the birth price (its law range is 0.25-0.25, for paired runs; #658) and the shipped engine leaves it to the cosmos, so the two were not the same world over
+  hours. `x-ship.html` (`build.py`, sha1 0aea36c63c08) gives the law back, drops what #701-#703 tried (skill ranked into births, own skills in INPUT) and is on only where a world stops at nine inputs or fewer. Line 3's speed is read again on it
+  ("speed 2", same saved field, cores swapped) and that reading is the one that rules; digests and a reload are read on it too.
+- Line 2, leg 1: random asker 0.33 / 0.34 / 0.46 and 0.29 / 0.31 / 0.22 asks held, against F5's 12.6 / 11.9 / 21.6 at the same leg.
