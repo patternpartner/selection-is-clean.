@@ -1,0 +1,7 @@
+// #701: one line per leg and arm, then B/A over legs 1-3 and 4-6.   [D=folder] node lab/port/out-701/an.js
+const fs=require('fs'), D=process.env.D||__dirname, g=(a,L)=>{ const f=D+'/'+a+'-leg'+L+'.jsonl'; if(!fs.existsSync(f)||!fs.existsSync(D+'/leg'+L+'.done'))return null; const R=fs.readFileSync(f,'utf8').trim().split('\n').map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(r=>r&&r.slots&&r.slots[0][12]); return R[R.length-1]; };
+const s=(b,k)=>b.slots.reduce((t,x)=>t+(x[12][k]||0),0), P={};
+for(let L=1;L<=20;L++){ const A=g('A',L),B=g('B',L); for(const [n,b] of [['A',A],['B',B]]){ if(!b)continue; const u=k=>b.slots.map(x=>x[12][k]).join('/'); const q=n+(L<=3?'e':'l'); P[q]=P[q]||{}; for(const k of ['zN','zQ','z8','bdH','bdN','paid'])P[q][k]=(P[q][k]||0)+s(b,k);
+  console.log('leg',L,n,'new',(s(b,'zN')/1e6).toFixed(0)+'M deep',(s(b,'zQ')/1e6).toFixed(1)+'M alive',b.slots.map(x=>x[2]).join('/'),'| asks held',u('aHeld'),'best',u('aBest'),'level sum',u('aLev'),'top',u('aTop'),'mastered',u('aMast'),'length',u('aLen')); }
+  if(A&&B)console.log('   B/A count',(s(B,'zN')/s(A,'zN')).toFixed(3),'deep',(s(B,'zQ')/s(A,'zQ')).toFixed(3)); }
+for(const w of ['e','l']){ const A=P['A'+w],B=P['B'+w]; if(A&&B)console.log(w==='e'?'LEGS 1-3':'LEGS 4+','B/A',['zN','zQ','z8','paid'].map(k=>k+' '+(B[k]/A[k]).toFixed(3)).join('  '),' building',(B.bdH/B.bdN/(A.bdH/A.bdN)).toFixed(3)); }

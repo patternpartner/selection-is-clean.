@@ -1,0 +1,9 @@
+// #701: does a creature's own circuit survive a save?  INDEX=x.html TICKS=800 node lab/port/out-701/reload.js   (saves after TICKS, loads into the same world, compares, runs on 100 ticks)
+const fs=require('fs'),path=require('path'),ROOT=path.join(__dirname,'..','..','..'); require('./knobs.js'); const H=require(path.join(ROOT,'harness-env.js')); H.applyKnobs(globalThis); H(globalThis);
+const code=fs.readFileSync(process.env.INDEX,'utf8').match(/<script>([\s\S]*)<\/script>/)[1]; const Module=require('module'), m=new Module('/tmp/rl.js'); m.filename='/tmp/rl.js'; m.paths=Module._nodeModulePaths('/tmp');
+m._compile(code+`
+;globalThis.__R=function(T){ let errs=0; const go=n=>{ for(let t=0;t<n;t++){ globalThis.__detMs+=5; try{loop();}catch(e){ if(errs++<3)console.error(String(e&&e.stack||e).slice(0,300)); } } };
+  const st=()=>{ const a=[]; for(let i=0;i<N;i++) if(palive[i])a.push([aProg[i]?Array.from(aProg[i]).join('.'):'none',aSum[i],aN[i]].join('|')); let on=0; for(let k=0;k<ASK_M;k++)on+=askOn[k]; return {n:a.length,a,s:[askN,askTop,askPW.length,askAt.size,askKnown.size,on,askS].join(',')}; };
+  go(T); const x=st(); const g=popHash(JSON.stringify(encodeGenome())); __popGenomeStr=JSON.stringify(encodeGenome()); const s=encodePopulation(popHash(__popGenomeStr)); for(let i=0;i<CAP;i++){ aProg[i]=null; aSum[i]=-1; } askPW.length=0; askAt.clear(); askN=-1; askS=5; aCan.fill(0);
+  const r=decodePopulation(s), y=st(); let same=0; for(let i=0;i<x.n;i++)same+=x.a[i]===y.a[i]?1:0; go(250); const z=st(); return {bytes:s.length,askBytes:JSON.stringify(JSON.parse(s).world.ask).length,restored:r,before:x.n,same,world:x.s===y.s,ws:x.s,ys:y.s,after:z.n,holding:z.a.filter(q=>!q.startsWith('none')).length,errs}; };`,'/tmp/rl.js');
+console.log(JSON.stringify(globalThis.__R(+(process.env.TICKS||800)))); process.exit(0);
