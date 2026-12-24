@@ -36268,3 +36268,15 @@ Registration `lab/port/out-701/PREREG-height.md` (engine session, 14:40 UTC; eng
 - **Beside the verdict, unregistered and the most interesting line here: MODE=2 at OLDG=20 (asks from bare inputs, no stepping stones) climbs through all ten tenths on 6 of 6 seeds** (to 17-26, above
   MODE=0 at OLDG=20 on 5 of 6), on less breadth (40-61). With stale asks dropped, the arm that cannot build on what creatures do is the one that keeps getting taller. This reverses #800's stepping-stone line
   in this setting and is one design reading, not a result: it says the stop is in how MODE=0 composes its asks (from what is already mastered), not only in the stale list.
+
+## #701 — A WORLD THAT ASKS: a ladder made in the run (model passed, engine pair running) (`lab/port/bench/asks.c`, `lab/port/out-701/`)
+**From** #690 (one small pump answers every task), #699 (its ladder has a top) and #700 (a night is a climb to it). **The design**: each creature also inherits a circuit of its own, run on the bare inputs and never on another creature's
+words. The world asks for particular functions; when a tenth of the living do two things, it asks for the two put together. No table grades it.
+- **Shared pay does not collect skills.** With each ask a pool split among all who do it (this world's rule everywhere else), creatures hold about five skills for ever and swap one for another: a rare skill always pays best. Mutation
+  rate, registers and list length did not change that. **Pay that adds up does**: 5 -> 149 held and a working length of 353, still rising at 10,000 generations.
+- **On the engine's own budget** (1,700 creatures, births to the best tenth, noise on the ranking, a founder that makes one NAND) a night's 100 generations give 19-33 held against 0.6-0.8 when nobody is paid, 6 of 6 unseen seeds (#800).
+- **But wide, not tall** (#800's side note, #801). An unmet ask was never dropped, so hard ones filled the list; dropping them (my reading of the code) lifts the top at once and it then stops again: FAILED, 0 of 6. The label "level" counts how an ask was
+  put together, not how hard it is; the ruler from here is how many instructions one ask needs (`PREREG-tall.md`, #802 running).
+- **In the engine** (`patch.py`, a copy; off and unpaid both give today's digest f9d43fa9; a saved world reloads with every circuit exact). The reload test caught a start-up flag that never fired: births had already drawn from the
+  mechanism's own generator, so its "first time" test read false.
+- Pair F3 (from a 189-minute field), legs 1-2 of 6: finds 1.005, deep 1.010; creatures hold 0.9-1.8 asks against 0.3-0.8 unpaid. A leg is about 2,500 ticks a universe, six or seven generations.
