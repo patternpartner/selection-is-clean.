@@ -36167,3 +36167,16 @@ same legs: one pair again overstated. Programs grow under fast turnover, ticks g
 ### #697 — EVERY UNIVERSE IS ONE KIND OF CREATURE, AND A SECOND KIND WOULD BUY NOTHING (`lab/port/out-697/`)
 `kinds.js` on twelve saves, hours one to eight: near-copies of one program, effective number of kinds 1.00-1.19 (once 1.65). Before building anything to keep kinds apart: hour-eight creatures of two universes together in a third, against each
 alone there, 27 runs: count 0.990 and deep 1.001 of the sum of the parts. Different creatures neither help nor hinder each other. One kind takes all because there is no second job: every creature senses the same inputs, everywhere.
+
+### #698 — TWO PARENTS: no go before any engine work (`lab/port/out-698/`)
+Children of two living creatures crossed at matched points earn 0.985 of the mid-parent (0.8% broken; the engine's old splice breaks 39%, ordinary mutation 12%), but there is nothing to combine: no heritable income difference is measurable
+among the top half. Improvements are rare, not crowded.
+
+### #699 — A NIGHT'S STOCK IS WORTH NOTHING TO ITS HEIRS; ALL PROGRESS IS IN THE CREATURES; AND THEIR LADDER HAS A TOP (`lab/port/out-699/`)
+Whole creatures of hour one or eight in the ground and record of hour one or eight (24 runs): STOCK count 0.993, deep 0.978; CREATURE 1.874, 2.091. (First 24 runs void: late programs in early bodies are cut by `vmMaxInstructions`.) The
+functions of a night can be lost without cost because everything payable (at most 58 leaves at eight inputs) is a few passes from the bare inputs. And the most a function pays is 58; what is paid averaged 43 at hour one and 44 at hour eight;
+paid words a step 0.37-0.45 of about 0.5. Together about 62% of the best possible. Speed of evolution (#691, #695, #698) was never the limit.
+
+### #700 — THE PHONE WORLD ON A PAGE, A NIGHT IN HALF A MINUTE: adaptation ENDS in it (`lab/port/bench/`)
+A C model with the engine's ops, grade, tent and pools and nothing else reproduces the pump, its pay (42-45 of 58), its throughput (0.43-0.48) and the padding. Run for 750 generations, four seeds: at equal steps later creatures stop beating
+earlier ones after 450-550 generations. A real night is about a hundred. So the slow gain of our nights is a climb to a top, not a ladder without one; a stronger claim needs a world that keeps asking for more of a creature.

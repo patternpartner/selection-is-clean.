@@ -737,6 +737,10 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   their own stock (`contest.js HOMEF=`).
   **`#697`: EVERY UNIVERSE IS ONE KIND OF CREATURE** (effective kinds 1.0-1.2 at every hour, `lab/port/out-697/kinds.js`), **and two kinds together find exactly the sum of their parts** (0.990 count, 1.001 deep): there is no second job.
   Do not build a diversity keeper before the world has something for a second kind to do. A kind's finds per creature-tick repeat to 1-3% in 250-tick contests.
+  **`#699`: a night's ground and record are worth nothing to creatures that inherit them (0.99 / 0.98); all progress is in the creatures (1.87 count, 2.09 deep), and their ladder has a TOP**: pay averages 44 of a possible 58, paid words a step
+  0.4 of about 0.5. Faster evolution was never the limit. **`#698`**: two parents, nothing to combine.
+  **`#700`: `lab/port/bench/` IS THE PHONE WORLD ON A PAGE** (C, the engine's ops, grade and pools; a night's generations in half a minute). It grows the same pump with the same pay and throughput, and in it ADAPTATION ENDS after about 500
+  generations (a night is 100). Refuse ideas there first; a yes there is only a reason to try the engine.
 
 ## Every session removes or proves something — not only adds
 
