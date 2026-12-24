@@ -594,6 +594,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   1.095, needed +0.05), with every field guard passed (legs 4-6: count 1.22x, deep 1.43x, building 0.97x, on 0.42x the payments). The cap buys novelty per payment and costs adaptation; the rule let adaptation decide.
   **`#593` (measuring session): at EQUAL running time (`out-686/x-eq.html`, 176 steps each) `#590`'s night TURNED OVER too** (242>374 minutes: 0.885 / 1.152 / 0.653, geo 0.873; 44>110 was 1.388):
   with `#686`, two fields where later creatures beat earlier for two to four hours and then lose in two universes of three, while novelty does not fall. Length buys running time.
+  **`#594` (measuring session): `#592`'s pair run on to leg 14: the cap's lead FADES** (legs 12-14 deep 1.04x, count 0.95x; it was 1.41x and 1.20x at leg 6): a fresh-field stage, as `#683`'s mature field said.
+  Leg 6 > 14 inside each arm, per unit: 4,095 payments 1.25, 1,023 0.89 (every run under 0.97). The cap is closed at 4,095.
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);

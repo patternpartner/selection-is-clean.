@@ -36065,3 +36065,18 @@ u0 1.127-1.172). u1 on its own: 0.894, 0.653 and 0.608 over the long step; with 
 1.15, 1.26 long). By payments and value, the later creatures' losses are mostly fewer payments (eqn2 payments 0.79-0.95, value each 0.82-1.21).
 **With #686 that is two fields that agree**: at equal time skill rises for the first two to four hours and then the later creatures are WORSE than the earlier in two of three universes, while #591's
 per-unit and raw readings never fell as far (length buys time). Novelty in the night (#590) did not fall with it. One night, three universes; what it changes is what is said about #686's one field.
+
+## #594 (measuring session): #592's pair run on, legs 7 to 14 — FADES, so the 1,023 cap is closed
+Registration at the foot of `lab/port/out-684/PREREG.md` (03:40 UTC, before leg 7). The same two fields, the same `fleg.sh` and profiles (`/home/user/f684-{A,B}/prof`, not opened since leg 6: every read since went
+through copies), eight more 21-minute legs, 03:56-06:45 UTC, all on one host (v5705). Profiles copied after legs 10 and 14. Read with `out-684/pool.js` (any legs) and `an14.js`.
+| leg | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|
+| count B/A | 1.20 | 1.07 | 0.99 | 0.97 | 1.00 | 0.99 | 0.96 | 0.95 | 0.95 |
+| deep (zQ) B/A | 1.41 | 1.18 | 1.20 | 1.12 | 1.09 | 1.07 | 1.02 | 1.04 | 1.07 |
+**Legs 12-14 pooled: deep 1.043 (LASTS needs 1.20), count 0.951 (needs 1.00): FADES.** The cap is closed at 4,095 as registered. Lowest B universe 1,596-1,668 at every leg end. The building share swung
+leg to leg (0.78 to 2.57 B/A, pooled 1.41) and was not a ruler here. So #592's fresh lead was a STAGE: about 2.5 hours into a field it is gone, which matches #683's mature field (deep 1.01).
+
+**The earnings step leg 6 > leg 14 inside each arm** (`out-684/step594.js`, `out-681/r594A/B`, 30 runs, no errs, nulls 0.981-1.008; per unit of running time, raw in brackets):
+A 1.088 / 1.314 / 1.381 = **1.254** (1.436); B 0.892 / 0.947 / 0.846 = **0.894** (1.044). Under the cap the creatures of hour five are no better than hour two's raw and WORSE per unit in all three
+universes (every one of twelve runs under 0.97), while today's world improved 1.25. Not part of the registered rule, which is the field's; it confirms #592's split and widens it: the cap's thrift
+did not buy lasting novelty, and its creatures stop improving.
