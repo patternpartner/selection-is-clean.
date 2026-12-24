@@ -1,4 +1,4 @@
-# #692 (run as #596 by the measuring session): FAST LIVES, AND WHERE PAY PEAKS (a design pair; registered 08:10 UTC before leg 1)
+# #692 (run as #596 by the measuring session): FAST LIVES, AND WHERE PAY PEAKS (a design pair; registered 08:03 UTC before leg 1)
 **Why.** #691: lives a fifth as long (4.6x the generations) made creatures that earn 1.58 of today's after an hour, in today's own world (1.25 / 2.19 / 1.44); over their common ancestors 1.99 against 1.32. But deep new
 functions fell to 0.87 in legs 2-3 (0.79 in leg 3): the share of what is new under a quarter of noise went 0.49-0.43-0.49 to 0.36-0.31-0.42. Pay peaks AT a quarter and falls to 1 at a half, so a world that climbs pay
 faster spreads to both sides of the peak. #679's own finding: when a world drifts somewhere, look at what the pay's largest value sits beside.
