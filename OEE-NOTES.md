@@ -36024,3 +36024,7 @@ Per unit of running time, collective / u0 / u1 (raw in brackets), * = above 1.05
 Universes already send each other whole creatures. Their programs stay 80-96% different (0.05-0.16 at home). A stranger of the same age earns 0.16-0.53 of the locals as one of 17 (12 of 12), 0.51-0.79 as one of 100, 0.74-1.00 of
 300 and 0.88-1.07 at half; paid as often, less each time. Arriving together lifts 100 of them 1.31x (median) and still under the locals. No colony mechanism built. A universe's own later creatures keep their edge as 17 (u0 1.21-1.29),
 so improvement can spread at home. **#681's "running out" is refuted twice** (a fourth step here, five in #591: raw 1.05-1.13 an hour through hour seven, cumulative, most of it longer programs given more steps).
+
+### #686 — later against earlier at EQUAL RUNNING TIME: skill grew for four hours, then turned over (`out-686/DESIGN.md`, contests, engine unchanged)
+Every creature given 176 steps whatever its length. Geometric means 1.35 (63>126 minutes), 1.13 (126>252), 0.97 (252>378); hour six against hour two met directly 1.18, 1.51 and **0.81** (u1). A program of n instructions
+is given 8n steps, so length buys time whether it is used well or not. `#687` (running): the same world with equal steps for everyone, from one saved field, six legs, decided by meeting face to face.
