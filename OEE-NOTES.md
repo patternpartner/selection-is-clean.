@@ -36060,12 +36060,26 @@ earnings are the ruler and no length division. 60 runs, no errs, nulls 0.975-1.0
 | eqn1 | 110>242 | 1.104 | 1.073 | 0.894 | 1.019 |
 | **eqn2** | **242>374** | **0.885** | **1.152** | **0.653** | **0.873** |
 | eqn6 | 110>440 | 1.022 | 1.259 | 0.608 | 0.922 |
-**TURNED OVER HERE TOO** (the registered step: geometric mean 0.873 under 1.00, and two universes under 1.00). Every run of a universe sits on the same side of 1 (collective 0.847-0.915, u1 0.624-0.668,
+**[WITHDRAWN by #595: at 264 steps this step reads 1.192; 176 steps cut late creatures short.]** **TURNED OVER HERE TOO** (the registered step: geometric mean 0.873 under 1.00, and two universes under 1.00). Every run of a universe sits on the same side of 1 (collective 0.847-0.915, u1 0.624-0.668,
 u0 1.127-1.172). u1 on its own: 0.894, 0.653 and 0.608 over the long step; with #591's dividing it read 0.768, so dividing by length was close and if anything kind to it. u0 alone kept growing (1.07,
 1.15, 1.26 long). By payments and value, the later creatures' losses are mostly fewer payments (eqn2 payments 0.79-0.95, value each 0.82-1.21).
 **With #686 that is two fields that agree**: at equal time skill rises for the first two to four hours and then the later creatures are WORSE than the earlier in two of three universes, while #591's
 per-unit and raw readings never fell as far (length buys time). Novelty in the night (#590) did not fall with it. One night, three universes; what it changes is what is said about #686's one field.
 
+## #594 (measuring session): #592's pair run on, legs 7 to 14 — FADES, so the 1,023 cap is closed
+Registration at the foot of `lab/port/out-684/PREREG.md` (03:40 UTC, before leg 7). The same two fields, the same `fleg.sh` and profiles (`/home/user/f684-{A,B}/prof`, not opened since leg 6: every read since went
+through copies), eight more 21-minute legs, 03:56-06:45 UTC, all on one host (v5705). Profiles copied after legs 10 and 14. Read with `out-684/pool.js` (any legs) and `an14.js`.
+| leg | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|
+| count B/A | 1.20 | 1.07 | 0.99 | 0.97 | 1.00 | 0.99 | 0.96 | 0.95 | 0.95 |
+| deep (zQ) B/A | 1.41 | 1.18 | 1.20 | 1.12 | 1.09 | 1.07 | 1.02 | 1.04 | 1.07 |
+**Legs 12-14 pooled: deep 1.043 (LASTS needs 1.20), count 0.951 (needs 1.00): FADES.** The cap is closed at 4,095 as registered. Lowest B universe 1,596-1,668 at every leg end. The building share swung
+leg to leg (0.78 to 2.57 B/A, pooled 1.41) and was not a ruler here. So #592's fresh lead was a STAGE: about 2.5 hours into a field it is gone, which matches #683's mature field (deep 1.01).
+
+**The earnings step leg 6 > leg 14 inside each arm** (`out-684/step594.js`, `out-681/r594A/B`, 30 runs, no errs, nulls 0.981-1.008; per unit of running time, raw in brackets):
+A 1.088 / 1.314 / 1.381 = **1.254** (1.436); B 0.892 / 0.947 / 0.846 = **0.894** (1.044). Under the cap the creatures of hour five are no better than hour two's raw and WORSE per unit in all three
+universes (every one of twelve runs under 0.97), while today's world improved 1.25. Not part of the registered rule, which is the field's; it confirms #592's split and widens it: the cap's thrift
+did not buy lasting novelty, and its creatures stop improving.
 ### #687 — EQUAL RUNNING TIME (176 steps for every creature, for 8 x length): passes its rule on one pair from a 378-minute field; decision set registered (`out-687/PREREG.md`, `out-688/PREREG.md`)
 #593 found #686's turn-over in a second field (242>374 minutes 0.873 at equal steps). With equal time while it evolves: legs 4-6 B/A count 1.084, deep 1.084, building 1.097, on 0.923x the steps. At equal steps B's creatures
 earn 1.110 / 1.220 / 1.223 of A's, and in today's engine 0.809 / 1.014 / 0.995. Against their common ancestors B gained 1.153 (all three universes), A 1.036. One pair. The decision: a fresh field and #590's night field.
@@ -36074,6 +36088,19 @@ creatures evolved with longer runs and 176 cuts them short. So "skill turned ove
 
 ### #688 — the decision set for equal running time: WITHDRAWN before it ran (`out-688/PREREG.md`)
 At 264 steps B gained 1.056 over the common ancestors and A 1.105, where 176 read 1.153 and 1.036: each arm is better near the allowance it lived under. What is left is 1.08x the finds on one pair, below what two pairs resolve.
+
+## #595 (measuring session): #593 again at 264 steps — #593's TURNED OVER is WITHDRAWN (it was the ruler)
+The engine session found (#686's correction, 04:54 UTC) that 176 steps cuts late, longer programs short. The same three later contests on the same saves (`/home/user/p591`, from copies of `p590-snap`),
+`INDEX=lab/port/out-686/x-264.html` (sha1 96459be37028: every creature 264 steps), labels `out-681/e264n1`, `e264n2`, `e264n6`; 45 runs, no errs, nulls 0.952-1.010 (`out-686/r595.txt`). Raw earnings:
+| step | minutes | collective | u0 | u1 | geo | at 176 steps (#593) |
+|---|---|---|---|---|---|---|
+| e264n1 | 110>242 | 1.142 | 1.057 | 1.121 | 1.106 | 1.019 |
+| **e264n2** | **242>374** | **1.261** | **1.374** | **0.976** | **1.192** | **0.873** |
+| e264n6 | 110>440 | 1.467 | 1.475 | 1.174 | 1.364 | 0.922 |
+**e264n2's geometric mean is 1.192, at or above 1.00: #593's TURNED OVER is withdrawn, as the engine session's message said it would be.** Two of three universes above 1.25 on the late step and
+u1 level (0.957-1.002); u1's long step, 0.608 at 176 steps, is 1.174 at 264. The night agrees with the engine session's field: at equal running time long enough for everyone, later creatures beat
+earlier through 7.3 hours. #593's table stands as what 176 steps measures, which is mostly the cut. **A fixed allowance shorter than the creatures' own runs is not "equal time": it is a handicap on whoever
+grew longest**, and the late creatures are the ones that grew.
 
 ### #689 — AS PROGRAMS GROW, DOES WHAT THEY DO GROW? Single knock-outs said PADDING; the check withdrew it (`lab/port/out-689/`)
 One lineage of fields, 63 to 504 minutes, 63 creatures: each instruction in turn replaced by COPY(0,0) (a step that changes nothing, so running time is equal), 20 copies against 240 unchanged. Length rose 15.3 to 23.8;

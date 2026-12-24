@@ -1,0 +1,12 @@
+e264n2 collective earns 1.261 (1.232 1.271 1.287 1.254) payments 1.003 each 1.257 null 0.987 runs 4
+e264n2 u0         earns 1.374 (1.363 1.38 1.388 1.367) payments 1.016 each 1.352 null 1.01 runs 4
+e264n2 u1         earns 0.976 (0.981 0.957 0.966 1.002) payments 0.962 each 1.015 null 0.988 runs 4
+e264n2 GEO 1.192 of 3 universes
+e264n6 collective earns 1.467 (1.521 1.46 1.443 1.445) payments 1.017 each 1.443 null 0.952 runs 4
+e264n6 u0         earns 1.475 (1.49 1.482 1.451 1.479) payments 1.046 each 1.410 null 1.007 runs 4
+e264n6 u1         earns 1.174 (1.171 1.182 1.157 1.185) payments 0.957 each 1.226 null 0.993 runs 4
+e264n6 GEO 1.364 of 3 universes
+e264n1 collective earns 1.142 (1.138 1.164 1.14 1.125) payments 1.014 each 1.126 null 0.952 runs 4
+e264n1 u0         earns 1.057 (1.046 1.075 1.049 1.058) payments 1.019 each 1.037 null 1.007 runs 4
+e264n1 u1         earns 1.121 (1.151 1.101 1.143 1.09) payments 1.017 each 1.102 null 0.993 runs 4
+e264n1 GEO 1.106 of 3 universes

@@ -16,6 +16,6 @@ Income per creature-tick (collective / u0 / u1, geometric mean; four runs each):
 |---|---|---|---|
 | B against A | 1.252 / 2.191 / 1.440, **1.581** | 1.241 / 2.104 / 1.345, 1.520 | not run |
 | B over the ancestors | 1.574 / 2.778 / 1.809, 1.992 | 1.615 / 2.633 / 1.931, 2.017 | 1.161 / 2.108 / 1.651, **1.593** |
-| A over the ancestors | 1.202 / 1.321 / 1.449, 1.320 | 1.192 / 1.189 / 1.385, 1.252 | 1.050 / 0.890 / u1 in the log, **0.967** |
+| A over the ancestors | 1.202 / 1.321 / 1.449, 1.320 | 1.192 / 1.189 / 1.385, 1.252 | 1.050 / 0.890 / 0.969, **0.967** |
 B's gain is 1.5-1.6 of A's in either home (1.10 needed), and B beats A away (1.03 needed). At equal running time today's world gained nothing in that hour and short lives gained 1.59: today's gain is length, B's is mostly work per step.
 Guards, legs 2-3 pooled B/A: count 1.031, **deep 0.870 (0.95 needed: FAILED)**, building 1.141, lowest 1,550. Creature-ticks 0.60 in leg 3 on 0.89 of the steps. The share of what is new under a quarter of noise fell in B (see #692).
