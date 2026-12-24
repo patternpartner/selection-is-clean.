@@ -27235,16 +27235,16 @@ const GROUND_GLOW=__tk('__GROUND_GLOWP',100)/100, GROUND_DEEP=24;   // GROUND_GL
    field's art was 38-48% of a universe's loop and the bonds about half of it (lab/port/out-phone605/). Drawing only; ART_BONDQ=0 restores
    one stroke a bond. Where two bonds of one bucket cross, the crossing is lit once, not twice. */
 const ART_BONDQ=(__tk('__ART_BONDQ',1)|0)!==0;
-/* #704: SEE THE ORGANISM GROW. The most able creature's inherited circuit, drawn as a seed head at the top right: one dot an instruction, first at the centre and the rest along a golden-angle spiral, a line from each to the
+/* #704: SEE THE ORGANISM GROW. The most able creature's inherited circuit, drawn as a seed head near the top right (under the field.s status line): one dot an instruction, first at the centre and the rest along a golden-angle spiral, a line from each to the
    instructions whose results it uses, and a bright dot where it hands out a function the world has asked for. The spacing is fixed, so the head is as large as the circuit is long. Drawn on its own small canvas only when the circuit changes. */
-let askPic=null; function askDraw(){ if(!ASK_ON||__cleanArt())return; if(askPic===null)askPic={c:null,p:null,at:-1,r:0}; const P=askPic; if(P.at<0||tick-P.at>=100||tick<P.at){ P.at=tick; let b=-1; for(let i=0;i<N;i++) if(palive[i]&&aProg[i]!==null&&(b<0||aSum[i]>aSum[b]))b=i;
+let askPic=null; function askDraw(){ if(!ASK_ON)return; if(askPic===null)askPic={c:null,p:null,at:-1,r:0}; const P=askPic; if(P.at<0||tick-P.at>=100||tick<P.at){ P.at=tick; let b=-1; for(let i=0;i<N;i++) if(palive[i]&&aProg[i]!==null&&(b<0||aSum[i]>aSum[b]))b=i;
     if(b>=0&&aProg[b]!==P.p){ const p=aProg[b]; P.p=p; const u=Math.min(W,H)*0.0085, R=u*(Math.sqrt(p.length)+2), z=Math.ceil(2*R); if(P.c===null)P.c=__artCanvas(z,z); P.c.width=z; P.c.height=z; P.r=R; const g=P.c.getContext('2d'); if(g){ g.clearRect(0,0,z,z); g.lineWidth=Math.max(0.6,u*0.13);
       const xy=q=>{ const a=q*2.399963, r=u*Math.sqrt(q+0.5); return [R+r*Math.cos(a),R+r*Math.sin(a)]; }, last=[-1,-1,-1,-1], seen=new Set(), r=new Uint32Array(32), hot=[];
       g.strokeStyle='rgba(150,190,215,0.30)'; g.beginPath(); for(let q=0;q<p.length;q++){ const x=p[q], op=x&15, d=(x>>4)&3, s=(x>>8)&3, t=(x>>12)&3, from=op===1?[last[s],last[t]]:op===2?[last[s]]:op===3?[last[d]]:[], e=xy(q); for(const f of from) if(f>=0){ const a=xy(f); g.moveTo(a[0],a[1]); g.quadraticCurveTo((a[0]+e[0]+R)/3,(a[1]+e[1]+R)/3,e[0],e[1]); }
         if(op===1){ for(let k=0;k<8;k++)r[d*8+k]=~(r[s*8+k]&r[t*8+k]); last[d]=q; } else if(op===0){ const v=((x>>8)&7)*8; for(let k=0;k<8;k++)r[d*8+k]=aIn[v+k]; last[d]=q; } else if(op===2){ for(let k=0;k<8;k++)r[d*8+k]=r[s*8+k]; last[d]=q; } else if(op===3){ const k=askAt.get(aKey(r,d*8)); if(k!==undefined&&!seen.has(k)){ seen.add(k); hot.push(q); } } } g.stroke();
       const col=['rgba(120,200,170,0.75)','rgba(120,160,235,0.75)','rgba(150,130,190,0.5)','rgba(150,110,80,0.5)']; for(let o=0;o<4;o++){ g.fillStyle=col[o]; g.beginPath(); for(let q=0;q<p.length;q++) if((p[q]&15)===o){ const a=xy(q); g.moveTo(a[0]+u*0.26,a[1]); g.arc(a[0],a[1],u*0.26,0,6.283); } g.fill(); }
       g.fillStyle='rgba(255,205,120,0.95)'; g.beginPath(); for(const q of hot){ const a=xy(q); g.moveTo(a[0]+u*0.42,a[1]); g.arc(a[0],a[1],u*0.42,0,6.283); } g.fill(); } } }
-  if(P.c!==null&&P.c.width>0){ X.globalCompositeOperation='source-over'; X.globalAlpha=0.5; const m=Math.min(W,H)*0.015; X.drawImage(P.c,W-P.c.width-m,m); X.globalAlpha=1; } }
+  if(P.c!==null&&P.c.width>0){ X.globalCompositeOperation='source-over'; X.globalAlpha=0.5; const m=Math.min(W,H)*0.015; X.drawImage(P.c,W-P.c.width-m,H*0.125); X.globalAlpha=1; } }
 function renderArt(){
   if(!__artS||__artS.w!==W||__artS.h!==H)__artS=__artInit();
   const s=__artS;
