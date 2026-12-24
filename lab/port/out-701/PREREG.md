@@ -12,3 +12,9 @@ Birth price held in both. Six legs of 21 minutes, two cores each, the machine ot
 - 1 fails: the engine cannot carry this at its generation time; back to the model.
 **What this can and cannot say.** More asks held is what the ranking pays for, so growth alone is selection doing what it was told. The claim worth having is that it does not run out: the asks are made in the run out of what was mastered, by no table
 of mine; the rule that joins two of them, the tenth, and the weight .03 are mine. Said beside any result.
+
+## RULED 16:49 UTC, pair F3: BOTH LINES FAIL. Not shipped
+- Line 1: held at leg 6 3.75 / 4.62 / 7.99 (4 needed in every universe, and 4x the unpaid 0.37 / 1.04 / 0.37, which holds); mean 2.08 at leg 4, 5.45 at leg 6. It misses by 0.25 in one universe; that is a fail.
+- Line 2: legs 4-6 count 0.917, deep 0.930 (0.95 needed), and falling each leg (0.875 at leg 6). Lowest B 1,605.
+- **Why**: ticks and steps a creature are level; new functions per creature-tick went 0.995, 0.996, 0.962, 0.909, 0.895 of A's. A's creatures went on improving at the everyday work and B's stood still: births are one budget, and the asks spent it.
+- N3 stopped by me after F3's verdict, since the ship needed both; its finished legs are recorded and decide nothing. The lower dose allowed for this case is not taken: a smaller share of one budget is slower growth for a smaller loss.

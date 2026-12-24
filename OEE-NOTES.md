@@ -36288,7 +36288,7 @@ MODE=3 EV=5 30.9. MODE=3 failed to start on 4 of its 8 arm-seeds (top level 1, d
 | 46 | 27,34,35,36,35,33,33,32,35,34 | 0.95 | 22,21,27,27,31,26,38,35,31,36 | 0-7 |
 Late at least 1.2x tenths 3-5: **0 of 6**; above OLDG=0's late value: 3 of 6. **FAIL.** As registered: **the asking world is a world that widens; stop tuning the asks.** "Does" at the end 28-112 for the pick against
 105-116 for OLDG=0, drift 0.3. In this model TALLEST rises in the first fifth to a seed's own level (17-63 instructions) and holds there; nothing tried moves that level later on.
-## #701 — A WORLD THAT ASKS: a ladder made in the run (model passed, engine pair running) (`lab/port/bench/asks.c`, `lab/port/out-701/`)
+## #701 — A WORLD THAT ASKS: a ladder made in the run (model passed, engine pair failed: not shipped) (`lab/port/bench/asks.c`, `lab/port/out-701/`)
 **From** #690 (one small pump answers every task), #699 (its ladder has a top) and #700 (a night is a climb to it). **The design**: each creature also inherits a circuit of its own, run on the bare inputs and never on another creature's
 words. The world asks for particular functions; when a tenth of the living do two things, it asks for the two put together. No table grades it.
 - **Shared pay does not collect skills.** With each ask a pool split among all who do it (this world's rule everywhere else), creatures hold about five skills for ever and swap one for another: a rare skill always pays best. Mutation
@@ -36298,7 +36298,12 @@ words. The world asks for particular functions; when a tenth of the living do tw
   put together, not how hard it is; the ruler from here is how many instructions one ask needs (`PREREG-tall.md`, #802 running).
 - **In the engine** (`patch.py`, a copy; off and unpaid both give today's digest f9d43fa9; a saved world reloads with every circuit exact). The reload test caught a start-up flag that never fired: births had already drawn from the
   mechanism's own generator, so its "first time" test read false.
-- Pair F3 (from a 189-minute field), legs 1-2 of 6: finds 1.005, deep 1.010; creatures hold 0.9-1.8 asks against 0.3-0.8 unpaid. A leg is about 2,500 ticks a universe, six or seven generations.
+- **WIDE, NOT TALL: ruled (#802).** By instructions needed, joining two mastered things with stale asks dropped was the tallest of seven ways to compose asks (40 on the two design seeds) and did not go on rising on unseen seeds (1.2x needed on 5 of 6;
+  0 of 6), nor stand above the plain rule (3 of 6). As registered, no more tuning of how asks are made. #801's arm that "climbed" was the lowest of all by this ruler: its label rose and the work did not. What a creature gains here is MORE things it
+  can do. Not tested: whether one eight-input function can need much more than the 30-60 instructions seen.
+- **Pair F3, six legs: NOT SHIPPED, both lines fail.** Asks held a creature at leg 6: 3.75 / 4.62 / 7.99 (4 needed in every universe; unpaid 0.37 / 1.04 / 0.37), circuits 35-53 instructions long against 14-19, growing faster each leg. But legs 4-6
+  found 0.917 of the twin's new functions and 0.930 of the deep ones, falling each leg, on level ticks: new functions per creature-tick went 0.995, 0.996, 0.962, 0.909, 0.895. **Births are one budget**: selection spent on circuits was taken from the
+  everyday work, whose twin went on improving. #803 set the model to the engine first and found it close (births behave like the best tenth to three tenths with little noise), against my reading that 3% a skill was lost in luck.
 
 ## #803 (measuring session; design for #701's engine arm, model only): calibrating the model to the engine's F3, and what grows fastest
 Asked by the engine session (15:38 UTC) as design, not a verdict. `lab/port/bench/asks.c` (engine branch bd8c51ce build), #800's line except where named, MODE=0. Results `lab/port/out-803` (`a-*`, `b-*`, `a.js`/`a.txt`,
@@ -36341,3 +36346,6 @@ both arms; NOT #590's night, which ran an older engine, so this is a second line
 Legs 1-3 pooled B/A: count 0.967, deep 1.004, under an eighth 1.011, paid 0.969. Lowest universe 1,563. **Stopped after leg 3**: the engine session's pair F3 failed both registered lines at leg 6 (held 3.75 / 4.62 / 7.99,
 4 needed in every universe; legs 4-6 count 0.917, deep 0.930), and the ship needed F3 and N3 together, so N3 could not change the decision. What N3 adds: the same shape on a second lineage. Held rises in B (one
 universe, u1, runs ahead to 4.95 with circuits of 26 instructions) while A's drift down; count costs 3-5% from leg 2. #702 takes up the trade with two parents. A's profile after leg 3 is the start of #702's pair N4.
+## #702 — TWO PARENTS, TWO SKILLS (registered, pair F4 running) (`lab/port/out-702/`)
+A birth takes its program from the earner, exactly as today, and its circuit from the most able of seven creatures asking for a birth that tick. Today's world byte for byte, circuits growing 2.7x faster than under #701 in node. Arm B makes the
+circuits matter: INPUT goes on past the bare inputs to the functions the creature's own circuit does.

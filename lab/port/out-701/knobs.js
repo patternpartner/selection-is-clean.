@@ -1,1 +1,1 @@
-for(const k of ['TASK_ASK','TASK_ASKB','TASK_ASKEV']) if(process.env[k]!==undefined)globalThis['__'+k]=+process.env[k];
+for(const k of ['TASK_ASK','TASK_ASKB','TASK_ASKEV','TASK_ASKSEX','TASK_ASKOWN','TASK_ASKMU','TASK_ASKINS','TASK_ASKDEL','TASK_ASKDUP']) if(process.env[k]!==undefined)globalThis['__'+k]=+process.env[k];
