@@ -1,0 +1,51 @@
+// lab/port/bench/asks.c (#701): A WORLD THAT ASKS. Creatures cannot hear each other: a function has to be computed by the creature's OWN program, from the bare inputs, so what they know is in what they inherit.
+// The world pays for particular functions (its "asks"), each a pool shared by everyone who can compute it. When enough creatures can do two things, the world asks for the two put together (NAND of two mastered functions).
+// Level of an ask = 1 + the higher level of its parts (a bare input is 0). Oldest mastered asks leave when the list is full.
+//   MODE=0 as above   1 pay dealt to random creatures (drift control)   2 new asks are composed from functions nobody has shown they can do (random depth-matched, no stepping stones)
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <math.h>
+#define MAXL 1024
+#define MAXP 4096
+#define MAXA 1024
+typedef uint32_t u32; typedef uint64_t u64;
+typedef struct{ u64 a,b,c,d; } W;   // 256 bits: a function of eight inputs
+static u64 rs; static inline u32 r32(void){ rs+=0x9E3779B97F4A7C15ull; u64 z=rs; z=(z^(z>>30))*0xBF58476D1CE4E5B9ull; z=(z^(z>>27))*0x94D049BB133111EBull; return (u32)(z>>32); }
+static inline double rnd(void){ return r32()/4294967296.0; } static inline int ri(int n){ return (int)(((u64)r32()*n)>>32); }
+static inline u64 hs(W x){ u64 h=x.a*0x9E3779B97F4A7C15ull; h^=h>>31; h=(h^x.b)*0xBF58476D1CE4E5B9ull; h^=h>>29; h=(h^x.c)*0x94D049BB133111EBull; h^=h>>32; h=(h^x.d)*0x9E3779B97F4A7C15ull; return h^(h>>30); }
+static inline W nnd(W x,W y){ W z={~(x.a&y.a),~(x.b&y.b),~(x.c&y.c),~(x.d&y.d)}; return z; }
+enum{IN,NAND,COPY,OUT,BLANK}; static const char OPC[]="INCOx";
+typedef struct{ uint8_t op,d,s,t; } Ins; typedef struct{ Ins p[MAXL]; short len; float mu; } Prog;
+typedef struct{ Prog g; u64 can[MAXA/64]; int ncan,age,tag; double inc; } Cr;
+typedef struct{ u64 h; W w; int lev,born,parts,on,mastAt; } Ask;
+static Cr *c,*nc; static Ask A[MAXA]; static W V[16]; static int P=1000,R=8,M=64,CAPL=200,MODE=0,NI=8,STRICT=0; static double MU=.004,INS=.02,DEL=.02,DUP=.005,MAST=.1,COST=.0005,TOPLEV=0,TH=.02,B=0,TRUNC=0; static int EV=10,FOUND=1; /* TRUNC: parents drawn evenly from the best share (the engine ranks births by income); EV: generations between looks at what is mastered */ /* TH: crowding (a pool is lev/(share+TH)); B>0: pay multiplies, exp(B x sum) */ static int nMast=0,nAskEver=0,now=0;
+static struct{ u64 h; int lev; } LV[1<<20]; static int *lvAt(u64 h){ u32 i=h>>44; while(LV[i].h&&LV[i].h!=h)i=(i+1)&((1<<20)-1); if(!LV[i].h)return NULL; return &LV[i].lev; } static void lvPut(u64 h,int l){ u32 i=h>>44; while(LV[i].h&&LV[i].h!=h)i=(i+1)&((1<<20)-1); if(!LV[i].h){ LV[i].h=h; LV[i].lev=l; } }
+static void eval(Cr*a){ W r[16]; memset(r,0,sizeof r); memset(a->can,0,sizeof a->can); a->ncan=0; for(int i=0;i<a->g.len;i++){ Ins q=a->g.p[i]; switch(q.op){ case IN: r[q.d%R]=V[q.s%NI]; break; case NAND: r[q.d%R]=nnd(r[q.s%R],r[q.t%R]); break; case COPY: r[q.d%R]=r[q.s%R]; break;
+    case OUT:{ u64 h=hs(r[q.d%R]); for(int k=0;k<M;k++) if(A[k].on&&A[k].h==h&&!(a->can[k>>6]>>(k&63)&1)){ a->can[k>>6]|=1ull<<(k&63); a->ncan++; } break; } default: break; } } }
+static Ins drawI(void){ Ins q; q.op=ri(5); q.d=ri(16); q.s=ri(16); q.t=ri(16); return q; }
+static void mutate(Prog*p){ double m=MU; for(int i=0;i<p->len;i++) if(rnd()<m*4){ int k=ri(4); if(k==0)p->p[i].op=ri(5); else if(k==1)p->p[i].d=ri(16); else if(k==2)p->p[i].s=ri(16); else p->p[i].t=ri(16); }
+  if(p->len<CAPL&&rnd()<INS){ int a=ri(p->len+1); memmove(p->p+a+1,p->p+a,(p->len-a)*sizeof(Ins)); p->p[a]=drawI(); p->len++; } if(p->len>1&&rnd()<DEL){ int a=ri(p->len); memmove(p->p+a,p->p+a+1,(p->len-a-1)*sizeof(Ins)); p->len--; }
+  if(rnd()<DUP){ int l=1+ri(p->len<12?p->len:12), f=ri(p->len-l+1), a=ri(p->len+1); if(p->len+l<=CAPL){ Ins t[12]; memcpy(t,p->p+f,l*sizeof(Ins)); memmove(p->p+a+l,p->p+a,(p->len-a)*sizeof(Ins)); memcpy(p->p+a,t,l*sizeof(Ins)); p->len+=l; } } }
+static int known(u64 h){ return lvAt(h)!=NULL; }
+static W MW[1<<14]; static int ML[1<<14], nM=0;   // everything ever mastered
+static int addAsk(W w,int lev){ W z={0,0,0,0}; u64 h=hs(w); if(known(h)||!memcmp(&w,&z,sizeof w))return 0; W n=nnd(w,w); if(!memcmp(&n,&z,sizeof n))return 0; int k=-1; for(int i=0;i<M;i++) if(!A[i].on){ k=i; break; } if(k<0){ int b=-1; for(int i=0;i<M;i++) if(A[i].mastAt>0&&(b<0||A[i].mastAt<A[b].mastAt))b=i; if(b<0)return 0; k=b; }
+  A[k]=(Ask){.h=h,.w=w,.lev=lev,.born=now,.on=1,.mastAt=0}; lvPut(h,lev); nAskEver++; for(int i=0;i<P;i++)c[i].can[k>>6]&=~(1ull<<(k&63)); return 1; }
+static void grow(void){ int cnt[MAXA]={0}; for(int i=0;i<P;i++)for(int k=0;k<M;k++)cnt[k]+=c[i].can[k>>6]>>(k&63)&1; int add=0; for(int k=0;k<M;k++) if(A[k].on&&!A[k].mastAt&&cnt[k]>=MAST*P){ A[k].mastAt=now; nMast++; if(nM<(1<<14)){ MW[nM]=A[k].w; ML[nM++]=A[k].lev; } if(A[k].lev>TOPLEV)TOPLEV=A[k].lev; add++; }
+  int open=0; for(int k=0;k<M;k++)open+=A[k].on&&!A[k].mastAt; int ch=0; for(int t=0;t<400&&open<M/2;t++){ W x,y; int lx,ly; if(MODE==2&&nM>0){ x=V[ri(NI)]; lx=0; int d=1+ri((int)TOPLEV+1); for(int q=0;q<d;q++){ W y2=rnd()<.5?V[ri(NI)]:nnd(V[ri(NI)],V[ri(NI)]); x=nnd(x,y2); lx++; } y=V[ri(NI)]; ly=0; }
+      else { int a=ri(nM+NI), b=ri(nM+NI); if(nM>40&&a>=NI&&rnd()<.7)a=NI+nM-1-ri(40); x=a<NI?V[a]:MW[a-NI]; lx=a<NI?0:ML[a-NI]; y=b<NI?V[b]:MW[b-NI]; ly=b<NI?0:ML[b-NI]; } if(addAsk(nnd(x,y),1+(lx>ly?lx:ly))){ open++; ch=1; } }
+  if(ch||add)for(int i=0;i<P;i++)eval(&c[i]); }
+static void pays(void){ int cnt[MAXA]={0}; for(int i=0;i<P;i++)for(int k=0;k<M;k++)cnt[k]+=c[i].can[k>>6]>>(k&63)&1; for(int i=0;i<P;i++){ double g=0; for(int k=0;k<M;k++) if(A[k].on&&(c[i].can[k>>6]>>(k&63)&1))g+=A[k].lev/(cnt[k]/(double)P+TH)*(TH/(1+TH)>.5?TH:1); c[i].inc=B>0?exp(B*g):.05+g/100; c[i].inc*=exp(-COST*c[i].g.len); } }
+static int byInc(const void*a,const void*b){ double x=c[*(int*)a].inc,y=c[*(int*)b].inc; return x<y?1:x>y?-1:0; }
+static void gen(void){ static double cum[MAXP]; double s=0; if(TRUNC>0&&MODE!=1){ static int o[MAXP]; for(int i=0;i<P;i++)o[i]=i; for(int i=P-1;i>0;i--){ int j=ri(i+1),t=o[i]; o[i]=o[j]; o[j]=t; } qsort(o,P,sizeof(int),byInc); int k=P*TRUNC; if(k<1)k=1; for(int i=0;i<P;i++){ nc[i]=c[o[ri(k)]]; mutate(&nc[i].g); eval(&nc[i]); } Cr*t=c; c=nc; nc=t; return; } for(int i=0;i<P;i++){ s+=MODE==1?1:c[i].inc; cum[i]=s; } for(int i=0;i<P;i++){ double x=rnd()*s; int lo=0,hi=P-1; while(lo<hi){ int m=(lo+hi)/2; if(cum[m]<x)lo=m+1; else hi=m; } nc[i]=c[lo]; mutate(&nc[i].g); eval(&nc[i]); } Cr*t=c; c=nc; nc=t; }
+int main(int n,char**v){ int SEED=1,GENS=20000,TEN=10; for(int i=1;i<n;i++){ char*e=strchr(v[i],'='); if(!e)continue; *e=0; double x=atof(e+1);
+#define K(N) else if(!strcmp(v[i],#N))N=x;
+  if(0){} K(SEED) K(P) K(R) K(M) K(CAPL) K(MODE) K(NI) K(MU) K(INS) K(DEL) K(DUP) K(MAST) K(COST) K(TH) K(B) K(TRUNC) K(EV) K(FOUND) K(GENS) else return 1; }
+  rs=SEED*7919ull; c=calloc(MAXP,sizeof(Cr)); nc=calloc(MAXP,sizeof(Cr)); for(int i=0;i<8;i++){ W w; u64*q=(u64*)&w; for(int x=0;x<4;x++){ u64 z=0; for(int b=0;b<64;b++) if(((x*64+b)>>i)&1)z|=1ull<<b; q[x]=z; } V[i]=w; lvPut(hs(w),0); }
+  Prog F={.len=6}; for(int i=0;i<6;i++)F.p[i]=drawI(); if(FOUND){ F.len=4; F.p[0]=(Ins){IN,0,0,0}; F.p[1]=(Ins){IN,1,1,0}; F.p[2]=(Ins){NAND,2,0,1}; F.p[3]=(Ins){OUT,2,0,0}; } for(int i=0;i<P;i++){ c[i].g=F; eval(&c[i]); } grow();
+  for(int z=1;z<=TEN;z++){ for(int t=0;t<GENS/TEN;t++){ now++; pays(); gen(); if(now%EV==0)grow(); } double L=0,nc2=0; int hi=0; int cnt[MAXA]={0}; for(int i=0;i<P;i++){ L+=c[i].g.len; nc2+=c[i].ncan; for(int k=0;k<M;k++)cnt[k]+=c[i].can[k>>6]>>(k&63)&1; } double lv=0; int nl=0; for(int k=0;k<M;k++) if(cnt[k]>P*.1){ lv+=A[k].lev; nl++; if(A[k].lev>hi)hi=A[k].lev; }
+    // working length: instructions whose loss changes what the best can do
+    int b=0; for(int i=0;i<P;i++) if(c[i].inc>c[b].inc)b=i; static Cr q; int wk=0; for(int j=0;j<c[b].g.len;j++){ q=c[b]; q.g.p[j].op=BLANK; eval(&q); wk+=memcmp(q.can,c[b].can,sizeof q.can)!=0; } eval(&c[b]);
+    printf("%7d mastered %5d top level %3.0f | now done by a tenth: %2d asks, mean level %.1f, top %d | a creature does %.1f, length %.0f, best working %d\n",now,nMast,TOPLEV,nl,nl?lv/nl:0,hi,nc2/P,L/P,wk); fflush(stdout); }
+  return 0; }
