@@ -611,6 +611,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   (does 1.26-1.47x, best 1.23-1.98x on 5 of 6), stepping stones matter (top level 7-13 against 6-8). But the top level itself stops by tenth 3-5: breadth grows, height mostly does not. Model only.
   **`#801` (measuring session, `#701`'s height test): dropping stale asks (OLDG=20, picked from 0/20/60/200/600) lifts the ladder ONCE (top 15-25 against 7-12 in the first tenth) and then it is flat for 1,800
   generations on 6 of 6, on 0.64x the breadth: FAIL. Wide, not tall. Unregistered beside it: at OLDG=20 the arm WITHOUT stepping stones (MODE=2) climbs all ten tenths on 6 of 6.
+  **`#802` (measuring session, `#701`'s TALLEST ruler: instructions one ask needs): no way of putting the asks grows it late** (pick OLDG=20: tenths 8-10 over 3-5 at 0.92-1.14 on 6 of 6; needed 1.2x): FAIL, stop tuning the asks. `#801`'s MODE=2 climb was the label.
+  **`#803` (measuring session, design for `#701`'s engine arm, model only):** the engine's F3 growth matches the model's strongest selection (SDN .15, TRUNC .1-.3); fastest growth there is B .3 with more insertion and duplication (1.72x at 100 generations). Design, not a verdict.
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);

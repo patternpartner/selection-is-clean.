@@ -1,0 +1,10 @@
+      2 mastered     1 top level   1 | now done by a tenth:  1 asks, mean level 1.0, top 1 | a creature does 0.8, length 4, best working 0 | instructions one ask needs: mean 0.0, tallest 0
+      4 mastered     1 top level   1 | now done by a tenth:  1 asks, mean level 1.0, top 1 | a creature does 0.7, length 5, best working 2 | instructions one ask needs: mean 2.0, tallest 2
+      6 mastered     1 top level   1 | now done by a tenth:  1 asks, mean level 1.0, top 1 | a creature does 0.7, length 6, best working 0 | instructions one ask needs: mean 0.0, tallest 0
+      8 mastered     1 top level   1 | now done by a tenth:  1 asks, mean level 1.0, top 1 | a creature does 0.8, length 7, best working 0 | instructions one ask needs: mean 0.0, tallest 0
+     10 mastered     1 top level   1 | now done by a tenth:  1 asks, mean level 1.0, top 1 | a creature does 0.8, length 8, best working 4 | instructions one ask needs: mean 4.0, tallest 4
+     12 mastered     1 top level   1 | now done by a tenth:  1 asks, mean level 1.0, top 1 | a creature does 0.8, length 9, best working 4 | instructions one ask needs: mean 2.5, tallest 4
+     14 mastered     3 top level   2 | now done by a tenth:  3 asks, mean level 1.3, top 2 | a creature does 1.0, length 10, best working 3 | instructions one ask needs: mean 3.0, tallest 3
+     16 mastered     4 top level   2 | now done by a tenth:  4 asks, mean level 1.5, top 2 | a creature does 1.3, length 13, best working 3 | instructions one ask needs: mean 2.0, tallest 3
+     18 mastered     5 top level   2 | now done by a tenth:  5 asks, mean level 1.4, top 2 | a creature does 1.6, length 16, best working 1 | instructions one ask needs: mean 1.0, tallest 1
+     20 mastered     5 top level   2 | now done by a tenth:  5 asks, mean level 1.4, top 2 | a creature does 2.1, length 18, best working 8 | instructions one ask needs: mean 4.0, tallest 7

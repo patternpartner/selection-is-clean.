@@ -1,0 +1,20 @@
+TRUNC .1
+  B .03  today (MU .002 INS .2 DEL .1 DUP .05) | gen40 mean 9.00 worst 7.2 | gen100 mean 25.20 worst 21.6
+  B .03  MU .005 INS .4 DEL .2 DUP .1         | gen40 mean 12.52 worst 11.4 | gen100 mean 27.70 worst 23.9
+  B .03  MU .002 INS .4 DEL .1 DUP .1         | gen40 mean 12.62 worst 10.3 | gen100 mean 28.65 worst 21.9
+  B .1   today (MU .002 INS .2 DEL .1 DUP .05) | gen40 mean 17.02 worst 14.0 | gen100 mean 36.53 worst 30.4
+  B .1   MU .005 INS .4 DEL .2 DUP .1         | gen40 mean 16.43 worst 15.5 | gen100 mean 31.27 worst 29.7
+  B .1   MU .002 INS .4 DEL .1 DUP .1         | gen40 mean 20.47 worst 17.4 | gen100 mean 41.07 worst 33.4
+  B .3   today (MU .002 INS .2 DEL .1 DUP .05) | gen40 mean 17.47 worst 13.6 | gen100 mean 39.68 worst 34.2
+  B .3   MU .005 INS .4 DEL .2 DUP .1         | gen40 mean 19.50 worst 15.1 | gen100 mean 32.30 worst 29.8
+  B .3   MU .002 INS .4 DEL .1 DUP .1         | gen40 mean 22.82 worst 18.3 | gen100 mean 43.28 worst 37.2
+TRUNC .3
+  B .03  today (MU .002 INS .2 DEL .1 DUP .05) | gen40 mean 7.37 worst 5.5 | gen100 mean 23.00 worst 17.4
+  B .03  MU .005 INS .4 DEL .2 DUP .1         | gen40 mean 10.17 worst 8.0 | gen100 mean 20.58 worst 18.0
+  B .03  MU .002 INS .4 DEL .1 DUP .1         | gen40 mean 10.88 worst 8.3 | gen100 mean 26.27 worst 22.0
+  B .1   today (MU .002 INS .2 DEL .1 DUP .05) | gen40 mean 10.83 worst 8.5 | gen100 mean 25.47 worst 18.0
+  B .1   MU .005 INS .4 DEL .2 DUP .1         | gen40 mean 12.37 worst 9.0 | gen100 mean 22.53 worst 16.5
+  B .1   MU .002 INS .4 DEL .1 DUP .1         | gen40 mean 14.43 worst 12.3 | gen100 mean 30.00 worst 27.9
+  B .3   today (MU .002 INS .2 DEL .1 DUP .05) | gen40 mean 11.83 worst 10.2 | gen100 mean 23.98 worst 18.4
+  B .3   MU .005 INS .4 DEL .2 DUP .1         | gen40 mean 14.32 worst 11.7 | gen100 mean 24.42 worst 21.1
+  B .3   MU .002 INS .4 DEL .1 DUP .1         | gen40 mean 15.50 worst 13.5 | gen100 mean 32.55 worst 24.9

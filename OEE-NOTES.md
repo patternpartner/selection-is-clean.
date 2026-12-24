@@ -36269,7 +36269,26 @@ Registration `lab/port/out-701/PREREG-height.md` (engine session, 14:40 UTC; eng
   MODE=0 at OLDG=20 on 5 of 6), on less breadth (40-61). With stale asks dropped, the arm that cannot build on what creatures do is the one that keeps getting taller. This reverses #800's stepping-stone line
   in this setting and is one design reading, not a result: it says the stop is in how MODE=0 composes its asks (from what is already mastered), not only in the stale list.
 
-## #701 — A WORLD THAT ASKS: a ladder made in the run (model passed, engine pair running) (`lab/port/bench/asks.c`, `lab/port/out-701/`)
+## #802 (measuring session; #701's TALLEST test): no way of putting the asks makes creatures that do harder things and go on — FAIL; the asking world widens
+Registration `lab/port/out-701/PREREG-tall.md` (engine session, 15:09 UTC; engine branch bd8c51ce). New ruler TALLEST: of the asks the best creature does, the most instructions any one needs (knock-outs). Results
+`lab/port/out-802` (design `d-*`, decision `x-*`, `pick.txt`, `rule.js`, `rule.txt`; the arguments each run received are logged in `d-args.log` / `x-args.log`).
+**Check first:** MODE=0 OLDG=0 on this build reproduces #800's trajectory exactly (mastered, top level, does, length on every line of two files), but "best working" reads 0-7 lower on 5 of 20 lines: the engine
+session changed it to count an instruction only if its loss LOSES an ask. Compare best working within one build only.
+**My error on the way:** the first design pass dropped every arm's MODE (a `shift 2` in the runner), so all seven arms ran as MODE=0; three identical arms gave it away. Discarded and rerun.
+**Design** (seeds 1, 11, GENS=1000; mean TALLEST over the last five tenths): MODE=0 OLDG=0 26.9; **MODE=0 OLDG=20 40.1 (picked)**; MODE=2 OLDG=20 16.3; MODE=3 OLDG=20 37.0; MODE=3 OLDG=60 36.5; MODE=3 R=8 3.5;
+MODE=3 EV=5 30.9. MODE=3 failed to start on 4 of its 8 arm-seeds (top level 1, does under 4) and was tallest of all on others. **MODE=2's tall climb in #801 was the label**: its TALLEST is the lowest working arm.
+**Decision** (seeds 41-46, GENS=2000; TALLEST by tenth):
+| seed | pick (MODE=0 OLDG=20) | ratio 8-10 / 3-5 | MODE=0 OLDG=0 | drift |
+|---|---|---|---|---|
+| 41 | 18,18,20,21,17,20,21,25,22,17 | 1.10 | 25,25,27,29,30,31,33,31,29,27 | 0-9 |
+| 42 | 34,21,40,40,39,38,42,47,35,31 | 0.95 | 22,22,21,32,23,31,29,29,25,30 | 0-6 |
+| 43 | 18,18,21,20,22,24,26,25,24,23 | 1.14 | 19,21,24,30,20,25,25,30,37,34 | 0-6 |
+| 44 | 48,32,51,54,57,58,50,34,59,56 | 0.92 | 19,31,33,37,25,37,38,38,34,30 | 0-7 |
+| 45 | 24,61,61,63,54,57,62,61,60,43 | 0.92 | 19,32,31,35,36,37,43,36,38,42 | 0-6 |
+| 46 | 27,34,35,36,35,33,33,32,35,34 | 0.95 | 22,21,27,27,31,26,38,35,31,36 | 0-7 |
+Late at least 1.2x tenths 3-5: **0 of 6**; above OLDG=0's late value: 3 of 6. **FAIL.** As registered: **the asking world is a world that widens; stop tuning the asks.** "Does" at the end 28-112 for the pick against
+105-116 for OLDG=0, drift 0.3. In this model TALLEST rises in the first fifth to a seed's own level (17-63 instructions) and holds there; nothing tried moves that level later on.
+## #701 — A WORLD THAT ASKS: a ladder made in the run (model passed, engine pair failed: not shipped) (`lab/port/bench/asks.c`, `lab/port/out-701/`)
 **From** #690 (one small pump answers every task), #699 (its ladder has a top) and #700 (a night is a climb to it). **The design**: each creature also inherits a circuit of its own, run on the bare inputs and never on another creature's
 words. The world asks for particular functions; when a tenth of the living do two things, it asks for the two put together. No table grades it.
 - **Shared pay does not collect skills.** With each ask a pool split among all who do it (this world's rule everywhere else), creatures hold about five skills for ever and swap one for another: a rare skill always pays best. Mutation
@@ -36285,6 +36304,35 @@ words. The world asks for particular functions; when a tenth of the living do tw
 - **Pair F3, six legs: NOT SHIPPED, both lines fail.** Asks held a creature at leg 6: 3.75 / 4.62 / 7.99 (4 needed in every universe; unpaid 0.37 / 1.04 / 0.37), circuits 35-53 instructions long against 14-19, growing faster each leg. But legs 4-6
   found 0.917 of the twin's new functions and 0.930 of the deep ones, falling each leg, on level ticks: new functions per creature-tick went 0.995, 0.996, 0.962, 0.909, 0.895. **Births are one budget**: selection spent on circuits was taken from the
   everyday work, whose twin went on improving. #803 set the model to the engine first and found it close (births behave like the best tenth to three tenths with little noise), against my reading that 3% a skill was lost in luck.
+
+## #803 (measuring session; design for #701's engine arm, model only): calibrating the model to the engine's F3, and what grows fastest
+Asked by the engine session (15:38 UTC) as design, not a verdict. `lab/port/bench/asks.c` (engine branch bd8c51ce build), #800's line except where named, MODE=0. Results `lab/port/out-803` (`a-*`, `b-*`, `a.js`/`a.txt`,
+`b.js`/`b.txt`; `b-lines.txt` is the exact argument line of every (b) run). asks.c has no TEN knob (fixed at 10), so GENS=20 reports at generations 2, 4, ..., 20: "13" is the mean of 12 and 14.
+**(a) Calibration** against the engine's F3 (asks a creature holds: about 1.2 at ~13 generations, 1.7 at ~20), seeds 51-56, GENS=20:
+| SDN | TRUNC .1 (13 / 20) | TRUNC .3 | TRUNC .6 |
+|---|---|---|---|
+| .15 | 0.96 / 2.08 | 0.80 / 1.55 | 0.63 / 0.87 |
+| .4 | 0.60 / 0.83 | 0.55 / 0.60 | 0.48 / 0.43 |
+| .8 | 0.48 / 0.62 | 0.47 / 0.53 | 0.41 / 0.40 |
+| 1.5 | 0.52 / 0.40 | 0.46 / 0.45 | 0.45 / 0.42 |
+Closest: SDN .15 with TRUNC .1 or .3, the strongest selection on the grid; the engine sits between them (ahead of both at 13, between them at 20). Every noisier or wider cell is far behind: as far as this model can say,
+the engine selects about as hard as the model's strongest cell, not more weakly.
+**(b) What grows fastest** (SDN .15, GENS=100; "a creature does" at 40 and 100, mean and worst of six seeds):
+| TRUNC | B | mutation | gen 40 mean (worst) | gen 100 mean (worst) |
+|---|---|---|---|---|
+| .1 | .03 | today | 9.00 (7.2) | 25.20 (21.6) |
+| .1 | .03 | MU .005 INS .4 DEL .2 DUP .1 | 12.52 (11.4) | 27.70 (23.9) |
+| .1 | .03 | MU .002 INS .4 DEL .1 DUP .1 | 12.62 (10.3) | 28.65 (21.9) |
+| .1 | .1 | today | 17.02 (14.0) | 36.53 (30.4) |
+| .1 | .1 | MU .005 INS .4 DEL .2 DUP .1 | 16.43 (15.5) | 31.27 (29.7) |
+| .1 | .1 | MU .002 INS .4 DEL .1 DUP .1 | 20.47 (17.4) | 41.07 (33.4) |
+| .1 | .3 | today | 17.47 (13.6) | 39.68 (34.2) |
+| .1 | .3 | MU .005 INS .4 DEL .2 DUP .1 | 19.50 (15.1) | 32.30 (29.8) |
+| .1 | .3 | MU .002 INS .4 DEL .1 DUP .1 | **22.82 (18.3)** | **43.28 (37.2)** |
+| .3 | .03 / .1 / .3 | (same three) | 7.4-15.5 (5.5-13.5) | 20.6-32.6 (16.5-27.9) |
+Fastest: TRUNC .1, B .3, MU .002 INS .4 DEL .1 DUP .1 (1.72x today's line at 100 generations, worst seed 37.2 against 21.6). The ordering is the same in both TRUNC cells: a larger B helps most (B .03 -> .1
+is the big step), more insertion and duplication at today's MU helps, and a higher MU with more deletion helps early and costs by 100 generations. Design readings, six seeds; no rule was registered for them.
+
 ## #702 — TWO PARENTS, TWO SKILLS (registered, pair F4 running) (`lab/port/out-702/`)
 A birth takes its program from the earner, exactly as today, and its circuit from the most able of seven creatures asking for a birth that tick. Today's world byte for byte, circuits growing 2.7x faster than under #701 in node. Arm B makes the
 circuits matter: INPUT goes on past the bare inputs to the functions the creature's own circuit does.
