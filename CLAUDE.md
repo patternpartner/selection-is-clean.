@@ -600,6 +600,7 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   Leg 6 > 14 inside each arm, per unit: 4,095 payments 1.25, 1,023 0.89 (every run under 0.97). The cap is closed at 4,095.
   **`#595` (measuring session): `#593` at 264 steps: its TURNED OVER is WITHDRAWN.** The late step 242>374 min reads 1.261 / 1.374 / 0.976 (geo 1.192, was 0.873 at 176); 110>440 1.364. On the night too,
   later creatures beat earlier at equal running time through 7.3 hours once the allowance covers everyone's own runs.
+  **`#596` (measuring session, `#692`'s design pair): fast lives with pay peaking at an eighth of noise: NOT GO** (legs 2-3 C/B deep 0.90, building 0.90, count 0.95; needed 1.25 / 0.95). The peak stays at a quarter.
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);

@@ -36102,6 +36102,19 @@ u1 level (0.957-1.002); u1's long step, 0.608 at 176 steps, is 1.174 at 264. The
 earlier through 7.3 hours. #593's table stands as what 176 steps measures, which is mostly the cut. **A fixed allowance shorter than the creatures' own runs is not "equal time": it is a handicap on whoever
 grew longest**, and the late creatures are the ones that grew.
 
+## #596 (measuring session; the engine session's #692): fast lives with pay peaking at an EIGHTH of noise — NOT GO
+Registration `lab/port/out-692/PREREG.md` (08:03 UTC). B = #691's fast lives (x-B.html sha1 3457fb83e637, pay peak at a quarter of noise), C = the same with the peak at an eighth (x-C.html e880864598f3).
+Both from copies of ONE save: #590's snapshot after leg 2 (`/home/user/p590-snap/leg02`, about 44 minutes old; lifetime ticks 8,903 / 8,903 / 11,700), to `/home/user/f596-{B,C}/prof`. Three 21-minute legs,
+both arms side by side under `own-net.py`, two cores each, machine otherwise idle, one host (v5705), 08:11-09:16 UTC. Read with `out-692/an.js` (`result.txt`; its lines print C as B and B as A).
+| C/B | leg 1 | leg 2 | leg 3 | legs 2-3 pooled | GO needs |
+|---|---|---|---|---|---|
+| deep (zQ) | 1.12 | 0.83 | 0.97 | **0.897** | 1.25 |
+| count | 0.97 | 0.95 | 0.95 | 0.945 | 0.85 |
+| building (deep-half share) | 0.92 | 0.84 | — | **0.897** | 0.95 |
+| under an eighth (z8, reported) | 1.12 | 0.70 | 1.01 | 0.839 | — |
+Every universe 1,568-1,779 creatures at every leg end. **NOT GO** on deep and on building (count passes): moving the peak down to an eighth did not bring fast lives' deep finds back; it read
+LESS deep, and less under an eighth too, the band its peak sits in. By the registration the peak stays at a quarter and #691's own leg 6 decides what follows. Profiles after leg 3 kept at
+`/home/user/f596-{B,C}/prof-leg3` for contests. One design pair; leg 1 alone read deep 1.12 and the next two did not.
 ### #689 — AS PROGRAMS GROW, DOES WHAT THEY DO GROW? Single knock-outs said PADDING; the check withdrew it (`lab/port/out-689/`)
 One lineage of fields, 63 to 504 minutes, 63 creatures: each instruction in turn replaced by COPY(0,0) (a step that changes nothing, so running time is equal), 20 copies against 240 unchanged. Length rose 15.3 to 23.8;
 instructions whose loss costs 10% of income went 10.6, 10.4, 10.6, 10.4, 9.4, 10.0, 8.0; instructions whose loss costs half stayed near three. By the registered rule: PADDING (-1.50 needed on +6.6 length).
