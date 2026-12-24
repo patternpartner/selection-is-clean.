@@ -1,4 +1,4 @@
-# #705, model part: IS IT THE SPACE THAT STOPS SKILLS GETTING HARDER? (registered 24 Dec 23:45 UTC; only 60-generation smoke runs of seed 1 seen)
+# #705, model part: IS IT THE SPACE THAT STOPS SKILLS GETTING HARDER? (registered 24 Dec 23:36 UTC; only 60-generation smoke runs of seed 1 seen)
 #801 and #802: a world that asks makes creatures that do MORE things and no single harder one. Both tried other ways of putting the asks and failed, and #802 said to stop tuning them. This tunes neither the asks nor the pay.
 **The reading**: every ask is a function of eight inputs, 256 bits. Such a function seldom needs more than about a hundred NANDs, and most need far fewer, so the tallest ask seen (17-63 instructions) may already be near the top of what the space holds.
 **Two changes to the creature's world** (`bench/asks2.c`; both off, its output is identical to asks.c's)
