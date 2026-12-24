@@ -756,7 +756,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   generations (a night is 100). Refuse ideas there first; a yes there is only a reason to try the engine.
   **`#701`: A WORLD THAT ASKS (`lab/port/bench/asks.c`, `out-701/patch.py`; not shipped).** Creatures inherit a circuit of their own; the world asks for functions put together from what a tenth of them can do. Pay SHARED by all who
   do a thing makes creatures swap skills for ever; pay that ADDS UP makes them collect. They come to do MORE things, no single one harder (#802). Ranked into births it cost the everyday work 8%: **births are one budget; two traits ranked
-  together starve each other.** `#702` gives the circuit its own parent.
+  together starve each other.** **`#702`: the circuit gets its own parent** (the most able of seven
+  askers) and grows beside today's world at no cost, 18-32 things a creature in two hours. Fed back as INPUT it gave count 0.95x and 0.89x, structure under an
+  eighth of noise 1.9x and 2.2x: failed the count rule it was registered on, not shipped. `#703` re-registers it on structure from founders.
 
 ## Every session removes or proves something — not only adds
 
