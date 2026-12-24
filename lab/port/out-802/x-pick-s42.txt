@@ -1,0 +1,2 @@
+    200 mastered    93 top level  20 | now done by a tenth: 61 asks, mean level 13.4, top 20 | a creature does 47.2, length 258, best working 133 | instructions one ask needs: mean 18.1, tallest 34
+    400 mastered   101 top level  21 | now done by a tenth: 78 asks, mean level 13.6, top 21 | a creature does 62.0, length 388, best working 71 | instructions one ask needs: mean 9.3, tallest 21

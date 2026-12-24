@@ -1,0 +1,4 @@
+    200 mastered    31 top level   8 | now done by a tenth: 28 asks, mean level 4.0, top 8 | a creature does 25.4, length 185, best working 62 | instructions one ask needs: mean 8.7, tallest 18
+    400 mastered    31 top level   8 | now done by a tenth: 31 asks, mean level 3.9, top 8 | a creature does 28.1, length 224, best working 91 | instructions one ask needs: mean 8.5, tallest 18
+    600 mastered    31 top level   8 | now done by a tenth: 31 asks, mean level 3.9, top 8 | a creature does 28.2, length 268, best working 87 | instructions one ask needs: mean 9.1, tallest 20
+    800 mastered    31 top level   8 | now done by a tenth: 31 asks, mean level 3.9, top 8 | a creature does 28.3, length 334, best working 71 | instructions one ask needs: mean 9.8, tallest 21
