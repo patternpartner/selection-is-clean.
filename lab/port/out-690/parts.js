@@ -1,0 +1,5 @@
+// #690: what the smallest working versions are made of (422 INPUT 423 NAND 424 COPY 425 READ 426 OUTPUT 421 LOOP)
+const fs=require('fs'),D=__dirname+'/',A={'f679-B':63,'f680-A':126,'f683A-L6':378,'f687A-L6':504},n={421:'LOOP',422:'IN',423:'NAND',424:'COPY',425:'READ',426:'OUT'},T={};
+for(const f of fs.readdirSync(D)){ const k=f.match(/^(f.*)-(collective|u0|u1)-(\d)\.json$/); if(!k)continue; const r=JSON.parse(fs.readFileSync(D+f)); if(r.min===undefined)continue; const p=JSON.parse(fs.readFileSync(D+'../out-689/'+f)).prog, L=p.map((x,i)=>r.off.includes(i)?null:x).filter(Boolean), c={}; L.forEach(x=>{ const y=n[x[0]]||'other'; c[y]=(c[y]||0)+1; });
+ (T[k[1]]=T[k[1]]||[]).push(c); console.log(String(A[k[1]]).padStart(4),(k[2].slice(0,4)+'-'+k[3]).padEnd(7),L.map(x=>(n[x[0]]||'op'+x[0])+(Math.abs(x[1])&3)+'>'+(Math.abs(x[2])&3)).join(' ')); }
+for(const s in A)if(T[s])console.log(A[s],'min mean',Object.values(n).concat('other').map(y=>y+' '+(T[s].reduce((a,c)=>a+(c[y]||0),0)/T[s].length).toFixed(2)).join('  '));

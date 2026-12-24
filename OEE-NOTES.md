@@ -36101,3 +36101,27 @@ The engine session found (#686's correction, 04:54 UTC) that 176 steps cuts late
 u1 level (0.957-1.002); u1's long step, 0.608 at 176 steps, is 1.174 at 264. The night agrees with the engine session's field: at equal running time long enough for everyone, later creatures beat
 earlier through 7.3 hours. #593's table stands as what 176 steps measures, which is mostly the cut. **A fixed allowance shorter than the creatures' own runs is not "equal time": it is a handicap on whoever
 grew longest**, and the late creatures are the ones that grew.
+
+### #689 — AS PROGRAMS GROW, DOES WHAT THEY DO GROW? Single knock-outs said PADDING; the check withdrew it (`lab/port/out-689/`)
+One lineage of fields, 63 to 504 minutes, 63 creatures: each instruction in turn replaced by COPY(0,0) (a step that changes nothing, so running time is equal), 20 copies against 240 unchanged. Length rose 15.3 to 23.8;
+instructions whose loss costs 10% of income went 10.6, 10.4, 10.6, 10.4, 9.4, 10.0, 8.0; instructions whose loss costs half stayed near three. By the registered rule: PADDING (-1.50 needed on +6.6 length).
+The check, written before it ran: switch off EVERY instruction found idle, together. Income left: 0.55, 0.49, 0.51, 0.20 at 63, 126, 378, 504 minutes. Under the 0.70 line late: SPREAD THIN, and padding is withdrawn.
+**An instruction whose loss costs nothing is not an instruction that does nothing.** Two that stand in for each other are both idle by a single knock-out, and the undercount grows with length: 15.8 "idle" at the end that carry
+four fifths of the income between them. An amendment on the way, disclosed in the file with 24 of 63 read: the birth half of the measure was 0 against 0 for creatures that never asked for a birth in 250 ticks.
+#690 asks it directly: the smallest version of each creature that still earns 0.93 of its income.
+
+### #690 — THE SMALLEST WORKING VERSION OF A CREATURE: PARTLY bigger, and mostly more OUTPUTs (`lab/port/out-690/`)
+24 creatures (63, 126, 378, 504 minutes; two a universe an age), pared greedily to the fewest instructions that keep 0.93 of the income, running time kept: 10.2, 12.0, 14.2, 13.2 of 15.5, 17.3, 22.0, 23.8 (the smallest
+versions keep 0.93-0.97 on a last run). Late minus early +1.50 / +3.50 / +2.75, mean +2.58 on +6.5 length: PARTLY by the rule (+3 needed), so no claim that creatures grow.
+**What a creature is, at every age**: `READ a neighbour, NAND, OUT, NAND, OUT, NAND, OUT, LOOP`. One READ throughout; NAND 2.3 to 3.2; OUTPUT 5.2 to 7.3, often the same register twice running. The same skeleton stands in
+each universe at one hour and at eight (READ0>1 ... NAND1>0 ... NAND2>0 ... LOOP in u0). **So the depth of what is computed is in the words passed between creatures (#389, #438c), and one small pump is the answer to the whole
+task**: what is left for a creature to evolve is to pump faster, which has a ceiling (#682). Extra length beyond the smallest version is spare parts and running time.
+
+### #691 — HOW LONG IS A GENERATION? 363-421 ticks at a birth; lives a fifth as long give 4.6x the generations for almost nothing (node; the field pair is running, `lab/port/out-691/PREREG.md`)
+`gen.js`, one universe of a four-hour field, 600 ticks: parent's age 363 / 219 / 130 / 79 / 44; births a tick 4.1 / 8.1 / 13.8 / 23.8 / 46.3; living 1,660-1,690 throughout; income a creature-tick 46.2 / 48.3 / 46.7 / 50.8 / 52.0;
+new functions 28.8k / 30.9k / 29.3k / 31.6k / 35.9k a tick; a tick costs 1.00 / 1.04 / 1.07 / 1.10 / 1.16.
+
+**#691, the field pair at leg 3 (63 minutes from one saved field; running on to leg 6).** Lives a fifth as long. Income per creature-tick, geometric mean of three universes, four runs each: B against A 1.58 in A's OWN engine
+(1.25 / 2.19 / 1.44) and 1.52 in B's; over the common ancestors B 1.99 and 2.02, A 1.32 and 1.25; at 264 equal steps B 1.59, A 0.97. So in that hour today's world gained by length alone and short lives gained in work per step.
+B's programs carry more of the working parts too (NAND 3.7 against 2.5, READ 1.6 against 1.0, u0, whole programs, not pared). FASTER holds; **the deep guard fails**: legs 2-3 count 1.03, deep 0.87, building 1.14, on 0.60 of the
+creature-ticks by leg 3. What is new sits nearer noise in B. A better climber of the pay finds the pay's faults sooner; #692 (run as #596) asks whether a peak at an eighth of noise cures it. One pair, one saved field, nothing shipped.
