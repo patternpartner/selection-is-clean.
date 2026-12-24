@@ -1,0 +1,4 @@
+leg 1 A new 327M deep 150.1M alive 1610/1616/1596 | asks held // best // level sum // top // mastered // length //
+leg 1 B new 325M deep 151.8M alive 1631/1563/1674 | asks held // best // level sum // top // mastered // length //
+   B/A count 0.992 deep 1.011
+LEGS 1-3 B/A zN 0.992  zQ 1.011  z8 0.999  paid 0.998  building NaN

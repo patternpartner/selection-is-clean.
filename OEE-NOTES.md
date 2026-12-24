@@ -36333,6 +36333,20 @@ the engine selects about as hard as the model's strongest cell, not more weakly.
 Fastest: TRUNC .1, B .3, MU .002 INS .4 DEL .1 DUP .1 (1.72x today's line at 100 generations, worst seed 37.2 against 21.6). The ordering is the same in both TRUNC cells: a larger B helps most (B .03 -> .1
 is the big step), more insertion and duplication at today's MU helps, and a higher MU with more deletion helps early and costs by 100 generations. Design readings, six seeds; no rule was registered for them.
 
+## #804 (measuring session; #701's pair N3): births ranked by skill as well as income, a second look — stopped after leg 3, as the engine session asked
+Registration `lab/port/out-701/PREREG.md` (engine session). A = today's world with inherited circuits drifting unpaid (x-A sha1 1d9a2bde543d, world byte-identical to today's), B = births ranked by income x exp(.03 x the levels a
+creature does) (x-B 33193c911518). Start: #598's arm A at its end (`/home/user/f695-A/prof-leg6`: #693 pair N's fresh field, then six legs of today's engine with the birth price held; lifetime ticks 132,735), copied to
+both arms; NOT #590's night, which ran an older engine, so this is a second lineage separate from F3's and grown in today's engine. Six legs planned, two cores each, machine otherwise idle, one host. Results
+`lab/port/out-701/N` (`asks-legN.txt`, `an-legN.txt`). Boot: 8 inputs in all three universes; lifetime ticks continued (138,392 at the end of leg 1).
+| leg | asks held a creature, A (collective / u0 / u1) | B | B's best creature / mastered / top level (u1) | B/A count | B/A deep |
+|---|---|---|---|---|---|
+| 1 | 0.70 / 0.68 / 0.56 | 0.84 / 0.79 / 0.88 | 2 / 1 / 1 | 0.992 | 1.011 |
+| 2 | 0.43 / 0.43 / 0.53 | 0.93 / 0.83 / 2.14 | 4 / 6 / 3 | 0.950 | 0.989 |
+| 3 | 0.25 / 0.45 / 0.42 | 1.07 / 1.16 / 4.95 | 7 / 10 / 4 | 0.962 | 1.010 |
+Legs 1-3 pooled B/A: count 0.967, deep 1.004, under an eighth 1.011, paid 0.969. Lowest universe 1,563. **Stopped after leg 3**: the engine session's pair F3 failed both registered lines at leg 6 (held 3.75 / 4.62 / 7.99,
+4 needed in every universe; legs 4-6 count 0.917, deep 0.930), and the ship needed F3 and N3 together, so N3 could not change the decision. What N3 adds: the same shape on a second lineage. Held rises in B (one
+universe, u1, runs ahead to 4.95 with circuits of 26 instructions) while A's drift down; count costs 3-5% from leg 2. #702 takes up the trade with two parents. A's profile after leg 3 is the start of #702's pair N4.
+
 ## #702 — TWO PARENTS, TWO SKILLS (both pairs ruled: nothing shipped) (`lab/port/out-702/`, `out-702/N` for #805)
 A birth takes its program from the earner, exactly as today, and its circuit from the most able of seven creatures asking for a birth that tick. Today's world byte for byte, circuits growing beside it at no cost to it.
 Arm B makes the circuits matter: INPUT goes on past the bare inputs to the functions the creature's own circuit does.

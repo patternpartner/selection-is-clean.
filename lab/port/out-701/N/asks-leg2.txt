@@ -1,0 +1,6 @@
+A-L2-collective    creatures 1605 kinds 953 | asks held 0.43 best 2 level sum 0.4 | mastered 1 top 1 held by a tenth 1 top 1 | length 6.1 best works 5 of 12
+A-L2-u0            creatures 1741 kinds 932 | asks held 0.43 best 2 level sum 0.4 | mastered 1 top 1 held by a tenth 1 top 1 | length 5.3 best works 7 of 8
+A-L2-u1            creatures 1618 kinds 901 | asks held 0.53 best 2 level sum 0.5 | mastered 1 top 1 held by a tenth 1 top 1 | length 8.7 best works 6 of 19
+B-L2-collective    creatures 1747 kinds 1047 | asks held 0.93 best 3 level sum 1.0 | mastered 2 top 2 held by a tenth 2 top 2 | length 7.4 best works 9 of 17
+B-L2-u0            creatures 1747 kinds 967 | asks held 0.83 best 2 level sum 0.9 | mastered 1 top 1 held by a tenth 1 top 1 | length 6.6 best works 4 of 9
+B-L2-u1            creatures 1653 kinds 1013 | asks held 2.14 best 4 level sum 3.3 | mastered 6 top 3 held by a tenth 6 top 3 | length 19.3 best works 16 of 19
