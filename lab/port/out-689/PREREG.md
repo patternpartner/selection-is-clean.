@@ -23,7 +23,7 @@ In a long program the same work may be shared by more instructions, each worth u
 - PADDING STANDS if the late creatures (378, 504) keep at least 0.85 of their income on average.
 - SPREAD THIN if they keep under 0.70: the added instructions do work and NEEDED undercounts it; the ruling above is withdrawn. Between: say how much each half is.
 
-### Read (05:36 UTC): SPREAD THIN. PADDING IS WITHDRAWN.
+### Read (05:34 UTC): SPREAD THIN. PADDING IS WITHDRAWN.
 ```
   63 min n 9 len 15.3 | switched off (<10% each) 4.8 income 0.545 taken out 0.463 | (<5% each) 3.6 income 0.877 taken out 0.726 | per run 0.999 0.725 0.999 0.082 0.888 0.078 1.009 0.06 0.063
  126 min n 9 len 17.4 | switched off (<10% each) 7.0 income 0.490 taken out 0.390 | (<5% each) 4.1 income 0.889 taken out 0.746 | per run 0.392 1.011 0.946 0.079 0.081 0.987 0.588 0.283 0.045

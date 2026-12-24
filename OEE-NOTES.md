@@ -36074,3 +36074,11 @@ creatures evolved with longer runs and 176 cuts them short. So "skill turned ove
 
 ### #688 — the decision set for equal running time: WITHDRAWN before it ran (`out-688/PREREG.md`)
 At 264 steps B gained 1.056 over the common ancestors and A 1.105, where 176 read 1.153 and 1.036: each arm is better near the allowance it lived under. What is left is 1.08x the finds on one pair, below what two pairs resolve.
+
+### #689 — AS PROGRAMS GROW, DOES WHAT THEY DO GROW? Single knock-outs said PADDING; the check withdrew it (`lab/port/out-689/`)
+One lineage of fields, 63 to 504 minutes, 63 creatures: each instruction in turn replaced by COPY(0,0) (a step that changes nothing, so running time is equal), 20 copies against 240 unchanged. Length rose 15.3 to 23.8;
+instructions whose loss costs 10% of income went 10.6, 10.4, 10.6, 10.4, 9.4, 10.0, 8.0; instructions whose loss costs half stayed near three. By the registered rule: PADDING (-1.50 needed on +6.6 length).
+The check, written before it ran: switch off EVERY instruction found idle, together. Income left: 0.55, 0.49, 0.51, 0.20 at 63, 126, 378, 504 minutes. Under the 0.70 line late: SPREAD THIN, and padding is withdrawn.
+**An instruction whose loss costs nothing is not an instruction that does nothing.** Two that stand in for each other are both idle by a single knock-out, and the undercount grows with length: 15.8 "idle" at the end that carry
+four fifths of the income between them. An amendment on the way, disclosed in the file with 24 of 63 read: the birth half of the measure was 0 against 0 for creatures that never asked for a birth in 250 ticks.
+#690 asks it directly: the smallest version of each creature that still earns 0.93 of its income.
