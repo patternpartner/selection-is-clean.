@@ -10,3 +10,8 @@ field: A goes on as today, B's lives are short from there. Six legs of 21 minute
 3. THE CHANGE-OVER, legs 1-3: count at least 0.85, deep at least 0.85.
 - SHIP if all three hold; a night on the phone world decides whether it stays. ANY fails: shorter lives are CLOSED for this engine; no other age, dose or mixture is tried on this evidence.
 **Reported, not ruled on**: under an eighth, establishment, creature-ticks.
+
+## Notes while running (not a ruling)
+- F2 legs 1-3 (12:11 UTC): count 1.043, deep 0.977, building 1.074, under an eighth 0.895, establishment 0.686; lowest B 1,567.
+- `draft.patch` checked before leg 4 (SEED=11 TICKS=600): 8 inputs, off f9d43fa9 = engine f9d43fa9; on but before 10,000 ticks f9d43fa9 (same world); on from tick 0 23bfc68e = arm B's constants; 12 inputs 6b82beef = engine. Not applied.
+- The age test reads `genome.totalTicks`, which is saved, so a reload does not make an old world young again.
