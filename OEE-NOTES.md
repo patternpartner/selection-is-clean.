@@ -36241,3 +36241,30 @@ paid words a step 0.37-0.45 of about 0.5. Together about 62% of the best possibl
 ### #700 — THE PHONE WORLD ON A PAGE, A NIGHT IN HALF A MINUTE: adaptation ENDS in it (`lab/port/bench/`)
 A C model with the engine's ops, grade, tent and pools and nothing else reproduces the pump, its pay (42-45 of 58), its throughput (0.43-0.48) and the padding. Run for 750 generations, four seeds: at equal steps later creatures stop beating
 earlier ones after 450-550 generations. A real night is about a hundred. So the slow gain of our nights is a climb to a top, not a ladder without one; a stronger claim needs a world that keeps asking for more of a creature.
+
+## #801 (measuring session; #701's height test): dropping stale asks lifts the ladder ONCE and then it stops — THE LADDER GROWS TALLER: FAIL
+Registration `lab/port/out-701/PREREG-height.md` (engine session, 14:40 UTC; engine branch cc403cb4). `asks.c` with the new knob OLDG (an ask unmet for g generations is dropped). **Check first: OLDG=0 reproduces
+#800 byte for byte** (`g100-m0-s21` and `g1000-m2-s24`, `cmp` identical). #800's argument line throughout. Results `lab/port/out-801` (`d-*` design, `x-*` decision, `rule.js`, `rule.txt`).
+**Design** (seeds 1, 11, GENS=1000, MODE=0), top level by tenth:
+| OLDG | seed 1 | seed 11 | does at end |
+|---|---|---|---|
+| 0 | 9,11,12,12,12... 12 | 6,7,7,7,7,8...8 | 106.4 / 101.9 |
+| 20 | 12,22,26,26... 26 | 12,13,13... 13 | 75.2 / 49.9 |
+| 60 | 9,11,13,14,15,15,16,16,16,16 | 6,8,10,12,12,12,12,13,13,14 | 98.2 / 86.8 |
+| 200 | 9,11,12,13,14,15,15,15,15,15 | 6,7,8,8,9,10,11,11,12,12 | 94.8 / 99.2 |
+| 600 | 9,11,12,12,12,12,13,13,13,13 | 6,7,7,7,7,8...8 | 95.8 / 97.1 |
+**Picked, as written: OLDG=20** (mean last top 19.5; next 60 at 15). Beside it: 20 stops by the third tenth on both seeds; 60 and 200 were still climbing at the end.
+**Decision** (seeds 31-36, GENS=2000), top level by tenth:
+| seed | OLDG=20 | OLDG=0 | MODE=2 at OLDG=20 | does: 20 / 0 / MODE=2 |
+|---|---|---|---|---|
+| 31 | 15 x10 | 10,11,11... 11 | 13,16,18,19,19,21,21,21,23,23 | 74.4 / 112.4 / 58.2 |
+| 32 | 18 x10 | 10,11,12,12... 12 | 9,11,15,17,21,22,22,24,26,26 | 51.1 / 115.0 / 51.1 |
+| 33 | 17,19 x9 | 7,8,8,8,8,9... 9 | 10,17,17,21,22,22,24,24,24,25 | 74.0 / 110.9 / 61.1 |
+| 34 | 15,25 x9 | 7 x10 | 13,15,17,17,19,19,21,23,24,25 | 86.7 / 114.1 / 49.0 |
+| 35 | 15 x10 | 8,8,8,9... 9 | 11,13,15,15,16,16,17,17,17,17 | 57.0 / 107.8 / 39.9 |
+| 36 | 16,18 x9 | 8,8,8,8,9... 9 | 13,16,19,20,20,22,23,23,23,23 | 90.5 / 117.0 / 54.5 |
+- Last tenth above the fifth: **0 of 6** (needed 5). Above OLDG=0's last: 6 of 6. "A creature does" 0.640 of OLDG=0's on the mean (needed 0.8). **FAIL** on two of the three lines.
+- So OLDG=20 makes the ladder TALLER AT ONCE (15-25 against 7-12, reached in the first tenth) and then FLAT for 1,800 generations, on a third less breadth. As registered: the asking world grows wide and not tall.
+- **Beside the verdict, unregistered and the most interesting line here: MODE=2 at OLDG=20 (asks from bare inputs, no stepping stones) climbs through all ten tenths on 6 of 6 seeds** (to 17-26, above
+  MODE=0 at OLDG=20 on 5 of 6), on less breadth (40-61). With stale asks dropped, the arm that cannot build on what creatures do is the one that keeps getting taller. This reverses #800's stepping-stone line
+  in this setting and is one design reading, not a result: it says the stop is in how MODE=0 composes its asks (from what is already mastered), not only in the stale list.

@@ -609,6 +609,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   And the income ceiling holds: income per step (ze x paid/steps) reaches 0.61-0.68 of 29 by hour three and never rises more than 1% after. Skill travels after the home pay has stopped rising.
   **`#800` (measuring session, `#701`'s model, `lab/port/bench/asks.c`, seeds 21-26): a world that asks passes all three reads**: a night is enough (creatures do 19-33 asks against drift's under 1), growth goes on over ten nights
   (does 1.26-1.47x, best 1.23-1.98x on 5 of 6), stepping stones matter (top level 7-13 against 6-8). But the top level itself stops by tenth 3-5: breadth grows, height mostly does not. Model only.
+  **`#801` (measuring session, `#701`'s height test): dropping stale asks (OLDG=20, picked from 0/20/60/200/600) lifts the ladder ONCE (top 15-25 against 7-12 in the first tenth) and then it is flat for 1,800
+  generations on 6 of 6, on 0.64x the breadth: FAIL. Wide, not tall. Unregistered beside it: at OLDG=20 the arm WITHOUT stepping stones (MODE=2) climbs all ten tenths on 6 of 6.
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
