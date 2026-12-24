@@ -35942,3 +35942,48 @@ Profile snapshots after legs 2, 5, 8, 11, 14, 17 and 20 in `/home/user/p590-snap
   leg 2 already 0.502 against 0.350.
 - Ticks fell from 16.5k to about 6k a leg by leg 14, then rose to 7.9k by leg 20 on the same host.
 - 6.86 billion new functions in 7.4 hours.
+### #679 — SHIPPED: pay falls away toward noise in the phone world (`TASK_ZTENT` 1 where `TASK_NMAX` <= 9; `out-679/PREREG.md`)
+Three pairs, registered first: deep new functions 1.77x (a seven-hour field, #588), 1.85x (fresh, here), 1.59x (fresh, #589), geometric mean 1.73;
+count 1.07, 1.40, 1.05; under an EIGHTH of noise 1.67x, 1.79x; the building share, which the pay does not read, 1.02x and 1.15x; no universe
+under 1,561. `TASK_ZTENT=0` restores (8-input digest 29cb61e7; new f5092ac7); the desktop world and the world without TASKS are unchanged.
+- **What moved**: with the old pay the deep share slid with age in every field read (0.38 to 0.20 over #586's night); with the new one it rose over
+  an hour in all of them. As many functions come from piles of heard words; the piles hold structure (0.33-0.36 deep against 0.14-0.19).
+- **The price**: a fresh field's first 21 minutes are behind (deep 0.76x, 0.95x; count 0.70x, 0.86x, both pairs).
+- **The stake is the night** (#590, running): deep share in legs 18-20 at least 0.7x legs 3-5 and no collapse, or it reverts.
+- **How it was found**: three guesses about who is heard failed (#674-#676); asking what each new function was MADE OF (#676's probe, #677's counter)
+  found the piles, and asking why selection chose them found the pay. The world was doing what it was paid to do.
+
+### #680 — the new pay's depth is SELECTED (`out-680/`, both arms from one 63-minute ZTENT field)
+With every payment sent to a random living creature, deep new functions against the paid twin: 0.64, 0.11, 0.01 over three legs (legs 2-3 pooled 0.054,
+registered line 0.6); count 0.51, 0.06, 0.00. **One leg would have read "partly selected"** (#577's lesson again): the shuffled field lives for twenty
+minutes on what selection had already built. The paid arm, 63 to 126 minutes old, held its deep share (0.46, 0.35, 0.44); its building share
+(0.23, 0.18, 0.20) is below what it was in its first hour (0.53, 0.30, 0.28), so **the new pay buys structure and has not been shown to stop the
+fading of building**. Read that in #590's night before claiming more.
+
+#679's suite, on engine bb358990a8f6: `substrate-test` 264/0 at 900, default and 40 ticks and with `FOUND=0` at 900 and 40. `smoke.sh` in three slices 70 ok, 3 failing;
+the three re-run alone against `main`'s engine: `reach-test`'s #178 row fails on seed 1 and passes on seed 2 on BOTH engines (not this change);
+`layers-test` (two speed rows) and `mind-test` (one universe with no learning reading yet) pass 2 of 2 on both, so load inside the suite.
+
+### #681 — THE TIME-SHIFT CONTEST: are later creatures better? Yes, cumulatively, by selection, and by less each hour (`out-681/`)
+A count of new functions cannot say whether creatures are still improving. So half the creatures of an earlier save and half of a later save of the SAME universe go into one
+world, ages and stores pooled, bodies and programs tagged by side; read who takes over and what each side EARNS per creature. Nulls (one save split at random) 0.96-1.03.
+- **Later wins, 36 of 36 full contests** (63>126 and 126>189 minutes in one field under #679's pay, 126>189 in another under the old pay), in both homes. Programs carry most of it.
+- **The takeover speed saturates** (under #530's ranking the later half takes nearly every birth), so the edge is income per creature-tick; and **a longer program is given
+  proportionally more running time**, so the edge is read per unit of running time. Steps of 63 minutes: 1.28, 1.12, 1.03 (raw 1.45, 1.22, 1.09).
+- **It accumulates**: 63>189 and 63>252 measured directly equal the product of their steps to within 4%, in every universe. Not a cycle.
+- **It is selection**: after an hour with payments sent to random creatures, the later creatures earn 0.0005, 0.005 and 0.001 of their ancestors.
+- **CORRECTED by a fourth step (252>315 minutes): raw 1.14, per unit 1.05, the collective alone 1.16 per unit. Slowed to a few percent an hour, unevenly; NOT shown to end.** The next line was
+  written from three steps.
+- **It is running out in that field**: at 189>252 one universe of three passed the 1.05 line (two needed); the oldest in ticks (u1, 59,535) gained nothing per unit of running time.
+  New functions did not fall with it (275-312 million a leg, 43-49% deep). **Novelty goes on after adaptation has nearly stopped**: that is the gap between this world and
+  open-ended evolution, now with a number on it. One field; #590's seven saves test it over a night.
+- Fitness is not depth: the old-pay field kept adapting at three hours while its depth fell.
+
+### #682 — why the gain slows: a creature's throughput has a ceiling (`out-682/DESIGN.md`)
+Better single births are rarer than 1 in 300 at every age (3 of 1,380 mutants; 4-10% fatal), too rare for the probe to compare ages: no verdict. The logs did say something: a paid word needs an instruction to
+make it and an OUTPUT to say it, so a program can be paid about once in two steps. Paid outputs per step rise from about 0.1 to 0.39-0.46 in #586's, #590's and #681's fields by hours three to
+four and stay there, and creatures then collect 3,500-3,870 of the 4,095 payments an epoch allows. Much of #681's adaptation was programs learning to say more.
+
+### #683 — FEWER PAYMENTS (1,023 for 4,095), a design pair from one saved field: the same finds for 0.41x the payments, no deeper (`out-683/DESIGN.md`; running on)
+Legs 2-3, the two universes without a birth-price trial: count 0.99, deep 1.03, building share 1.23, establishment 1.34. Deep share 1.04 (needed 1.2): FAILED. **Scarce payments select against repetition**: 76-91% of
+payments go to new functions against 28-34%. I predicted depth; the record says thrift. A LAW TRIAL of BIRTH_ENERGY_COST (0.25 to 1.44) took one universe to 298 creatures, the third experiment it has spoiled.
