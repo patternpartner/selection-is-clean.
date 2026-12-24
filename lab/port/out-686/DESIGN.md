@@ -4,3 +4,15 @@ its length: x-eq.html, one line. Same field, today's rules, 251 ticks, four runs
 - SKILL GROWS if 126>378 at equal steps is above 1.10 in at least two of three universes. Then longer or later programs are better at the work, not only given more of it.
 - LENGTH ONLY if it is under 1.05 in at least two of three: what evolution has done since hour two is buy itself time. Then the next mechanism is a run-time allowance that does not come free with length.
 - Between: report, and use the direct ruler from here on.
+
+## RESULT: SKILL GREW (two of three above 1.10 over hours two to six), and in the last two hours it TURNED OVER
+Income at equal steps, later over earlier, collective / u0 / u1 (nulls 0.97-1.04):
+| minutes | collective | u0 | u1 | geo |
+|---|---|---|---|---|
+| 63 > 126 | 1.039 | 1.726 | 1.382 | 1.354 |
+| 126 > 252 | 1.090 | 1.290 | 1.015 | 1.126 |
+| 252 > 378 | 0.955 | 1.122 | 0.862 | 0.974 |
+| 126 > 378, met directly | 1.181 | 1.508 | 0.808 | 1.129 |
+While raw income under today's rule rose in every one of these steps' averages (#681, #683: 1.14 and 1.08 for the two halves of the last). So late on two universes of three got worse at the work and earned more, by being longer.
+Dividing by length (#681) and giving equal steps agree in direction and not always in size (252 > 378 per unit, by dividing: collective about 1.21, here 0.96): use equal steps for any claim about skill.
+One field. A longer program under equal steps passes through itself fewer times, so its later READs reach fewer neighbours: part of what is measured is that.
