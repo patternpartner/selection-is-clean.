@@ -13,6 +13,7 @@ Income at equal steps, later over earlier, collective / u0 / u1 (nulls 0.97-1.04
 | 126 > 252 | 1.090 | 1.290 | 1.015 | 1.126 |
 | 252 > 378 | 0.955 | 1.122 | 0.862 | 0.974 |
 | 126 > 378, met directly | 1.181 | 1.508 | 0.808 | 1.129 |
-While raw income under today's rule rose in every one of these steps' averages (#681, #683: 1.14 and 1.08 for the two halves of the last). So late on two universes of three got worse at the work and earned more, by being longer.
+While raw income under today's rule rose in every one of these steps' averages (#681, #683: 1.14 and 1.08 for the two halves of the last). By universe the last stretch under today's rule was about 1.29 (collective), 1.48 (u0), 0.97 (u1), products of
+two steps. So late on the collective got slightly worse at the work and earned more; u1 got worse and earned no more. (First written here as true of both. It is true of one.)
 Dividing by length (#681) and giving equal steps agree in direction and not always in size (252 > 378 per unit, by dividing: collective about 1.21, here 0.96): use equal steps for any claim about skill.
 One field. A longer program under equal steps passes through itself fewer times, so its later READs reach fewer neighbours: part of what is measured is that.
