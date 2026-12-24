@@ -607,6 +607,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#598` RULED by the engine session: NOT SHIPPED on line 2 (pooled legs 4-6 count 0.979, deep 0.902, building 0.861): shorter lives are closed.**
   **`#599` (measuring session, `#696` on a second lineage): on `#590`'s night late creatures beat early ones in a STRANGER's world (264 equal steps): 1.265 / 1.550 / 1.333, geo 1.377, all 12 runs above 1.23.**
   And the income ceiling holds: income per step (ze x paid/steps) reaches 0.61-0.68 of 29 by hour three and never rises more than 1% after. Skill travels after the home pay has stopped rising.
+  **`#800` (measuring session, `#701`'s model, `lab/port/bench/asks.c`, seeds 21-26): a world that asks passes all three reads**: a night is enough (creatures do 19-33 asks against drift's under 1), growth goes on over ten nights
+  (does 1.26-1.47x, best 1.23-1.98x on 5 of 6), stepping stones matter (top level 7-13 against 6-8). But the top level itself stops by tenth 3-5: breadth grows, height mostly does not. Model only.
   **`#605`-`#608`: four more byte-identical speed-ups, SHIPPED on `#569`'s ticks 1.053x** (count 1.015x, unresolved): wide words copied
   with `TypedArray.set`, the rebuild staged in typed columns, a READ scanning only the cells its sector can be in, and the pair loop
   skipping partners already at their cap. `#606`: a phone universe's loop was 38-48% drawing (`renderArt` was never in `field-phase.js`);
