@@ -120,7 +120,7 @@ three), but the collective's largest step per unit in this field is this one. "H
 What the four steps support: fast for two hours, then a few percent an hour, unevenly, one universe moving while others stand. #591's five steps on another field decide between that and an end.
 
 ## #591 (the measuring session): five hourly steps on #590's night. MIXED by the rule, CUMULATIVE by the rule; read here from lab/port/out-591/result.txt
-Raw geometric means, minutes 63>126 onward: 1.62, then **1.11, 1.05, 1.13, 1.10, 1.07**. Per unit of running time 1.34, then 1.00, 0.97, 1.05, 1.08, 1.05. Adapting (two of three universes) in three of five late steps, two of
+Raw geometric means, saves 66 minutes apart from 44 minutes to 440 (first written here as 63>126 onward, wrong): 1.62, then **1.11, 1.05, 1.13, 1.10, 1.07**. Per unit of running time 1.34, then 1.00, 0.97, 1.05, 1.08, 1.05. Adapting (two of three universes) in three of five late steps, two of
 the last three. Leg 5's creatures against leg 20's, met directly: raw 1.45, 1.58, 1.25, against 1.55, 1.61, 1.51 for the product of the steps (0.93, 0.98, 0.83).
 So the gain does NOT end by hour seven: 5-13% an hour raw, and gains add up, so it is not a circle. Of the raw 1.42 over five hours only 1.05 is left per unit of running time: **most of the late gain is
 longer programs being given more steps**. A longer program is an evolved trait under a drifting cap, so this is adaptation, of one kind mostly. My "nearly over by hour four" (#681) is refuted twice.
