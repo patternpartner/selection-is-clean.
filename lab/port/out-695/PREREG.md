@@ -1,4 +1,4 @@
-# #695: LIVES THAT SHORTEN ONCE A WORLD HAS GROWN UP (registered 10:58 UTC, before leg 1)
+# #695: LIVES THAT SHORTEN ONCE A WORLD HAS GROWN UP (registered 10:57 UTC, before leg 1)
 **What this is, plainly.** #693 failed: from founders, short lives cost 18% of the first hour's finds. This is not a third pair for it. It is the condition #691 was actually run in (lives shortened in a field 63 minutes old: legs 1-3
 count about 1.02, legs 4-6 1.306, deep 0.977, creatures 1.42-1.58 of today's in today's world), registered now with its own rule. #691 designed it, so #691 is not counted.
 **The change it would ship**: in the phone world, a universe's lives shorten (onset 25, rate 0.8, slots freed every 10 ticks) once it has lived 10,000 ticks. Before that, today's world exactly, founders included.

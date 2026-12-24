@@ -36135,3 +36135,8 @@ Aim: #690's pump answers the whole task, so give creatures one whose best answer
 Strategies as tables: they circle against neighbours; against an archive that never forgets, later beat earlier for 1,500 generations (0.66-0.77), and it was MEMORY OF THE ARCHIVE: no trend against strangers, a fall against a separately
 bred line. Strategies as programs with lasting registers: 1 seed of 6 climbs against strangers (4 needed). **"Later beats earlier" is not skill until strangers say so too**; our own contests (#681) meet it by being held in the world the
 creatures live in and are paid by, but the same question applies to them: against strangers from another universe the late creatures have not been tested.
+
+### #693 — SHORT LIVES FROM FOUNDERS: NOT SHIPPED, on the first hour (`lab/port/out-693/PREREG.md`)
+Two pairs of fresh phone fields, three legs each (stopped when no later leg could change the verdict). Pooled B/A: count 0.818 (0.85 needed), deep 0.793, under an eighth 0.732, steps 0.85, creature-ticks 0.70. Pair F 0.908, pair N
+0.764. The cost is early: B holds seven inputs where A holds eight at 21 minutes, and its ticks are dearer all along. #691's field was already an hour old when lives were shortened, and there the same legs read 1.02: `#695` tests that
+condition with its own rule and two new pairs, from one saved field each. If it fails, shorter lives are closed.
