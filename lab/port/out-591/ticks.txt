@@ -1,0 +1,7 @@
+leg02 pop_collective:8903 pop_u0:8903 pop_u1:11700
+leg05 pop_collective:18164 pop_u0:17704 pop_u1:23442
+leg08 pop_collective:25641 pop_u0:25180 pop_u1:32787
+leg11 pop_collective:34654 pop_u0:34192 pop_u1:43223
+leg14 pop_collective:41649 pop_u0:41187 pop_u1:53123
+leg17 pop_collective:46633 pop_u0:46477 pop_u1:61223
+leg20 pop_collective:52430 pop_u0:52274 pop_u1:70223

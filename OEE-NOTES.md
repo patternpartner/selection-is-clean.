@@ -35992,6 +35992,34 @@ payments go to new functions against 28-34%. I predicted depth; the record says 
 the MEANS are level (1.060, 1.050). Legs 4-6: count 1.06, deep 1.01, building share 0.76, payments 0.40. Face to face, B's creatures earn a third of A's under A's cap and 1.07-1.23 of A's under B's: specialists, not
 better. One of A's universes went backward (0.927 raw), so one universe's step swings by a tenth and the 1.05 line is inside that. Carried to one fresh pair as registered (`#684`, `out-684/PREREG.md`, run as #592); expected to drop.
 
+## #591 (measuring session): the time-shift contests on #590's phone night — MIXED by the rule, CUMULATIVE, and one universe adapts only in raw earnings
+**What was asked (the engine session, 22:02 UTC 23 Dec; rule in `lab/port/out-681/PREREG.md`):** does adaptation go on through a night, or end? Seven snapshots of #590's ZTENT phone field (after legs 2, 5, 8, 11, 14,
+17, 20; a leg is 22 minutes, so the saves are at about 44, 110, 176, 242, 308, 374 and 440 minutes, one step = three legs = 66 minutes). Records taken off COPIES (`out-681/extract.js`), contests with `earn.sh`
+(four runs a universe, both homes, two seeds, plus a SWAPTAG null) on the night's own engine (`INDEX=/home/user/p590/engine.html`, sha1 b7e323ee1eb0). Read with `lab/port/out-591/an.js` (the ruler of `len.js`:
+earnings per creature-tick over the first 250 ticks, divided by the ratio of mean program lengths). Full output `out-591/result.txt`; lifetime ticks of each save `out-591/ticks.txt` (collective 8,903 -> 52,430,
+u0 8,903 -> 52,274, u1 11,700 -> 70,223). All 105 runs clean (no `errs`); nulls 0.978-1.029.
+
+Per unit of running time, collective / u0 / u1 (raw in brackets), * = above 1.05 and outside its null:
+| step | minutes | collective | u0 | u1 | verdict | geo per unit (raw) |
+|---|---|---|---|---|---|---|
+| q0 | 44>110 | 1.378* (1.691) | 1.200* (1.396) | 1.452* (1.786) | ADAPTING 3/3 | 1.339 (1.616) |
+| q1 | 110>176 | 1.060* (1.126) | 1.057* (1.177) | 0.892 (1.036) | ADAPTING 2/3 | 1.000 (1.112) |
+| q2 | 176>242 | 0.905 (0.982) | 0.994 (1.042) | 1.002 (1.129) | not 0/3 | 0.966 (1.050) |
+| q3 | 242>308 | 1.178* (1.152) | 1.179* (1.286) | 0.836 (0.967) | ADAPTING 2/3 | 1.051 (1.128) |
+| q4 | 308>374 | 1.138* (1.147) | 1.009 (1.015) | 1.096* (1.157) | ADAPTING 2/3 | 1.080 (1.104) |
+| q5 | 374>440 | 1.021 (1.061) | 0.990 (1.002) | 1.132* (1.154) | not 1/3 | 1.046 (1.070) |
+| q6 | 110>440 | 1.226* (1.447) | 1.219* (1.582) | 0.768 (1.253) | ADAPTING 2/3 | 1.047 (1.421) |
+
+- **Continuing/ended: MIXED.** Three of the five consecutive steps adapting (four needed for "continuing"), two of the late three (one or fewer would be "ended").
+- **CUMULATIVE: yes, 2 of 3.** q6 raw against the product of q1-q5 raw: collective 0.934, u0 0.985, u1 0.829 (line 0.85). No cycle in two universes; u1's long step is worth less than its short steps multiplied.
+- **Backward steps (under 0.95 per unit in all four runs, as the engine session asked):** q1 u1 (0.875-0.904), q2 collective (0.876-0.919), q3 u1 (0.803-0.880), q6 u1 (0.765-0.773). Four of 21 universe-steps.
+- **Raw earnings never fell** in any universe over the long step (q6 raw 1.25-1.58), and only twice on a single step (0.982, 0.967). The per-unit falls are length: u1's programs grew 1.63x over the six and a half hours
+  (collective 1.18x, u0 1.30x), so u1's descendants earn more per creature by running longer programs and less per instruction of running time. By `#681`'s choice of ruler that is not a cleverer creature.
+- **Against `#681`'s day field:** its steps per unit read 1.28, 1.12, 1.03, 1.05, 1.05 (hours one to five); this night's are 1.34 (the first hour), then 1.00, 0.97, 1.05, 1.08, 1.05. The two agree: a fast first hour or two,
+  then a few percent per hour, uneven, with a universe going backward on about one step in five. Nothing here says it ends by 7.3 hours; nothing says it keeps the first hour's pace either.
+- **What this changes:** "adaptation stops after the first hours" is not supported (the last three steps' geometric means are 1.05, 1.08, 1.05 per unit and 1.07-1.13 raw), and "adaptation continues" is not shown by
+  the registered rule (3 of 5). With a universe-step swinging by a tenth on four runs, a 1.05 line on three universes resolves the first hour and not the rest. One field, one night, three universes.
+
 ### #685 — why nothing that travels between universes takes hold: a stock has to be COMMON (`out-685/DESIGN.md`, contests, engine unchanged)
 Universes already send each other whole creatures. Their programs stay 80-96% different (0.05-0.16 at home). A stranger of the same age earns 0.16-0.53 of the locals as one of 17 (12 of 12), 0.51-0.79 as one of 100, 0.74-1.00 of
 300 and 0.88-1.07 at half; paid as often, less each time. Arriving together lifts 100 of them 1.31x (median) and still under the locals. No colony mechanism built. A universe's own later creatures keep their edge as 17 (u0 1.21-1.29),
