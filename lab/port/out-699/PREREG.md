@@ -8,3 +8,8 @@ Finds per creature-tick, count and deep. PROGRAM effect = late over early progra
 - STOCK at least 1.15 (deep): culture adds up. The next mechanism goes to the stock: what is kept, for how long, how far it travels.
 - STOCK at most 0.87: the world hardens and skill keeps pace, which cannot last under a ladder with a top. The next mechanism must raise the top (what is asked of a creature), not speed.
 - between: neither; the stock is a medium, and the top is the only limit left: as the second line.
+
+## AMENDED 13:51 UTC: the first 24 runs are VOID (confounded), read and disclosed
+They gave u0's late programs 22x fewer finds in the early world. The rig put late PROGRAMS into early BODIES, and a body carries the gene that caps program length (`vmMaxInstructions`, median 14 at hour one, 24 at hour eight), so late
+programs were cut. "World" was ground, record and body at once. Files moved to void/.
+**Now**: whole creatures (program, genes, body) of hour one or eight, in the ground and record of hour one or eight of the same universe (`SWAPTAG=1 HOMEF=`). Same steps, seeds, measures, thresholds and decisions; CREATURE replaces PROGRAM.
