@@ -12,3 +12,8 @@ Birth price held, six legs of 21 minutes, two cores each, machine idle otherwise
 - 1 fails: back to the model.
 **Reported, not ruled on**: arm A's own growth, instructions that work, generations (now counted along each creature's circuit line), under an eighth, establishment.
 **Said beside any result** (#802): creatures come to do MORE things here; no single thing goes on getting harder.
+
+## RULED 18:58 UTC, pair F4: BOTH LINES HOLD, line 2's count by 0.0002
+- Line 1: held at leg 6 25.93 / 27.19 / 24.16 (8 needed), leg 6 over leg 4 1.33x (1.2 needed). Line 2: legs 4-6 count 0.95021, deep 1.109 (0.95 each); lowest B universe about 1,590. By leg: count 0.868, 0.951, 1.006; deep 1.028, 1.069, 1.200.
+- Under an eighth of noise 1.87x (reported, not ruled on). The bar for IT HELPS is not met (count under 1.00).
+- N4 decides whether B goes to a night. Establishment per leg (est) cannot be read here: it counts in 1,000-tick windows and a leg gives a universe 1,400-2,100 ticks; `fresh.js` runs saved universes on without a break instead.
