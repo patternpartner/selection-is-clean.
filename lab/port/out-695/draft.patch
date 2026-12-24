@@ -1,0 +1,13 @@
+10596c10596
+< const REPL_T=0.5, REPL_ONSET=150, REPL_SCALE=0.02;   // #273: a replicator's life is short, so evolution gets generations: median life about 400 ticks at lifespanBias 1
+---
+> const REPL_T=0.5; let REPL_ONSET=150, REPL_SCALE=0.02, COMPACT_N=45;   /* #695: REPL_FAST moves these three, once */   // #273: a replicator's life is short, so evolution gets generations: median life about 400 ticks at lifespanBias 1
+11132a11133,11135
+> /* #695: REPL_FAST=1 - LIVES SHORTEN ONCE A WORLD HAS GROWN UP (all its inputs open and REPL_FASTAT ticks lived): a fifth as long, so 4.6x the generations: a parent is about 80 ticks old at a birth, not 360-420. The dead's slots are
+>    freed every 10 ticks, not 45, or births would wait for them. From founders it costs a fifth of the first hour's finds (#693), so a young world is left alone. */
+> const REPL_FAST=TASK_OPEN&&(__tk('__REPL_FAST',TASK_NMAX<=9?1:0)|0)!==0, REPL_FASTAT=Math.max(0,__tk('__REPL_FASTAT',10000)|0);
+30778c30781,30782
+<   if(tick%45===0)compact();
+---
+>   if(REPL_FAST&&COMPACT_N===45&&tNin===TASK_NMAX&&(genome.totalTicks|0)>=REPL_FASTAT){ REPL_ONSET=25; REPL_SCALE=0.8; COMPACT_N=10; __liveness['repl.fast']=1; }   /* #695 */
+>   if(tick%COMPACT_N===0)compact();
