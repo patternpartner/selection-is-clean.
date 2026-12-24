@@ -36165,7 +36165,7 @@ Under an eighth 0.952 (legs 4-6), establishment 0.48, B ran 0.77 of A's runs. Lo
 - in A's own engine: 1.135 / 1.177 / 0.958, **geometric mean 1.086** (line 1.10);
 - at 264 equal steps: 1.487 / 1.219 / 0.985, **1.212** (line 1.05).
 On this pair alone: the change-over hour costs nothing (legs 1-3 at 1.00), but legs 4-6 miss count, deep and building, and skill misses in A's engine. The ruling is the engine session's, pooled with its
-pair F2; by #695's own rule any failure closes shorter lives for this engine. One universe (u1) did not improve under short lives in either meeting (0.958, 0.985).
+pair F2; by #695's own rule any failure closes shorter lives for this engine. **Ruled by the engine session (13:51 UTC): NOT SHIPPED on line 2** (both pairs pooled, legs 4-6 count 0.979, deep 0.902, building 0.861; legs 1-3 1.015 / 0.995). Shorter lives are closed. One universe (u1) did not improve under short lives in either meeting (0.958, 0.985).
 ### #691, hour two — the lead is kept, not extended (`out-691/PREREG.md`)
 Legs 4-6 pooled: count 1.306, deep 0.977, building 1.132, under an eighth 0.718, establishment 0.750. Face to face in today's engine 1.213 / 1.865 / 1.266 (1.42; 1.58 an hour earlier). Gained in hour two at 264 equal steps: B 1.079, A
 1.076. So short lives bought one large step in the first hour and then climbed like today's world. #692 (run as #596): pay peaking at an eighth, deep 0.897, no. The decision set on fresh fields is #693, running.
