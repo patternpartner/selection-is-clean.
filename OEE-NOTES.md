@@ -36533,3 +36533,6 @@ Inputs 8 in all three universes every leg. Both leg-20 profiles kept (`/home/use
 4. Circuits at leg 20 at most 2.22% of a gzipped snapshot (<= 10%): pass; creature-ticks over legs 11-20 **0.944** (193.07M against 204.56M; >= 0.95): **FAIL by 0.006.**
 **As registered, line 4 fails and `TASK_ASKMU` stays 0.008**; the engine session rules. What travels with the number: A's own creature-ticks swung 17.3-23.3M a leg on one host, B was ahead in five legs and behind in five, and the two ran
 sequentially. The skills line is not close: B gained at least +2.1 asks held a leg in every leg (A +0.9 to +3.1, slowing), and B/A rose in every leg but one, from 1.12 to 1.44.
+**Ruled by the engine session (07:28 UTC): #707 CLOSED, 0.008 stays.** Skills held grew 1.44x and the default still did not move: line 4's speed part missed, and the engine session's note of 04:12 (before any of N was in) says a lone speed miss still
+counts as missed; the registration allows no third reading. **On/off timing** (`out-707/time.js`, B's three leg-20 saves, 300 ticks, circuits on and off run two at a time side by side, `out-707/N/time`): ms a tick on/off 332.9/340.5
+(collective), 285.2/280.1 (u0), 292.2/284.2 (u1), ratio 0.978, 1.018, 1.028 (mean 1.008): the circuits themselves cost about 1% a tick on these saves. Recorded beside the ruling; it does not change it.
