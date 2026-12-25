@@ -1,0 +1,18 @@
+samples with the law column: 432830; a trial running in 389326 (0.899)
+share of samples with each law on trial (top 15):
+  FIELD_DECAY              0.0611
+  PROVISION_YIELD          0.0374
+  METABOLIC_ENERGY_DRAW    0.0372
+  SENESCENCE_SCALE         0.0322
+  COMPLEXITY_TOLL          0.0309
+  FOUND_COOLDOWN           0.0295
+  SPECIATE_DIST            0.0274
+  UA_OP_RENT               0.0269
+  ATTENTION_GAIN           0.0266
+  SELFWRITE_COST           0.0265
+  REACH_RENT               0.0255
+  DEATH_ENERGY_RETURN      0.0252
+  EMIT_TAP_RENT            0.0239
+  CHANNEL_WARP_RENT        0.0239
+  LEVEL_FOREST_REG         0.0238
+BIRTH_ENERGY_COST on trial in 0.0157 of samples
