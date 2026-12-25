@@ -1,0 +1,5 @@
+floor-collective last t 3900 alive 1634 | min sampled 1039 (cut at 1,700 s, no end line) | BEC back to 0.25 by t 300 | floor fired 2 | alive t0..300 [1744, 1352, 1039, 1797]
+floor-u0         last t 4000 alive 1767 | min sampled 991 (end minAlive 838) | BEC back to 0.25 by t 300 | floor fired 2 | alive t0..300 [1743, 1363, 991, 1643]
+   log: [[840, 'BIRTH_ENERGY_COST', 0.25, 1.2, 0]]
+floor-u1         last t 4000 alive 1742 | min sampled 1042 (end minAlive 837) | BEC back to 0.25 by t 300 | floor fired 1 | alive t0..300 [1750, 1383, 1042, 1653]
+   log: [[862, 'BIRTH_ENERGY_COST', 0.25, 1.2, 0]]
