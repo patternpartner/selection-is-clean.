@@ -1,4 +1,4 @@
-# #810 (measuring session): SKILLS THAT GET HARDER, THROUGH A NIGHT — registered 25 Dec 07:40 UTC, before leg 1
+# #810 (measuring session): SKILLS THAT GET HARDER, THROUGH A NIGHT — registered 25 Dec 07:29 UTC (commit time), before leg 1, which started 07:35
 Asked by the engine session (its message of 07:28 UTC), to run beside its pair F7 (`../PREREG.md`). **Engine** `lab/port/out-710/x-B.html` (sha1 b56de736cd31): the shipped world (engine 950c7aa245ea) with `TASK_ASKHARD` 1, so the
 world asks only for functions harder than both their parts, pays by hardness, drops asks nobody met in 60 generations, and lets a creature read back its own outputs.
 **Run**: x-B.html ALONE, a FRESH `#long` field from founders (empty profile `/home/user/n710-B/prof`), 20 legs of 21 minutes, four cores (one field: nothing here is compared on speed), one leg per background job, on whatever host
