@@ -1,0 +1,13 @@
+{"t":5100,"leg":5,"J":{"lat":11,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":53846,"N":5245,"U":3,"errs":0}
+{"t":5160,"leg":5,"J":{"lat":2,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":54380,"N":5400,"U":3,"errs":0}
+{"t":5220,"leg":5,"J":{"lat":2,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":54962,"N":5400,"U":3,"errs":0}
+{"t":5280,"leg":5,"J":{"lat":9,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":55543,"N":5400,"U":3,"errs":0}
+{"t":5340,"leg":5,"J":{"lat":3,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":56091,"N":5249,"U":3,"errs":0}
+{"t":5400,"leg":5,"J":{"lat":2,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":56593,"N":5400,"U":3,"errs":0}
+{"t":5460,"leg":5,"J":{"lat":1,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":57030,"N":5233,"U":3,"errs":0}
+{"t":5520,"leg":5,"J":{"lat":1,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":57583,"N":5400,"U":3,"errs":0}
+{"t":5580,"leg":5,"J":{"lat":1,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":58131,"N":5400,"U":3,"errs":0}
+{"t":5640,"leg":5,"J":{"lat":1,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":58662,"N":5245,"U":3,"errs":0}
+{"t":5700,"leg":5,"J":{"lat":2,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":59148,"N":5064,"U":3,"errs":0}
+{"t":5760,"leg":5,"J":{"lat":6,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":59632,"N":5400,"U":3,"errs":0}
+{"fatal":"page.waitForTimeout: Target page, context or browser has been closed\n    at /home/user/selection-is-clean./lab/port/field-rate.js:212:72"}

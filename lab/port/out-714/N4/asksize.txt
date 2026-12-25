@@ -1,0 +1,3 @@
+B-L5-collective.json         snapshot 11493911 gz 2616637 | world.ask 704165 gz 54644 | share of gz 2.09%
+B-L5-u0.json                 snapshot 12347757 gz 2387617 | world.ask 669151 gz 48939 | share of gz 2.05%
+B-L5-u1.json                 snapshot 12514626 gz 3335351 | world.ask 1002808 gz 83088 | share of gz 2.49%

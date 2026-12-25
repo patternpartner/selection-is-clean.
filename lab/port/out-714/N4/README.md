@@ -1,0 +1,3 @@
+# #816 (measuring session): #714's second experiment, pair N4 — registered by the engine session in `../PREREG-2.md` (15:58 UTC 25 Dec, before any leg); pooled with its F10, ruled once at leg 5.
+A = `x-A.html` (52f8a40f1c3b), B = `x-C.html` (402fa3bbd4fe = x-B with `TASK_ASKMIG` 0: a circuit's parent always from the creature's own region; one line differs, checked). Two fresh `#long` fields from founders, two cores each,
+swapped each leg, five legs; `../read.js`, `read-guard.js` (line 6 and the shuffled-label figure) each leg; line 5's timing on 300 ticks a save, circuits on and off IN TURN (not side by side). Script `run.sh`.

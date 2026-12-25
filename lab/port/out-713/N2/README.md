@@ -1,0 +1,1 @@
+# #813: #713's second experiment, second pair — STOPPED 13:27 UTC 25 Dec after leg 4 (leg 5 cut at ~12 minutes, kept as *-leg5-stopped.*), because the engine session's F8 failed at leg 10 (grade sum 1.088x, 1.1 asked) and #713 is closed. No line is read. See legs.txt.

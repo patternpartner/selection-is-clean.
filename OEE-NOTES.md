@@ -36595,6 +36595,55 @@ A circuit cut into 16 chromosomes, each of a newborn's taken from either of two 
 - **Why the field was slower than the model**: the model replaces everybody at once. In the engine parents live on, and circuits with two parents go through four fifths of the generations, so the slow start (fifteen empty chromosomes) lasts three legs.
 What may be said: in this world, with nothing told to prefer it, two parents carry more skills than one, and the lead grows for three and a half hours. What may not: that it is the better default. **A line at 1.1 on one pair is finer than one pair can read** (two pairs, same engines, same leg: 0.64 and 1.45). Second time (#707's speed line, missed by 0.006).
 
+## #813 (measuring session; #713's second experiment, second pair): STOPPED after leg 4, no ruling
+`lab/port/out-713/N2` (registration `../PREREG-night.md`, four readings agreed with the engine session before leg 1). x-A (96fae90f06ed) beside x-B (acec6e3a8b51), two fresh `#long` fields, 11:49-13:27 UTC. Stopped when the engine session's F8 failed its
+leg-10 reading (grade sum 1.088x, 1.1 asked) and closed #713. B/A mean things held by leg: 0.76, 1.33, 1.48, 1.51; grade sum 0.50, 1.22, 1.45, 1.52; no generation fell. Leg 5 cut at ~12 minutes (`*-leg5-stopped.*`).
+
+## #814 (measuring session; asked before #714 is designed): CREATURES STAY WHERE THEY ARE BORN — mostly
+Registration `lab/port/out-814/PREREG.md`. Node, shipped engine fdeb661de709 (sha1 52f8a40f1c3b), #808's three leg-20 saves, 2,000 ticks each, ~7,200-7,600 births each; `stay.js` (COMPACT hook, wrapped addParticle, `__taskOnPay`; draws nothing:
+a rerun gave every other measure byte-identical). The world's edges are soft walls. Regions fixed at the start, equal numbers (halves at the median x; quarters at each half's median y).
+| | collective | u0 | u1 |
+|---|---|---|---|
+| from birth place at age 50, median / p90 (share of width) | 0.003 / 0.007 | 0.027 / 0.064 | 0.024 / 0.045 |
+| at age 400 | 0.003 / 0.007 | 0.067 / 0.174 | 0.182 / 0.343 |
+| newborn to parent, median / p90 | 0.0037 / 0.0052 | same | same |
+| ever left birth half / quarter by age 400 | 3.3% / 17% | 8.9% / 23% | 16.2% / 38% |
+| died in birth half / quarter | 97% / 82% | 90% / 77% | 80% / 57% |
+| living in another region than 100 ticks before, halves / quarters | 0.1% / 1.2% | 1.8% / 4.8% | 4.0% / 10% |
+| payments made in birth half / quarter | 97% / 84% | 94% / 84% | 90% / 77% |
+Born beside the parent, and in one universe of three they do not move at all after birth. Two regions: under the engine session's 10% line in two universes of three; four regions: 17-38% leave in a life. Nowhere near 50%.
+**A probe bug caught by its own output**: the first run read 10-22% changing region per 100 ticks while the collective's newborns sat 0.003 of the width from their birth place at every age: newborns in reused slots were compared with the
+dead occupant's region. Fixed and rerun before the numbers were sent.
+
+## #815 (measuring session; #714's pair N3): REGIONS THAT ASK FOR DIFFERENT THINGS — five lines held, home/away did not (pooled with F9: not shipped)
+Registration `lab/port/out-714/PREREG.md` (engine session, 14:00 UTC 25 Dec; amended before any leg was read with line 6 after my point that read.js counts only listed functions and B has four lists). x-A (52f8a40f1c3b) beside x-B
+(70073340339c, `TASK_ASKRG` 4), two fresh `#long` fields, two cores each, swapped each leg, five legs (14:02-15:49), Xeon 2.10 GHz. `out-714/N3`: `table.txt`, `guard-legN.txt` (`read-guard.js`: a list-free count, its subset check against read.js
+on four saves, and home/away with region labels shuffled), `time/`. No universe died out.
+| leg | different things, same heads (B/A) | their grade | a creature holds | home/away in B (coll / u0 / u1) | list-free things |
+|---|---|---|---|---|---|
+| 1 | 1.51 | 1.12 | 1.03 | 1.11 / 1.34 / 1.08 | 1.51 |
+| 2 | 1.58 | 1.23 | 1.00 | 1.13 / 1.39 / 1.16 | 1.76 |
+| 3 | 1.69 | 1.39 | 0.94 | 1.23 / 1.43 / 1.25 | 1.78 |
+| 4 | 1.70 | 1.34 | 0.95 | 1.30 / 1.57 / 1.24 | 1.77 |
+| 5 | 1.67 (1.62 / 1.86 / 1.57) | 1.34 | 0.91 | 1.24 / 1.51 / 1.23 | 1.85 (grade 1.60) |
+Line 5 here: circuits 1.9-2.6% of a gzipped snapshot; time.js on/off 0.972 / 1.071 / 1.062 (mean 1.035). Shuffled-label home/away 0.99-1.01: that is the figure with the creature-to-list link broken, not a drift floor.
+**Ruled with F9 (engine session): FAILS on line 4** (home/away at least 1.5 in 4 of 6 universes, 5 asked); the other five held pooled (things 1.72x, 6 of 6; grade 1.57x; held 0.83x; cost 1.018; list-free 1.75x, grade 1.60x). Not shipped.
+What moved: a universe with four regions does about 1.7x as many different things as one with one region, at 0.8-0.9x the things a creature holds, and its creatures lean (1.2-1.6x) toward their own region's asks. What did not: that lean reaching the bar.
+The engine session traced the miss to one unmeasured default (2% of circuit parents drawn from any region) and registered a second experiment with it at 0 (`PREREG-2.md`; pair N4 is #816).
+
+## #816 (measuring session; #714's pair N4): REGIONS WITH NO CIRCUIT EXCHANGE — home/away 2.2-2.3, the cost line on this host 1.07 (ruling pooled with F10 by the engine session)
+Registration `lab/port/out-714/PREREG-2.md` (engine session; the same six lines as #815, pooled the same way, read once at leg 5). x-A (52f8a40f1c3b) beside x-C (402fa3bbd4fe: x-B with `TASK_ASKMIG` 0, no circuit parent drawn from another region), two fresh `#long` fields from founders, two cores each, swapped each leg, five legs (16:01-18:00 UTC), same host as #815. `out-714/N4`: `table.txt`, `guard-legN.txt`, `asks-legN.txt`, `asksize.txt`, `time/`, `lines.txt`. No universe died out.
+Before leg 5 was read, at my request, the engine session ran the model's unpaid arm with no exchange (`drift-0.txt`, seeds 111-116): home/away 1.0-1.2. Isolation without pay does not lift line 4; its limit (unpaid creatures do almost nothing) is written into PREREG-2.md.
+| leg | different things, same heads (B/A) | their grade | a creature holds | home/away in B (coll / u0 / u1) |
+|---|---|---|---|---|
+| 1 | 1.69 | 1.70 | 0.73 | 1.54 / 1.62 / 1.97 |
+| 2 | 1.74 | 1.77 | 0.80 | 2.10 / 1.92 / 2.00 |
+| 3 | 1.85 | 1.87 | 0.81 | 2.16 / 2.15 / 2.25 |
+| 4 | 2.06 | 2.16 | 0.81 | 2.18 / 2.29 / 2.32 |
+| 5 | 2.11 (2.17 / 2.74 / 1.80) | 2.35 | 0.83 | 2.19 / 2.16 / 2.31 |
+Leg 5, the six lines on this pair: 1 things 2.11x, B above A 3 of 3; 2 grade 2.35x; 3 held 0.83x; 4 home/away 2.16-2.31, 3 of 3 above 1.5 (shuffled labels 1.00-1.02); 5 circuits 2.05-2.49% of a gzipped snapshot, time.js on/off 1.121 / 0.971 / 1.121 (mean 1.071; u0's off run read 335 ms a tick against 166-232 for the rest, so the timing is noisy here as in #815); 6 list-free things 1.944x, grade 2.084x.
+What moved: with no exchange the regions' creatures do about twice as many of their own region's asks as another's (against 1.2-1.6 with 2% exchange in #815), and the universe does twice as many different things at 0.83x a creature's. The lean grew every leg. The ruling, with F10, is the engine session's.
+
 ## #714 — FOUR KINDS OF CREATURE IN ONE UNIVERSE, EACH BETTER AT HOME. SHIPPED in the phone world (`TASK_ASKRG` 4) (`lab/port/out-714/`)
 - **Why.** #697: every universe is one kind of creature, because there is one job. Here a universe is cut into four parts of equal numbers, each with its own list of asks grown out of what its own creatures can do; a creature belongs where it is born and its circuit's parent comes from there. #814: creatures mostly stay near their birthplace. The world of words is the same world (digest `f9d43fa9` with it on and off).
 - **Model, seeds 101-106: held on all six lines.** The ruler was found too kind afterwards ("a tenth of a region" is 43 creatures, "a tenth of a universe" 170): on equal heads 2.06x today's different things, not 2.5x, and 1.45x those of one list four times as long.
