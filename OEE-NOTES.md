@@ -36459,3 +36459,16 @@ read back what it had already put out (REUSE=1).
   functions of grade 0-2.
 - **A complexity measured on the program rises by drift; measure the thing the program makes.** The same trap as #689 (idle is not useless) from the other side.
 - So #704 keeps its limit: creatures come to do more things, not harder ones. No more on height in this design.
+
+## #706 — CAN A UNIVERSE HOLD MORE THAN ONE KIND? (model only; failed, nothing built) (`lab/port/out-706/PREREG-model.md`)
+#697 found one kind of creature in every universe and no second job. The asking world has different things to do, so: pay a skill more the fewer have it (level x share^-0.15), parents picked as the engine picks them.
+- **Kinds appear, and only when rarity itself pays**: about two lines side by side (1.9-2.5 by the last hundred generations' ancestry, 6 of 6 unseen seeds) that each do 17-24 things the other does not. Today's pay, and the same uneven pay dealt to asks at random:
+  one line (1.0-1.15).
+- **It costs about a tenth of what each creature can do** (0.74-1.00x; I had asked for 0.93x on 5 of 6 and got 2), while the universe as a whole does more on 5 of 6 (0.83-1.60x). Three design seeds had read 0.98-1.03. Failed as registered; not re-drawn.
+- Unpaid creatures also keep 15-19 lines, with nothing between them: **a count of lines is no evidence of kinds without what each does alone.**
+
+## #707 — COPYING ERRORS END THE GROWTH OF CIRCUITS (model part holds; field pair running) (`lab/port/out-707/`)
+Every arm of #706 levelled off near 90 things a creature. Each instruction is rewritten with odds 0.008 a birth, a number I set in #701 and never varied; at 600 instructions that is about five rewrites a birth, two of them in working parts, and skills go as fast
+as they come. At 0.0008 creatures do 1.31-2.05x as many things by 500 generations (6 of 6 unseen seeds), still growing at the end, no easier (grade 1.07x).
+- **Letting each creature inherit its error rate works, and is not needed**: selection takes it under a hundredth of today's by itself, and skills go no further than with a number set by hand.
+- **Letting it inherit the rate of ALL change ends evolution**: creatures come to copy themselves exactly and stay at 102-108 things for good. What is best for the next birth is not what is best for the next thousand (#456's lesson from another side).

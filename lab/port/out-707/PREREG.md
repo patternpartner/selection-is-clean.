@@ -9,3 +9,4 @@ Pair F6: both arms from F5's arm A after its leg 10 (43.6 / 47.3 / 64.3 things a
 3. **FREE**: creature-ticks over legs 1-4 at least 0.97x A's; circuits at most 10% of a gzipped snapshot.
 All three: `TASK_ASKMU` .8 becomes the default. 1 or 2 fails: 0.008 stays, and the note says the model overstated it. 3 fails on speed: look for what is slow before ruling. No line is redrawn.
 Second reading (measuring session, N5's fields, ten legs from leg 10, against the horizon run it is already making there): does B still grow at leg 20 where A has slowed? It decides what the notes may claim about seven hours, not the default.
+Its lines, set 25 Dec 02:42 UTC: B's things held at leg 20 at least 1.3x A's at leg 20, and at least 1.1x its own at leg 15, for "still growing at seven hours".
