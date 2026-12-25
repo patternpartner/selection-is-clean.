@@ -36630,3 +36630,16 @@ Line 5 here: circuits 1.9-2.6% of a gzipped snapshot; time.js on/off 0.972 / 1.0
 **Ruled with F9 (engine session): FAILS on line 4** (home/away at least 1.5 in 4 of 6 universes, 5 asked); the other five held pooled (things 1.72x, 6 of 6; grade 1.57x; held 0.83x; cost 1.018; list-free 1.75x, grade 1.60x). Not shipped.
 What moved: a universe with four regions does about 1.7x as many different things as one with one region, at 0.8-0.9x the things a creature holds, and its creatures lean (1.2-1.6x) toward their own region's asks. What did not: that lean reaching the bar.
 The engine session traced the miss to one unmeasured default (2% of circuit parents drawn from any region) and registered a second experiment with it at 0 (`PREREG-2.md`; pair N4 is #816).
+
+## #816 (measuring session; #714's pair N4): REGIONS WITH NO CIRCUIT EXCHANGE — home/away 2.2-2.3, the cost line on this host 1.07 (ruling pooled with F10 by the engine session)
+Registration `lab/port/out-714/PREREG-2.md` (engine session; the same six lines as #815, pooled the same way, read once at leg 5). x-A (52f8a40f1c3b) beside x-C (402fa3bbd4fe: x-B with `TASK_ASKMIG` 0, no circuit parent drawn from another region), two fresh `#long` fields from founders, two cores each, swapped each leg, five legs (16:01-18:00 UTC), same host as #815. `out-714/N4`: `table.txt`, `guard-legN.txt`, `asks-legN.txt`, `asksize.txt`, `time/`, `lines.txt`. No universe died out.
+Before leg 5 was read, at my request, the engine session ran the model's unpaid arm with no exchange (`drift-0.txt`, seeds 111-116): home/away 1.0-1.2. Isolation without pay does not lift line 4; its limit (unpaid creatures do almost nothing) is written into PREREG-2.md.
+| leg | different things, same heads (B/A) | their grade | a creature holds | home/away in B (coll / u0 / u1) |
+|---|---|---|---|---|
+| 1 | 1.69 | 1.70 | 0.73 | 1.54 / 1.62 / 1.97 |
+| 2 | 1.74 | 1.77 | 0.80 | 2.10 / 1.92 / 2.00 |
+| 3 | 1.85 | 1.87 | 0.81 | 2.16 / 2.15 / 2.25 |
+| 4 | 2.06 | 2.16 | 0.81 | 2.18 / 2.29 / 2.32 |
+| 5 | 2.11 (2.17 / 2.74 / 1.80) | 2.35 | 0.83 | 2.19 / 2.16 / 2.31 |
+Leg 5, the six lines on this pair: 1 things 2.11x, B above A 3 of 3; 2 grade 2.35x; 3 held 0.83x; 4 home/away 2.16-2.31, 3 of 3 above 1.5 (shuffled labels 1.00-1.02); 5 circuits 2.05-2.49% of a gzipped snapshot, time.js on/off 1.121 / 0.971 / 1.121 (mean 1.071; u0's off run read 335 ms a tick against 166-232 for the rest, so the timing is noisy here as in #815); 6 list-free things 1.944x, grade 2.084x.
+What moved: with no exchange the regions' creatures do about twice as many of their own region's asks as another's (against 1.2-1.6 with 2% exchange in #815), and the universe does twice as many different things at 0.83x a creature's. The lean grew every leg. The ruling, with F10, is the engine session's.
