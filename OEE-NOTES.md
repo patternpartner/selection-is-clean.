@@ -36585,3 +36585,23 @@ side by side, two cores each, swapped each leg, five legs of 21 minutes (09:59-1
 **The line HOLDS**: 1.847x at leg 5 (needed 1.25), B above O in all three. Grade sum at leg 5 B 156 / 160 / 279 against O 109 / 65 / 144. No generation fell in any universe (none died out); 1,605-1,741 creatures. The ratio narrows from leg 3.
 **Read beside it**: F8 (A today's circuits against B) failed at leg 5 (B/A held 1.24); here B is 1.85x O. So, reading across two different pairs (not measured in one), the same chromosomes from one parent hold about two thirds of what today's circuits do (1.24 / 1.85), and the second parent more than restores it: in a
 field, chromosomes alone cost and the second parent pays. Decides only that the notes may say "it is the second parent"; whether B ships is #713's second experiment (F8 to leg 10 and #813).
+
+## #813 (measuring session; #713's second experiment, second pair): STOPPED after leg 4, no ruling
+`lab/port/out-713/N2` (registration `../PREREG-night.md`, four readings agreed with the engine session before leg 1). x-A (96fae90f06ed) beside x-B (acec6e3a8b51), two fresh `#long` fields, 11:49-13:27 UTC. Stopped when the engine session's F8 failed its
+leg-10 reading (grade sum 1.088x, 1.1 asked) and closed #713. B/A mean things held by leg: 0.76, 1.33, 1.48, 1.51; grade sum 0.50, 1.22, 1.45, 1.52; no generation fell. Leg 5 cut at ~12 minutes (`*-leg5-stopped.*`).
+
+## #814 (measuring session; asked before #714 is designed): CREATURES STAY WHERE THEY ARE BORN — mostly
+Registration `lab/port/out-814/PREREG.md`. Node, shipped engine fdeb661de709 (sha1 52f8a40f1c3b), #808's three leg-20 saves, 2,000 ticks each, ~7,200-7,600 births each; `stay.js` (COMPACT hook, wrapped addParticle, `__taskOnPay`; draws nothing:
+a rerun gave every other measure byte-identical). The world's edges are soft walls. Regions fixed at the start, equal numbers (halves at the median x; quarters at each half's median y).
+| | collective | u0 | u1 |
+|---|---|---|---|
+| from birth place at age 50, median / p90 (share of width) | 0.003 / 0.007 | 0.027 / 0.064 | 0.024 / 0.045 |
+| at age 400 | 0.003 / 0.007 | 0.067 / 0.174 | 0.182 / 0.343 |
+| newborn to parent, median / p90 | 0.0037 / 0.0052 | same | same |
+| ever left birth half / quarter by age 400 | 3.3% / 17% | 8.9% / 23% | 16.2% / 38% |
+| died in birth half / quarter | 97% / 82% | 90% / 77% | 80% / 57% |
+| living in another region than 100 ticks before, halves / quarters | 0.1% / 1.2% | 1.8% / 4.8% | 4.0% / 10% |
+| payments made in birth half / quarter | 97% / 84% | 94% / 84% | 90% / 77% |
+Born beside the parent, and in one universe of three they do not move at all after birth. Two regions: under the engine session's 10% line in two universes of three; four regions: 17-38% leave in a life. Nowhere near 50%.
+**A probe bug caught by its own output**: the first run read 10-22% changing region per 100 ticks while the collective's newborns sat 0.003 of the width from their birth place at every age: newborns in reused slots were compared with the
+dead occupant's region. Fixed and rerun before the numbers were sent.
