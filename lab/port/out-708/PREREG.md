@@ -8,3 +8,6 @@ The view closes in on the box holding 84% of the living (at most 16x) when they 
 2. **NO DEARER**: one leg (21 minutes) from F6's arm B after leg 4, the shipped engine against `x-view.html`, two cores each: creature-ticks at least 0.97x in all, and the crowded universe (u1) at least 0.97x.
 3. **SEEN**: the crowded universe shows separate creatures, and a spread one looks as it did (before and after pictures).
 All three: shipped, `VIEW_FIT=0` gives the old picture. 2 fails: the view is computed less often or the zoom capped lower, and timed once more; then dropped. It says nothing about open-endedness.
+
+`before-after.png`: F6's arm B after leg 4, left the arm's own engine (older than #704's drawing, so no seed heads), right `x-view.html`. **The bright line in the crowded universe is the world, not the view**: 273 of 1,759 creatures sit at y 500.1-500.2 and 161 at x 354.1-354.2,
+which are borders between ground cells (500.15 and 354.2). Something pulls creatures to a cell's edge from both sides and holds them there.
