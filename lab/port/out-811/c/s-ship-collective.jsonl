@@ -1,1 +1,10 @@
 {"restored":1630,"carried":["MET_RENT",0.2,0.28112064868217645],"lawFloor":"default"}
+{"injected":"BIRTH_ENERGY_COST","from":0.25,"to":1.2,"baseline":1673.6,"startTick":601,"window":600}
+{"t":0,"alive":1744,"law":1.2,"trial":"injected","floor":0,"births":4023,"dA":1933,"dP":340,"errs":0}
+{"t":100,"alive":1352,"law":1.2,"trial":"injected","floor":0,"births":4023,"dA":2207,"dP":459,"errs":0}
+{"t":200,"alive":1039,"law":1.2,"trial":"injected","floor":0,"births":4023,"dA":2520,"dP":459,"errs":0}
+{"t":300,"alive":729,"law":1.2,"trial":"injected","floor":0,"births":4023,"dA":2830,"dP":459,"errs":0}
+{"t":400,"alive":468,"law":1.2,"trial":"injected","floor":0,"births":4023,"dA":3091,"dP":459,"errs":0}
+{"t":500,"alive":583,"law":1.2,"trial":"injected","floor":0,"births":4344,"dA":3297,"dP":459,"errs":0}
+{"t":600,"alive":452,"law":1.2,"trial":"injected","floor":0,"births":4344,"dA":3428,"dP":459,"errs":0}
+{"t":700,"alive":364,"law":1.2,"trial":"injected","floor":0,"births":4344,"dA":3516,"dP":459,"errs":0}

@@ -1,0 +1,6 @@
+[1]-  Done                    cp $S/pa/b/engine.html $S/wt/lab/port/engine-floor-main.html && cd $S/wt && O=$S/dm && mkdir -p $O && ( SEED=3 TICKS=2000 TASKS=1 node lab/port/digest.js > $O/s3-ship.txt 2>&1; SEED=3 TICKS=2000 TASKS=1 INDEX=lab/port/engine-floor-main.html node lab/port/digest.js > $O/s3-floor.txt 2>&1 )
+[2]+  Done                    ( cd $S/wt && SEED=11 TICKS=1500 TASKS=1 TASK_N0=8 node lab/port/digest.js > $O/s11p-ship.txt 2>&1; SEED=11 TICKS=1500 TASKS=1 TASK_N0=8 INDEX=lab/port/engine-floor-main.html node lab/port/digest.js > $O/s11p-floor.txt 2>&1 )
+s11p-floor.txt: {"digest":"29cb61e7","alive":1727,"seen":11499065,"ev":{"z8"
+s11p-ship.txt: {"digest":"29cb61e7","alive":1727,"seen":11499065,"ev":{"z8"
+
+[exited with code 0]
