@@ -1,0 +1,8 @@
+# original x-B saves
+B-L5-collective.json         snapshot 12337652 gz 3292152 | world.ask 1376620 gz 97943 | share of gz 2.98%
+B-L5-u0.json                 snapshot 12607280 gz 3249587 | world.ask 1428067 gz 106111 | share of gz 3.27%
+B-L5-u1.json                 snapshot 12671129 gz 3179743 | world.ask 1769988 gz 144630 | share of gz 4.55%
+# rewritten through x-C (save-same.js s1.json)
+collective s1.json                      snapshot 12906909 gz 3210770 | world.ask 1980421 gz 43593 | share of gz 1.36%
+u0 s1.json                      snapshot 13206216 gz 3169954 | world.ask 2064256 gz 44901 | share of gz 1.42%
+u1 s1.json                      snapshot 13440597 gz 3084073 | world.ask 2544180 gz 50517 | share of gz 1.64%
