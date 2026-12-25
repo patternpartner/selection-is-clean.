@@ -777,6 +777,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#711`: a universe can die out and refill between two readings** (why is not known: the log row naming a law is written BY the extinction, #811a): read the circuits' generation, not the number alive. Circuits now have a germline (`TASK_ASKSEED`), so a reseed keeps the organism.
   **`#712`-`#713`: a circuit in 16 chromosomes with TWO PARENTS holds 1.85x the skills of the same with one parent (#812), 1.45x today's at three and a half hours, and missed its difficulty line 1.088 to 1.1: closed, not shipped.** A piece copied from another creature is
   worth no more than a piece of one's own. **A model that replaces everybody at once overstates what the engine's overlapping lives will do in the same time; pool pairs before setting a line near 1.1.**
+  **`#714`: FOUR KINDS OF CREATURE IN ONE UNIVERSE, SHIPPED IN THE PHONE WORLD (`TASK_ASKRG` 4).** Each quarter of a universe has its own list of asks, grown from what its own creatures can do, and circuits are inherited within it. Two pooled pairs of fields at 105 minutes:
+  a universe does 2.03x as many different things (grade 2.03x, 1.87x by a reader that knows no lists), a creature 0.81x, and is 1.9-2.3 times as good at home as next door, 6 of 6. `TASK_ASKRG=1` restores; digests unchanged. The kinds do not need each other. The first set failed on kinds
+  because 2% of circuits crossed over, a number nobody had measured. **A threshold that is a share of a group gets easier when the group is cut up: give both arms the same number of heads. And have the other session try to break a ruler before its first reading** (it found one fault that mattered).
 
 ## Every session removes or proves something — not only adds
 
