@@ -11,3 +11,6 @@ All three: shipped, `VIEW_FIT=0` gives the old picture. 2 fails: the view is com
 
 `before-after.png`: F6's arm B after leg 4, left the arm's own engine (older than #704's drawing, so no seed heads), right `x-view.html`. **The bright line in the crowded universe is the world, not the view**: 273 of 1,759 creatures sit at y 500.1-500.2 and 161 at x 354.1-354.2,
 which are borders between ground cells (500.15 and 354.2). Something pulls creatures to a cell's edge from both sides and holds them there.
+
+## RULED 25 Dec 04:46 UTC: ALL THREE HOLD. SHIPPED (engine 950c7aa245ea; VIEW_FIT=0 gives the old picture)
+2. Creature-ticks 1.031 in all; the crowded universe **1.123** (fewer stacked bodies to compare and draw), the two spread ones 0.981 and 0.985. Digests with and without TASKS unchanged.
