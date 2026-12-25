@@ -1,0 +1,6 @@
+B-L5-collective.json {"ask":true,"restored":1633,"msPerTick":266.8,"runs":249393,"usPerRun":160.45,"nsPerStep":1244.3,"s
+B-L5-collective.json {"ask":false,"restored":1633,"msPerTick":261.5,"runs":249393,"usPerRun":157.31,"nsPerStep":1220,"st
+B-L5-u0.json {"ask":true,"restored":1649,"msPerTick":282,"runs":245002,"usPerRun":172.66,"nsPerStep":1368.8,"stepsPerRun
+B-L5-u0.json {"ask":false,"restored":1649,"msPerTick":280.6,"runs":245002,"usPerRun":171.81,"nsPerStep":1362,"stepsPerRu
+B-L5-u1.json {"ask":true,"restored":1678,"msPerTick":337.4,"runs":245347,"usPerRun":206.29,"nsPerStep":1242.6,"stepsPerR
+B-L5-u1.json {"ask":false,"restored":1678,"msPerTick":344.4,"runs":245347,"usPerRun":210.58,"nsPerStep":1268.4,"stepsPer
