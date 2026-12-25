@@ -1,5 +1,5 @@
 // #815: two guards on #714's reader, read from the same saves. node read-guard.js save.json ...
-// LISTFREE: distinct functions OUTPUT by at least 2.5% of the living, whether or not any ask list holds them, and their grade sum (same grade as read.js).
+// LISTFREE: distinct functions OUTPUT by at least 2.5% of the living, whether or not any ask list holds them, and their grade sum (same grade as read.js); the two constants and the eight bare inputs are left out, as no list can hold them.
 // SHUFFLED HOME/AWAY (B saves): read.js's home/away with region labels shuffled among the creatures (populations per region kept), mean of 20 shuffles, seeded; the drift floor for line 4.
 const fs=require('fs'), path=require('path'), {sz5}=require(path.join(__dirname,'..','..','sz5.js')); const U=(s,C)=>{ const b=Buffer.from(s,'base64'), a=new Uint8Array(b.length); a.set(b); return new C(a.buffer); };
 const IN=[]; for(let v=0;v<8;v++){ const w=new Uint32Array(8); for(let x=0;x<8;x++)w[x]=v<5?[0xAAAAAAAA,0xCCCCCCCC,0xF0F0F0F0,0xFF00FF00,0xFFFF0000][v]:((x>>(v-5))&1?0xFFFFFFFF:0); IN.push(w); }
@@ -13,7 +13,7 @@ for(const f of process.argv.slice(2)){ const P=JSON.parse(JSON.parse(fs.readFile
   const puts=T.map(p=>{ const r=[0,1,2,3].map(()=>new Uint32Array(8)), o=new Map(); for(const x of p){ const op=x&15,d=(x>>4)&3,s=(x>>8)&3,t=(x>>12)&3; if(op===1)r[d]=r[s].map((v,q)=>~(v&r[t][q])); else if(op===0)r[d]=IN[(x>>8)&7]; else if(op===2)r[d]=r[s]; else if(op===3)o.set(r[d].join(),r[d].slice()); } return o; });
   // list-free: every distinct output function, counted by creatures
   const cnt=new Map(), wv=new Map(); for(const R of P.rows){ for(const [k,w] of puts[R[18]]){ cnt.set(k,(cnt.get(k)||0)+1); if(!wv.has(k))wv.set(k,w); } }
-  let lf=0, lfz=0, triv=0; for(const [k,v] of cnt) if(v>=0.025*n){ const z=gr(k,wv.get(k)); if(z<=0){ triv++; continue; } lf++; lfz+=z; }
+  const BARE=new Set([...IN.map(w=>w.join()), new Uint32Array(8).join(), new Uint32Array(8).fill(0xFFFFFFFF).join()]); let lf=0, lfz=0, triv=0; for(const [k,v] of cnt) if(v>=0.025*n){ if(BARE.has(k)){ triv++; continue; } lf++; lfz+=Math.max(0,gr(k,wv.get(k))); }   /* the two constants and the eight bare inputs are not counted (no ask list can hold them) */
   // home/away, and the same with region labels shuffled
   const rg=P.rows.map(R=>RG>1?(R[20]|0)&3:0), ha=lab=>{ let H=0,aw=0; P.rows.forEach((R,i)=>{ const g=lab[i]; for(const k of puts[R[18]].keys()){ if(at[g].has(k))H++; for(let q=0;q<RG;q++) if(q!==g&&at[q].has(k))aw++; } }); return [H/n, RG>1?aw/n/(RG-1):NaN]; };
   const [H0,A0]=ha(rg); let sh=NaN; if(RG>1){ let s=0; for(let r=0;r<20;r++){ const lab=rg.slice(); for(let i=lab.length-1;i>0;i--){ const j=(rnd()*(i+1))|0; [lab[i],lab[j]]=[lab[j],lab[i]]; } const [h1,a1]=ha(lab); s+=h1/Math.max(1e-9,a1); } sh=s/20; }
