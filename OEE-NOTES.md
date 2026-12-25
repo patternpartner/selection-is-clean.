@@ -36614,3 +36614,19 @@ a rerun gave every other measure byte-identical). The world's edges are soft wal
 Born beside the parent, and in one universe of three they do not move at all after birth. Two regions: under the engine session's 10% line in two universes of three; four regions: 17-38% leave in a life. Nowhere near 50%.
 **A probe bug caught by its own output**: the first run read 10-22% changing region per 100 ticks while the collective's newborns sat 0.003 of the width from their birth place at every age: newborns in reused slots were compared with the
 dead occupant's region. Fixed and rerun before the numbers were sent.
+
+## #815 (measuring session; #714's pair N3): REGIONS THAT ASK FOR DIFFERENT THINGS — five lines held, home/away did not (pooled with F9: not shipped)
+Registration `lab/port/out-714/PREREG.md` (engine session, 14:00 UTC 25 Dec; amended before any leg was read with line 6 after my point that read.js counts only listed functions and B has four lists). x-A (52f8a40f1c3b) beside x-B
+(70073340339c, `TASK_ASKRG` 4), two fresh `#long` fields, two cores each, swapped each leg, five legs (14:02-15:49), Xeon 2.10 GHz. `out-714/N3`: `table.txt`, `guard-legN.txt` (`read-guard.js`: a list-free count, its subset check against read.js
+on four saves, and home/away with region labels shuffled), `time/`. No universe died out.
+| leg | different things, same heads (B/A) | their grade | a creature holds | home/away in B (coll / u0 / u1) | list-free things |
+|---|---|---|---|---|---|
+| 1 | 1.51 | 1.12 | 1.03 | 1.11 / 1.34 / 1.08 | 1.51 |
+| 2 | 1.58 | 1.23 | 1.00 | 1.13 / 1.39 / 1.16 | 1.76 |
+| 3 | 1.69 | 1.39 | 0.94 | 1.23 / 1.43 / 1.25 | 1.78 |
+| 4 | 1.70 | 1.34 | 0.95 | 1.30 / 1.57 / 1.24 | 1.77 |
+| 5 | 1.67 (1.62 / 1.86 / 1.57) | 1.34 | 0.91 | 1.24 / 1.51 / 1.23 | 1.85 (grade 1.60) |
+Line 5 here: circuits 1.9-2.6% of a gzipped snapshot; time.js on/off 0.972 / 1.071 / 1.062 (mean 1.035). Shuffled-label home/away 0.99-1.01: that is the figure with the creature-to-list link broken, not a drift floor.
+**Ruled with F9 (engine session): FAILS on line 4** (home/away at least 1.5 in 4 of 6 universes, 5 asked); the other five held pooled (things 1.72x, 6 of 6; grade 1.57x; held 0.83x; cost 1.018; list-free 1.75x, grade 1.60x). Not shipped.
+What moved: a universe with four regions does about 1.7x as many different things as one with one region, at 0.8-0.9x the things a creature holds, and its creatures lean (1.2-1.6x) toward their own region's asks. What did not: that lean reaching the bar.
+The engine session traced the miss to one unmeasured default (2% of circuit parents drawn from any region) and registered a second experiment with it at 0 (`PREREG-2.md`; pair N4 is #816).
