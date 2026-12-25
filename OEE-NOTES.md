@@ -36385,3 +36385,25 @@ programs, ground, circuits and the record but not the word registers or the paym
 **Establishment is out as a ruler for chained fields.**
 **My own probe** (`out-702/recycle.js`, the same idea, keyed on births into the bounded set): its JS Map shadow hit 2^24 inside the first 1,000 ticks (a mature 8-input universe pays ~61 million distinct functions a 1,000 ticks); rebuilt on a 2^32-bit
 bitset, it matched an unhooked copy at tick 1,000 (19 / 19 established) and was stopped for the engine session's sampled probe. **A probe's unbounded record must be sampled or a bitset here**: a Map overflow inside the pay hook is swallowed by the engine.
+
+## #807 (measuring session; #703's pair N5, and #704's second pair on its arm A): own skills as INPUT fail from founders too; circuits keep growing in arm A
+Registration `lab/port/out-703/PREREG.md` (engine session). A = `out-702/x-A.html` (sha1 9a1c8e27d364, today's world with circuits growing beside it), B = `out-702/x-B.html` (436ec9e5b705, own skills after the bare inputs in
+INPUT). From founders, `#long`, ten legs of 21 minutes, both arms at once, two cores each, machine otherwise idle, 20:16 UTC 24 Dec to 23:55. Results `lab/port/out-703/N`. Legs 1-9 on one host (Xeon 2.30 GHz); a container restart cut leg 10 after
+3 minutes (kept as `*-leg10-cut`), and leg 10 was rerun from the surviving profiles at 23:34 on a 2.10 GHz host, same kernel. Inputs 8 in all six universes from leg 1; lowest B universe 1,515.
+| leg | B/A count | deep | deepest (z8) | creature-ticks | asks held A (coll / u0 / u1) | B |
+|---|---|---|---|---|---|---|
+| 1 | 0.865 | 0.843 | 1.336 | 0.919 | (in asks-leg1.txt) | 15.2 (u0), 18.7 (u1) |
+| 2 | 0.537 | 0.669 | 1.301 | 0.644 | 18.0 / 21.7 / 31.7 | 21.5 / 19.6 / 25.4 |
+| 3 | 0.491 | 0.560 | 1.013 | 0.724 | 23.6 / 27.4 / 38.5 | 25.5 / 22.5 / 30.3 |
+| 4 | 0.531 | 0.522 | 0.763 | 0.743 | 26.9 / 33.4 / 43.8 | 28.2 / 26.6 / 34.0 |
+| 5 | 0.606 | 0.595 | 0.870 | 0.772 | 30.5 / 35.5 / 47.3 | 30.8 / 30.1 / 38.9 |
+| 6 | 0.605 | 0.630 | 0.978 | 0.795 | 33.6 / 38.2 / 50.2 | 32.4 / 32.0 / 40.7 |
+| 7 | 0.580 | 0.525 | 0.753 | 0.804 | 36.6 / 40.0 / 51.0 | 33.4 / 32.9 / 43.7 |
+| 8 | 0.524 | 0.441 | 0.697 | 0.815 | 39.5 / 42.3 / 54.0 | 35.4 / 34.9 / 47.9 |
+| 9 | 0.556 | 0.561 | 1.021 | 0.848 | 42.3 / 44.8 / 53.3 | 36.3 / 38.5 / 49.2 |
+| 10 | 0.532 | 0.542 | 0.968 | 0.812 | 44.5 / 46.5 / 56.2 | 39.4 / 43.5 / 51.2 |
+**#703 on N5** (`out-703/rule.py`): legs 6-10 count 0.558, deep 0.539, deepest 0.889 (deepest legs 5-7 0.860, 8-10 0.909). Every line fails, as in F5 (count 0.772, deep 0.789, z8 1.022), which the engine session had already ruled on: **B is
+closed.** The early structure lead (deepest 1.3x in legs 1-2) is a first-hour effect and gone by leg 4. B loses ticks (creature-ticks 0.64-0.85x), refuses 3-4x as many of its outputs (0.106 against 0.029-0.035 in legs 2-3) and finds
+fewer new per payment (0.81x in leg 3). N5 is far worse than F5 on count (0.56 against 0.77): two fields from founders on one engine pair differ this much.
+**#704 on N5's arm A** (asks held, circuits growing at no cost): leg 10 over leg 5 1.300 (mean 49.07 against 37.76; needed 1.25), and all three universes above leg 8 (needed 2): **both lines hold here**, as in F5 (1.38x, 3 of 3). The slower
+host for leg 10 was not adjusted for (registered). u1 fell once (54.0 -> 53.3 in leg 9) and rose again.
