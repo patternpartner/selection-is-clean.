@@ -7,3 +7,6 @@ A circuit is 16 chromosomes, run one after another, registers cleared between, b
 3. NOT ONLY EASY ONES: things held x their mean grade, last three reports, TWO over TODAY, geometric mean over the seeds at least 1.0.
 4. A GROWN WORLD GAINS TOO: GROWN at least 1.05x TODAY at 600, on 5 of 6 (design 1.10, 1.26).
 1, 2 and 3: a field pair of its own registration. 4 decides only whether saved circuits are carried over as one chromosome (holds) or begin again (fails: then written up before the field). 1, 2 or 3 fails: not built.
+
+## RULED 25 Dec 09:34 UTC: ALL HOLD (`rule-model.py`, `decision.txt`)
+1. Generation 300 1.28 to 1.85x, 600 1.23 to 1.85x: 5 of 6. 2. Over one parent 1.14 to 2.03x: 5 of 6. 3. Things held x grade 1.52x. 4. A grown world 1.16 to 1.24x: 6 of 6. Circuits are longer (691 to 974 instructions against 469 to 584), about as their number of skills. Seed 91 missed 1 and 2: its TODAY arm was the best of the six.
