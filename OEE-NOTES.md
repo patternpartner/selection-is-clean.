@@ -36566,3 +36566,17 @@ charged to amplitude, which does not kill under STORE_DEATH). **BIRTH_ENERGY_COS
 `LAW_FLOOR=0` restores. Identical digests with and without it (c1e71539, 11cc699d, 29cb61e7 on 26be98cb6554; c1e71539 and 29cb61e7 on main's engine). An injected BIRTH_ENERGY_COST 1.2 trial (cosmos on): shipped, under 500 by tick 400 in
 3 of 3, min 330-332, the trial waits out its 4,000 ticks; patched, reverted 240-260 ticks in, min ~837, never under 500, ends 1,634-1,767. Passes as registered; sent to the engine session to ship.
 **Open: what killed F7's u1** (an extinction that regrew within a leg, during a MET_RENT trial that does nothing in these worlds). The floor guards the cause the record shows, not that one.
+
+## #812 (measuring session; #713's pair N, the control in a field): IT IS THE SECOND PARENT — 16 chromosomes from two parents hold 1.85x the skills of the same chromosomes from one, at leg 5
+Registration `lab/port/out-713/N/PREREG.md` (09:59 UTC 25 Dec, before leg 1). O = `out-713/N/x-O.html` (fdfa14409b9e: `out-713/x-B.html` acec6e3a8b51 with only `TASK_ASKONE` defaulted to 1, one line); B = x-B exactly. Two fresh `#long` fields,
+side by side, two cores each, swapped each leg, five legs of 21 minutes (09:59-11:48), Xeon 2.10 GHz, machine otherwise idle; read by `out-710/read.js`. Engine copies predate #811's LAW_FLOOR (byte-identical where no trial falls that far).
+| leg | things held, B (coll / u0 / u1) | O | B/O (mean) |
+|---|---|---|---|
+| 1 | 14.5 / 9.0 / 10.2 | 3.1 / 1.9 / 11.6 | 2.02 |
+| 2 | 31.7 / 19.7 / 29.8 | 8.3 / 5.8 / 22.6 | 2.22 |
+| 3 | 47.4 / 25.6 / 43.6 | 15.3 / 9.0 / 29.4 | 2.17 |
+| 4 | 53.2 / 35.8 / 54.0 | 19.0 / 15.6 / 36.4 | 2.02 |
+| 5 | 58.2 / 43.2 / 60.3 | 25.2 / 21.1 / 41.2 | 1.85 |
+**The line HOLDS**: 1.847x at leg 5 (needed 1.25), B above O in all three. Grade sum at leg 5 B 156 / 160 / 279 against O 109 / 65 / 144. No generation fell in any universe (none died out); 1,605-1,741 creatures. The ratio narrows from leg 3.
+**Read beside it**: F8 (A today's circuits against B) failed at leg 5 (B/A held 1.24); here B is 1.85x O. So the same chromosomes from one parent hold about two thirds of what today's circuits do, and the second parent more than restores it: in a
+field, chromosomes alone cost and the second parent pays. Decides only that the notes may say "it is the second parent"; whether B ships is #713's second experiment (F8 to leg 10 and #813).
