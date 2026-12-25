@@ -8,4 +8,5 @@ All: ships. 2 fails: find why, once. This keeps what was built; it is no evidenc
 **Line 2 as first written tested nothing** (three survivors refill the world from their own circuits, with the fix and without: `kill-*.txt`, first set, held 36-42 throughout in all four runs). Amended before the second set: at tick 600 EVERY creature dies, so the engine's own extinction and reseed run. The bar is the same.
 
 ## Lines 1 and 2 hold (25 Dec 08:35 UTC)
+3. `substrate-test` 264/0 at TICKS 40, FOUND=0 and 900; `noerror-test`, `browser-test`, `open-save-test` 6/6 pass; `reach-test` 19 of 20 as before (#178 row, known). SHIPPED, engine d08c7ff93235.
 Every creature dead at tick 600, the engine's own reseed: things held a creature before and 150 ticks after 39.2 / 42.6, 27.1 / 29.1, 40.1 / 42.4 with the germline; 40.1 / **0.9** without. Digests f9d43fa9, f828ee74, f1990f64 unchanged.
