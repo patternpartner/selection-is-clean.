@@ -36483,3 +36483,4 @@ as they come. At 0.0008 creatures do 1.31-2.05x as many things by 500 generation
   million comparisons a frame.
 - **Seen at once in the new picture**: 273 of 1,759 creatures sat on one ground-cell border and 161 on the border that crosses it. Something pulls to the edge from both sides. Not chased.
 - **Look at the thing.** Fifteen hours of rulers on these fields had passed over a universe that a glance shows is a dot.
+- Rigs: `substrate-test` 264/0; smoke's browser slice 23 of 24, `layers-test`'s dark-against-lit row red under load and 49/0 alone (twice; the engine before 49/0 too); `browser-test` 8 of 8 without a SKIP.
