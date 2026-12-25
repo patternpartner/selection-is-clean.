@@ -1,0 +1,3 @@
+A-L15-collective   creatures 1674 generation 346 kinds 1012 | asks held 73.90 best 77 level sum 320.4 | mastered 126 top 7 held by a tenth 77 top 7 | length 414.2 best works 210 of 414
+A-L15-u0           creatures 1652 generation 426 kinds 966 | asks held 74.95 best 77 level sum 257.6 | mastered 129 top 6 held by a tenth 78 top 6 | length 413.9 best works 206 of 412
+A-L15-u1           creatures 1699 generation 483 kinds 1037 | asks held 87.29 best 91 level sum 360.4 | mastered 152 top 7 held by a tenth 91 top 7 | length 472.9 best works 260 of 472
