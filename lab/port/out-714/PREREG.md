@@ -9,3 +9,7 @@ A = `x-A.html` (main's engine, sha1 52f8a40f1c3b). B = `x-B.html` (sha1 70073340
 All five: ships where circuits run; a saved universe has its one list dealt out among the regions (model line 6; seen working on two saves). Any fails: not shipped, and no other number of regions is tried in the field.
 A universe that dies out (its generation falls) is said and set aside with its twin; more than two such in all, and the pairs are run again.
 What it would show: several kinds of creature living in one universe, each better at home, where every universe has been one kind until now. What it would not: that they need each other.
+
+**Amended 25 Dec 14:01 UTC, before any leg of either pair was read** (the measuring session's criticism of the reader): B has four lists of 512 where A has one, so more of what creatures do anyway is on a list to be counted. A sixth line, read on both arms by one code that knows no lists (`N3/read-guard.js`):
+6. NOT ONLY MORE PLACES ON LISTS: different functions PUT OUT by at least 2.5% of the living, asked for or not: at least 1.25x, and their grade sum at least 1.0x (same pooling, leg 5). If the gain were only places on lists this would read about 1.
+Also said now: line 4 shows that the regions' creatures have come to do different things, not that they were adapted to a home that stood still, because a region's list is grown out of its own creatures; and A's creatures are scored on a list built from four times as many heads.
