@@ -36395,8 +36395,18 @@ bitset, it matched an unhooked copy at tick 1,000 (19 / 19 established) and was 
 - It costs speed (creature-ticks 0.82-0.97x) and new functions per payment (0.89-0.93x). The measuring session's pair was behind by more (count 0.49-0.61x in legs 2-5).
 - So changing the ruler after #702 did not rescue anything: the mechanism fails on count and on structure.
 
-## #704 — ORGANISMS THAT GROW, AT NO COST (registered, running) (`lab/port/out-704/`)
-Arm A of the same pairs: circuits with their own parent, fed back into nothing, the world of words byte for byte today's.
+## #704 — ORGANISMS THAT GROW, BESIDE THE WORLD OF WORDS: SHIPPED in the phone world (`TASK_ASK` 1 where `TASK_NMAX` <= 9) (`lab/port/out-704/`)
+Until now nothing a creature inherits got bigger by being selected: programs sit near 16 instructions at every age (#438, #690) and the depth is in the words passed between them. Each creature now also inherits a circuit of its own, run once at birth on the
+bare inputs. The world asks for particular functions, and when a tenth of the living can do two it asks for the two put together. A newborn's program comes from the earner, as before; its circuit from the most able of seven asking for a birth that tick.
+- **They grow for as long as measured (3.5 hours)**: asks held a creature 31 / 33 / 48 at leg 5 to 44 / 47 / 64 at leg 10 (F5, 1.38x), 30 / 36 / 47 to 45 / 46 / 56 (N5, 1.30x), six of six universes still above leg 8. Slowing: about 10% a leg, then 5%. A
+  seven-hour run on N5's fields (measuring session) decides whether the notes may say more.
+- **It is selection**: the same circuits handed on by a random asker hold 0.3-0.95 at leg 3 against 24-40.
+- **It costs nothing**: digests equal the engine before at 5 and 8 inputs and without TASKS; creature-ticks 1.010x; circuits are about 3% of a stored snapshot at leg 10. Reloads are exact.
+- **What it does not do.** It does not touch the words, so a universe finds nothing more for it: ranked into births it cost 8% (#701), and as raw material for the words it failed on count and on structure (#702, #703). And creatures come to do MORE things,
+  never harder ones (#802, #705): the hardest function a tenth of them do grades 12-32 of a coin flip's 234 in the model, flat after the first third.
+- **It is drawn** (`askDraw`): the most able creature's circuit as a seed head in each universe, a dot an instruction, a gold dot for each thing it does, at a fixed spacing, so the head is as large as the circuit is long. The first version obeyed `#cleanart`,
+  which every field universe runs under, and would never have been seen; `#441`'s bars for opened inputs obey it still, so they are hidden in a field.
+- **A flaw caught at shipping**: the arms of #701-#703 hold the birth price (its law range is one value, for paired runs), and the first speed leg compared that against an engine whose price is free. The shipping build gives the range back and was read again.
 
 ## #705 — WHAT STOPS SKILLS GETTING HARDER? (model only; #806 ran it; failed, nothing built) (`lab/port/bench/asks2.c`, `lab/port/out-705/`)
 My reading: every ask is a function of eight inputs, and few of those need a big circuit, so the space is the lid. **Wrong**: functions of 16 and 32 inputs came out LESS tall (27, 17, 9 instructions). What raised that number 4.5x was letting a creature

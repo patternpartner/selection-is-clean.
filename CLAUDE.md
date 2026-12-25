@@ -761,6 +761,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   askers) and grows beside today's world at no cost, 18-32 things a creature in two hours. Fed back as INPUT it gave count 0.95x and 0.89x, structure under an
   eighth of noise 1.9x and 2.2x: failed the count rule it was registered on, not shipped. **`#703`: on structure, from founders, it failed too** (count 0.77x, deep 0.79x,
   deepest 1.02x): the lead was a second hour, not a level. Own skills as raw material are closed.
+  **`#704`: ORGANISMS THAT GROW, SHIPPED IN THE PHONE WORLD (`TASK_ASK` 1 where `TASK_NMAX` <= 9).** Those circuits beside today's world, drawn as a seed head in each universe. Skills a creature holds 1.38x and 1.30x between
+  two and three and a half hours, 6 of 6 universes still rising, a random parent's line holds a fiftieth, ticks 1.01x, digests unchanged; `TASK_ASK=0` restores. They come to do MORE things, not harder, and the words are no richer.
+  **`#705`: reuse made circuits 4.5x longer and the functions no harder: a complexity read off the program rises by drift** (nobody paid: as long, grade 0-2). Measure what the program makes. **`#cleanart` is on in every field universe**: a drawing that obeys it is never seen.
 
 ## Every session removes or proves something — not only adds
 

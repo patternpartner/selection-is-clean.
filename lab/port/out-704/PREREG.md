@@ -28,3 +28,6 @@ file has said since #438 that organisms do not grow and need not (about 16 instr
 2. If the circuits are over 10% of a gzipped snapshot at leg 20 in any universe, the longest circuit allowed is cut before it stays shipped.
 - **LINE 2 HOLDS**: a random asker's circuit, leg 3: 0.45 / 0.71 / 0.95 and 0.42 / 0.30 / 0.33 asks held, against F5's 23.6 / 25.8 / 39.5 (a tenth was allowed; it is a fiftieth).
 - `x-ship.html` (0aea36c63c08): digests equal the shipped engine's with TASKS at 5 inputs (f828ee74), at 8 inputs (f9d43fa9; seed 5 to 1,500 ticks 7657d808) and without TASKS (f1990f64); a reload brings back 1,657 of 1,657 circuits exactly.
+
+## RULED 25 Dec 00:52 UTC: ALL FOUR LINES HOLD. SHIPPED in the phone world (engine.html fbf3dbbe6005, sha1 697669b90558; TASK_ASK=0 restores bb358990a8f6's world)
+- Line 3 on the shipping build, speed 2: creature-ticks 1.010, ticks 1.009, new 0.978, deep 0.998 (one pair, F5's arm A after leg 10; the drawing is in it, line 4).
