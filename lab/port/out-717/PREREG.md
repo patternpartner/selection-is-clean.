@@ -9,3 +9,5 @@ All six: ships. Any fails: not shipped, and these rates are left alone for good.
 
 ## MODEL RULED 25 Dec 18:59 UTC (`decision.txt`): all four hold
 a. 1.79x (1.62 at least). b. 1.60x (1.31 at least). c. 1.48x (1.13 at least). d. 2.83. The field pairs run.
+
+**Amended 25 Dec 19:01 UTC, before any leg was read** (the measuring session's criticism): a longer circuit has more outputs and hits more asks by chance. Line 1 is read on what a creature holds LESS what five random circuits of its own length hold on the same list (`N5/chance.js`, instructions drawn as a mutation draws them, its own seed); both the raw and the corrected ratio must reach 1.35x. Line 5 is read with things of grade 2 and under left out. Reported beside, no line: things held an instruction. If B holds more only because it is longer, that is said in the first sentence of the write-up: longer is allowed, chance is not.
