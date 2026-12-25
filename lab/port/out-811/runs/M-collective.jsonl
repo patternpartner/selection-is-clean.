@@ -1,2 +1,4 @@
 {"restored":1630,"carriedTrialReverted":["MET_RENT",0.2,0.28112064868217645],"law":"MET_RENT","val":0.069,"lawmut":false,"bec":0.25,"met":0.069,"metMoved":true}
 {"t":0,"alive":1630,"births":1638,"dP":0,"dA":0,"dE":0,"prey":0,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":100,"alive":1608,"births":2015,"dP":51,"dA":348,"dE":0,"prey":43,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":200,"alive":1735,"births":2476,"dP":51,"dA":682,"dE":0,"prey":95,"law":0.069,"metMoved":1,"trial":0,"errs":0}

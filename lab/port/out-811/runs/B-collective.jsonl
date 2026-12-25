@@ -1,2 +1,6 @@
 {"restored":1630,"carriedTrialReverted":["MET_RENT",0.2,0.28112064868217645],"law":"BIRTH_ENERGY_COST","val":1.2,"lawmut":false,"bec":1.2,"met":0.2,"metMoved":true}
 {"t":0,"alive":1630,"births":1638,"dP":0,"dA":0,"dE":0,"prey":0,"law":1.2,"metMoved":1,"trial":0,"errs":0}
+{"t":100,"alive":1312,"births":1638,"dP":0,"dA":318,"dE":0,"prey":103,"law":1.2,"metMoved":1,"trial":0,"errs":0}
+{"t":200,"alive":952,"births":1638,"dP":0,"dA":678,"dE":0,"prey":131,"law":1.2,"metMoved":1,"trial":0,"errs":0}
+{"t":300,"alive":614,"births":1638,"dP":0,"dA":1016,"dE":0,"prey":190,"law":1.2,"metMoved":1,"trial":0,"errs":0}
+{"t":400,"alive":370,"births":1638,"dP":0,"dA":1260,"dE":0,"prey":223,"law":1.2,"metMoved":1,"trial":0,"errs":0}

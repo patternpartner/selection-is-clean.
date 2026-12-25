@@ -15,3 +15,12 @@ Arms per save: C (as saved, LAWMUT 0), M (MET_RENT 0.069, the value F7's trial h
   worlds under it with the cosmos ON (LAWMUT default) and BIRTH_ENERGY_COST forced to 1.2 at the start of a trial; send the patch and numbers.
 - If M kills and B does not: the same, on M.
 - If neither kills: trials are not what kills on these saves; say what the killed worlds in (a) had in common, and stop there (no patch).
+## (c) registered 25 Dec before any (c) run (after u0 and u1 of (b): B killed on both, C and M not; collective still running)
+Patch `out-811/engine-floor.html` = shipped engine.html plus: while a law (or switch) trial runs, if the latest population sample is under `LAW_FLOOR`% (default 50) of the trial's baseline, the trial is judged at once on that count (so it
+reverts) instead of waiting out its probation; liveness `cosmos.lawFloor`. Draws nothing. `LAW_FLOOR=0` restores (set as `globalThis.__LAW_FLOOR` in these rigs; the patch file adds the knob to harness-env's KNOBS for shipping).
+1. IDENTITY: `lab/port/digest.js`, engine.html against engine-floor.html, cosmos on (LAWMUT default): SEED=3 TICKS=2000 TASKS=1; SEED=11 TICKS=1500 TASKS=1 TASK_N0=8 (the phone world's digest); SEED=1 TICKS=2000 TASKS=1. Pass = equal digests on
+   every run whose `cosmos.lawFloor` count is 0 (a run where a trial does fall that far is reported, not counted).
+2. THE (b) WORLDS SURVIVE: saves u0 and u1 (and collective if B kills there), cosmos ON, 600 warm-up ticks (any carried trial put back first, so the window fills and gives a baseline), then a BIRTH_ENERGY_COST trial 0.25 -> 1.2 injected
+   as the cosmos itself would make one (baseline = lawMean(), viable LAW_VIABLE, probation LAW_PROBATION), then 4,000 ticks. Under engine.html and under engine-floor.html. Pass = under engine-floor every injected world ends with
+   at least 1,000 alive and never goes under 500; and the injected trial is undone by the floor (log verdict 0 before its probation ends).
+Both pass: send the engine session the patch file and the numbers. Either fails: say which, no ship request.
