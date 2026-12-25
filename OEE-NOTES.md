@@ -36482,3 +36482,25 @@ shipped #704 engine), continued from N5 arm A's leg-10 profile (a copy), ONE fie
 **Line 2: no cap.** Largest share 6.94% (collective, leg 19, when its whole gzipped snapshot fell from ~2.4-2.8 MB to 1.83 MB); the ask part grows (65-105 KB gz at leg 10, 123-166 KB at 20). The share is computed on the extracted
 record's JSON, gzipped here, which may not be byte-for-byte the worker's stored record.
 The engine session expects this arm to level off (#707: circuit rewrites at 0.008 a birth lose skills as fast as they are found). It has not levelled by seven hours here; #707's lower-rate arm runs from the same leg-10 profile next (`out-707/N`).
+
+## #809 (measuring session; #707's SECOND EXPERIMENT on pair N): circuits copied ten times more faithfully hold 1.44x the skills at seven hours and are still climbing, and the registered rule FAILS on creature-ticks by 0.006
+Registration `lab/port/out-707/PREREG.md`, "A SECOND EXPERIMENT" (engine session, 03:53 UTC 25 Dec, before any of B was seen). B = `out-707/x-B.html` (sha1 aaa4d6b88905: `out-702/x-A.html` with `TASK_ASKMU` .8, a circuit instruction rewritten with
+odds 0.0008 a birth instead of 0.008; nothing else), run from N5 arm A's leg-10 profile, legs 11-20, 03:53-07:27 UTC. A = #808's horizon run (x-A, the same profile, 00:17-03:52). Same container and host throughout (Xeon 2.10 GHz, no restart,
+uptime 7:53 at the end), one field each, four cores each, ONE AFTER THE OTHER (the PREREG names this a coarser line for speed). Results `lab/port/out-707/N` (files labelled A; the engine is B), `rule2.py` (written before leg 20), `rule2.txt`.
+Inputs 8 in all three universes every leg. Both leg-20 profiles kept (`/home/user/h704-A/prof`, `/home/user/n707-A/prof`).
+| leg | asks held B (coll / u0 / u1) | B mean | A mean | B/A | creature-ticks B / A (M) |
+|---|---|---|---|---|---|
+| 11 | 55.8 / 53.7 / 66.4 | 58.6 | 52.2 | 1.12 | 23.4 / 20.5 |
+| 12 | 62.4 / 61.3 / 73.2 | 65.6 | 54.2 | 1.21 | 25.4 / 19.8 |
+| 13 | 67.4 / 67.9 / 79.2 | 71.5 | 56.4 | 1.27 | 22.4 / 20.2 |
+| 14 | 70.1 / 73.1 / 83.8 | 75.7 | 58.5 | 1.29 | 18.4 / 21.5 |
+| 15 | 73.9 / 75.0 / 87.3 | 78.7 | 60.0 | 1.31 | 16.5 / 21.2 |
+| 16 | 77.9 / 79.7 / 91.9 | 83.2 | 62.0 | 1.34 | 15.5 / 22.0 |
+| 17 | 81.7 / 83.9 / 95.8 | 87.1 | 63.0 | 1.38 | 15.7 / 23.3 |
+| 18 | 83.8 / 85.5 / 98.5 | 89.2 | 64.8 | 1.38 | 17.4 / 20.9 |
+| 19 | 88.4 / 92.9 / 101.2 | 94.2 | 66.8 | 1.41 | 19.3 / 18.0 |
+| 20 | 91.5 / 97.4 / 105.7 | 98.2 | 68.0 | 1.44 | 19.2 / 17.3 |
+1. Things held at leg 20, B/A mean **1.443** (>= 1.3), above A in all three: PASS. 2. Level sum **1.436** (397.6 / 337.3 / 426.7 against 266.6 / 243.8 / 298.3; >= 1.15): PASS. 3. B's leg 20 over its leg 15 **1.247** (>= 1.1): PASS.
+4. Circuits at leg 20 at most 2.22% of a gzipped snapshot (<= 10%): pass; creature-ticks over legs 11-20 **0.944** (193.07M against 204.56M; >= 0.95): **FAIL by 0.006.**
+**As registered, line 4 fails and `TASK_ASKMU` stays 0.008**; the engine session rules. What travels with the number: A's own creature-ticks swung 17.3-23.3M a leg on one host, B was ahead in five legs and behind in five, and the two ran
+sequentially. The skills line is not close: B gained at least +2.1 asks held a leg in every leg (A +0.9 to +3.1, slowing), and B/A rose in every leg but one, from 1.12 to 1.44.
