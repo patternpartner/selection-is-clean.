@@ -43,6 +43,19 @@ static void grow(void){ int cnt[MAXA]={0}; for(int i=0;i<P;i++)for(int k=0;k<M;k
 static void pays(void){ int cnt[MAXA]={0}; for(int i=0;i<P;i++)for(int k=0;k<M;k++)cnt[k]+=c[i].can[k>>6]>>(k&63)&1; for(int i=0;i<P;i++){ double g=0; for(int k=0;k<M;k++) if(A[k].on&&(c[i].can[k>>6]>>(k&63)&1))g+=A[k].lev/(cnt[k]/(double)P+TH)*(TH/(1+TH)>.5?TH:1); c[i].inc=B>0?exp(B*g):.05+g/100; c[i].inc*=exp(-COST*c[i].g.len); if(ZW>0)c[i].inc=g; } if(ZW>0){ double m=0,v=0; for(int i=0;i<P;i++)m+=c[i].inc; m/=P; for(int i=0;i<P;i++)v+=(c[i].inc-m)*(c[i].inc-m); v=sqrt(v/P); for(int i=0;i<P;i++)c[i].inc=exp(v>0?ZW*(c[i].inc-m)/v:0); } }
 static int byInc(const void*a,const void*b){ double x=c[*(int*)a].inc,y=c[*(int*)b].inc; return x<y?1:x>y?-1:0; }
 static void gen(void){ static double cum[MAXP]; double s=0; if(TRUNC>0&&MODE!=1){ static int o[MAXP]; for(int i=0;i<P;i++){ o[i]=i; if(SDN>0)c[i].inc*=exp(SDN*sqrt(-2*log(rnd()+1e-12))*cos(6.2831853*rnd())); } for(int i=P-1;i>0;i--){ int j=ri(i+1),t=o[i]; o[i]=o[j]; o[j]=t; } qsort(o,P,sizeof(int),byInc); int k=P*TRUNC; if(k<1)k=1; for(int i=0;i<P;i++){ nc[i]=c[o[ri(k)]]; mutate(&nc[i].g); eval(&nc[i]); } Cr*t=c; c=nc; nc=t; return; } for(int i=0;i<P;i++){ s+=MODE==1?1:c[i].inc; cum[i]=s; } for(int i=0;i<P;i++){ double x=rnd()*s; int lo=0,hi=P-1; while(lo<hi){ int m=(lo+hi)/2; if(cum[m]<x)lo=m+1; else hi=m; } nc[i]=c[lo]; mutate(&nc[i].g); eval(&nc[i]); } Cr*t=c; c=nc; nc=t; }
+// GRADE of a function of eight inputs, from its truth table alone (bench.c's copy of the engine's taskSz5Raw and oSz): how hard the FUNCTION is, where TALLEST is how much of a program one ask leans on. A coin-flip table grades 234.
+#if SW==4
+static uint8_t SZ4[65536];
+static u32 *k5; static uint8_t *v5;
+static u32 cmp5(u32 F,int p){ u32 o=0; int k=0; for(int b=0;b<32;b++) if(!((b>>p)&1)){ o|=((F>>b)&1u)<<k; k++; } return o; }
+static int sz5raw(u32 F);
+static inline int sz5(u32 F){ u32 h=(F*0x9E3779B1u)>>12; if(v5[h]&&k5[h]==F)return v5[h]-1; int z=sz5raw(F); k5[h]=F; v5[h]=z+1; return z; }
+static int osz(const u32*f,int m,u32 neg){ if(m==5){ u32 x=f[0]^neg; return x==0?-1:x==0xFFFFFFFFu?-2:sz5(x); } int h=1<<(m-6); if(!memcmp(f,f+h,h*4))return osz(f,m-1,neg);
+  int a=osz(f,m-1,neg), b=osz(f+h,m-1,neg); if(a<0&&b<0)return a==-1?0:1; if(a==-1)return b+4; if(b==-1)return a+5; if(a==-2)return 1+osz(f+h,m-1,~neg); if(b==-2)return 2+osz(f,m-1,~neg); return a+b+4; }
+#include "sz5raw.h"
+static int gradeW(W x){ u32 f[8]; for(int i=0;i<4;i++){ f[2*i]=(u32)x.w[i]; f[2*i+1]=(u32)(x.w[i]>>32); } int z=osz(f,8,0), n=osz(f,8,0xFFFFFFFFu); return z<n?z:n; }
+static int gradeOk(void){ k5=calloc(1<<20,4); v5=calloc(1<<20,1); FILE*f=fopen("sz4.bin","rb"); int ok=f&&fread(SZ4,1,65536,f)==65536; if(f)fclose(f); return ok; }
+#endif
 int main(int n,char**v){ int SEED=1,GENS=20000,TEN=10; for(int i=1;i<n;i++){ char*e=strchr(v[i],'='); if(!e)continue; *e=0; double x=atof(e+1);
 #define K(N) else if(!strcmp(v[i],#N))N=x;
   if(0){} K(SEED) K(P) K(R) K(M) K(CAPL) K(MODE) K(NI) K(REUSE) K(MU) K(INS) K(DEL) K(DUP) K(MAST) K(COST) K(TH) K(B) K(TRUNC) K(EV) K(FOUND) K(SDN) K(OLDG) K(ZW) K(GENS) else return 1; }
@@ -51,5 +64,9 @@ int main(int n,char**v){ int SEED=1,GENS=20000,TEN=10; for(int i=1;i<n;i++){ cha
   for(int z=1;z<=TEN;z++){ for(int t=0;t<GENS/TEN;t++){ now++; pays(); gen(); if(now%EV==0)grow(); } double L=0,nc2=0; int hi=0; int cnt[MAXA]={0}; for(int i=0;i<P;i++){ L+=c[i].g.len; nc2+=c[i].ncan; for(int k=0;k<M;k++)cnt[k]+=c[i].can[k>>6]>>(k&63)&1; } double lv=0; int nl=0; for(int k=0;k<M;k++) if(cnt[k]>P*.1){ lv+=A[k].lev; nl++; if(A[k].lev>hi)hi=A[k].lev; }
     // working length: instructions whose loss changes what the best can do
     int b=0; for(int i=0;i<P;i++) if(c[i].inc>c[b].inc)b=i; static Cr q; int wk=0; static int need[MAXA]; memset(need,0,sizeof need); for(int j=0;j<c[b].g.len;j++){ q=c[b]; q.g.p[j].op=BLANK; eval(&q); int lost=0; for(int k=0;k<M;k++) if((c[b].can[k>>6]>>(k&63)&1)&&!(q.can[k>>6]>>(k&63)&1)){ need[k]++; lost=1; } wk+=lost; } eval(&c[b]); int tall=0; double nd=0; for(int k=0;k<M;k++){ if(need[k]>tall)tall=need[k]; nd+=need[k]; }
-    printf("%7d mastered %5d top level %3.0f | now done by a tenth: %2d asks, mean level %.1f, top %d | a creature does %.1f, length %.0f, best working %d | instructions one ask needs: mean %.1f, tallest %d\n",now,nMast,TOPLEV,nl,nl?lv/nl:0,hi,nc2/P,L/P,wk,nd/(c[b].ncan>0?c[b].ncan:1),tall); fflush(stdout); }
+    int gb=0; double gm=0; int gt=0;
+#if SW==4
+    static int gok=-1; if(gok<0)gok=gradeOk(); if(gok&&NI==8){ for(int k=0;k<M;k++) if(c[b].can[k>>6]>>(k&63)&1){ int z=gradeW(A[k].w); gm+=z; if(z>gb)gb=z; } gm/=c[b].ncan>0?c[b].ncan:1; for(int k=0;k<M;k++) if(cnt[k]>P*.1){ int z=gradeW(A[k].w); if(z>gt)gt=z; } }
+#endif
+    printf("%7d mastered %5d top level %3.0f | now done by a tenth: %2d asks, mean level %.1f, top %d | a creature does %.1f, length %.0f, best working %d | instructions one ask needs: mean %.1f, tallest %d | grade: mean %.1f, hardest %d, hardest done by a tenth %d\n",now,nMast,TOPLEV,nl,nl?lv/nl:0,hi,nc2/P,L/P,wk,nd/(c[b].ncan>0?c[b].ncan:1),tall,gm,gb,gt); fflush(stdout); }
   return 0; }
