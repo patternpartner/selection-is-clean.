@@ -8,3 +8,15 @@ Pair F8: two fresh `#long` fields from founders, side by side, five legs of 21 m
 A universe that dies out during the pair (its generation falls) is said, and the lines are read on the other two; two such, and the pair is run again.
 All four: ships where circuits run, saved circuits carried over as one chromosome. Any fails: not shipped, no other number of chromosomes tried in the field.
 What it would show: that sex pays here because of copying errors, in a world where nothing was told to prefer it. What it would not: harder skills, or growth without end (the model levels off, later and 1.5x higher).
+
+## RULED 25 Dec 11:38 UTC: FAILS on lines 1 and 2, not shipped
+| leg | generation A / B | things held A / B | ratio | grade sum ratio |
+|---|---|---|---|---|
+| 1 | 54 / 33 | 14.8 / 6.1 | 0.41 | 0.16 |
+| 2 | 78 / 56 | 21.2 / 19.1 | 0.90 | 0.53 |
+| 3 | 96 / 75 | 25.7 / 26.3 | 1.02 | 0.64 |
+| 4 | 114 / 90 | 29.3 / 34.7 | 1.19 | 0.77 |
+| 5 | 132 / 105 | 32.2 / 40.1 | 1.24 | 0.85 |
+
+1. 1.24x (1.3 asked), above in all three (1.29, 1.50, 1.07): fails. 2. Grade sum 0.85x (1.1 asked): fails. 3. B leg 5 over leg 3 1.52: holds. 4. No dearer with circuits than without: holds. No universe died out.
+**What the model missed**: B goes through four fifths of A's generations in the same time. The model replaces everybody at once; in the engine parents live on, and a child of two parents beats them less often while most chromosomes are still empty.
