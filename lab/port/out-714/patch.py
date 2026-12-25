@@ -7,7 +7,7 @@ r("const TASK_ASK=TASK_OPEN?","""/* #714: TASK_ASKRG=4 - REGIONS THAT ASK FOR DI
    taken again every ASK_EV ticks); a creature belongs to the region it is born in, for life. Each region keeps an ask list of its own, grown out of what a tenth of ITS creatures can do, and a circuit's parent is the most able of ASK_SEX askers of the region, or with
    odds ASK_MIG of any. A quarter of the creatures learns nearly as much a head as all of them do, so four kinds cost each creature little. A universe saved with one list deals it out, each ask to one region. Reads positions, moves nothing: the world of words does not
    see it. 1: one list, as #704 shipped it. */
-const ASK_RG=(__tk('__TASK_ASKRG',"""+DEF+""")|0)>1?4:1, ASK_MIG=__tk('__TASK_ASKMIG',20)/1000; let askCut=null, askDonG=-1;
+const ASK_RG=(__tk('__TASK_ASKRG',"""+DEF+""")|0)>1?4:1, ASK_MIG=__tk('__TASK_ASKMIG',0)/1000; let askCut=null, askDonG=-1;
 const TASK_ASK=TASK_OPEN?""")
 r("aGen=new Uint16Array(ASK_ON?CAP:0);","aGen=new Uint16Array(ASK_ON?CAP:0), aRg=new Uint8Array(ASK_ON?CAP:0);")
 r("const askW=new Uint32Array(ASK_M*8), askL=new Int16Array(ASK_M), askOn=new Uint8Array(ASK_M), askMast=new Int32Array(ASK_M), askAt=new Map(), askKnown=new Set(), askPW=[], askPL=[];",
