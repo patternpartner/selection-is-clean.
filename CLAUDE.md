@@ -772,7 +772,7 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   that rules ALL copying change evolves to no change and ends evolution. **`#706`**: paying the rare makes two kinds in every universe, at a tenth of each creature's skills: failed, not built.
   **`#708`: LOOK AT THE FIELD, not only its counts.** One phone universe in three had packed its 1,700 creatures into a white dot (they find as much there). The drawing now frames the living, exact and 1.12x faster there; `VIEW_FIT=0` is the old picture.
   **`#710`: asking only for HARDER things (graded, paid by grade, stale asks dropped, own outputs readable) climbed in the model on 5 of 6 unseen seeds; in a field it rose to 2-3x today's hardest shared skill within an hour and STOOD: failed, not built.** Do not retry height in circuits by tuning the asks.
-  **`#711`: a universe can die out and refill between two readings** (here during a law trial of MET_RENT 0.069): read the circuits' generation, not the number alive. Circuits now have a germline (`TASK_ASKSEED`), so a reseed keeps the organism.
+  **`#711`: a universe can die out and refill between two readings** (why is not known: the log row naming a law is written BY the extinction, #811a): read the circuits' generation, not the number alive. Circuits now have a germline (`TASK_ASKSEED`), so a reseed keeps the organism.
 
 ## Every session removes or proves something — not only adds
 
