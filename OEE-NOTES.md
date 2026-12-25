@@ -36682,3 +36682,39 @@ Registration `lab/port/out-717/PREREG.md` (with the amendment from my ruler atta
 | 5 | 30.0 / 52.9, 1.76 (2.06 / 1.91 / 1.47) | 1.59 (1.73 / 1.82 / 1.33) | 1.39 | 2.28 / 2.20 / 2.42 |
 Leg 5, the six lines on this pair: 1 held 1.76x, and less chance 1.69x (1.98 / 1.82 / 1.40), above 3 of 3 both ways (chance-held 3.5-5.6 a creature in A, 8.9-10.4 in B); 2 things 1.59x; 3 grade 1.39x; 4 home/away 2.20-2.42, 3 of 3 (shuffled 0.99-1.02); 5 list-free above grade 2 1.58x (raw 1.70x), grade 1.46x; 6 circuits 0.052-0.065% of a tick, 2.98-4.55% of a gzipped save as x-B writes it and 1.36-1.64% rewritten through x-C (the world identical on reopen).
 Beside, no line: B's circuits are 2.1x longer (387-476 instructions against 150-234) and hold 0.75x as much per instruction (12.6 against 16.8 per 100): B's creatures do more because they carry more, not because each instruction does more. Chance accounts for 17-19% of B's held and 14% of A's, so the faithful circuits' gain survives it (1.69x). The ruling, with F12, is the engine session's.
+
+## #715 — KINDS THAT NEED EACH OTHER: they come to, and gain nothing by it (model only, not built) (`lab/port/out-715/design1-4.txt`, `asks2.c BUY`)
+- **Idea.** Each region has shelves holding things another region can do, and a circuit may read a shelf in place of making the thing itself. A shelf empties when its makers lose the skill.
+- **They do come to lean on each other**: with asks that join one region's things to another's, shutting the shelves took 28-39% of a creature's skills (2 seeds). But a universe did no more than without shelves (138-147 different things against 133-163, and 182-230 with four kinds left alone).
+- **A cheat that looked like the best result of the day.** With asks that must get harder and a region's OWN things on its shelves, difficulty rose 3-4x over the same world without shelves and was still speeding up at 6,000 steps. With the shelves shut the creatures could do nothing at all, which gave it away: a thing was read off the shelf and handed back as one's own, so it stayed alive with nobody making it. With the rule that a thing must be made out of OLDER things (`DAG=1`) the gain is gone (2,195-2,662 against 2,533-3,892). **When a store feeds the makers who fill it, ask who really makes each thing.**
+
+## #716 — KINDS THAT SPLIT AND DIE OUT BY THEMSELVES: worse than four fixed ones (model only, not built) (`design5-7.txt`, `asks2.c TREE SPL INV`)
+- More kinds, more things, each creature less able: 2, 4, 8, 16, 32 fixed regions do about 165, 262, 394, 538, 575 different things on equal heads (3 seeds, 3,000 steps) and a creature holds 71, 64, 59, 49, 43.
+- A universe that begins as one kind and splits whenever a kind has learned 15 things reaches 15-16 kinds, but does 303 and 340 different things where 16 fixed regions do 541 and 472, and a creature holds less (45 against 50). What was learned together is repeated in every branch.
+- Kinds that take land from poorer neighbours fall back to two to four: 91-118 things. Selection among kinds costs variety and buys no skill.
+- **Two parents inside regions** (`design8.txt`): a creature holds 1.27x more by 3,000 steps, the universe does no more different things and they are easier. #713 stays closed.
+
+## #717 — FEWER COPYING ERRORS AND MORE TO WORK WITH: everything asked of the world held, and it FAILED on how a save is written (`lab/port/out-717/PREREG.md`)
+- **Why.** A circuit is rewritten at 0.008 an instruction at each birth; at 300 instructions that is two to three errors a birth. New: 0.0008, a new instruction in 40% of births for 20%, a run copied inside the circuit in 20% for 5%, longest circuit 2,000 for 1,000. Not #707 again, which changed the error rate alone.
+- **Model** (seeds 121-126, unseen, 750 steps): held 1.79x, different things 1.60x, grade 1.48x, home over away 2.8. In the model half of that material without the fidelity gives 1.2x, the fidelity without the material 1.1-1.2x, both 1.8-1.9x (`out-715/design10.txt`).
+- **F11** (one pair of fresh phone fields, leg 5, 105 minutes): held 1.87x, and 1.79x after taking off what random circuits of the same length hold (the measuring session's control: 13-20% of what is held is chance); different things on equal heads 1.68x, 3 of 3; grade 1.80x; home over away 2.2-2.5. The circuits are 2.6x longer and do FEWER things an instruction (12.3 against 17.2 a hundred): able to carry more, not better made.
+- **Time**: circuits measured by themselves are 0.06-0.11% of a tick with the new rates (0.05% today, `ask-cost.js`). #707 and #714 judged their cost by racing two fields, and #707 was refused by 0.006 on such a race. **Time the part, do not race the whole.**
+- **Space failed it**: 13.3% of a gzipped snapshot in one universe of three, limit 10%. The table was base64 in row order, where gzip cannot see that relatives are alike, and after a reload held identical circuits separately (1,643 entries for 1,358 circuits). Each once, as hex, sorted: 1.4-3.5%, world identical. Ruled as registered (failed); #718 asks again on two pairs nobody had read.
+
+## #718 — CIRCUITS COPIED MORE FAITHFULLY AND GIVEN MORE TO WORK WITH: SHIPPED in the phone world (`lab/port/out-717/PREREG-2.md`)
+- **#717's rates with circuits written properly in a save** (each once, hex, sorted), decided on two pairs of fresh fields nobody had read (F12 here, N5 on the measuring host), read by a script written beforehand. At leg 5, 105 minutes, pooled, B over A:
+
+| | pooled | F12 | N5 | needed |
+|---|---|---|---|---|
+| skills a creature holds | 1.77 | 1.78 | 1.76 | 1.35 |
+| the same less what chance holds | 1.69 | 1.69 | 1.69 | 1.35 |
+| different things a universe does | 1.71 | 1.84 | 1.59 | 1.2 |
+| their grade | 1.52 | 1.67 | 1.39 | 1.0 |
+| put out, asked for or not, above grade 2 | 1.76 | 1.95 | 1.58 | 1.15 |
+
+  Above in 6 of 6 universes on each; home over away 2.2-3.2. F11, seen and not counted, said the same.
+- **#714 cost a creature a fifth of its skills to have four kinds; this more than gives it back.**
+- What it is NOT: better made circuits. They are 2-2.6x longer and do about a quarter fewer things an instruction. Their line is also 9-13% more generations deep at the same time (163 for 144, 194 for 178); I did not separate that from the copying.
+- `TASK_ASKMU` .8 (was 8), `TASK_ASKINS` 400 (200), `TASK_ASKDUP` 200 (50) restore with the old numbers; the longest circuit is 2,000 (1,000, no knob). Digests unchanged (f9d43fa9, f1990f64): the world of words does not feel circuits. Old saves open. substrate-test 264/0 at 900, 40 and FOUND=0; noerror, pop, codec, roundtrip, browser, phone-default 6/0, slot-test 15/0. smoke.sh not run.
+- **To look at**: each kind's seed head has its own tint now and its lines grow fainter as it grows (`lab/port/out-717/field.jpg`, leg 5 of F12).
+- Open: seven more legs (#819). The model reaches a length of 1,000 at about 2,000 steps and slows; nobody has seen a field there.
