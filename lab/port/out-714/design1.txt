@@ -1,0 +1,42 @@
+SEED=1 RG=1     100 home 32.3 away 0.0 | universe does 42 (a tenth of a region), grade sum 273 mean 6.5 | mastered ever 67 top 8 | length 168
+SEED=1 RG=1     200 home 53.2 away 0.0 | universe does 63 (a tenth of a region), grade sum 446 mean 7.1 | mastered ever 104 top 9 | length 319
+SEED=1 RG=1     300 home 68.0 away 0.0 | universe does 80 (a tenth of a region), grade sum 612 mean 7.7 | mastered ever 124 top 9 | length 397
+SEED=1 RG=2     100 home 12.8 away 0.3 | universe does 39 (a tenth of a region), grade sum 156 mean 4.0 | mastered ever 46 top 7 | length 92
+SEED=1 RG=2     200 home 20.0 away 0.8 | universe does 53 (a tenth of a region), grade sum 208 mean 3.9 | mastered ever 65 top 7 | length 149
+SEED=1 RG=2     300 home 25.4 away 1.1 | universe does 64 (a tenth of a region), grade sum 245 mean 3.8 | mastered ever 83 top 7 | length 203
+SEED=1 RG=4     100 home 6.6 away 0.2 | universe does 29 (a tenth of a region), grade sum 67 mean 2.3 | mastered ever 44 top 5 | length 77
+SEED=1 RG=4     200 home 8.9 away 0.5 | universe does 40 (a tenth of a region), grade sum 103 mean 2.6 | mastered ever 61 top 5 | length 121
+SEED=1 RG=4     300 home 9.3 away 0.5 | universe does 40 (a tenth of a region), grade sum 117 mean 2.9 | mastered ever 82 top 5 | length 172
+SEED=1 RG=4 MIG=.02     100 home 6.9 away 2.4 | universe does 31 (a tenth of a region), grade sum 77 mean 2.5 | mastered ever 53 top 5 | length 122
+SEED=1 RG=4 MIG=.02     200 home 9.4 away 3.3 | universe does 44 (a tenth of a region), grade sum 98 mean 2.2 | mastered ever 72 top 5 | length 216
+SEED=1 RG=4 MIG=.02     300 home 9.7 away 4.0 | universe does 48 (a tenth of a region), grade sum 123 mean 2.6 | mastered ever 85 top 5 | length 280
+SEED=1 RG=4 MIG=.1     100 home 4.6 away 3.0 | universe does 22 (a tenth of a region), grade sum 54 mean 2.5 | mastered ever 29 top 6 | length 116
+SEED=1 RG=4 MIG=.1     200 home 7.4 away 4.4 | universe does 33 (a tenth of a region), grade sum 120 mean 3.6 | mastered ever 50 top 6 | length 184
+SEED=1 RG=4 MIG=.1     300 home 8.6 away 4.6 | universe does 41 (a tenth of a region), grade sum 161 mean 3.9 | mastered ever 68 top 7 | length 241
+SEED=1 RG=4 TRADE=1     100 home 9.7 away 0.5 | universe does 44 (a tenth of a region), grade sum 108 mean 2.5 | mastered ever 56 top 7 | length 83
+SEED=1 RG=4 TRADE=1     200 home 17.9 away 0.9 | universe does 77 (a tenth of a region), grade sum 233 mean 3.0 | mastered ever 108 top 7 | length 151
+SEED=1 RG=4 TRADE=1     300 home 21.7 away 0.9 | universe does 95 (a tenth of a region), grade sum 313 mean 3.3 | mastered ever 130 top 7 | length 192
+SEED=1 RG=4 TRADE=1 MIG=.02     100 home 13.2 away 0.6 | universe does 60 (a tenth of a region), grade sum 255 mean 4.2 | mastered ever 69 top 6 | length 99
+SEED=1 RG=4 TRADE=1 MIG=.02     200 home 20.7 away 1.0 | universe does 92 (a tenth of a region), grade sum 427 mean 4.6 | mastered ever 102 top 6 | length 164
+SEED=1 RG=4 TRADE=1 MIG=.02     300 home 26.7 away 1.0 | universe does 118 (a tenth of a region), grade sum 547 mean 4.6 | mastered ever 139 top 6 | length 213
+SEED=2 RG=1     100 home 31.4 away 0.0 | universe does 44 (a tenth of a region), grade sum 277 mean 6.3 | mastered ever 75 top 8 | length 173
+SEED=2 RG=1     200 home 49.0 away 0.0 | universe does 59 (a tenth of a region), grade sum 356 mean 6.0 | mastered ever 99 top 9 | length 290
+SEED=2 RG=1     300 home 60.6 away 0.0 | universe does 76 (a tenth of a region), grade sum 461 mean 6.1 | mastered ever 119 top 9 | length 353
+SEED=2 RG=2     100 home 12.4 away 0.4 | universe does 27 (a tenth of a region), grade sum 70 mean 2.6 | mastered ever 53 top 5 | length 78
+SEED=2 RG=2     200 home 18.0 away 1.1 | universe does 39 (a tenth of a region), grade sum 101 mean 2.6 | mastered ever 65 top 5 | length 128
+SEED=2 RG=2     300 home 23.4 away 1.6 | universe does 54 (a tenth of a region), grade sum 137 mean 2.5 | mastered ever 76 top 5 | length 191
+SEED=2 RG=4     100 home 6.7 away 0.2 | universe does 31 (a tenth of a region), grade sum 61 mean 2.0 | mastered ever 43 top 5 | length 71
+SEED=2 RG=4     200 home 10.4 away 0.5 | universe does 43 (a tenth of a region), grade sum 88 mean 2.0 | mastered ever 66 top 5 | length 126
+SEED=2 RG=4     300 home 11.0 away 0.6 | universe does 47 (a tenth of a region), grade sum 96 mean 2.0 | mastered ever 74 top 5 | length 169
+SEED=2 RG=4 MIG=.02     100 home 5.9 away 2.2 | universe does 26 (a tenth of a region), grade sum 54 mean 2.1 | mastered ever 42 top 4 | length 127
+SEED=2 RG=4 MIG=.02     200 home 9.2 away 3.7 | universe does 40 (a tenth of a region), grade sum 83 mean 2.1 | mastered ever 59 top 4 | length 215
+SEED=2 RG=4 MIG=.02     300 home 10.4 away 3.9 | universe does 45 (a tenth of a region), grade sum 99 mean 2.2 | mastered ever 70 top 4 | length 292
+SEED=2 RG=4 MIG=.1     100 home 5.6 away 3.8 | universe does 28 (a tenth of a region), grade sum 59 mean 2.1 | mastered ever 35 top 4 | length 144
+SEED=2 RG=4 MIG=.1     200 home 8.8 away 6.1 | universe does 38 (a tenth of a region), grade sum 88 mean 2.3 | mastered ever 52 top 4 | length 241
+SEED=2 RG=4 MIG=.1     300 home 11.5 away 7.8 | universe does 49 (a tenth of a region), grade sum 104 mean 2.1 | mastered ever 58 top 5 | length 287
+SEED=2 RG=4 TRADE=1     100 home 13.2 away 0.5 | universe does 61 (a tenth of a region), grade sum 189 mean 3.1 | mastered ever 80 top 7 | length 115
+SEED=2 RG=4 TRADE=1     200 home 21.3 away 0.8 | universe does 93 (a tenth of a region), grade sum 317 mean 3.4 | mastered ever 117 top 7 | length 168
+SEED=2 RG=4 TRADE=1     300 home 25.3 away 0.8 | universe does 108 (a tenth of a region), grade sum 375 mean 3.5 | mastered ever 144 top 7 | length 218
+SEED=2 RG=4 TRADE=1 MIG=.02     100 home 14.4 away 0.6 | universe does 64 (a tenth of a region), grade sum 248 mean 3.9 | mastered ever 100 top 7 | length 113
+SEED=2 RG=4 TRADE=1 MIG=.02     200 home 21.3 away 0.9 | universe does 96 (a tenth of a region), grade sum 378 mean 3.9 | mastered ever 138 top 7 | length 173
+SEED=2 RG=4 TRADE=1 MIG=.02     300 home 25.4 away 1.2 | universe does 117 (a tenth of a region), grade sum 508 mean 4.3 | mastered ever 164 top 7 | length 232
