@@ -7,3 +7,4 @@ The first experiment failed at leg 5 and stays failed. This one asks a different
 4. FREE, as before, on the leg-10 saves; circuits at most 10% of a gzipped snapshot.
 **And a second pair decides with it**: fresh fields, ten legs, on the measuring session's host, the same four lines. Ships only if BOTH pairs hold all four. If F8 fails at leg 10 the second pair is not run (or is stopped), #713 is closed, and nothing about chromosomes is tried in the field again.
 Two passes are asked because the horizon was chosen after the first look.
+Readings agreed with the measuring session before its leg 1 (11:39 UTC), for both pairs: means of the three universes, "above in all three" for line 1 only; line 4 the mean of three on/off ratios and the 10% in every B universe; a universe whose generation falls in either arm is set aside, two such is undecided and the pair is run again.
