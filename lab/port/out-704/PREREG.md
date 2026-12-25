@@ -31,3 +31,4 @@ file has said since #438 that organisms do not grow and need not (about 16 instr
 
 ## RULED 25 Dec 00:52 UTC: ALL FOUR LINES HOLD. SHIPPED in the phone world (engine.html fbf3dbbe6005, sha1 697669b90558; TASK_ASK=0 restores bb358990a8f6's world)
 - Line 3 on the shipping build, speed 2: creature-ticks 1.010, ticks 1.009, new 0.978, deep 0.998 (one pair, F5's arm A after leg 10; the drawing is in it, line 4).
+- **RULED (#808, 03:52 UTC): 1 HOLDS** (leg 20 / leg 10 1.386; 62.9 / 69.3 / 71.9 against 55.6 / 59.3 / 65.2 at leg 15): "still growing at seven hours". **2 HOLDS**: 6.70 / 4.06 / 4.94% at leg 20, rising from about 3%.

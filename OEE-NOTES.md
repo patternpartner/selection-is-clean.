@@ -36438,8 +36438,8 @@ pick was made on that ruler and is weaker for it. Ruled by the engine session.
 ## #704 — ORGANISMS THAT GROW, BESIDE THE WORLD OF WORDS: SHIPPED in the phone world (`TASK_ASK` 1 where `TASK_NMAX` <= 9) (`lab/port/out-704/`)
 Until now nothing a creature inherits got bigger by being selected: programs sit near 16 instructions at every age (#438, #690) and the depth is in the words passed between them. Each creature now also inherits a circuit of its own, run once at birth on the
 bare inputs. The world asks for particular functions, and when a tenth of the living can do two it asks for the two put together. A newborn's program comes from the earner, as before; its circuit from the most able of seven asking for a birth that tick.
-- **They grow for as long as measured (3.5 hours)**: asks held a creature 31 / 33 / 48 at leg 5 to 44 / 47 / 64 at leg 10 (F5, 1.38x), 30 / 36 / 47 to 45 / 46 / 56 (N5, 1.30x), six of six universes still above leg 8. Slowing: about 10% a leg, then 5%. A
-  seven-hour run on N5's fields (measuring session) decides whether the notes may say more.
+- **They grow for as long as measured (3.5 hours)**: asks held a creature 31 / 33 / 48 at leg 5 to 44 / 47 / 64 at leg 10 (F5, 1.38x), 30 / 36 / 47 to 45 / 46 / 56 (N5, 1.30x), six of six universes still above leg 8. Slowing: about 10% a leg, then 5%. They
+  are **still growing at seven hours** (#808, N5's fields, legs 11-20): 49.1 at leg 10, 60.0 at leg 15, 68.0 at leg 20 (1.39x; 1.15x asked), every universe above its own leg 15; the gain a leg is slowing. Circuits are 4-7% of a stored snapshot by then.
 - **It is selection**: the same circuits handed on by a random asker hold 0.3-0.95 at leg 3 against 24-40.
 - **It costs nothing**: digests equal the engine before at 5 and 8 inputs and without TASKS; creature-ticks 1.010x; circuits are about 3% of a stored snapshot at leg 10. Reloads are exact.
 - **What it does not do.** It does not touch the words, so a universe finds nothing more for it: ranked into births it cost 8% (#701), and as raw material for the words it failed on count and on structure (#702, #703). And creatures come to do MORE things,
