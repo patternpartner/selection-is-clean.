@@ -36397,3 +36397,12 @@ bitset, it matched an unhooked copy at tick 1,000 (19 / 19 established) and was 
 
 ## #704 — ORGANISMS THAT GROW, AT NO COST (registered, running) (`lab/port/out-704/`)
 Arm A of the same pairs: circuits with their own parent, fed back into nothing, the world of words byte for byte today's.
+
+## #705 — WHAT STOPS SKILLS GETTING HARDER? (model only; #806 ran it; failed, nothing built) (`lab/port/bench/asks2.c`, `lab/port/out-705/`)
+My reading: every ask is a function of eight inputs, and few of those need a big circuit, so the space is the lid. **Wrong**: functions of 16 and 32 inputs came out LESS tall (27, 17, 9 instructions). What raised that number 4.5x was letting a creature
+read back what it had already put out (REUSE=1).
+- **But that number was the program's, not the function's.** An ask was called tall by how many instructions its loss touches. With reuse a roundabout chain counts in full. Before any decision run was seen I added the engine's own grade of each function,
+  read from its truth table. On six unseen seeds the paid arm's hardest function graded 12-32 (a coin flip is 234), flat after the first third, at least 1.5x today's on 3 of 6 (5 needed): FAILED. The arm where nobody is paid grew chains just as long with
+  functions of grade 0-2.
+- **A complexity measured on the program rises by drift; measure the thing the program makes.** The same trap as #689 (idle is not useless) from the other side.
+- So #704 keeps its limit: creatures come to do more things, not harder ones. No more on height in this design.
