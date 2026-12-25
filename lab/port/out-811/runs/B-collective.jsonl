@@ -4,3 +4,5 @@
 {"t":200,"alive":952,"births":1638,"dP":0,"dA":678,"dE":0,"prey":131,"law":1.2,"metMoved":1,"trial":0,"errs":0}
 {"t":300,"alive":614,"births":1638,"dP":0,"dA":1016,"dE":0,"prey":190,"law":1.2,"metMoved":1,"trial":0,"errs":0}
 {"t":400,"alive":370,"births":1638,"dP":0,"dA":1260,"dE":0,"prey":223,"law":1.2,"metMoved":1,"trial":0,"errs":0}
+{"t":500,"alive":532,"births":1963,"dP":0,"dA":1423,"dE":0,"prey":283,"law":1.2,"metMoved":1,"trial":0,"errs":0}
+{"t":600,"alive":427,"births":1963,"dP":0,"dA":1528,"dE":0,"prey":339,"law":1.2,"metMoved":1,"trial":0,"errs":0}
