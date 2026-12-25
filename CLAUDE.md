@@ -763,6 +763,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   askers) and grows beside today's world at no cost, 18-32 things a creature in two hours. Fed back as INPUT it gave count 0.95x and 0.89x, structure under an
   eighth of noise 1.9x and 2.2x: failed the count rule it was registered on, not shipped. **`#703`: on structure, from founders, it failed too** (count 0.77x, deep 0.79x,
   deepest 1.02x): the lead was a second hour, not a level. Own skills as raw material are closed.
+  **`#704`: ORGANISMS THAT GROW, SHIPPED IN THE PHONE WORLD (`TASK_ASK` 1 where `TASK_NMAX` <= 9).** Those circuits beside today's world, drawn as a seed head in each universe. Skills a creature holds 1.38x and 1.30x between
+  two and three and a half hours, 6 of 6 universes still rising, a random parent's line holds a fiftieth, ticks 1.01x, digests unchanged; `TASK_ASK=0` restores. They come to do MORE things, not harder, and the words are no richer.
+  **`#705`: reuse made circuits 4.5x longer and the functions no harder: a complexity read off the program rises by drift** (nobody paid: as long, grade 0-2). Measure what the program makes. **`#cleanart` is on in every field universe**: a drawing that obeys it is never seen.
 
 ## Every session removes or proves something — not only adds
 
@@ -886,13 +889,13 @@ within one machine (two containers run at different speeds); messages only for w
   run twice. Both are fixed. **The general rule, which this file broke in its own setup steps: an env
   var with no line in `KNOBS` and no `applyKnobs` call is not a control, it is a no-op that reads
   like one.**
-- `./smoke.sh` — boots every rig briefly (`SLICE=k/n` runs one slice, so a full pass fits three 30-minute launches). `slot-test`, `layers-test` and `collective-test` drive a
+- `bash smoke.sh` (it has no execute bit; `./smoke.sh | tail` prints nothing and exits 0) — boots every rig briefly (`SLICE=k/n` runs one slice, so a full pass fits three 30-minute launches). `slot-test`, `layers-test` and `collective-test` drive a
   real browser and are the only things that catch anything about the field's layout or its controls.
   **`browser-test` and `collective-test` print SKIP and exit 0 when they cannot load playwright, and `smoke.sh` counts that as
   ok.** `#377`: after a container image update (chromium-1194 became 1243, and `playwright-core` left `NODE_PATH`), ten browser
   rigs failed and these two "passed" without running. All twelve now fall back to `require('playwright')` and to the
   `/opt/pw-browsers/chromium` symlink. If a smoke pass shows those two as ok, grep their output for SKIP before believing it.
-- **`layers-test` has two timing rows that fail alone on `main` (`#395`).** "A dark universe ticks faster than a lit one" failed
+- **`layers-test` has two timing rows (a third, "slower than the surface", since #704) that fail alone on `main` (`#395`).** "A dark universe ticks faster than a lit one" failed
   2 of 3 runs on the engine before `#395` and 2 of 5 after; "the second layer runs slower than the first" sits on its 1.4x line
   (45-50 ticks against 32-36). Run it alone three times and A/B against the previous engine before believing either colour.
 - **A field launch of 1,800 s does not fit the 30-minute job limit; 1,500 s does (`#396`).** One pair of fields per launch.

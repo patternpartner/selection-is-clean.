@@ -17,3 +17,9 @@
   `asks2.c` now also prints the GRADE of what is done: the engine's own measure of a function, read from its truth table and blind to the program (a coin flip is 234). Output otherwise unchanged (md5).
 - **HARDER THINGS now needs both**, on the hardest grade done by a tenth of the living: mean of tenths 8-10 at least 1.2x tenths 3-5 on 5 of 6 seeds, and at least 1.5x today's (SW=4 NI=8 REUSE=0) over tenths 8-10 on 5 of 6; beside the two TALLEST lines and
   the ten things. TALLEST passing and grade failing means longer ways round to easy things: a fail, and said so.
+
+## RULED 25 Dec 00:18 UTC (#806, seeds 51-56): FAILS. Height is closed for this design; #704's claim stays "more, not harder"
+- Tallest: going on 3 of 6 (5 needed), 1.5x today's 6 of 6. Grade: going on 3 of 6, 1.5x today's 3 of 6. Does at least ten: 6 of 6 (57-81, today's 106-114).
+- **The unpaid arm settles what TALLEST reads**: with nobody paid, REUSE=1 climbs as tall as the paid pick (81-170 against 96-151) while its functions grade 0-2. Chain length, not height. #801 and #802 were ruled on labels and TALLEST; both failed anyway, so no ruling changes.
+- By grade the hardest function a tenth of the living do sits at 12-32 of a coin flip's 234, flat from the third or fourth tenth, in both arms.
+- The branch "1.5x taller, look once more with SW=32" is not taken: it was meant for height, and what passed at 1.5x is chain length.

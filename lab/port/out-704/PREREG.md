@@ -10,3 +10,24 @@ file has said since #438 that organisms do not grow and need not (about 16 instr
 4. SEEN: it is drawn. A viewer can see that a universe's creatures have grown between one hour and the next, without a panel, and drawing it costs under 2% of ticks.
 - All four: ships as the phone world's default (`TASK_ASK=0` restores).  1 fails: a first-hours climb, not growth; kept as a draft, not shipped.  2 fails: drift; removed.  3 or 4 fails: mended if it is speed, size or drawing, and read again.
 **The claim if it ships, in full**: inherited, selected growth in the number of different functions an organism does for as long as measured (3.5 hours). NOT that any one thing gets harder (#802: it does not), and NOT that the words get any richer for it.
+
+## Results as they come (nothing ruled until all four lines are in)
+- Line 1, F5's arm A: asks held 31.1 / 33.0 / 48.0 at leg 5, 38.7 / 42.1 / 59.7 at leg 8, 43.6 / 47.3 / 64.3 at leg 10: 1.38x, three of three above leg 8. HOLDS for F5; N5 to come.
+- Line 3, digests equal at 5 and 8 inputs (f828ee74, f9d43fa9). Speed, both from copies of F5's arm A after leg 10, `x-draw.html` over the shipped engine: creature-ticks 1.013, ticks 1.018, new 0.995, deep 0.996 (this includes the drawing, line 4's cost).
+  Snapshot as it is stored (gzipped): 1.018 / 1.028 / 1.045x, before the lifetime record that is stored beside it, which only lowers the ratio. Ungzipped 1.09-1.14x.
+- Line 4: drawn, `drawing.png`. The first version obeyed `#cleanart`, which every field universe runs under, and never showed in a field.
+- **A flaw in the speed leg above, found while building the shipping version**: `x-draw.html` holds the birth price (its law range is 0.25-0.25, for paired runs; #658) and the shipped engine leaves it to the cosmos, so the two were not the same world over
+  hours. `x-ship.html` (`build.py`, sha1 0aea36c63c08) gives the law back, drops what #701-#703 tried (skill ranked into births, own skills in INPUT) and is on only where a world stops at nine inputs or fewer. Line 3's speed is read again on it
+  ("speed 2", same saved field, cores swapped) and that reading is the one that rules; digests and a reload are read on it too.
+- Line 2, leg 1: random asker 0.33 / 0.34 / 0.46 and 0.29 / 0.31 / 0.22 asks held, against F5's 12.6 / 11.9 / 21.6 at the same leg.
+- **LINE 1 HOLDS in both pairs.** N5's arm A: 30.5 / 35.5 / 47.3 at leg 5, 39.5 / 42.3 / 54.0 at leg 8, 44.5 / 46.5 / 56.2 at leg 10: 1.300x (leg 10 rerun from leg 9's profiles after a container restart, on a slower host). Six of six universes above leg 8.
+  It slows: about 5% a leg over legs 8-10 against about 10% over legs 4-6, in part because a field's ticks a leg fall.
+
+## The horizon (registered 25 Dec 00:19 UTC, before leg 11; measuring session, N5's arm A alone, legs 11-20)
+1. Asks held at leg 20 at least 1.15x leg 10 (mean of three universes) and no universe lower at 20 than at 15: the notes may say "still growing at seven hours". Otherwise the claim is cut to the leg where growth stopped. It does not decide whether #704 ships.
+2. If the circuits are over 10% of a gzipped snapshot at leg 20 in any universe, the longest circuit allowed is cut before it stays shipped.
+- **LINE 2 HOLDS**: a random asker's circuit, leg 3: 0.45 / 0.71 / 0.95 and 0.42 / 0.30 / 0.33 asks held, against F5's 23.6 / 25.8 / 39.5 (a tenth was allowed; it is a fiftieth).
+- `x-ship.html` (0aea36c63c08): digests equal the shipped engine's with TASKS at 5 inputs (f828ee74), at 8 inputs (f9d43fa9; seed 5 to 1,500 ticks 7657d808) and without TASKS (f1990f64); a reload brings back 1,657 of 1,657 circuits exactly.
+
+## RULED 25 Dec 00:52 UTC: ALL FOUR LINES HOLD. SHIPPED in the phone world (engine.html fbf3dbbe6005, sha1 697669b90558; TASK_ASK=0 restores bb358990a8f6's world)
+- Line 3 on the shipping build, speed 2: creature-ticks 1.010, ticks 1.009, new 0.978, deep 0.998 (one pair, F5's arm A after leg 10; the drawing is in it, line 4).
