@@ -1,0 +1,3 @@
+A-L13-collective   creatures 1649 generation 252 kinds 1609 | asks held 53.28 best 62 level sum 223.2 | mastered 113 top 7 held by a tenth 73 top 7 | length 323.6 best works 171 of 309
+A-L13-u0           creatures 1624 generation 308 kinds 1554 | asks held 52.94 best 57 level sum 186.2 | mastered 110 top 5 held by a tenth 58 top 5 | length 282.3 best works 144 of 289
+A-L13-u1           creatures 1688 generation 393 kinds 1661 | asks held 62.89 best 72 level sum 253.6 | mastered 136 top 7 held by a tenth 81 top 6 | length 382.2 best works 204 of 383
