@@ -22,3 +22,7 @@ file has said since #438 that organisms do not grow and need not (about 16 instr
 - Line 2, leg 1: random asker 0.33 / 0.34 / 0.46 and 0.29 / 0.31 / 0.22 asks held, against F5's 12.6 / 11.9 / 21.6 at the same leg.
 - **LINE 1 HOLDS in both pairs.** N5's arm A: 30.5 / 35.5 / 47.3 at leg 5, 39.5 / 42.3 / 54.0 at leg 8, 44.5 / 46.5 / 56.2 at leg 10: 1.300x (leg 10 rerun from leg 9's profiles after a container restart, on a slower host). Six of six universes above leg 8.
   It slows: about 5% a leg over legs 8-10 against about 10% over legs 4-6, in part because a field's ticks a leg fall.
+
+## The horizon (registered 25 Dec 00:19 UTC, before leg 11; measuring session, N5's arm A alone, legs 11-20)
+1. Asks held at leg 20 at least 1.15x leg 10 (mean of three universes) and no universe lower at 20 than at 15: the notes may say "still growing at seven hours". Otherwise the claim is cut to the leg where growth stopped. It does not decide whether #704 ships.
+2. If the circuits are over 10% of a gzipped snapshot at leg 20 in any universe, the longest circuit allowed is cut before it stays shipped.
