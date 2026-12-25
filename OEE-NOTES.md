@@ -36392,7 +36392,7 @@ INPUT). From founders, `#long`, ten legs of 21 minutes, both arms at once, two c
 3 minutes (kept as `*-leg10-cut`), and leg 10 was rerun from the surviving profiles at 23:34 on a 2.10 GHz host, same kernel. Inputs 8 in all six universes from leg 1; lowest B universe 1,515.
 | leg | B/A count | deep | deepest (z8) | creature-ticks | asks held A (coll / u0 / u1) | B |
 |---|---|---|---|---|---|---|
-| 1 | 0.865 | 0.843 | 1.336 | 0.919 | (in asks-leg1.txt) | 15.2 (u0), 18.7 (u1) |
+| 1 | 0.865 | 0.843 | 1.336 | 0.919 | 8.7 / 14.1 / 19.9 | 15.9 / 15.2 / 18.7 |
 | 2 | 0.537 | 0.669 | 1.301 | 0.644 | 18.0 / 21.7 / 31.7 | 21.5 / 19.6 / 25.4 |
 | 3 | 0.491 | 0.560 | 1.013 | 0.724 | 23.6 / 27.4 / 38.5 | 25.5 / 22.5 / 30.3 |
 | 4 | 0.531 | 0.522 | 0.763 | 0.743 | 26.9 / 33.4 / 43.8 | 28.2 / 26.6 / 34.0 |
