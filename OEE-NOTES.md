@@ -36407,6 +36407,9 @@ bare inputs. The world asks for particular functions, and when a tenth of the li
 - **It is drawn** (`askDraw`): the most able creature's circuit as a seed head in each universe, a dot an instruction, a gold dot for each thing it does, at a fixed spacing, so the head is as large as the circuit is long. The first version obeyed `#cleanart`,
   which every field universe runs under, and would never have been seen; `#441`'s bars for opened inputs obey it still, so they are hidden in a field.
 - **A flaw caught at shipping**: the arms of #701-#703 hold the birth price (its law range is one value, for paired runs), and the first speed leg compared that against an engine whose price is free. The shipping build gives the range back and was read again.
+- **Rigs**: `substrate-test` 264/0 at 40 ticks (and `FOUND=0`) and at 900; smoke 70 ok, 3 failing, none of them this change: `reach-test`'s #178 row fails on seeds 1 and 4 on both engines (one slot ran, so the two counts it compares are equal);
+  `mind-persist-test`'s HUD row timed out in the suite and passed alone (10/0); `layers-test`'s "the layers run slower than the surface" is red in 1 of 2 runs alone on the engine before and 2 of 2 on this one. That test runs the default field, where
+  `TASK_ASK` is off: about 95-127 surface ticks against 49-55, on a line near 2x. A third timing row to add to the two CLAUDE.md names. `smoke.sh` has no execute bit: run it as `bash smoke.sh`, or it fails to start and a pipeline still exits 0.
 
 ## #705 — WHAT STOPS SKILLS GETTING HARDER? (model only; #806 ran it; failed, nothing built) (`lab/port/bench/asks2.c`, `lab/port/out-705/`)
 My reading: every ask is a function of eight inputs, and few of those need a big circuit, so the space is the lid. **Wrong**: functions of 16 and 32 inputs came out LESS tall (27, 17, 9 instructions). What raised that number 4.5x was letting a creature

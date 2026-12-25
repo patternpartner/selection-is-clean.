@@ -887,13 +887,13 @@ within one machine (two containers run at different speeds); messages only for w
   run twice. Both are fixed. **The general rule, which this file broke in its own setup steps: an env
   var with no line in `KNOBS` and no `applyKnobs` call is not a control, it is a no-op that reads
   like one.**
-- `./smoke.sh` — boots every rig briefly (`SLICE=k/n` runs one slice, so a full pass fits three 30-minute launches). `slot-test`, `layers-test` and `collective-test` drive a
+- `bash smoke.sh` (it has no execute bit; `./smoke.sh | tail` prints nothing and exits 0) — boots every rig briefly (`SLICE=k/n` runs one slice, so a full pass fits three 30-minute launches). `slot-test`, `layers-test` and `collective-test` drive a
   real browser and are the only things that catch anything about the field's layout or its controls.
   **`browser-test` and `collective-test` print SKIP and exit 0 when they cannot load playwright, and `smoke.sh` counts that as
   ok.** `#377`: after a container image update (chromium-1194 became 1243, and `playwright-core` left `NODE_PATH`), ten browser
   rigs failed and these two "passed" without running. All twelve now fall back to `require('playwright')` and to the
   `/opt/pw-browsers/chromium` symlink. If a smoke pass shows those two as ok, grep their output for SKIP before believing it.
-- **`layers-test` has two timing rows that fail alone on `main` (`#395`).** "A dark universe ticks faster than a lit one" failed
+- **`layers-test` has two timing rows (a third, "slower than the surface", since #704) that fail alone on `main` (`#395`).** "A dark universe ticks faster than a lit one" failed
   2 of 3 runs on the engine before `#395` and 2 of 5 after; "the second layer runs slower than the first" sits on its 1.4x line
   (45-50 ticks against 32-36). Run it alone three times and A/B against the previous engine before believing either colour.
 - **A field launch of 1,800 s does not fit the 30-minute job limit; 1,500 s does (`#396`).** One pair of fields per launch.
