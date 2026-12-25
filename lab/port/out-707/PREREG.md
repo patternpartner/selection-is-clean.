@@ -16,3 +16,14 @@ F6 is ruled by its own lines as written. If it fails line 1, that verdict stands
 pair N, B's legs 11-20 against the horizon run's legs 11-20 (same fields, same leg-10 profile, same host, one after the other, four cores each).
 1. Things held at leg 20 at least 1.3x A's (mean), above A in all three. 2. Level sum at least 1.15x. 3. B's leg 20 at least 1.1x its own leg 15. 4. Circuits at most 10% of a gzipped snapshot at leg 20; creature-ticks over the ten legs at least 0.95x (runs one after another, so a coarser line).
 All four: `TASK_ASKMU` .8 is the default. Any fails: 0.008 stays for good and #707 is closed; there is no third reading.
+
+## F6 RULED 25 Dec 04:12 UTC: FAILS on line 1 (1.166x, 1.2 asked). 0.008 stays unless the second experiment passes
+| leg | things held, B over A | above in | levels | creature-ticks so far |
+|---|---|---|---|---|
+| 1 | 1.102 | 3 of 3 | 1.105 | 1.022 |
+| 2 | 1.121 | 3 of 3 | 1.122 | 1.007 |
+| 3 | 1.139 | 3 of 3 | 1.159 | 0.976 |
+| 4 | 1.166 | 3 of 3 | 1.201 | 0.960 |
+Line 2 holds. Line 3 reads 0.960 (0.97 asked); looked into as the rule says: **not the circuits**. The same saves timed with circuits on and off (`time.js`, twice): A's u1 288.4 and 290.5 ms a tick with, 288.4 and 289.8 without; B's u1 398.9 and 406.4 with, 400.3 and
+409.3 without. All the lost ticks are u1's, whose world of words went somewhere 1.4x dearer a tick. The two worlds of words are not the same world after a leg in a field (timing), so 0.97 on one pair asked more of it than it can say.
+The second experiment's speed line stands as registered; if it is the only one missed, the same on-and-off timing is run on its saves and reported beside it, and the line still counts as missed.
