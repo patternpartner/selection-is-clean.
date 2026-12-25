@@ -9,3 +9,5 @@ All six: ships. Any fails: #714 is closed, with no third setting.
 ## MODEL RULED 25 Dec 15:59 UTC (`decision-2.txt`): all three hold
 a. 2.39 to 4.01 with none, 6 of 6 (1.31 to 2.28 with 2%). b. 1.06x. c. 1.29x (grade 1.25x). The field pairs run.
 **Runner**: `run2.sh`, output in `F10/`; saves in f714b.
+
+**Drift, 25 Dec 16:22 UTC, before any leg-5 save** (the measuring session's question; `drift-0.txt`): the model with no exchange AND nobody paid, seeds 111-116: home over away 1.0 to 1.2, holding 1.0 to 1.7 things. Regions left alone without pay do not come apart on this measure. What this does not say: unpaid creatures can hardly do anything, so there is little for them to differ in; isolated lines that are paid would come apart in WHAT they learn even with no reason to. So a pass says: paid and kept apart, the regions become different kinds. Not that being different is itself rewarded.
