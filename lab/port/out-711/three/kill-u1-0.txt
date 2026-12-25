@@ -1,0 +1,14 @@
+restored 1608
+{"t":0,"alive":1608,"gen":217.2,"young":0,"nul":0,"held":39.49,"bad":0,"best":187,"mast":77,"errs":0,"births":0}
+{"t":125,"alive":1636,"gen":218.5,"young":0,"nul":0,"held":39.68,"bad":0,"best":187,"mast":77,"errs":0,"births":0}
+killed all but three
+{"t":250,"alive":3,"gen":215,"young":0,"nul":0,"held":42,"bad":0,"best":179,"mast":77,"errs":0,"births":0}
+{"t":375,"alive":1776,"gen":222.3,"young":2,"nul":0,"held":39.85,"bad":0,"best":182,"mast":77,"errs":0,"births":0}
+{"t":500,"alive":1643,"gen":222.3,"young":2,"nul":0,"held":39.86,"bad":0,"best":182,"mast":79,"errs":0,"births":0}
+{"t":625,"alive":1594,"gen":223,"young":2,"nul":0,"held":39.82,"bad":0,"best":182,"mast":79,"errs":0,"births":0}
+{"t":750,"alive":1659,"gen":224.2,"young":1,"nul":0,"held":39.89,"bad":0,"best":186,"mast":79,"errs":0,"births":0}
+{"t":875,"alive":1720,"gen":225.4,"young":0,"nul":0,"held":40.1,"bad":0,"best":186,"mast":79,"errs":0,"births":0}
+{"t":1000,"alive":1750,"gen":226.2,"young":0,"nul":0,"held":40.39,"bad":0,"best":186,"mast":79,"errs":0,"births":0}
+{"t":1125,"alive":1797,"gen":227,"young":0,"nul":0,"held":40.53,"bad":0,"best":187,"mast":79,"errs":0,"births":0}
+{"t":1250,"alive":1652,"gen":227.6,"young":0,"nul":0,"held":40.63,"bad":0,"best":187,"mast":79,"errs":0,"births":0}
+{"t":1375,"alive":1682,"gen":228.8,"young":0,"nul":0,"held":40.69,"bad":0,"best":187,"mast":79,"errs":0,"births":0}
