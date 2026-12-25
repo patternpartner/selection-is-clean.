@@ -10,3 +10,8 @@ Every universe is one kind of creature (#697), because the world has one job. #7
 5. NOT JUST A LONGER LIST: FOUR's universe does at least 1.5x LONG's, on 5 of 6.
 6. A GROWN WORLD: GROWN's universe does at least 1.4x ONE's at 300, on 5 of 6. Decides only what happens to saved universes: fails, and they stay one region.
 1 to 5 hold: a field pair of its own registration (if #814 finds that creatures mostly stay where they are born; if not, a region has to be inherited and the model is asked again). Any fails: not built.
+
+## RULED 25 Dec 13:43 UTC: ALL SIX HOLD (`rule-model.py`, `decision.txt`)
+1. 2.32 to 3.09x, 6 of 6. 2. Grade sum 2.97x. 3. A creature does 0.94x at home (0.88 to 1.00). 4. Home over away 1.56 to 2.30, 6 of 6. 5. Over one region with a list four times as long 1.59 to 2.44x, 6 of 6. 6. A grown world split at generation 100 1.51 to 1.82x, 6 of 6 (a creature's own count halves, because it is now paid for a quarter of the old list).
+
+**The ruler checked after the ruling** (`same-heads.txt`): "a tenth of a region" is 43 creatures and "a tenth of the universe" 170, so part of the 2.5x was an easier bar. With the same 43 creatures asked in every arm: FOUR over ONE 2.06x (1.70 to 2.30), 6 of 6 above; over LONG 1.45x (1.24 to 1.74); with 170 asked everywhere 2.5x. The effect stands; the field is read on equal heads.

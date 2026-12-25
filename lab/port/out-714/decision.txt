@@ -1,0 +1,72 @@
+SEED=101 RG=1 M=512     100 home 38.0 away 0.0 | universe does 51 (a tenth of a region), grade sum 168 mean 3.3 | mastered ever 86 top 7 | length 205
+SEED=101 RG=1 M=512     200 home 54.4 away 0.0 | universe does 69 (a tenth of a region), grade sum 239 mean 3.5 | mastered ever 124 top 7 | length 279
+SEED=101 RG=1 M=512     300 home 67.4 away 0.0 | universe does 88 (a tenth of a region), grade sum 333 mean 3.8 | mastered ever 142 top 7 | length 353
+SEED=101 RG=4 M=2048 KNR=1 MIG=.02     100 home 33.6 away 22.2 | universe does 120 (a tenth of a region; 46 more are repeats), grade sum 516 mean 4.3 | mastered ever 257 top 8 | length 170 | levels 132
+SEED=101 RG=4 M=2048 KNR=1 MIG=.02     200 home 51.6 away 33.8 | universe does 164 (a tenth of a region; 72 more are repeats), grade sum 714 mean 4.4 | mastered ever 366 top 9 | length 289 | levels 203
+SEED=101 RG=4 M=2048 KNR=1 MIG=.02     300 home 62.8 away 39.4 | universe does 204 (a tenth of a region; 90 more are repeats), grade sum 938 mean 4.6 | mastered ever 471 top 11 | length 356 | levels 257
+SEED=102 RG=1 M=512     100 home 33.3 away 0.0 | universe does 37 (a tenth of a region), grade sum 205 mean 5.5 | mastered ever 77 top 9 | length 156
+SEED=102 RG=1 M=512     200 home 49.9 away 0.0 | universe does 61 (a tenth of a region), grade sum 354 mean 5.8 | mastered ever 110 top 10 | length 222
+SEED=102 RG=1 M=512     300 home 58.6 away 0.0 | universe does 68 (a tenth of a region), grade sum 403 mean 5.9 | mastered ever 122 top 10 | length 259
+SEED=101 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     100 home 10.9 away 9.7 | universe does 58 (a tenth of a region; 2 more are repeats), grade sum 192 mean 3.3 | mastered ever 88 top 7 | length 204 | levels 41
+SEED=101 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     200 home 28.7 away 9.0 | universe does 122 (a tenth of a region; 10 more are repeats), grade sum 548 mean 4.5 | mastered ever 224 top 9 | length 268 | levels 147
+SEED=101 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     300 home 35.4 away 9.2 | universe does 155 (a tenth of a region; 11 more are repeats), grade sum 735 mean 4.7 | mastered ever 265 top 9 | length 319 | levels 186
+SEED=102 RG=4 M=2048 KNR=1 MIG=.02     100 home 29.7 away 17.0 | universe does 106 (a tenth of a region; 38 more are repeats), grade sum 417 mean 3.9 | mastered ever 247 top 9 | length 158 | levels 140
+SEED=102 RG=4 M=2048 KNR=1 MIG=.02     200 home 46.1 away 23.3 | universe does 163 (a tenth of a region; 56 more are repeats), grade sum 703 mean 4.3 | mastered ever 350 top 9 | length 252 | levels 225
+SEED=102 RG=4 M=2048 KNR=1 MIG=.02     300 home 57.2 away 26.7 | universe does 210 (a tenth of a region; 52 more are repeats), grade sum 941 mean 4.5 | mastered ever 442 top 9 | length 320 | levels 290
+SEED=102 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     100 home 9.0 away 8.5 | universe does 45 (a tenth of a region; 1 more are repeats), grade sum 246 mean 5.5 | mastered ever 80 top 9 | length 156 | levels 47
+SEED=102 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     200 home 25.5 away 8.4 | universe does 111 (a tenth of a region; 10 more are repeats), grade sum 652 mean 5.9 | mastered ever 201 top 12 | length 193 | levels 177
+SEED=102 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     300 home 29.2 away 9.9 | universe does 124 (a tenth of a region; 14 more are repeats), grade sum 744 mean 6.0 | mastered ever 215 top 12 | length 223 | levels 205
+SEED=103 RG=1 M=512     100 home 33.0 away 0.0 | universe does 43 (a tenth of a region), grade sum 133 mean 3.1 | mastered ever 66 top 11 | length 202
+SEED=103 RG=1 M=512     200 home 50.1 away 0.0 | universe does 59 (a tenth of a region), grade sum 183 mean 3.1 | mastered ever 95 top 11 | length 325
+SEED=103 RG=1 M=512     300 home 65.1 away 0.0 | universe does 74 (a tenth of a region), grade sum 250 mean 3.4 | mastered ever 117 top 12 | length 403
+SEED=103 RG=4 M=2048 KNR=1 MIG=.02     100 home 32.1 away 18.1 | universe does 101 (a tenth of a region; 48 more are repeats), grade sum 483 mean 4.8 | mastered ever 287 top 8 | length 187 | levels 153
+SEED=103 RG=4 M=2048 KNR=1 MIG=.02     200 home 47.8 away 24.3 | universe does 161 (a tenth of a region; 72 more are repeats), grade sum 838 mean 5.2 | mastered ever 384 top 9 | length 290 | levels 238
+SEED=103 RG=4 M=2048 KNR=1 MIG=.02     300 home 58.5 away 30.9 | universe does 189 (a tenth of a region; 86 more are repeats), grade sum 1002 mean 5.3 | mastered ever 448 top 10 | length 353 | levels 300
+SEED=102 RG=1 M=2048     100 home 33.5 away 0.0 | universe does 46 (a tenth of a region), grade sum 302 mean 6.6 | mastered ever 112 top 12 | length 162
+SEED=102 RG=1 M=2048     200 home 45.6 away 0.0 | universe does 68 (a tenth of a region), grade sum 487 mean 7.2 | mastered ever 144 top 12 | length 207
+SEED=102 RG=1 M=2048     300 home 60.3 away 0.0 | universe does 86 (a tenth of a region), grade sum 610 mean 7.1 | mastered ever 171 top 12 | length 300
+SEED=101 RG=1 M=2048     100 home 45.2 away 0.0 | universe does 66 (a tenth of a region), grade sum 383 mean 5.8 | mastered ever 111 top 9 | length 211
+SEED=101 RG=1 M=2048     200 home 70.1 away 0.0 | universe does 113 (a tenth of a region), grade sum 634 mean 5.6 | mastered ever 170 top 9 | length 344
+SEED=101 RG=1 M=2048     300 home 87.5 away 0.0 | universe does 128 (a tenth of a region), grade sum 715 mean 5.6 | mastered ever 190 top 9 | length 406
+SEED=103 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     100 home 9.5 away 8.9 | universe does 44 (a tenth of a region; 2 more are repeats), grade sum 132 mean 3.0 | mastered ever 67 top 11 | length 201 | levels 56
+SEED=103 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     200 home 24.5 away 8.9 | universe does 102 (a tenth of a region; 12 more are repeats), grade sum 375 mean 3.7 | mastered ever 195 top 12 | length 260 | levels 220
+SEED=103 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     300 home 31.2 away 9.0 | universe does 130 (a tenth of a region; 15 more are repeats), grade sum 479 mean 3.7 | mastered ever 221 top 12 | length 317 | levels 268
+SEED=104 RG=1 M=512     100 home 23.6 away 0.0 | universe does 26 (a tenth of a region), grade sum 163 mean 6.3 | mastered ever 61 top 7 | length 128
+SEED=104 RG=1 M=512     200 home 44.3 away 0.0 | universe does 54 (a tenth of a region), grade sum 331 mean 6.1 | mastered ever 93 top 8 | length 256
+SEED=104 RG=1 M=512     300 home 60.7 away 0.0 | universe does 78 (a tenth of a region), grade sum 450 mean 5.8 | mastered ever 122 top 8 | length 366
+SEED=104 RG=4 M=2048 KNR=1 MIG=.02     100 home 33.6 away 23.0 | universe does 122 (a tenth of a region; 46 more are repeats), grade sum 564 mean 4.6 | mastered ever 326 top 10 | length 176 | levels 164
+SEED=104 RG=4 M=2048 KNR=1 MIG=.02     200 home 50.2 away 31.4 | universe does 166 (a tenth of a region; 70 more are repeats), grade sum 812 mean 4.9 | mastered ever 432 top 10 | length 276 | levels 265
+SEED=104 RG=4 M=2048 KNR=1 MIG=.02     300 home 60.7 away 38.8 | universe does 192 (a tenth of a region; 97 more are repeats), grade sum 943 mean 4.9 | mastered ever 495 top 10 | length 342 | levels 321
+SEED=104 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     100 home 6.2 away 5.8 | universe does 28 (a tenth of a region; 0 more are repeats), grade sum 165 mean 5.9 | mastered ever 61 top 7 | length 128 | levels 29
+SEED=104 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     200 home 23.6 away 9.1 | universe does 99 (a tenth of a region; 15 more are repeats), grade sum 686 mean 6.9 | mastered ever 196 top 10 | length 200 | levels 142
+SEED=104 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     300 home 33.2 away 10.9 | universe does 140 (a tenth of a region; 19 more are repeats), grade sum 948 mean 6.8 | mastered ever 246 top 10 | length 263 | levels 194
+SEED=103 RG=1 M=2048     100 home 34.1 away 0.0 | universe does 41 (a tenth of a region), grade sum 175 mean 4.3 | mastered ever 96 top 15 | length 206
+SEED=103 RG=1 M=2048     200 home 54.1 away 0.0 | universe does 72 (a tenth of a region), grade sum 303 mean 4.2 | mastered ever 144 top 15 | length 310
+SEED=103 RG=1 M=2048     300 home 72.4 away 0.0 | universe does 95 (a tenth of a region), grade sum 396 mean 4.2 | mastered ever 173 top 15 | length 399
+SEED=105 RG=1 M=512     100 home 31.1 away 0.0 | universe does 40 (a tenth of a region), grade sum 161 mean 4.0 | mastered ever 80 top 10 | length 157
+SEED=105 RG=1 M=512     200 home 45.7 away 0.0 | universe does 56 (a tenth of a region), grade sum 220 mean 3.9 | mastered ever 107 top 11 | length 230
+SEED=105 RG=1 M=512     300 home 57.1 away 0.0 | universe does 67 (a tenth of a region), grade sum 264 mean 3.9 | mastered ever 134 top 11 | length 307
+SEED=105 RG=4 M=2048 KNR=1 MIG=.02     100 home 26.3 away 12.7 | universe does 109 (a tenth of a region; 30 more are repeats), grade sum 461 mean 4.2 | mastered ever 253 top 9 | length 152 | levels 119
+SEED=105 RG=4 M=2048 KNR=1 MIG=.02     200 home 43.2 away 20.5 | universe does 158 (a tenth of a region; 43 more are repeats), grade sum 722 mean 4.6 | mastered ever 353 top 10 | length 243 | levels 197
+SEED=105 RG=4 M=2048 KNR=1 MIG=.02     300 home 54.1 away 23.5 | universe does 204 (a tenth of a region; 42 more are repeats), grade sum 961 mean 4.7 | mastered ever 428 top 11 | length 302 | levels 254
+SEED=105 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     100 home 9.1 away 7.6 | universe does 51 (a tenth of a region; 2 more are repeats), grade sum 191 mean 3.7 | mastered ever 81 top 10 | length 157 | levels 53
+SEED=105 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     200 home 24.0 away 7.4 | universe does 107 (a tenth of a region; 6 more are repeats), grade sum 530 mean 5.0 | mastered ever 194 top 12 | length 206 | levels 179
+SEED=105 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     300 home 27.8 away 8.4 | universe does 121 (a tenth of a region; 9 more are repeats), grade sum 619 mean 5.1 | mastered ever 217 top 12 | length 233 | levels 217
+SEED=104 RG=1 M=2048     100 home 33.9 away 0.0 | universe does 51 (a tenth of a region), grade sum 281 mean 5.5 | mastered ever 108 top 9 | length 199
+SEED=104 RG=1 M=2048     200 home 57.7 away 0.0 | universe does 68 (a tenth of a region), grade sum 388 mean 5.7 | mastered ever 148 top 9 | length 313
+SEED=104 RG=1 M=2048     300 home 73.0 away 0.0 | universe does 91 (a tenth of a region), grade sum 557 mean 6.1 | mastered ever 179 top 9 | length 393
+SEED=106 RG=1 M=512     100 home 32.1 away 0.0 | universe does 41 (a tenth of a region), grade sum 157 mean 3.8 | mastered ever 84 top 9 | length 146
+SEED=106 RG=1 M=512     200 home 52.2 away 0.0 | universe does 64 (a tenth of a region), grade sum 213 mean 3.3 | mastered ever 109 top 10 | length 253
+SEED=106 RG=1 M=512     300 home 63.4 away 0.0 | universe does 72 (a tenth of a region), grade sum 264 mean 3.7 | mastered ever 133 top 10 | length 320
+SEED=106 RG=4 M=2048 KNR=1 MIG=.02     100 home 28.3 away 19.3 | universe does 97 (a tenth of a region; 35 more are repeats), grade sum 416 mean 4.3 | mastered ever 233 top 8 | length 147 | levels 127
+SEED=106 RG=4 M=2048 KNR=1 MIG=.02     200 home 44.9 away 28.7 | universe does 142 (a tenth of a region; 64 more are repeats), grade sum 669 mean 4.7 | mastered ever 351 top 8 | length 262 | levels 199
+SEED=106 RG=4 M=2048 KNR=1 MIG=.02     300 home 55.6 away 35.5 | universe does 186 (a tenth of a region; 85 more are repeats), grade sum 901 mean 4.8 | mastered ever 423 top 8 | length 333 | levels 258
+SEED=106 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     100 home 8.7 away 7.9 | universe does 40 (a tenth of a region; 0 more are repeats), grade sum 156 mean 3.9 | mastered ever 84 top 9 | length 146 | levels 43
+SEED=106 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     200 home 20.5 away 4.6 | universe does 91 (a tenth of a region; 1 more are repeats), grade sum 355 mean 3.9 | mastered ever 156 top 11 | length 186 | levels 115
+SEED=106 RG=4 M=2048 KNR=1 MIG=.02 RGAT=100 RGS=1     300 home 24.7 away 5.3 | universe does 109 (a tenth of a region; 2 more are repeats), grade sum 425 mean 3.9 | mastered ever 183 top 11 | length 231 | levels 140
+SEED=105 RG=1 M=2048     100 home 33.3 away 0.0 | universe does 44 (a tenth of a region), grade sum 307 mean 7.0 | mastered ever 129 top 13 | length 158
+SEED=105 RG=1 M=2048     200 home 54.6 away 0.0 | universe does 74 (a tenth of a region), grade sum 536 mean 7.2 | mastered ever 181 top 14 | length 261
+SEED=105 RG=1 M=2048     300 home 71.2 away 0.0 | universe does 86 (a tenth of a region), grade sum 592 mean 6.9 | mastered ever 222 top 14 | length 323
+SEED=106 RG=1 M=2048     100 home 31.4 away 0.0 | universe does 41 (a tenth of a region), grade sum 222 mean 5.4 | mastered ever 97 top 11 | length 166
+SEED=106 RG=1 M=2048     200 home 50.5 away 0.0 | universe does 63 (a tenth of a region), grade sum 378 mean 6.0 | mastered ever 143 top 12 | length 292
+SEED=106 RG=1 M=2048     300 home 64.1 away 0.0 | universe does 80 (a tenth of a region), grade sum 487 mean 6.1 | mastered ever 172 top 12 | length 361
