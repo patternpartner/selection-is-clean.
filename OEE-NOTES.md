@@ -36567,6 +36567,7 @@ charged to amplitude, which does not kill under STORE_DEATH). **BIRTH_ENERGY_COS
 `LAW_FLOOR=0` restores. Identical digests with and without it (c1e71539, 11cc699d, 29cb61e7 on 26be98cb6554; c1e71539 and 29cb61e7 on main's engine). An injected BIRTH_ENERGY_COST 1.2 trial (cosmos on): shipped, under 500 by tick 400 in
 3 of 3, min 330-332, the trial waits out its 4,000 ticks; patched, reverted 240-260 ticks in, min ~837, never under 500, ends 1,634-1,767. Passes as registered; sent to the engine session to ship.
 **Open: what killed F7's u1** (an extinction that regrew within a leg, during a MET_RENT trial that does nothing in these worlds). The floor guards the cause the record shows, not that one.
+**SHIPPED 25 Dec 10:22 UTC by the engine session** (engine fdeb661de709): digests f9d43fa9 and f1990f64 unchanged, substrate-test 264/0 at TICKS 900, 40 and FOUND=0, noerror and browser-test (0 SKIP) pass.
 
 ## #712 — A NEWBORN TAKES OVER A SKILL FROM ANOTHER CREATURE: no (model only, two seeds) (`lab/port/out-712/`, `asks2.c LRN`)
 Copying errors end the growth of circuits, so a newborn was given, with some odds, the very instructions one skill needs from another living creature. It holds 118 and 123 things after 300 generations against 69 and 78. But a random piece of the same length did as well (133, 139), and a piece of the creature's OWN circuit did as well or better (140, 136).
@@ -36585,6 +36586,14 @@ side by side, two cores each, swapped each leg, five legs of 21 minutes (09:59-1
 **The line HOLDS**: 1.847x at leg 5 (needed 1.25), B above O in all three. Grade sum at leg 5 B 156 / 160 / 279 against O 109 / 65 / 144. No generation fell in any universe (none died out); 1,605-1,741 creatures. The ratio narrows from leg 3.
 **Read beside it**: F8 (A today's circuits against B) failed at leg 5 (B/A held 1.24); here B is 1.85x O. So, reading across two different pairs (not measured in one), the same chromosomes from one parent hold about two thirds of what today's circuits do (1.24 / 1.85), and the second parent more than restores it: in a
 field, chromosomes alone cost and the second parent pays. Decides only that the notes may say "it is the second parent"; whether B ships is #713's second experiment (F8 to leg 10 and #813).
+
+## #713 — A CIRCUIT WITH TWO PARENTS: sex pays in this world, and it is not shipped (`lab/port/out-713/`)
+A circuit cut into 16 chromosomes, each of a newborn's taken from either of two parents, both picked as today. Copying errors end a line's growth (#707); a child of two parents can take the undamaged part of each.
+- **Model, unseen seeds, two nights: holds.** 1.23 to 1.85x the skills held, 1.52x with their grade; the same chromosomes with one parent 0.85 to 1.08x of today's; switched on in a grown world 1.16 to 1.24x.
+- **Field: it is the second parent (#812, measuring session): holds.** Two parents over one, same chromosomes, 1.85x at leg 5, above in all three universes.
+- **Field, against today's circuits: failed twice.** Leg 5: 1.24x held (1.3 asked), grade sum 0.85x (1.1 asked). Leg 10, a second registration: held 1.45x, above in all three, still growing, and grade sum 1.088x with 1.1 asked. The rule said a miss closes it. It is closed.
+- **Why the field was slower than the model**: the model replaces everybody at once. In the engine parents live on, and circuits with two parents go through four fifths of the generations, so the slow start (fifteen empty chromosomes) lasts three legs.
+What may be said: in this world, with nothing told to prefer it, two parents carry more skills than one, and the lead grows for three and a half hours. What may not: that it is the better default. **A line at 1.1 on one pair is finer than one pair can read** (two pairs, same engines, same leg: 0.64 and 1.45). Second time (#707's speed line, missed by 0.006).
 
 ## #813 (measuring session; #713's second experiment, second pair): STOPPED after leg 4, no ruling
 `lab/port/out-713/N2` (registration `../PREREG-night.md`, four readings agreed with the engine session before leg 1). x-A (96fae90f06ed) beside x-B (acec6e3a8b51), two fresh `#long` fields, 11:49-13:27 UTC. Stopped when the engine session's F8 failed its
