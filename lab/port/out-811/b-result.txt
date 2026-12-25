@@ -1,0 +1,9 @@
+C-collective start 1630 min 1572 end 1675 | killed False (first at t None) | births 14582 age deaths 13038 pred 1504 | errs 0
+M-collective start 1630 min 1556 end 1662 | killed False (first at t None) | births 14631 age deaths 13007 pred 1597 | errs 0
+B-collective start 1630 min 334 end 395 | killed True (first at t 300) | births 3776 age deaths 5005 pred 6 | errs 0
+C-u0         start 1610 min 1599 end 1612 | killed False (first at t None) | births 15003 age deaths 14539 pred 247 | errs 0
+M-u0         start 1610 min 1599 end 1612 | killed False (first at t None) | births 15003 age deaths 14539 pred 247 | errs 0
+B-u0         start 1610 min 341 end 341 | killed True (first at t 300) | births 3948 age deaths 5145 pred 0 | errs 0
+C-u1         start 1641 min 1602 end 1659 | killed False (first at t None) | births 14206 age deaths 14043 pred 0 | errs 0
+M-u1         start 1641 min 1602 end 1657 | killed False (first at t None) | births 14208 age deaths 14044 pred 0 | errs 0
+B-u1         start 1641 min 347 end 387 | killed True (first at t 300) | births 3775 age deaths 4970 pred 0 | errs 0
