@@ -36438,8 +36438,8 @@ pick was made on that ruler and is weaker for it. Ruled by the engine session.
 ## #704 — ORGANISMS THAT GROW, BESIDE THE WORLD OF WORDS: SHIPPED in the phone world (`TASK_ASK` 1 where `TASK_NMAX` <= 9) (`lab/port/out-704/`)
 Until now nothing a creature inherits got bigger by being selected: programs sit near 16 instructions at every age (#438, #690) and the depth is in the words passed between them. Each creature now also inherits a circuit of its own, run once at birth on the
 bare inputs. The world asks for particular functions, and when a tenth of the living can do two it asks for the two put together. A newborn's program comes from the earner, as before; its circuit from the most able of seven asking for a birth that tick.
-- **They grow for as long as measured (3.5 hours)**: asks held a creature 31 / 33 / 48 at leg 5 to 44 / 47 / 64 at leg 10 (F5, 1.38x), 30 / 36 / 47 to 45 / 46 / 56 (N5, 1.30x), six of six universes still above leg 8. Slowing: about 10% a leg, then 5%. A
-  seven-hour run on N5's fields (measuring session) decides whether the notes may say more.
+- **They grow for as long as measured (3.5 hours)**: asks held a creature 31 / 33 / 48 at leg 5 to 44 / 47 / 64 at leg 10 (F5, 1.38x), 30 / 36 / 47 to 45 / 46 / 56 (N5, 1.30x), six of six universes still above leg 8. Slowing: about 10% a leg, then 5%. They
+  are **still growing at seven hours** (#808, N5's fields, legs 11-20): 49.1 at leg 10, 60.0 at leg 15, 68.0 at leg 20 (1.39x; 1.15x asked), every universe above its own leg 15; the gain a leg is slowing. Circuits are 4-7% of a stored snapshot by then.
 - **It is selection**: the same circuits handed on by a random asker hold 0.3-0.95 at leg 3 against 24-40.
 - **It costs nothing**: digests equal the engine before at 5 and 8 inputs and without TASKS; creature-ticks 1.010x; circuits are about 3% of a stored snapshot at leg 10. Reloads are exact.
 - **What it does not do.** It does not touch the words, so a universe finds nothing more for it: ranked into births it cost 8% (#701), and as raw material for the words it failed on count and on structure (#702, #703). And creatures come to do MORE things,
@@ -36482,3 +36482,32 @@ shipped #704 engine), continued from N5 arm A's leg-10 profile (a copy), ONE fie
 **Line 2: no cap.** Largest share 6.94% (collective, leg 19, when its whole gzipped snapshot fell from ~2.4-2.8 MB to 1.83 MB); the ask part grows (65-105 KB gz at leg 10, 123-166 KB at 20). The share is computed on the extracted
 record's JSON, gzipped here, which may not be byte-for-byte the worker's stored record.
 The engine session expects this arm to level off (#707: circuit rewrites at 0.008 a birth lose skills as fast as they are found). It has not levelled by seven hours here; #707's lower-rate arm runs from the same leg-10 profile next (`out-707/N`).
+
+## #706 — CAN A UNIVERSE HOLD MORE THAN ONE KIND? (model only; failed, nothing built) (`lab/port/out-706/PREREG-model.md`)
+#697 found one kind of creature in every universe and no second job. The asking world has different things to do, so: pay a skill more the fewer have it (level x share^-0.15), parents picked as the engine picks them.
+- **Kinds appear, and only when rarity itself pays**: about two lines side by side (1.9-2.5 by the last hundred generations' ancestry, 6 of 6 unseen seeds) that each do 17-24 things the other does not. Today's pay, and the same uneven pay dealt to asks at random:
+  one line (1.0-1.15).
+- **It costs about a tenth of what each creature can do** (0.74-1.00x; I had asked for 0.93x on 5 of 6 and got 2), while the universe as a whole does more on 5 of 6 (0.83-1.60x). Three design seeds had read 0.98-1.03. Failed as registered; not re-drawn.
+- Unpaid creatures also keep 15-19 lines, with nothing between them: **a count of lines is no evidence of kinds without what each does alone.**
+
+## #707 — COPYING ERRORS END THE GROWTH OF CIRCUITS (model part holds; four-leg pair failed; a night on unseen data decides) (`lab/port/out-707/`)
+Every arm of #706 levelled off near 90 things a creature. Each instruction is rewritten with odds 0.008 a birth, a number I set in #701 and never varied; at 600 instructions that is about five rewrites a birth, two of them in working parts, and skills go as fast
+as they come. At 0.0008 creatures do 1.31-2.05x as many things by 500 generations (6 of 6 unseen seeds), still growing at the end, no easier (grade 1.07x).
+- **Letting each creature inherit its error rate works, and is not needed**: selection takes it under a hundredth of today's by itself, and skills go no further than with a number set by hand.
+- **Letting it inherit the rate of ALL change ends evolution**: creatures come to copy themselves exactly and stay at 102-108 things for good. What is best for the next birth is not what is best for the next thousand (#456's lesson from another side).
+- **Four legs in the field (F6) FAIL**: 1.10, 1.12, 1.14, 1.17x the things held, above in 3 of 3 at every leg, 1.2x asked. I had reckoned on 110 generations and there were about 70. A night is asked on data nobody has seen (N, #808's fields), with a higher bar, registered before any of it.
+- Creature-ticks read 0.96x and it was not the circuits: the same saves timed with circuits on and off cost the same. One universe's world of words had become 1.4x dearer a tick, because everyone in it lived in one place: #708.
+
+## #708 — A THIRD OF THE PHONE'S UNIVERSES WERE A WHITE DOT: THE PICTURE NOW FRAMES THE CREATURES. SHIPPED (drawing only; `VIEW_FIT`) (`lab/port/out-708/`)
+- **Within an hour or so the whole population of about one phone universe in three lives on 11 to 60 of 1,600 ground cells**, 1,700 creatures in a square 30 to 100 units wide. Nothing had reported it: every count a rig reads is the same.
+- **They find as much as spread ones** (21.8 against 24.1 new a creature-tick, 10.6 against 9.5 deep; 21 and 23 universe-legs), so the ground's memory being used in a fiftieth of its cells costs nothing that shows, and the world is left alone. #611 and #631 say what speeding the
+  neighbour search buys (nothing a field shows).
+- The view closes in on the box that holds 84% of the living, up to 16x. **Exact**: positions are moved into the view, drawn, and put back bit for bit; a world drawn so hashes as the world never drawn. **1.12x the creature-ticks in a crowded universe**, 1.03x in all: stacked bodies cost a
+  million comparisons a frame.
+- **Seen at once in the new picture**: 273 of 1,759 creatures sat on one ground-cell border and 161 on the border that crosses it. Something pulls to the edge from both sides. Not chased.
+- **Look at the thing.** Fifteen hours of rulers on these fields had passed over a universe that a glance shows is a dot.
+- Rigs: `substrate-test` 264/0; smoke's browser slice 23 of 24, `layers-test`'s dark-against-lit row red under load and 49/0 alone (twice; the engine before 49/0 too); `browser-test` 8 of 8 without a SKIP.
+
+## #709 — THE WORLD ASKS ONLY FOR HARDER THINGS (model design, two seeds; no direction worth a test) (`asks2.c UP=1`, `PAYG=1`)
+#705 closed height; #707 took away one thing that could have held it (copying errors), so it was asked once more: an ask is admitted only if its grade is above both its parts', and pays its grade. 600 generations, seeds 1 and 2.
+The hardest thing a tenth of the living do graded 35 and 18 against 19 and 14 (a coin flip is 234), flat from the third report on both but one last step; the mean stayed at 7 to 10 against 6; and a creature did 112 to 130 things against 165. A little harder once, not harder and harder. Not registered, not built.

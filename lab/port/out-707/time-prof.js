@@ -1,0 +1,8 @@
+// #707: what a tick of a saved universe costs, with the circuits and without.   F=save.json (extract.js) INDEX=x.html [TASK_ASK=0] TICKS=300 TASKS=1 TASK_N0=8 TASK_NMAX=8 node lab/port/out-707/time.js
+const fs=require('fs'),path=require('path'),ROOT=path.join(__dirname,'..','..','..'); for(const k of ['TASK_ASK','TASK_ASKMU']) if(process.env[k]!==undefined)globalThis['__'+k]=+process.env[k];
+const H=require(path.join(ROOT,'harness-env.js')); H.applyKnobs(globalThis); H(globalThis); const r=JSON.parse(fs.readFileSync(process.env.F,'utf8')); globalThis.localStorage={getItem:k=>k==='selection_genome'?r.g:null,setItem(){},removeItem(){},key:()=>null,length:0};
+const code=fs.readFileSync(process.env.INDEX,'utf8').match(/<script>([\s\S]*)<\/script>/)[1]; const Module=require('module'), m=new Module('/tmp/tm.js'); m.filename='/tmp/tm.js'; m.paths=Module._nodeModulePaths('/tmp');
+m._compile(code+`
+;globalThis.__T=function(p,g,T){ __popGenomeStr=g; const n=decodePopulation(p); let errs=0; const go=k=>{ for(let t=0;t<k;t++){ globalThis.__detMs+=5; try{loop();}catch(e){ if(errs++<2)console.error(String(e&&e.stack||e).slice(0,200)); } } }; go(100); const r0=tEv.runs, s0=tEv.steps, c0=process.cpuUsage(); go(T); const c=process.cpuUsage(c0);
+  return {ask:ASK_ON,restored:n,msPerTick:+((c.user+c.system)/1e3/T).toFixed(1),runs:tEv.runs-r0,usPerRun:+((c.user+c.system)/(tEv.runs-r0)).toFixed(2),nsPerStep:+((c.user+c.system)*1e3/(tEv.steps-s0)).toFixed(1),stepsPerRun:Math.round((tEv.steps-s0)/(tEv.runs-r0)),errs}; };`,'/tmp/tm.js');
+console.log(process.env.F.split('/').pop(),JSON.stringify(globalThis.__T(r.p,r.g,+(process.env.TICKS||300)))); setTimeout(()=>{},0);

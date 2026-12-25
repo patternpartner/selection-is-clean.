@@ -767,6 +767,9 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#704`: ORGANISMS THAT GROW, SHIPPED IN THE PHONE WORLD (`TASK_ASK` 1 where `TASK_NMAX` <= 9).** Those circuits beside today's world, drawn as a seed head in each universe. Skills a creature holds 1.38x and 1.30x between
   two and three and a half hours, 6 of 6 universes still rising, a random parent's line holds a fiftieth, ticks 1.01x, digests unchanged; `TASK_ASK=0` restores. They come to do MORE things, not harder, and the words are no richer.
   **`#705`: reuse made circuits 4.5x longer and the functions no harder: a complexity read off the program rises by drift** (nobody paid: as long, grade 0-2). Measure what the program makes. **`#cleanart` is on in every field universe**: a drawing that obeys it is never seen.
+  **`#704` still grows at seven hours** (#808: 49, 60, 68 skills a creature at legs 10, 15, 20). **`#707`: copying errors are what slows it**: 0.008 a rewrite against 0.0008 is 1.31-2.05x in the model, 1.17x in four legs (1.2x asked: failed); a night on unseen data decides. A gene
+  that rules ALL copying change evolves to no change and ends evolution. **`#706`**: paying the rare makes two kinds in every universe, at a tenth of each creature's skills: failed, not built.
+  **`#708`: LOOK AT THE FIELD, not only its counts.** One phone universe in three had packed its 1,700 creatures into a white dot (they find as much there). The drawing now frames the living, exact and 1.12x faster there; `VIEW_FIT=0` is the old picture.
 
 ## Every session removes or proves something — not only adds
 
