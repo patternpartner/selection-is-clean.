@@ -17,3 +17,6 @@ The inherited rate does no better than a number set by hand, so it is not wanted
 P=1700 EV=1 M=512 CAPL=4000 INS=.2 DEL=.1 DUP=.05 R=4 TOUR=7 GENS=500, ten reports.
 1. A creature does at least 1.3x as many things over reports 8 to 10, on 5 of 6 seeds. 2. Still going: report 10 at least 1.1x report 7 in the new arm, on 5 of 6. 3. The hardest thing a tenth of the living do grades at least 0.8x as high (reports 8 to 10, mean over seeds).
 All three: the same change in the phone world, from one saved field, registered on its own. Any fails: recorded, the engine keeps 0.008.
+
+## RULED 25 Dec 2026 (`decision.txt`): ALL THREE HOLD
+Line 1: 2.05 1.68 1.59 1.67 1.31 1.62 (6 of 6). Line 2: 1.21 1.31 1.28 1.30 1.30 1.31 (6 of 6; today's arm 1.12-1.27). Line 3: 1.07. The engine pair is registered in `PREREG.md`.
