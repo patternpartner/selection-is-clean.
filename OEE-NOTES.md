@@ -36654,3 +36654,14 @@ What moved: with no exchange the regions' creatures do about twice as many of th
 - **Cost**: a creature holds a fifth less, because it learns from a quarter as many.
 - A saved universe has its one list dealt out among the four. Seen in the drawing: four seed heads, one in each corner. `TASK_ASKRG=1` restores.
 - For next time: **a threshold that is a share of a group gets easier when the group is cut up**; give both arms the same number of heads. And ask someone else to break the ruler before the first reading.
+
+## #715 — KINDS THAT NEED EACH OTHER: they come to, and gain nothing by it (model only, not built) (`lab/port/out-715/design1-4.txt`, `asks2.c BUY`)
+- **Idea.** Each region has shelves holding things another region can do, and a circuit may read a shelf in place of making the thing itself. A shelf empties when its makers lose the skill.
+- **They do come to lean on each other**: with asks that join one region's things to another's, shutting the shelves took 28-39% of a creature's skills (2 seeds). But a universe did no more than without shelves (138-147 different things against 133-163, and 182-230 with four kinds left alone).
+- **A cheat that looked like the best result of the day.** With asks that must get harder and a region's OWN things on its shelves, difficulty rose 3-4x over the same world without shelves and was still speeding up at 6,000 steps. With the shelves shut the creatures could do nothing at all, which gave it away: a thing was read off the shelf and handed back as one's own, so it stayed alive with nobody making it. With the rule that a thing must be made out of OLDER things (`DAG=1`) the gain is gone (2,195-2,662 against 2,533-3,892). **When a store feeds the makers who fill it, ask who really makes each thing.**
+
+## #716 — KINDS THAT SPLIT AND DIE OUT BY THEMSELVES: worse than four fixed ones (model only, not built) (`design5-7.txt`, `asks2.c TREE SPL INV`)
+- More kinds, more things, each creature less able: 2, 4, 8, 16, 32 fixed regions do about 165, 262, 394, 538, 575 different things on equal heads (3 seeds, 3,000 steps) and a creature holds 71, 64, 59, 49, 43.
+- A universe that begins as one kind and splits whenever a kind has learned 15 things reaches 15-16 kinds, but does 303 and 340 different things where 16 fixed regions do 541 and 472, and a creature holds less (45 against 50). What was learned together is repeated in every branch.
+- Kinds that take land from poorer neighbours fall back to two to four: 91-118 things. Selection among kinds costs variety and buys no skill.
+- **Two parents inside regions** (`design8.txt`): a creature holds 1.27x more by 3,000 steps, the universe does no more different things and they are easier. #713 stays closed.
