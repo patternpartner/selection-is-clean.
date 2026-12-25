@@ -36575,7 +36575,7 @@ So nothing is learned from the other; longer pieces make longer circuits (1,600 
 
 ## #713 — A CIRCUIT WITH TWO PARENTS: sex pays in this world, and it is not shipped (`lab/port/out-713/`)
 A circuit cut into 16 chromosomes, each of a newborn's taken from either of two parents, both picked as today. Copying errors end a line's growth (#707); a child of two parents can take the undamaged part of each.
-- **Model, unseen seeds, two nights: holds.** 1.23 to 1.85x the skills held, 1.52x with their grade; the same chromosomes with one parent 0.77 to 1.10x of today's; switched on in a grown world 1.16 to 1.24x.
+- **Model, unseen seeds, two nights: holds.** 1.23 to 1.85x the skills held, 1.52x with their grade; the same chromosomes with one parent 0.85 to 1.08x of today's; switched on in a grown world 1.16 to 1.24x.
 - **Field: it is the second parent (#812, measuring session): holds.** Two parents over one, same chromosomes, 1.85x at leg 5, above in all three universes.
 - **Field, against today's circuits: failed twice.** Leg 5: 1.24x held (1.3 asked), grade sum 0.85x (1.1 asked). Leg 10, a second registration: held 1.45x, above in all three, still growing, and grade sum 1.088x with 1.1 asked. The rule said a miss closes it. It is closed.
 - **Why the field was slower than the model**: the model replaces everybody at once. In the engine parents live on, and circuits with two parents go through four fifths of the generations, so the slow start (fifteen empty chromosomes) lasts three legs.
