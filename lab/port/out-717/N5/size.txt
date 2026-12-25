@@ -1,0 +1,4 @@
+# rewritten through x-C (save-same.js s1.json)
+B-L5-collective snapshot 12906909 gz 3210770 | world.ask 1980421 gz 43593 | share of gz 1.36%
+B-L5-u0 snapshot 13206216 gz 3169954 | world.ask 2064256 gz 44901 | share of gz 1.42%
+B-L5-u1 snapshot 13440597 gz 3084073 | world.ask 2544180 gz 50517 | share of gz 1.64%

@@ -1,0 +1,9 @@
+HOLDS 1a held 1.774 (needs 1.35) pairs 1.78 1.76 | above in 6 of 6 1.62 1.87 1.85 2.06 1.91 1.47
+HOLDS 1b held less chance 1.687 (needs 1.35) pairs 1.69 1.69 | above in 6 of 6 1.51 1.81 1.74 1.97 1.82 1.40
+HOLDS 2 things, equal heads 1.710 (needs 1.20) pairs 1.84 1.59 | above in 6 of 6 1.58 1.87 2.06 1.73 1.82 1.33
+HOLDS 3 their grade 1.523 (needs 1.00) pairs 1.67 1.39 | above in 6 of 6 1.39 1.63 1.95 1.38 1.38 1.41
+HOLDS 5 list-free above grade 2 1.756 (needs 1.15) pairs 1.95 1.58 | above in 6 of 6 1.57 1.92 2.33 1.64 1.64 1.50
+HOLDS 4 home over away 6 of 6 2.46 2.87 3.18 2.28 2.20 2.42
+HOLDS 6a % of a tick [0.073, 0.07, 0.065, 0.052, 0.065, 0.064]
+HOLDS 6b % of a snapshot [1.45, 1.49, 1.45, 1.36, 1.42, 1.64]
+ALL | generations [144.0, 163.0, 178.0, 194.0]
