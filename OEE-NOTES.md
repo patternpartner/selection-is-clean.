@@ -36672,3 +36672,21 @@ What moved: with no exchange the regions' creatures do about twice as many of th
 - **F11** (one pair of fresh phone fields, leg 5, 105 minutes): held 1.87x, and 1.79x after taking off what random circuits of the same length hold (the measuring session's control: 13-20% of what is held is chance); different things on equal heads 1.68x, 3 of 3; grade 1.80x; home over away 2.2-2.5. The circuits are 2.6x longer and do FEWER things an instruction (12.3 against 17.2 a hundred): able to carry more, not better made.
 - **Time**: circuits measured by themselves are 0.06-0.11% of a tick with the new rates (0.05% today, `ask-cost.js`). #707 and #714 judged their cost by racing two fields, and #707 was refused by 0.006 on such a race. **Time the part, do not race the whole.**
 - **Space failed it**: 13.3% of a gzipped snapshot in one universe of three, limit 10%. The table was base64 in row order, where gzip cannot see that relatives are alike, and after a reload held identical circuits separately (1,643 entries for 1,358 circuits). Each once, as hex, sorted: 1.4-3.5%, world identical. Ruled as registered (failed); #718 asks again on two pairs nobody had read.
+
+## #718 — CIRCUITS COPIED MORE FAITHFULLY AND GIVEN MORE TO WORK WITH: SHIPPED in the phone world (`lab/port/out-717/PREREG-2.md`)
+- **#717's rates with circuits written properly in a save** (each once, hex, sorted), decided on two pairs of fresh fields nobody had read (F12 here, N5 on the measuring host), read by a script written beforehand. At leg 5, 105 minutes, pooled, B over A:
+
+| | pooled | F12 | N5 | needed |
+|---|---|---|---|---|
+| skills a creature holds | 1.77 | 1.78 | 1.76 | 1.35 |
+| the same less what chance holds | 1.69 | 1.69 | 1.69 | 1.35 |
+| different things a universe does | 1.71 | 1.84 | 1.59 | 1.2 |
+| their grade | 1.52 | 1.67 | 1.39 | 1.0 |
+| put out, asked for or not, above grade 2 | 1.76 | 1.95 | 1.58 | 1.15 |
+
+  Above in 6 of 6 universes on each; home over away 2.2-3.2. F11, seen and not counted, said the same.
+- **#714 cost a creature a fifth of its skills to have four kinds; this more than gives it back.**
+- What it is NOT: better made circuits. They are 2-2.6x longer and do about a quarter fewer things an instruction. Their line is also 9-13% more generations deep at the same time (163 for 144, 194 for 178); I did not separate that from the copying.
+- `TASK_ASKMU` .8 (was 8), `TASK_ASKINS` 400 (200), `TASK_ASKDUP` 200 (50) restore with the old numbers; the longest circuit is 2,000 (1,000, no knob). Digests unchanged (f9d43fa9, f1990f64): the world of words does not feel circuits. Old saves open. substrate-test 264/0 at 900, 40 and FOUND=0; noerror, pop, codec, roundtrip, browser, phone-default 6/0, slot-test 15/0. smoke.sh not run.
+- **To look at**: each kind's seed head has its own tint now and its lines grow fainter as it grows (`lab/port/out-717/field.jpg`, leg 5 of F12).
+- Open: seven more legs (#819). The model reaches a length of 1,000 at about 2,000 steps and slows; nobody has seen a field there.
