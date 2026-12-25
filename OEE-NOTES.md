@@ -36573,6 +36573,20 @@ charged to amplitude, which does not kill under STORE_DEATH). **BIRTH_ENERGY_COS
 Copying errors end the growth of circuits, so a newborn was given, with some odds, the very instructions one skill needs from another living creature. It holds 118 and 123 things after 300 generations against 69 and 78. But a random piece of the same length did as well (133, 139), and a piece of the creature's OWN circuit did as well or better (140, 136).
 So nothing is learned from the other; longer pieces make longer circuits (1,600 to 4,000 instructions against 350 to 440), up to whatever cap is set, and then the count falls. Not built. **The control that takes the piece from oneself is the one that said it.**
 
+## #812 (measuring session; #713's pair N, the control in a field): IT IS THE SECOND PARENT — 16 chromosomes from two parents hold 1.85x the skills of the same chromosomes from one, at leg 5
+Registration `lab/port/out-713/N/PREREG.md` (09:59 UTC 25 Dec, before leg 1). O = `out-713/N/x-O.html` (fdfa14409b9e: `out-713/x-B.html` acec6e3a8b51 with only `TASK_ASKONE` defaulted to 1, one line); B = x-B exactly. Two fresh `#long` fields,
+side by side, two cores each, swapped each leg, five legs of 21 minutes (09:59-11:48), Xeon 2.10 GHz, machine otherwise idle; read by `out-710/read.js`. Engine copies predate #811's LAW_FLOOR (byte-identical where no trial falls that far).
+| leg | things held, B (coll / u0 / u1) | O | B/O (mean) |
+|---|---|---|---|
+| 1 | 14.5 / 9.0 / 10.2 | 3.1 / 1.9 / 11.6 | 2.02 |
+| 2 | 31.7 / 19.7 / 29.8 | 8.3 / 5.8 / 22.6 | 2.22 |
+| 3 | 47.4 / 25.6 / 43.6 | 15.3 / 9.0 / 29.4 | 2.17 |
+| 4 | 53.2 / 35.8 / 54.0 | 19.0 / 15.6 / 36.4 | 2.02 |
+| 5 | 58.2 / 43.2 / 60.3 | 25.2 / 21.1 / 41.2 | 1.85 |
+**The line HOLDS**: 1.847x at leg 5 (needed 1.25), B above O in all three. Grade sum at leg 5 B 156 / 160 / 279 against O 109 / 65 / 144. No generation fell in any universe (none died out); 1,605-1,741 creatures. The ratio narrows from leg 3.
+**Read beside it**: F8 (A today's circuits against B) failed at leg 5 (B/A held 1.24); here B is 1.85x O. So, reading across two different pairs (not measured in one), the same chromosomes from one parent hold about two thirds of what today's circuits do (1.24 / 1.85), and the second parent more than restores it: in a
+field, chromosomes alone cost and the second parent pays. Decides only that the notes may say "it is the second parent"; whether B ships is #713's second experiment (F8 to leg 10 and #813).
+
 ## #713 — A CIRCUIT WITH TWO PARENTS: sex pays in this world, and it is not shipped (`lab/port/out-713/`)
 A circuit cut into 16 chromosomes, each of a newborn's taken from either of two parents, both picked as today. Copying errors end a line's growth (#707); a child of two parents can take the undamaged part of each.
 - **Model, unseen seeds, two nights: holds.** 1.23 to 1.85x the skills held, 1.52x with their grade; the same chromosomes with one parent 0.85 to 1.08x of today's; switched on in a grown world 1.16 to 1.24x.

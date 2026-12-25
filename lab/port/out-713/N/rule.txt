@@ -1,0 +1,6 @@
+generations by leg: {'B-collective': [44, 77, 103, 122, 139], 'B-u0': [41, 75, 101, 124, 144], 'B-u1': [55, 108, 140, 170, 194], 'O-collective': [40, 74, 104, 138, 158], 'O-u0': [31, 60, 87, 115, 140], 'O-u1': [73, 133, 178, 213, 249]}
+fallen (set aside): []
+collective  leg 5 held B 58.19 O 25.16 | grade sum B 156.2 O 109.4 | creatures B 1643 O 1701
+u0          leg 5 held B 43.17 O 21.14 | grade sum B 160.0 O 64.8 | creatures B 1656 O 1741
+u1          leg 5 held B 60.30 O 41.22 | grade sum B 279.4 O 143.5 | creatures B 1645 O 1605
+LINE: B/O mean held at leg 5 1.847 (>= 1.25) on 3 universes, above in all: True -> HOLDS
