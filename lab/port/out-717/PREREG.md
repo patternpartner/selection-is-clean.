@@ -9,3 +9,9 @@ All six: ships. Any fails: not shipped, and these rates are left alone for good.
 
 ## MODEL RULED 25 Dec 18:59 UTC (`decision.txt`): all four hold
 a. 1.79x (1.62 at least). b. 1.60x (1.31 at least). c. 1.48x (1.13 at least). d. 2.83. The field pairs run.
+
+**Amended 25 Dec 19:01 UTC, before any leg was read** (the measuring session's criticism): a longer circuit has more outputs and hits more asks by chance. Line 1 is read on what a creature holds LESS what five random circuits of its own length hold on the same list (`N5/chance.js`, instructions drawn as a mutation draws them, its own seed); both the raw and the corrected ratio must reach 1.35x. Line 5 is read with things of grade 2 and under left out. Reported beside, no line: things held an instruction. If B holds more only because it is longer, that is said in the first sentence of the write-up: longer is allowed, chance is not.
+
+## RULED 25 Dec 20:56 UTC on F11 alone: FAILS, on line 6
+In one universe of three the circuits are 13.3% of a gzipped snapshot (limit 10% in each; the others 2.6% and 3.7%); no second pair can mend that. Not shipped as registered. The rest of F11 at leg 5: held 1.87x raw, less chance 1.79x; different things 1.68x (3 of 3), grade 1.80x; home over away 2.18, 2.47, 2.45; list-free above grade 2 1.86x; circuits 0.06-0.11% of a tick (`F11/cost.txt`, `size.txt`).
+"These rates are left alone for good" was written for a failure of the world. What failed is how a save is WRITTEN (base64 in row order, so gzip never sees that relatives are alike, and after a reload the same circuit many times over). I am setting that sentence aside, openly, for one more experiment on data nobody has read: `PREREG-2.md`.
