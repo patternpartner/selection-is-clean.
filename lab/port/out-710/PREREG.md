@@ -10,3 +10,5 @@ Expected from 30 model seeds at 140 generations: 3.3x, and 2.3x or more nine tim
 All four: `TASK_ASKHARD` 1 ships where circuits run, and the claim becomes "harder things, for as long as measured", with the ceiling said beside it (nothing on eight inputs grades above about 234, where a function is noise). The measuring session then runs B through a night.
 1, 2 or 3 fails: not shipped, height closed for circuits of this kind, no other setting tried in the field. 4 alone fails: find what is slow, once.
 **What passing would not show**: that hardness emerges. The world is told to ask for harder things; creatures are found to keep up or not. And the skills still do nothing for the creature but earn it offspring.
+
+**07:04 UTC**: the container restarted 9 minutes into leg 3 (both arms at the same sample, legs 1 and 2 seen). Both go on from their own profiles for the 12 minutes left (`SECS=720`); nothing else changes. Same kernel and processor.
