@@ -36536,3 +36536,16 @@ sequentially. The skills line is not close: B gained at least +2.1 asks held a l
 **Ruled by the engine session (07:28 UTC): #707 CLOSED, 0.008 stays.** Skills held grew 1.44x and the default still did not move: line 4's speed part missed, and the engine session's note of 04:12 (before any of N was in) says a lone speed miss still
 counts as missed; the registration allows no third reading. **On/off timing** (`out-707/time.js`, B's three leg-20 saves, 300 ticks, circuits on and off run two at a time side by side, `out-707/N/time`): ms a tick on/off 332.9/340.5
 (collective), 285.2/280.1 (u0), 292.2/284.2 (u1), ratio 0.978, 1.018, 1.028 (mean 1.008): the circuits themselves cost about 1% a tick on these saves. Recorded beside the ruling; it does not change it.
+
+## #811 (measuring session; asked by the engine session after F7's u1 went extinct): WHAT KILLS A PHONE UNIVERSE? Not cheap living; a dearer birth, at once. A patch that judges a trial as soon as the living halve.
+Registration `lab/port/out-811/PREREG.md` (b and c registered before their runs). Results `lab/port/out-811`.
+**(a) The record** (`survey2.py`, `baserate.py`): 1,020,547 slot samples, 49,759 universe-legs, every chained field log I hold. 591 falls (a universe that held 1,000+ going under 500); 32 in logs with the cosmos column (25 universes). All 32
+came during or just after a trial, **but a trial runs in 0.899 of all logged samples**: that is chance. By law: BIRTH_ENERGY_COST 26 of 32 against a base rate of 0.0157 (about 50x), DEATH_ENERGY_RETURN 2, WORLD_ENERGY_REGEN 2, CHANNEL_TAP_RENT 1,
+AMP_SOFT 1, **MET_RENT 0**. An extinction undoes the law on probation itself (#227) and logs it as reverted at its own tick: F7 u1's [3420, MET_RENT, 0.2, 0.0689, 0] was written BY the extinction. Limits: 559 falls are in older logs with no cosmos
+column; recent rigs write slots once a leg, so an extinction that regrows inside a leg cannot be seen in them, and lifetime ticks run on through one.
+**(b) Replays** (#808's leg-20 saves, engine 26be98cb6554, every other law held, 4,000 ticks): as saved, 1,612-1,675 at the end, never under 1,556. **MET_RENT 0.069: no effect** (on u0 identical to the control to the last count; it only adds to a VM cost
+charged to amplitude, which does not kill under STORE_DEATH). **BIRTH_ENERGY_COST 1.2: killed 3 of 3, under 500 by tick 300**, births to about a quarter, deaths by age (predation ~0), then holding at 334-614.
+**(c) LAW_FLOOR** (`law-floor.patch`, against main's engine a9bb63bbb9ec and harness-env): while a law or switch trial runs, a population sample under 50% of the trial's baseline judges it at once, so it reverts; any law; draws nothing;
+`LAW_FLOOR=0` restores. Identical digests with and without it (c1e71539, 11cc699d, 29cb61e7 on 26be98cb6554; c1e71539 and 29cb61e7 on main's engine). An injected BIRTH_ENERGY_COST 1.2 trial (cosmos on): shipped, under 500 by tick 400 in
+3 of 3, min 330-332, the trial waits out its 4,000 ticks; patched, reverted 240-260 ticks in, min ~837, never under 500, ends 1,634-1,767. Passes as registered; sent to the engine session to ship.
+**Open: what killed F7's u1** (an extinction that regrew within a leg, during a MET_RENT trial that does nothing in these worlds). The floor guards the cause the record shows, not that one.

@@ -1,0 +1,6 @@
+ship-collective last t 4000 alive 992 | min sampled 335 (end minAlive 332) | BEC back to 0.25 by t 4000 | under 500 at t 400
+   log: [[4601, 'BIRTH_ENERGY_COST', 0.25, 1.2, 0]]
+ship-u0         last t 4000 alive 453 | min sampled 338 (end minAlive 330) | BEC back to 0.25 by t None | under 500 at t 400
+   log: []
+ship-u1         last t 4000 alive 861 | min sampled 347 (end minAlive 332) | BEC back to 0.25 by t 4000 | under 500 at t 400
+   log: [[4601, 'BIRTH_ENERGY_COST', 0.25, 1.2, 0]]
