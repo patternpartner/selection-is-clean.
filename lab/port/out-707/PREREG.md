@@ -27,3 +27,8 @@ All four: `TASK_ASKMU` .8 is the default. Any fails: 0.008 stays for good and #7
 Line 2 holds. Line 3 reads 0.960 (0.97 asked); looked into as the rule says: **not the circuits**. The same saves timed with circuits on and off (`time.js`, twice): A's u1 288.4 and 290.5 ms a tick with, 288.4 and 289.8 without; B's u1 398.9 and 406.4 with, 400.3 and
 409.3 without. All the lost ticks are u1's, whose world of words went somewhere 1.4x dearer a tick. The two worlds of words are not the same world after a leg in a field (timing), so 0.97 on one pair asked more of it than it can say.
 The second experiment's speed line stands as registered; if it is the only one missed, the same on-and-off timing is run on its saves and reported beside it, and the line still counts as missed.
+
+## SECOND EXPERIMENT RULED 25 Dec 07:30 UTC: FAILS on line 4 (creature-ticks 0.944, 0.95 asked). 0.008 stays; #707 is closed
+1. Things held at leg 20: 91.5 / 97.4 / 105.7 against 62.9 / 69.3 / 71.9, **1.443x** (1.3 asked), above in all three. 2. Levels 1.436x (1.15). 3. Leg 20 over leg 15 1.247 (1.1). 4. Circuits 2.2% of a snapshot (10), creature-ticks 193.1M against 204.6M over the ten legs, **0.944** (0.95).
+Leg by leg A alone swings 17.3 to 23.3M, so 0.944 is inside what one field does to itself; I wrote the line knowing the runs were one after another, and wrote at 04:12, with none of N seen, that a lone speed miss counts. It counts. There is no third reading.
+What was learned stands: copying errors are what slows the growth of circuits, in the field as in the model.

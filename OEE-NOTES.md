@@ -36490,13 +36490,14 @@ The engine session expects this arm to level off (#707: circuit rewrites at 0.00
 - **It costs about a tenth of what each creature can do** (0.74-1.00x; I had asked for 0.93x on 5 of 6 and got 2), while the universe as a whole does more on 5 of 6 (0.83-1.60x). Three design seeds had read 0.98-1.03. Failed as registered; not re-drawn.
 - Unpaid creatures also keep 15-19 lines, with nothing between them: **a count of lines is no evidence of kinds without what each does alone.**
 
-## #707 — COPYING ERRORS END THE GROWTH OF CIRCUITS (model part holds; four-leg pair failed; a night on unseen data decides) (`lab/port/out-707/`)
+## #707 — COPYING ERRORS END THE GROWTH OF CIRCUITS (shown twice, not shipped: a speed line missed by 0.006) (`lab/port/out-707/`)
 Every arm of #706 levelled off near 90 things a creature. Each instruction is rewritten with odds 0.008 a birth, a number I set in #701 and never varied; at 600 instructions that is about five rewrites a birth, two of them in working parts, and skills go as fast
 as they come. At 0.0008 creatures do 1.31-2.05x as many things by 500 generations (6 of 6 unseen seeds), still growing at the end, no easier (grade 1.07x).
 - **Letting each creature inherit its error rate works, and is not needed**: selection takes it under a hundredth of today's by itself, and skills go no further than with a number set by hand.
 - **Letting it inherit the rate of ALL change ends evolution**: creatures come to copy themselves exactly and stay at 102-108 things for good. What is best for the next birth is not what is best for the next thousand (#456's lesson from another side).
 - **Four legs in the field (F6) FAIL**: 1.10, 1.12, 1.14, 1.17x the things held, above in 3 of 3 at every leg, 1.2x asked. I had reckoned on 110 generations and there were about 70. A night is asked on data nobody has seen (N, #808's fields), with a higher bar, registered before any of it.
 - Creature-ticks read 0.96x and it was not the circuits: the same saves timed with circuits on and off cost the same. One universe's world of words had become 1.4x dearer a tick, because everyone in it lived in one place: #708.
+- **A night (N, #809): 1.44x the things held at leg 20** (98.2 against 68.0, above in all three; levels 1.44x; leg 20 over leg 15 1.25) **and it does not ship**: creature-ticks over the ten legs 0.944 of A's, 0.95 asked. A field alone swings more than that from leg to leg, and the rule was mine, written before; it holds. 0.008 stays.
 
 ## #708 — A THIRD OF THE PHONE'S UNIVERSES WERE A WHITE DOT: THE PICTURE NOW FRAMES THE CREATURES. SHIPPED (drawing only; `VIEW_FIT`) (`lab/port/out-708/`)
 - **Within an hour or so the whole population of about one phone universe in three lives on 11 to 60 of 1,600 ground cells**, 1,700 creatures in a square 30 to 100 units wide. Nothing had reported it: every count a rig reads is the same.
