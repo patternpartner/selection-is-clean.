@@ -1,0 +1,1 @@
+B-L5-u0.json {"restored":1637,"errs":0,"ticks":400,"msPerTick":206,"births":3.79,"usPerBirth":24.9,"growMs":8,"grows":2,"length":405,"sharePercent":0.065}

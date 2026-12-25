@@ -36643,6 +36643,7 @@ Before leg 5 was read, at my request, the engine session ran the model's unpaid 
 | 5 | 2.11 (2.17 / 2.74 / 1.80) | 2.35 | 0.83 | 2.19 / 2.16 / 2.31 |
 Leg 5, the six lines on this pair: 1 things 2.11x, B above A 3 of 3; 2 grade 2.35x; 3 held 0.83x; 4 home/away 2.16-2.31, 3 of 3 above 1.5 (shuffled labels 1.00-1.02); 5 circuits 2.05-2.49% of a gzipped snapshot, time.js on/off 1.121 / 0.971 / 1.121 (mean 1.071; u0's off run read 335 ms a tick against 166-232 for the rest, so the timing is noisy here as in #815); 6 list-free things 1.944x, grade 2.084x.
 What moved: with no exchange the regions' creatures do about twice as many of their own region's asks as another's (against 1.2-1.6 with 2% exchange in #815), and the universe does twice as many different things at 0.83x a creature's. The lean grew every leg. The ruling, with F10, is the engine session's.
+**RULED by the engine session, F10 and N4 pooled: ALL SIX HOLD, #714 SHIPS** (things 2.03x, 6 of 6; grade 2.03x; held 0.81x; home/away 1.88-2.34, 6 of 6; cost mean of six 1.022, ticks run in the fields 1.037 and 1.000; list-free 1.87x, grade 1.80x). Shipped engine hash-object 60ef7b709300 (= x-C.html; `TASK_ASKRG=1` restores). The horizon is #817 (N4 carried to leg 12, `N4/PREREG-817.md`).
 
 ## #714 — FOUR KINDS OF CREATURE IN ONE UNIVERSE, EACH BETTER AT HOME. SHIPPED in the phone world (`TASK_ASKRG` 4) (`lab/port/out-714/`)
 - **Why.** #697: every universe is one kind of creature, because there is one job. Here a universe is cut into four parts of equal numbers, each with its own list of asks grown out of what its own creatures can do; a creature belongs where it is born and its circuit's parent comes from there. #814: creatures mostly stay near their birthplace. The world of words is the same world (digest `f9d43fa9` with it on and off).
@@ -36654,6 +36655,33 @@ What moved: with no exchange the regions' creatures do about twice as many of th
 - **Cost**: a creature holds a fifth less, because it learns from a quarter as many.
 - A saved universe has its one list dealt out among the four. Seen in the drawing: four seed heads, one in each corner. `TASK_ASKRG=1` restores.
 - For next time: **a threshold that is a share of a group gets easier when the group is cut up**; give both arms the same number of heads. And ask someone else to break the ruler before the first reading.
+
+## #817 (measuring session; the horizon of #714's regions, pair N4 carried to leg 12): HOLDS at 4.2 hours
+Registration `lab/port/out-714/N4/PREREG-817.md` (18:08 UTC, before leg 6). x-A (52f8a40f1c3b, before #714) beside x-C (402fa3bbd4fe, the shipped #714 engine), the same two fields carried on from #816's leg 5, legs 6-12 (18:08-20:45 UTC), same host, no restart. `N4/table-817.txt`, `guard-leg6..12.txt`. No universe died out.
+| leg | different things, same heads (A / B, B/A) | grade | a creature holds (B/A) | home/away in B |
+|---|---|---|---|---|
+| 5 | 59 / 124, 2.11 | 2.35 | 0.83 | 2.19 / 2.16 / 2.31 |
+| 6 | 59 / 131, 2.22 | 2.47 | 0.84 | 2.50 / 2.21 / 2.38 |
+| 7 | 60 / 139, 2.32 | 2.42 | 0.83 | 2.43 / 2.13 / 2.42 |
+| 8 | 64 / 147, 2.29 | 2.38 | 0.82 | 2.56 / 2.26 / 2.33 |
+| 9 | 66 / 154, 2.34 | 2.51 | 0.83 | 2.62 / 2.21 / 2.57 |
+| 10 | 74 / 160, 2.17 | 2.34 | 0.84 | 2.63 / 2.19 / 2.64 |
+| 11 | 78 / 166, 2.12 | 2.21 | 0.83 | 2.57 / 2.18 / 2.59 |
+| 12 | 84 / 175, 2.08 (1.99 / 2.00 / 2.22) | 2.12 | 0.85 | 2.60 / 2.43 / 2.54 |
+The registered lines at leg 12: 1 HOLDS (things 2.08x, at least 1.5; home/away 2.43-2.60, 3 of 3 at least 1.5; shuffled labels 1.00-1.01). 2 held 0.85x: HOLDS in the 0.78-0.88 band (0.82-0.85 since leg 5; neither closes nor widens). 3 neither trigger: things far above 1.2x, and B leg 12 / leg 8 1.19 (A's 1.31), above 1.05. List-free beside (read-guard.js): 1.84x, grade 1.83x.
+What moved, and what to watch: after 4.2 hours a regions universe still does about twice the different things and its creatures still do 2.4-2.6x more of their home asks than of another region's; the lean is not fading. But the ratio PEAKED at leg 9 (2.34) and has fallen three legs running, because A's count began to climb faster from leg 9 (64 -> 84, 1.31x since leg 8, against B's 1.19x). Both arms still gain every leg. One pair, one host; nothing past 4.2 hours. By the registration, regions are done.
+
+## #818 (measuring session; #717/#718's pair N5): CIRCUITS COPIED MORE FAITHFULLY AND GIVEN MORE MATERIAL — every line clears on this pair (ruling pooled with F12 by the engine session)
+Registration `lab/port/out-717/PREREG.md` (with the amendment from my ruler attack: line 1 also on held minus chance-held, line 5 without grade <= 2), decided as `#718` (`PREREG-2.md`) on N5 and the engine session's fresh F12 after its F11 failed on save size alone. x-A (402fa3bbd4fe, main) beside x-B (db8e2399dd91: copying errors 0.0008 an instruction for 0.008, insertion 40% for 20%, runs of 1-12 duplicated in 20% of births for 5%, longest circuit 2,000), two fresh `#long` fields, two cores each, swapped each leg, five legs (20:47-22:33 UTC), no restart. **No leg was read before leg 5** (the rig's printout went to /dev/null). `out-717/N5`: `table.txt`, `guard-leg5.txt`, `chance.txt` (`chance.js`, mine: K=5 random circuits of each creature's own length drawn as `aIns()` draws, on its own region's list; checked equal to read.js and read-guard.js on #817's B-L8-u0), `cost-*.txt`, `asksize.txt`, `savesame-*.log`.
+| leg | a creature holds (A / B, B/A) | different things, same heads (B/A) | their grade | home/away in B |
+|---|---|---|---|---|
+| 1 | 10.8 / 18.4, 1.71 | 1.70 | 1.80 | 1.81 / 1.83 / 2.04 |
+| 2 | 19.1 / 29.8, 1.56 | 1.58 | 1.40 | 2.26 / 2.27 / 2.22 |
+| 3 | 24.0 / 39.2, 1.63 | 1.56 | 1.45 | 2.28 / 2.29 / 2.35 |
+| 4 | 27.2 / 47.0, 1.73 | 1.64 | 1.42 | 2.38 / 2.19 / 2.29 |
+| 5 | 30.0 / 52.9, 1.76 (2.06 / 1.91 / 1.47) | 1.59 (1.73 / 1.82 / 1.33) | 1.39 | 2.28 / 2.20 / 2.42 |
+Leg 5, the six lines on this pair: 1 held 1.76x, and less chance 1.69x (1.98 / 1.82 / 1.40), above 3 of 3 both ways (chance-held 3.5-5.6 a creature in A, 8.9-10.4 in B); 2 things 1.59x; 3 grade 1.39x; 4 home/away 2.20-2.42, 3 of 3 (shuffled 0.99-1.02); 5 list-free above grade 2 1.58x (raw 1.70x), grade 1.46x; 6 circuits 0.052-0.065% of a tick, 2.98-4.55% of a gzipped save as x-B writes it and 1.36-1.64% rewritten through x-C (the world identical on reopen).
+Beside, no line: B's circuits are 2.1x longer (387-476 instructions against 150-234) and hold 0.75x as much per instruction (12.6 against 16.8 per 100): B's creatures do more because they carry more, not because each instruction does more. Chance accounts for 17-19% of B's held and 14% of A's, so the faithful circuits' gain survives it (1.69x). The ruling, with F12, is the engine session's.
 
 ## #715 — KINDS THAT NEED EACH OTHER: they come to, and gain nothing by it (model only, not built) (`lab/port/out-715/design1-4.txt`, `asks2.c BUY`)
 - **Idea.** Each region has shelves holding things another region can do, and a circuit may read a shelf in place of making the thing itself. A shelf empties when its makers lose the skill.

@@ -10,7 +10,6 @@ bankablate.err
 
 # browser-test.js needs playwright-core (npm install playwright-core); the module is not vendored
 node_modules/
-
 # scratch diagnostics — one-off measurement scripts, never part of the artwork.
 # _heap2.js got committed by an unguarded `git add -A` while a background run had it on disk.
 _*.js
@@ -88,7 +87,6 @@ lab/port/out-onespeed/*.part
 lab/port/out-cap-design/*.part
 lab/port/out-crowd/*.pid
 lab/port/out-crowd/*.part
-
 # #477: a long field chain file holds every function the field found (54 MB at 2 hours); the jsonl samples are the record
 lab/port/out-long/lp477-*.chain.json
 lab/port/out-screen489/
@@ -206,7 +204,7 @@ lab/port/out-713/N/*.chain.json*
 lab/port/out-714/N3/*.chain.json*
 lab/port/out-714/*.chain.json*
 lab/port/out-714/N4/*.chain.json*
-lab/port/out-714/*.chain.json*
 lab/port/out-714/F10/*.chain.json*
+lab/port/out-717/N5/*.chain.json*
 lab/port/out-717/*.chain.json*
 lab/port/out-717/*/*.chain.json*
