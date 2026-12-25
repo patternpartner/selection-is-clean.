@@ -36357,8 +36357,11 @@ Arm B makes the circuits matter: INPUT goes on past the bare inputs to the funct
   says there that its ruler was chosen after these two pairs.
 - **Establishment cannot be read off a field leg**: it counts in 1,000-tick windows and a leg gives a universe 1,400-2,700 ticks, so a leg reads near 0 in either arm by where the windows fall. `fresh.js` runs a saved universe on without a break instead.
   My own run of it was lost with the container; the measuring session's, on N4's saves, stands for both.
-
-## #703 — OWN SKILLS AS RAW MATERIAL, JUDGED ON STRUCTURE, FROM FOUNDERS (registered, pairs F5 and N5) (`lab/port/out-703/`)
+- **ESTABLISHMENT IS NO RULER FOR A CHAINED FIELD: it is mostly the reload.** The measuring session ran N4's three universes on without a break (`out-702/N/fresh`). Per 1,000 ticks: 280-1,160 in the first full window after the load, then 0-140 for the
+  rest of the run, in both engines; B/A 1.6-2.0x in the burst and level after it. Read in the engine: a snapshot keeps programs, ground, circuits and the lifetime record, but not the words in creatures' registers nor the payment table. So at every
+  load the whole population starts again from the bare inputs together, makes the same early words together, and these pass 50 payments. #702's "establishment 2-9x" is a load effect.
+- **And "fresh" is not shown.** The probe found 73 of 75 sampled establishments not paid earlier IN ITS OWN RUN. The burst comes first in that run, and the lifetime set holds 4 million of the hundreds of millions a universe has found, so words found
+  long ago and forgotten would read as fresh there. Every per-leg establishment figure of a chained field (#565 on) carries this.
 
 ## #805 (measuring session; #702's pair N4): two parents and own skills as INPUT, six legs — line 1 holds, line 2 fails on count; establishment is fresh but mostly a load effect
 Registration `lab/port/out-702/PREREG.md` (engine session). A = two parents (x-A sha1 9a1c8e27d364, today's world with circuits growing beside it), B = two parents and the creature's own skills after the bare inputs in INPUT
@@ -36385,6 +36388,15 @@ programs, ground, circuits and the record but not the word registers or the paym
 **Establishment is out as a ruler for chained fields.**
 **My own probe** (`out-702/recycle.js`, the same idea, keyed on births into the bounded set): its JS Map shadow hit 2^24 inside the first 1,000 ticks (a mature 8-input universe pays ~61 million distinct functions a 1,000 ticks); rebuilt on a 2^32-bit
 bitset, it matched an unhooked copy at tick 1,000 (19 / 19 established) and was stopped for the engine session's sampled probe. **A probe's unbounded record must be sampled or a bitset here**: a Map overflow inside the pay hook is swallowed by the engine.
+
+## #703 — OWN SKILLS AS RAW MATERIAL, JUDGED ON STRUCTURE, FROM FOUNDERS: FAILED, closed (`lab/port/out-703/`)
+#702's arm B again on new fields, ruled this time on structure with count as a floor. Pair F5, legs 6-10: count 0.772 (0.80 needed), deep 0.789 (0.95), under an eighth of noise 1.022 (1.10). It failed all three lines, and the rule needs each pair, so it is closed.
+- **The lead on the deepest functions was a second hour, not a level**: 0.92, 1.21, 1.50, 1.11, 1.02, 0.87, 1.09, 0.90, 1.10, 1.31 by leg. #702 had read 1.9-2.2x in fields that had grown for hours without the link and had it switched on.
+- It costs speed (creature-ticks 0.82-0.97x) and new functions per payment (0.89-0.93x). The measuring session's pair was behind by more (count 0.49-0.61x in legs 2-5).
+- So changing the ruler after #702 did not rescue anything: the mechanism fails on count and on structure.
+
+## #704 — ORGANISMS THAT GROW, AT NO COST (registered, running) (`lab/port/out-704/`)
+Arm A of the same pairs: circuits with their own parent, fed back into nothing, the world of words byte for byte today's.
 
 ## #807 (measuring session; #703's pair N5, and #704's second pair on its arm A): own skills as INPUT fail from founders too; circuits keep growing in arm A
 Registration `lab/port/out-703/PREREG.md` (engine session). A = `out-702/x-A.html` (sha1 9a1c8e27d364, today's world with circuits growing beside it), B = `out-702/x-B.html` (436ec9e5b705, own skills after the bare inputs in

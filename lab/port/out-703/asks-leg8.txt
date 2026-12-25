@@ -1,0 +1,6 @@
+A-L8-collective    creatures 1627 generation 226 kinds 1491 | asks held 38.68 best 42 level sum 142.6 | mastered 76 top 7 held by a tenth 44 top 7 | length 203.8 best works 103 of 202
+A-L8-u0            creatures 1588 generation 209 kinds 1523 | asks held 42.05 best 48 level sum 194.5 | mastered 93 top 8 held by a tenth 57 top 8 | length 280.3 best works 138 of 289
+A-L8-u1            creatures 1756 generation 279 kinds 1696 | asks held 59.74 best 66 level sum 175.9 | mastered 121 top 5 held by a tenth 67 top 5 | length 343.2 best works 179 of 349
+B-L8-collective    creatures 1636 generation 167 kinds 1510 | asks held 33.15 best 39 level sum 188.2 | mastered 71 top 10 held by a tenth 41 top 10 | length 215.7 best works 128 of 214
+B-L8-u0            creatures 1605 generation 194 kinds 1532 | asks held 49.43 best 56 level sum 207.4 | mastered 103 top 7 held by a tenth 61 top 7 | length 263.3 best works 142 of 270
+B-L8-u1            creatures 1641 generation 278 kinds 1577 | asks held 50.23 best 58 level sum 252.6 | mastered 105 top 9 held by a tenth 57 top 9 | length 285.3 best works 150 of 285
