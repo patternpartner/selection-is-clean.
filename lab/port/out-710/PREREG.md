@@ -12,3 +12,16 @@ All four: `TASK_ASKHARD` 1 ships where circuits run, and the claim becomes "hard
 **What passing would not show**: that hardness emerges. The world is told to ask for harder things; creatures are found to keep up or not. And the skills still do nothing for the creature but earn it offspring.
 
 **07:04 UTC**: the container restarted 9 minutes into leg 3 (both arms at the same sample, legs 1 and 2 seen). Both go on from their own profiles for the 12 minutes left (`SECS=720`); nothing else changes. Same kernel and processor.
+
+## F7 RULED 25 Dec 08:05 UTC: FAILS on lines 1, 2 and 3. Not shipped; height is closed for circuits of this kind
+| leg | HARDEST A | B | held A | B |
+|---|---|---|---|---|
+| 1 | 7.3 | 16.7 | 14.7 | 9.3 |
+| 2 | 10.7 | 26.7 | 22.3 | 13.8 |
+| 3 | 9.7 | 29.7 | 27.9 | 17.1 |
+| 4 | 12.3 | 29.7 | 31.6 | 18.9 |
+| 5 | 12.7 | 20.3 | 34.6 | 13.3 |
+1. 1.61x (2 asked), above in 2 of 3. 2. 0.685 (1.15 asked). 3. 13.3 things (15 asked).
+**Two things happened, and the ruling does not hang on the second.** B's u0 and collective stood at 29 and 25 from leg 3 to leg 5: no climb. B's u1 died out at tick 3,420 of leg 5, during the cosmos's trial of MET_RENT 0.2 to 0.069, and its new creatures began from the founder's four instructions (35 at leg 4, 7 at leg 5).
+Without that, line 2 would have needed u1 at 49 or more; it had stood at 35 for two legs. The mean hardness of what creatures hold did go on rising in the other two (10.8 to 12.2, 9.2 to 10.8), and B's level is 2 to 3x today's, which is flat all night (12.7 to 15.0 over legs 11-20, the measuring session).
+So: asking for harder things buys a higher level in an hour and then stands, in the field as in most designs before it.

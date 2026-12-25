@@ -36490,13 +36490,14 @@ The engine session expects this arm to level off (#707: circuit rewrites at 0.00
 - **It costs about a tenth of what each creature can do** (0.74-1.00x; I had asked for 0.93x on 5 of 6 and got 2), while the universe as a whole does more on 5 of 6 (0.83-1.60x). Three design seeds had read 0.98-1.03. Failed as registered; not re-drawn.
 - Unpaid creatures also keep 15-19 lines, with nothing between them: **a count of lines is no evidence of kinds without what each does alone.**
 
-## #707 — COPYING ERRORS END THE GROWTH OF CIRCUITS (model part holds; four-leg pair failed; a night on unseen data decides) (`lab/port/out-707/`)
+## #707 — COPYING ERRORS END THE GROWTH OF CIRCUITS (shown twice, not shipped: a speed line missed by 0.006) (`lab/port/out-707/`)
 Every arm of #706 levelled off near 90 things a creature. Each instruction is rewritten with odds 0.008 a birth, a number I set in #701 and never varied; at 600 instructions that is about five rewrites a birth, two of them in working parts, and skills go as fast
 as they come. At 0.0008 creatures do 1.31-2.05x as many things by 500 generations (6 of 6 unseen seeds), still growing at the end, no easier (grade 1.07x).
 - **Letting each creature inherit its error rate works, and is not needed**: selection takes it under a hundredth of today's by itself, and skills go no further than with a number set by hand.
 - **Letting it inherit the rate of ALL change ends evolution**: creatures come to copy themselves exactly and stay at 102-108 things for good. What is best for the next birth is not what is best for the next thousand (#456's lesson from another side).
 - **Four legs in the field (F6) FAIL**: 1.10, 1.12, 1.14, 1.17x the things held, above in 3 of 3 at every leg, 1.2x asked. I had reckoned on 110 generations and there were about 70. A night is asked on data nobody has seen (N, #808's fields), with a higher bar, registered before any of it.
 - Creature-ticks read 0.96x and it was not the circuits: the same saves timed with circuits on and off cost the same. One universe's world of words had become 1.4x dearer a tick, because everyone in it lived in one place: #708.
+- **A night (N, #809): 1.44x the things held at leg 20** (98.2 against 68.0, above in all three; levels 1.44x; leg 20 over leg 15 1.25) **and it does not ship**: creature-ticks over the ten legs 0.944 of A's, 0.95 asked. A field alone swings more than that from leg to leg, and the rule was mine, written before; it holds. 0.008 stays.
 
 ## #708 — A THIRD OF THE PHONE'S UNIVERSES WERE A WHITE DOT: THE PICTURE NOW FRAMES THE CREATURES. SHIPPED (drawing only; `VIEW_FIT`) (`lab/port/out-708/`)
 - **Within an hour or so the whole population of about one phone universe in three lives on 11 to 60 of 1,600 ground cells**, 1,700 creatures in a square 30 to 100 units wide. Nothing had reported it: every count a rig reads is the same.
@@ -36533,6 +36534,22 @@ Inputs 8 in all three universes every leg. Both leg-20 profiles kept (`/home/use
 4. Circuits at leg 20 at most 2.22% of a gzipped snapshot (<= 10%): pass; creature-ticks over legs 11-20 **0.944** (193.07M against 204.56M; >= 0.95): **FAIL by 0.006.**
 **As registered, line 4 fails and `TASK_ASKMU` stays 0.008**; the engine session rules. What travels with the number: A's own creature-ticks swung 17.3-23.3M a leg on one host, B was ahead in five legs and behind in five, and the two ran
 sequentially. The skills line is not close: B gained at least +2.1 asks held a leg in every leg (A +0.9 to +3.1, slowing), and B/A rose in every leg but one, from 1.12 to 1.44.
+
+## #710 — A WORLD THAT ASKS FOR HARDER THINGS, AND FORGETS WHAT NOBODY CAN DO (holds in the model, fails in the field; not shipped) (`lab/port/out-710/`)
+- #709's asks (harder than both their parts, paid by hardness) were lifted once and then flat. With two more changes, a stale ask dropped after 60 generations and an instruction that reads back a creature's own output, they were not: each alone does little.
+- **Model, unseen seeds 81-86, 600 generations: all four lines hold.** The hardest function a tenth of the living do graded 40 to 162 against 8 to 19 today (a coin flip 234), still rising on 5 of 6; creatures hold 49 to 69 things against 136 to 181; unpaid creatures none.
+- Works at both copying-error rates. Switched on in a grown world it climbs slower (22 to 38 against 11 to 15 after 200 generations): many easy skills are there to be used as parts. Starting the asks afresh at the switch was worse and is out.
+- **Two lids on circuits after copying errors**: 1,000 instructions and 512 asks. At the low error rate growth stops at 190 things by generation 1,000 with both; lifting either gives about 229, both 374 and rising at 2,000. A night is about 300 generations, so neither is touched now.
+- **Field (F7, two fresh phone fields, five legs): FAILS.** The hardest shared skill rose to 29.7 in an hour, against 9.7 to 12.7 today, and stood there: no rise from leg 3 to leg 5 in the two universes that can be read (1.15x asked). Today's circuits stand at 12.7 to 15.0 all night (legs 11-20, measuring session).
+  Asking for harder things buys a level, not a climb. As registered, no other setting is tried in a field: height is closed for circuits of this kind.
+- One model seed in six stood still like this and I had read the other five. Five legs are about 130 generations; the model's climbs come in steps with flats between, so three legs of flat is weak evidence on its own; the rule was made to be used, and it is.
+
+## #711 — A UNIVERSE THAT DIES OUT NO LONGER LOSES ITS ORGANISM. SHIPPED (`TASK_ASKSEED`) (`lab/port/out-711/`)
+- In F7 one universe went from generation 179 to 14 between two readings, with 1,600 creatures alive at both. It had died out and sown itself again inside one minute; what showed it was the field's ticks running three times faster for that minute. **A count of the living read once a leg cannot see an extinction; the generation count can.** 1 in 237 universe-legs on record.
+- It died during one of the cosmos's own law trials, MET_RENT 0.2 to 0.069. Whether trials are what kills is #811 (measuring session).
+- A reseed starts the words' program from the genome, but the circuits started from four instructions. A creature with no parent now starts from the most able circuit of the last look. Everybody killed at tick 600: 42 things held 150 ticks later, 0.9 without. The world of words is the same world.
+- My first test left three survivors, who refilled the world with their own circuits in both arms. **Run the arm without the fix: if it passes too, the test is not a test.**
+
 **Ruled by the engine session (07:28 UTC): #707 CLOSED, 0.008 stays.** Skills held grew 1.44x and the default still did not move: line 4's speed part missed, and the engine session's note of 04:12 (before any of N was in) says a lone speed miss still
 counts as missed; the registration allows no third reading. **On/off timing** (`out-707/time.js`, B's three leg-20 saves, 300 ticks, circuits on and off run two at a time side by side, `out-707/N/time`): ms a tick on/off 332.9/340.5
 (collective), 285.2/280.1 (u0), 292.2/284.2 (u1), ratio 0.978, 1.018, 1.028 (mean 1.008): the circuits themselves cost about 1% a tick on these saves. Recorded beside the ruling; it does not change it.
