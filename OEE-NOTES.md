@@ -36547,6 +36547,7 @@ sequentially. The skills line is not close: B gained at least +2.1 asks held a l
 ## #711 — A UNIVERSE THAT DIES OUT NO LONGER LOSES ITS ORGANISM. SHIPPED (`TASK_ASKSEED`) (`lab/port/out-711/`)
 - In F7 one universe went from generation 179 to 14 between two readings, with 1,600 creatures alive at both. It had died out and sown itself again inside one minute; what showed it was the field's ticks running three times faster for that minute. **A count of the living read once a leg cannot see an extinction; the generation count can.** 1 in 237 universe-legs on record.
 - It died during one of the cosmos's own law trials, MET_RENT 0.2 to 0.069. Whether trials are what kills is #811 (measuring session).
+  **CORRECTED the same hour (#811a): that is no evidence about MET_RENT.** An extinction undoes the law on trial and logs it as 0 at its own tick (#227), so the row I read as a cause was written BY the extinction; and a trial is running in 0.9 of all samples. In 32 falls with a law log MET_RENT was on trial in none, BIRTH_ENERGY_COST in 26, about 50 times its share. Why this universe died is not known.
 - A reseed starts the words' program from the genome, but the circuits started from four instructions. A creature with no parent now starts from the most able circuit of the last look. Everybody killed at tick 600: 42 things held 150 ticks later, 0.9 without. The world of words is the same world.
 - My first test left three survivors, who refilled the world with their own circuits in both arms. **Run the arm without the fix: if it passes too, the test is not a test.**
 
@@ -36566,3 +36567,7 @@ charged to amplitude, which does not kill under STORE_DEATH). **BIRTH_ENERGY_COS
 `LAW_FLOOR=0` restores. Identical digests with and without it (c1e71539, 11cc699d, 29cb61e7 on 26be98cb6554; c1e71539 and 29cb61e7 on main's engine). An injected BIRTH_ENERGY_COST 1.2 trial (cosmos on): shipped, under 500 by tick 400 in
 3 of 3, min 330-332, the trial waits out its 4,000 ticks; patched, reverted 240-260 ticks in, min ~837, never under 500, ends 1,634-1,767. Passes as registered; sent to the engine session to ship.
 **Open: what killed F7's u1** (an extinction that regrew within a leg, during a MET_RENT trial that does nothing in these worlds). The floor guards the cause the record shows, not that one.
+
+## #712 — A NEWBORN TAKES OVER A SKILL FROM ANOTHER CREATURE: no (model only, two seeds) (`lab/port/out-712/`, `asks2.c LRN`)
+Copying errors end the growth of circuits, so a newborn was given, with some odds, the very instructions one skill needs from another living creature. It holds 118 and 123 things after 300 generations against 69 and 78. But a random piece of the same length did as well (133, 139), and a piece of the creature's OWN circuit did as well or better (140, 136).
+So nothing is learned from the other; longer pieces make longer circuits (1,600 to 4,000 instructions against 350 to 440), up to whatever cap is set, and then the count falls. Not built. **The control that takes the piece from oneself is the one that said it.**
