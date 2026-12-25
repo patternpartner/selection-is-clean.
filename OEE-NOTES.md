@@ -36419,3 +36419,21 @@ closed.** The early structure lead (deepest 1.3x in legs 1-2) is a first-hour ef
 fewer new per payment (0.81x in leg 3). N5 is far worse than F5 on count (0.56 against 0.77): two fields from founders on one engine pair differ this much.
 **#704 on N5's arm A** (asks held, circuits growing at no cost): leg 10 over leg 5 1.300 (mean 49.07 against 37.76; needed 1.25), and all three universes above leg 8 (needed 2): **both lines hold here**, as in F5 (1.38x, 3 of 3). The slower
 host for leg 10 was not adjusted for (registered). u1 fell once (54.0 -> 53.3 in leg 9) and rose again.
+
+## #806 (measuring session; #705's model part, `lab/port/out-705/PREREG-model.md`): is the eight-input space what stops skills getting harder? No; reuse makes skills longer, not harder
+Model only (`lab/port/bench/asks2.c`, the engine session's; with WIDER and REUSE off its output is md5-identical to `asks.c`, checked at 60 generations). #800's line, MODE=0. Runner `out-705/run.sh`, results `out-705/runs`, `design.txt`, `rule.txt`.
+**Design** (seeds 1 and 11, 1,000 generations), mean TALLEST (instructions one ask of the best creature needs, by knock-out) over tenths 6-10:
+| | 8 inputs (SW 4) | 16 inputs (SW 16) | 32 inputs (SW 16) |
+|---|---|---|---|
+| REUSE 0 | 26.9 | 16.6 | 9.2 |
+| REUSE 1 | 121.1 | 71.7 | 47.6 |
+The registered reading (the space is the lid) is WRONG as stated: a wider space makes skills shorter in both settings. Reuse (an op that reads back the creature's own earlier output in the run) is the lever on TALLEST. Pick: 8 inputs, REUSE 1. With reuse creatures do
+fewer things (56-74 at generation 1,000 against 102-106).
+**Amended before any decision run was read** (engine session, 00:06 UTC 25 Dec): with reuse a roundabout chain counts in full in TALLEST whatever comes out, so the build now also prints the GRADE of the functions done (the engine's grade from the truth
+table; a coin flip is 234), and HARDER THINGS needs the same two lines on the hardest grade done by a tenth. A first decision launch on the old build was stopped at the amendment (partial runs in `runs-oldbuild`, unread for the decision).
+**Decision** (seeds 51-56, 2,000 generations; pick, today's = REUSE 0, pick unpaid = MODE 1), each line needing 5 of 6:
+- TALLEST going on (tenths 8-10 at least 1.2x tenths 3-5): **3 of 6** (1.38 1.28 1.16 1.15 1.20 1.18). TALLEST 1.5x today's: 6 of 6 (2.46-4.99).
+- GRADE going on: **3 of 6** (1.23 1.00 1.47 1.23 1.00 1.13). GRADE 1.5x today's: **3 of 6** (1.33 0.83 1.98 1.00 1.61 1.56). Creatures do 10+ things: 6 of 6 (pick 57-81, today 106-114).
+**HARDER THINGS FAILS**, on going-on by both rulers and on grade against today. Grade, the ruler blind to the program, sits flat from about tenth 4 in both arms (pick 13-32, today 8-18 late).
+**And TALLEST rises without selection under reuse**: the unpaid arm climbs as high (tenths 8-10 81-170 against the pick's 96-151) while the grade of what it does stays 0-2. Under REUSE, TALLEST reads chain length. The amendment was needed; the design's
+pick was made on that ruler and is weaker for it. Ruled by the engine session.

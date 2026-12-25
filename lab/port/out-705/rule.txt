@@ -1,0 +1,19 @@
+seed 51: TALLEST pick 51 65 85 96 92 84 111 122 134 122 | today 31 33 46 29 26 46 49 51 47 37 | unpaid 4 38 34 50 83 69 109 81 97 152
+         GRADE(tenth) pick 13 13 13 13 13 14 16 16 16 16 | today 8 10 12 12 12 12 12 12 12 12 | unpaid 0 0 0 1 1 1 1 1 1 2
+         does pick 57 today 111 unpaid 12 | tallest 8-10/3-5 1.38, /today 2.80 | grade 8-10/3-5 1.23, /today 1.33
+seed 52: TALLEST pick 80 96 106 98 126 129 131 129 147 148 | today 30 28 34 23 30 38 23 37 41 39 | unpaid 16 45 45 67 62 85 77 110 125 82
+         GRADE(tenth) pick 15 15 15 15 15 15 15 15 15 15 | today 18 18 18 18 18 18 18 18 18 18 | unpaid 0 0 0 1 1 1 1 1 1 1
+         does pick 81 today 114 unpaid 14 | tallest 8-10/3-5 1.28, /today 3.62 | grade 8-10/3-5 1.00, /today 0.83
+seed 53: TALLEST pick 77 80 93 125 107 105 138 141 115 121 | today 28 30 22 39 45 42 47 46 51 41 | unpaid 4 37 41 59 53 43 110 115 124 110
+         GRADE(tenth) pick 13 13 13 23 23 23 23 32 32 23 | today 7 10 10 13 13 15 15 15 13 16 | unpaid 0 0 1 1 1 1 1 1 1 2
+         does pick 76 today 106 unpaid 15 | tallest 8-10/3-5 1.16, /today 2.73 | grade 8-10/3-5 1.47, /today 1.98
+seed 54: TALLEST pick 65 76 110 104 99 106 103 96 131 132 | today 14 19 20 24 26 23 19 22 23 27 | unpaid 15 32 73 73 96 106 128 133 170 146
+         GRADE(tenth) pick 13 13 13 13 13 13 13 13 20 15 | today 16 16 16 16 16 16 16 16 16 16 | unpaid 0 0 0 1 1 1 1 2 1 1
+         does pick 65 today 113 unpaid 16 | tallest 8-10/3-5 1.15, /today 4.99 | grade 8-10/3-5 1.23, /today 1.00
+seed 55: TALLEST pick 48 69 74 84 83 124 126 79 110 101 | today 34 39 30 26 33 23 38 41 38 39 | unpaid 16 17 66 68 54 102 108 105 127 122
+         GRADE(tenth) pick 14 13 22 22 22 22 22 22 22 22 | today 11 13 13 13 13 13 14 14 14 13 | unpaid 0 0 0 1 1 1 1 1 1 2
+         does pick 66 today 108 unpaid 14 | tallest 8-10/3-5 1.20, /today 2.46 | grade 8-10/3-5 1.00, /today 1.61
+seed 56: TALLEST pick 83 100 122 122 124 131 147 136 151 146 | today 48 56 56 54 43 56 60 27 62 65 | unpaid 21 41 58 79 89 52 129 137 126 122
+         GRADE(tenth) pick 18 18 18 18 18 18 21 20 20 21 | today 9 9 10 13 13 13 13 13 13 13 | unpaid 0 0 1 1 1 1 1 1 1 1
+         does pick 72 today 107 unpaid 14 | tallest 8-10/3-5 1.18, /today 2.81 | grade 8-10/3-5 1.13, /today 1.56
+seeds 6: tallest going on 3/6, tallest 1.5x today 6/6, grade going on 3/6, grade 1.5x today 3/6, does >=10 6/6  (each needs 5 of 6)

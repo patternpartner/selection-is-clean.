@@ -1,0 +1,18 @@
+d-sw16-ni16-r0-s1        ok=1 tallest 15 20 21 19 19 20 21 20 19 14 | does 24 43 53 62 69 78 82 89 91 91 | top 8 9 9 9 9 9 9 9 9 9
+d-sw16-ni16-r0-s11       ok=1 tallest 10 13 15 15 16 13 16 13 15 15 | does 22 33 43 55 69 74 82 87 88 93 | top 4 5 5 5 5 5 6 6 6 6
+d-sw16-ni16-r1-s1        ok=1 tallest 21 48 54 59 59 63 53 74 93 90 | does 15 25 30 30 34 35 38 40 44 47 | top 5 6 6 7 7 7 8 8 9 9
+d-sw16-ni16-r1-s11       ok=1 tallest 25 50 56 61 59 58 71 72 65 78 | does 15 22 28 30 32 33 35 38 39 40 | top 5 5 5 5 5 5 5 5 5 6
+d-sw16-ni32-r0-s1        ok=1 tallest 6 6 6 7 11 11 12 11 10 12 | does 11 21 29 36 40 46 50 52 55 60 | top 2 2 2 2 2 2 3 3 3 3
+d-sw16-ni32-r0-s11       ok=1 tallest 7 7 7 6 7 7 6 8 8 7 | does 13 20 28 32 42 48 53 52 54 54 | top 2 2 3 3 3 3 3 3 3 3
+d-sw16-ni32-r1-s1        ok=1 tallest 18 26 30 30 35 18 48 55 54 33 | does 6 13 16 22 23 24 25 26 26 27 | top 2 3 3 3 3 4 4 4 4 4
+d-sw16-ni32-r1-s11       ok=1 tallest 25 25 25 32 44 48 49 49 61 61 | does 15 19 21 24 29 33 37 38 38 38 | top 1 2 2 3 3 3 3 3 3 3
+d-sw4-ni8-r0-s1          ok=1 tallest 15 22 24 23 24 17 24 26 21 25 | does 21 34 50 62 72 77 86 92 100 106 | top 9 11 12 12 12 12 12 12 12 12
+d-sw4-ni8-r0-s11         ok=1 tallest 23 33 26 27 27 29 31 32 32 32 | does 25 44 58 70 74 78 86 92 96 102 | top 6 7 7 7 7 8 8 8 8 8
+d-sw4-ni8-r1-s1          ok=1 tallest 62 98 102 137 136 146 139 132 165 167 | does 28 40 50 54 62 63 66 70 73 74 | top 8 9 9 9 10 10 10 10 10 10
+d-sw4-ni8-r1-s11         ok=1 tallest 46 59 77 84 62 67 88 94 108 105 | does 20 31 38 47 48 50 49 50 53 56 | top 8 9 10 10 10 10 10 10 10 10
+d-sw4-ni8-r1         mean tallest tenths 6-10: 121.10  per seed 149.8 92.4
+d-sw16-ni16-r1       mean tallest tenths 6-10: 71.70  per seed 74.6 68.8
+d-sw16-ni32-r1       mean tallest tenths 6-10: 47.60  per seed 41.6 53.6
+d-sw4-ni8-r0         mean tallest tenths 6-10: 26.90  per seed 22.6 31.2
+d-sw16-ni16-r0       mean tallest tenths 6-10: 16.60  per seed 18.8 14.4
+d-sw16-ni32-r0       mean tallest tenths 6-10: 9.20  per seed 11.2 7.2
