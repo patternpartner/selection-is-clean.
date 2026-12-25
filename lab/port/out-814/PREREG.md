@@ -8,3 +8,5 @@ payments (`__taskOnPay`), follows slots through `compact()` with novelty-shadows
    that die in the run); share of all living that are in a different region than 100 ticks before, per 100 ticks; and, for newborns that live 400+ ticks, the share that ever leave their birth region.
 4. Share of a newborn's payments made while in its birth region.
 **Reading (the engine session's)**: under about 10% changing region in a life, regions are worth a model; over 50%, drop the idea or make region a thing a creature inherits. I report the numbers and both region cuts; it decides.
+**Fix after the first run (25 Dec, ~13:55 UTC), before reading it**: the per-100-tick change share counted a newborn in a reused slot against the dead occupant's region (r2p was not reset at birth), so births read as moves (0.10-0.22 a 100
+ticks, while the collective's newborns sat 0.003 of the width from their birth place at every age). Reset at birth and rerun; only that measure changes (the first run's files are kept as `stay-*.run1.json`).

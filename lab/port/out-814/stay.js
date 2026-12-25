@@ -12,7 +12,7 @@ m._compile(code+`
   const R2=i=>px[i]<mx?0:1, R4=i=>px[i]<mx?(py[i]<myl?0:1):(py[i]<myr?2:3);
   const ages=[50,100,200,400], dist={50:[],100:[],200:[],400:[]}, par=[]; let dead={n:0,same2:0,same4:0}, long={n:0,left2:0,left4:0}, pay={n:0,in2:0,in4:0}, chg=[];
   (${NS.COMPACT})(function(ni){ for(const a of [bx,by,bt,b2,b4,left2,left4,r2p,r4p]) NS_compactArray(a,ni); });
-  const _ap=addParticle; addParticle=function(x,y,tv,born,pa,pb){ const i=_ap.apply(this,arguments); if(i>=0&&pa!==undefined&&pa>=0){ bx[i]=px[i]; by[i]=py[i]; bt[i]=tick; b2[i]=R2(i); b4[i]=R4(i); left2[i]=0; left4[i]=0; par.push(Math.hypot(px[i]-px[pa],py[i]-py[pa])/W); } return i; };
+  const _ap=addParticle; addParticle=function(x,y,tv,born,pa,pb){ const i=_ap.apply(this,arguments); if(i>=0&&pa!==undefined&&pa>=0){ bx[i]=px[i]; by[i]=py[i]; bt[i]=tick; b2[i]=R2(i); b4[i]=R4(i); left2[i]=0; left4[i]=0; r2p[i]=-1; r4p[i]=-1; par.push(Math.hypot(px[i]-px[pa],py[i]-py[pa])/W); } return i; };
   __taskOnPay=function(i,TT,kD){ if(isNaN(bx[i]))return; pay.n++; if(R2(i)===b2[i])pay.in2++; if(R4(i)===b4[i])pay.in4++; };
   const wasAlive=new Uint8Array(CAP); for(let i=0;i<N;i++){ wasAlive[i]=palive[i]; r2p[i]=palive[i]?R2(i):-1; r4p[i]=palive[i]?R4(i):-1; }
   NS_compactArray.wa=wasAlive;
