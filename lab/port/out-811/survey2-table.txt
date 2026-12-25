@@ -1,0 +1,9 @@
+falls under 500 after holding 1,000+ (episodes): 591 | in universes past 5,000 lifetime ticks: 189
+
+all: 591 falls; in universes whose cosmos is logging: 32
+  of those, during (or just after) a trial: 32 of 32; by law: {'BIRTH_ENERGY_COST': 26, 'DEATH_ENERGY_RETURN': 2, 'WORLD_ENERGY_REGEN': 2, 'CHANNEL_TAP_RENT': 1, 'AMP_SOFT': 1}
+  distinct universes: 25 ; with a BIRTH_ENERGY_COST trial: 21
+
+mature (K>=5000): 189 falls; in universes whose cosmos is logging: 21
+  of those, during (or just after) a trial: 21 of 21; by law: {'BIRTH_ENERGY_COST': 15, 'DEATH_ENERGY_RETURN': 2, 'WORLD_ENERGY_REGEN': 2, 'CHANNEL_TAP_RENT': 1, 'AMP_SOFT': 1}
+  distinct universes: 14 ; with a BIRTH_ENERGY_COST trial: 10
