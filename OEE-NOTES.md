@@ -36547,6 +36547,7 @@ sequentially. The skills line is not close: B gained at least +2.1 asks held a l
 ## #711 — A UNIVERSE THAT DIES OUT NO LONGER LOSES ITS ORGANISM. SHIPPED (`TASK_ASKSEED`) (`lab/port/out-711/`)
 - In F7 one universe went from generation 179 to 14 between two readings, with 1,600 creatures alive at both. It had died out and sown itself again inside one minute; what showed it was the field's ticks running three times faster for that minute. **A count of the living read once a leg cannot see an extinction; the generation count can.** 1 in 237 universe-legs on record.
 - It died during one of the cosmos's own law trials, MET_RENT 0.2 to 0.069. Whether trials are what kills is #811 (measuring session).
+  **CORRECTED the same hour (#811a): that is no evidence about MET_RENT.** An extinction undoes the law on trial and logs it as 0 at its own tick (#227), so the row I read as a cause was written BY the extinction; and a trial is running in 0.9 of all samples. In 32 falls with a law log MET_RENT was on trial in none, BIRTH_ENERGY_COST in 26, about 50 times its share. Why this universe died is not known.
 - A reseed starts the words' program from the genome, but the circuits started from four instructions. A creature with no parent now starts from the most able circuit of the last look. Everybody killed at tick 600: 42 things held 150 ticks later, 0.9 without. The world of words is the same world.
 - My first test left three survivors, who refilled the world with their own circuits in both arms. **Run the arm without the fix: if it passes too, the test is not a test.**
 
@@ -36567,6 +36568,10 @@ charged to amplitude, which does not kill under STORE_DEATH). **BIRTH_ENERGY_COS
 3 of 3, min 330-332, the trial waits out its 4,000 ticks; patched, reverted 240-260 ticks in, min ~837, never under 500, ends 1,634-1,767. Passes as registered; sent to the engine session to ship.
 **Open: what killed F7's u1** (an extinction that regrew within a leg, during a MET_RENT trial that does nothing in these worlds). The floor guards the cause the record shows, not that one.
 
+## #712 — A NEWBORN TAKES OVER A SKILL FROM ANOTHER CREATURE: no (model only, two seeds) (`lab/port/out-712/`, `asks2.c LRN`)
+Copying errors end the growth of circuits, so a newborn was given, with some odds, the very instructions one skill needs from another living creature. It holds 118 and 123 things after 300 generations against 69 and 78. But a random piece of the same length did as well (133, 139), and a piece of the creature's OWN circuit did as well or better (140, 136).
+So nothing is learned from the other; longer pieces make longer circuits (1,600 to 4,000 instructions against 350 to 440), up to whatever cap is set, and then the count falls. Not built. **The control that takes the piece from oneself is the one that said it.**
+
 ## #812 (measuring session; #713's pair N, the control in a field): IT IS THE SECOND PARENT — 16 chromosomes from two parents hold 1.85x the skills of the same chromosomes from one, at leg 5
 Registration `lab/port/out-713/N/PREREG.md` (09:59 UTC 25 Dec, before leg 1). O = `out-713/N/x-O.html` (fdfa14409b9e: `out-713/x-B.html` acec6e3a8b51 with only `TASK_ASKONE` defaulted to 1, one line); B = x-B exactly. Two fresh `#long` fields,
 side by side, two cores each, swapped each leg, five legs of 21 minutes (09:59-11:48), Xeon 2.10 GHz, machine otherwise idle; read by `out-710/read.js`. Engine copies predate #811's LAW_FLOOR (byte-identical where no trial falls that far).
@@ -36578,5 +36583,5 @@ side by side, two cores each, swapped each leg, five legs of 21 minutes (09:59-1
 | 4 | 53.2 / 35.8 / 54.0 | 19.0 / 15.6 / 36.4 | 2.02 |
 | 5 | 58.2 / 43.2 / 60.3 | 25.2 / 21.1 / 41.2 | 1.85 |
 **The line HOLDS**: 1.847x at leg 5 (needed 1.25), B above O in all three. Grade sum at leg 5 B 156 / 160 / 279 against O 109 / 65 / 144. No generation fell in any universe (none died out); 1,605-1,741 creatures. The ratio narrows from leg 3.
-**Read beside it**: F8 (A today's circuits against B) failed at leg 5 (B/A held 1.24); here B is 1.85x O. So the same chromosomes from one parent hold about two thirds of what today's circuits do, and the second parent more than restores it: in a
+**Read beside it**: F8 (A today's circuits against B) failed at leg 5 (B/A held 1.24); here B is 1.85x O. So, reading across two different pairs (not measured in one), the same chromosomes from one parent hold about two thirds of what today's circuits do (1.24 / 1.85), and the second parent more than restores it: in a
 field, chromosomes alone cost and the second parent pays. Decides only that the notes may say "it is the second parent"; whether B ships is #713's second experiment (F8 to leg 10 and #813).

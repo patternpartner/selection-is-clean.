@@ -1248,7 +1248,7 @@ const LIVENESS_DECLARED=[
   // #183: cosmos.law already existed and now actually fires - it is a PROPOSAL, and the two verdicts
   // are declared beside it so a run where every law was reverted is distinguishable from one where
   // none was ever proposed.
-  'phys.reaction','cosmos.lawKept','cosmos.lawRevert','cosmos.lawUndo','cosmos.lawRelax','cosmos.trialResumed','cosmos.lawRepair',
+  'phys.reaction','cosmos.lawKept','cosmos.lawRevert','cosmos.lawUndo','cosmos.lawFloor','cosmos.lawRelax','cosmos.trialResumed','cosmos.lawRepair',
   'law.capacityRefused',   // #232: a proposal refused because it would lift carrying capacity past LAW_K_MAX
   'mech.propose','mech.kept','mech.revert','mech.undo',   // #253: the switchboard - a world switching its own mechanisms
   'probe.author','probe.drift','probe.claim','probe.promote','oee.bonus',   // #184
@@ -2589,8 +2589,7 @@ function attemptLawMutation(){
   // A trial in progress is judged before any new one can start. One law on probation at a time, so a
   // verdict is always attributable to one change - the same reason this file insists on matched A/Bs.
   if(__lawTrial){
-    if((tick-__lawTrial.startTick)<(__lawTrial.probation!==undefined?__lawTrial.probation:LAW_PROBATION))return;
-    const held=__lawTrial.n?(__lawTrial.sum/__lawTrial.n):0;
+    /* #811: a trial is judged AT ONCE when the living fall under LAW_FLOOR% of its baseline, in place of waiting out its probation; the verdict then reads the fallen count, so it reverts. Draws nothing: a world where no trial falls that far is byte-identical. LAW_FLOOR=0 restores. */ const _lf=((typeof globalThis!=='undefined'&&globalThis.__LAW_FLOOR!==undefined)?+globalThis.__LAW_FLOOR:50)/100; const _now=__lawPop.length?__lawPop[__lawPop.length-1]:0; const _fell=_lf>0&&__lawTrial.baseline>0&&__lawPop.length>0&&_now<__lawTrial.baseline*_lf; if(_fell){ fired('cosmos.lawFloor'); } if(!_fell&&(tick-__lawTrial.startTick)<(__lawTrial.probation!==undefined?__lawTrial.probation:LAW_PROBATION))return; const held=_fell?_now:(__lawTrial.n?(__lawTrial.sum/__lawTrial.n):0);
     if(__lawTrial.mech!==undefined){ mechVerdict(held); return; }   // #253: a switch, judged by the same floor, logged apart
     const row=LAW_DECLARED[__lawTrial.idx];
     // #197: JUDGED BY THE THRESHOLD THAT STOOD WHEN THE PROPOSAL WAS MADE, not by the current one.
