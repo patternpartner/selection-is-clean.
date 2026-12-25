@@ -2,3 +2,9 @@
 {"t":0,"alive":1630,"births":1638,"dP":0,"dA":0,"dE":0,"prey":0,"law":0.069,"metMoved":1,"trial":0,"errs":0}
 {"t":100,"alive":1608,"births":2015,"dP":51,"dA":348,"dE":0,"prey":43,"law":0.069,"metMoved":1,"trial":0,"errs":0}
 {"t":200,"alive":1735,"births":2476,"dP":51,"dA":682,"dE":0,"prey":95,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":300,"alive":1696,"births":2774,"dP":51,"dA":1019,"dE":0,"prey":147,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":400,"alive":1556,"births":3069,"dP":154,"dA":1351,"dE":0,"prey":247,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":500,"alive":1780,"births":3668,"dP":225,"dA":1655,"dE":0,"prey":309,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":600,"alive":1756,"births":4047,"dP":313,"dA":1970,"dE":0,"prey":366,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":700,"alive":1728,"births":4394,"dP":394,"dA":2264,"dE":0,"prey":445,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":800,"alive":1686,"births":4669,"dP":394,"dA":2581,"dE":0,"prey":556,"law":0.069,"metMoved":1,"trial":0,"errs":0}
