@@ -1,0 +1,6 @@
+A-L7-collective    creatures 1627 generation 151 kinds 1512 | asks held 36.56 best 42 level sum 160.2 | mastered 80 top 7 held by a tenth 49 top 7 | length 205.1 best works 117 of 207
+A-L7-u0            creatures 1642 generation 182 kinds 1499 | asks held 40.03 best 44 level sum 132.8 | mastered 82 top 5 held by a tenth 47 top 5 | length 186.3 best works 116 of 193
+A-L7-u1            creatures 1613 generation 250 kinds 1552 | asks held 51.01 best 56 level sum 199.7 | mastered 118 top 7 held by a tenth 63 top 6 | length 277.4 best works 163 of 287
+B-L7-collective    creatures 1621 generation 147 kinds 1459 | asks held 33.40 best 36 level sum 86.2 | mastered 77 top 4 held by a tenth 39 top 4 | length 165.6 best works 111 of 171
+B-L7-u0            creatures 1773 generation 140 kinds 1613 | asks held 32.88 best 35 level sum 164.1 | mastered 73 top 8 held by a tenth 37 top 8 | length 189.6 best works 94 of 188
+B-L7-u1            creatures 1633 generation 196 kinds 1533 | asks held 43.70 best 49 level sum 186.0 | mastered 76 top 8 held by a tenth 51 top 8 | length 228.3 best works 127 of 233

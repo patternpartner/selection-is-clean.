@@ -193,3 +193,5 @@ lab/port/out-703/*.chain.json*
 lab/port/out-703/N/*.chain.json*
 lab/port/out-704/*.chain.json*
 lab/port/out-704/N/*.chain.json*
+lab/port/bench/bench-asks2-4
+lab/port/bench/bench-asks2-16

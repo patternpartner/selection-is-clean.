@@ -36395,6 +36395,46 @@ bitset, it matched an unhooked copy at tick 1,000 (19 / 19 established) and was 
 - It costs speed (creature-ticks 0.82-0.97x) and new functions per payment (0.89-0.93x). The measuring session's pair was behind by more (count 0.49-0.61x in legs 2-5).
 - So changing the ruler after #702 did not rescue anything: the mechanism fails on count and on structure.
 
+## #807 (measuring session; #703's pair N5, and #704's second pair on its arm A): own skills as INPUT fail from founders too; circuits keep growing in arm A
+Registration `lab/port/out-703/PREREG.md` (engine session). A = `out-702/x-A.html` (sha1 9a1c8e27d364, today's world with circuits growing beside it), B = `out-702/x-B.html` (436ec9e5b705, own skills after the bare inputs in
+INPUT). From founders, `#long`, ten legs of 21 minutes, both arms at once, two cores each, machine otherwise idle, 20:16 UTC 24 Dec to 23:55. Results `lab/port/out-703/N`. Legs 1-9 on one host (Xeon 2.30 GHz); a container restart cut leg 10 after
+3 minutes (kept as `*-leg10-cut`), and leg 10 was rerun from the surviving profiles at 23:34 on a 2.10 GHz host, same kernel. Inputs 8 in all six universes from leg 1; lowest B universe 1,515.
+| leg | B/A count | deep | deepest (z8) | creature-ticks | asks held A (coll / u0 / u1) | B |
+|---|---|---|---|---|---|---|
+| 1 | 0.865 | 0.843 | 1.336 | 0.919 | 8.7 / 14.1 / 19.9 | 15.9 / 15.2 / 18.7 |
+| 2 | 0.537 | 0.669 | 1.301 | 0.644 | 18.0 / 21.7 / 31.7 | 21.5 / 19.6 / 25.4 |
+| 3 | 0.491 | 0.560 | 1.013 | 0.724 | 23.6 / 27.4 / 38.5 | 25.5 / 22.5 / 30.3 |
+| 4 | 0.531 | 0.522 | 0.763 | 0.743 | 26.9 / 33.4 / 43.8 | 28.2 / 26.6 / 34.0 |
+| 5 | 0.606 | 0.595 | 0.870 | 0.772 | 30.5 / 35.5 / 47.3 | 30.8 / 30.1 / 38.9 |
+| 6 | 0.605 | 0.630 | 0.978 | 0.795 | 33.6 / 38.2 / 50.2 | 32.4 / 32.0 / 40.7 |
+| 7 | 0.580 | 0.525 | 0.753 | 0.804 | 36.6 / 40.0 / 51.0 | 33.4 / 32.9 / 43.7 |
+| 8 | 0.524 | 0.441 | 0.697 | 0.815 | 39.5 / 42.3 / 54.0 | 35.4 / 34.9 / 47.9 |
+| 9 | 0.556 | 0.561 | 1.021 | 0.848 | 42.3 / 44.8 / 53.3 | 36.3 / 38.5 / 49.2 |
+| 10 | 0.532 | 0.542 | 0.968 | 0.812 | 44.5 / 46.5 / 56.2 | 39.4 / 43.5 / 51.2 |
+**#703 on N5** (`out-703/rule.py`): legs 6-10 count 0.558, deep 0.539, deepest 0.889 (deepest legs 5-7 0.860, 8-10 0.909). Every line fails, as in F5 (count 0.772, deep 0.789, z8 1.022), which the engine session had already ruled on: **B is
+closed.** The early structure lead (deepest 1.3x in legs 1-2) is a first-hour effect and gone by leg 4. B loses ticks (creature-ticks 0.64-0.85x), refuses 3-4x as many of its outputs (0.106 against 0.029-0.035 in legs 2-3) and finds
+fewer new per payment (0.81x in leg 3). N5 is far worse than F5 on count (0.56 against 0.77): two fields from founders on one engine pair differ this much.
+**#704 on N5's arm A** (asks held, circuits growing at no cost): leg 10 over leg 5 1.300 (mean 49.07 against 37.76; needed 1.25), and all three universes above leg 8 (needed 2): **both lines hold here**, as in F5 (1.38x, 3 of 3). The slower
+host for leg 10 was not adjusted for (registered). u1 fell once (54.0 -> 53.3 in leg 9) and rose again.
+
+## #806 (measuring session; #705's model part, `lab/port/out-705/PREREG-model.md`): is the eight-input space what stops skills getting harder? No; reuse makes skills longer, not harder
+Model only (`lab/port/bench/asks2.c`, the engine session's; with WIDER and REUSE off its output is md5-identical to `asks.c`, checked at 60 generations). #800's line, MODE=0. Runner `out-705/run.sh`, results `out-705/runs`, `design.txt`, `rule.txt`.
+**Design** (seeds 1 and 11, 1,000 generations), mean TALLEST (instructions one ask of the best creature needs, by knock-out) over tenths 6-10:
+| | 8 inputs (SW 4) | 16 inputs (SW 16) | 32 inputs (SW 16) |
+|---|---|---|---|
+| REUSE 0 | 26.9 | 16.6 | 9.2 |
+| REUSE 1 | 121.1 | 71.7 | 47.6 |
+The registered reading (the space is the lid) is WRONG as stated: a wider space makes skills shorter in both settings. Reuse (an op that reads back the creature's own earlier output in the run) is the lever on TALLEST. Pick: 8 inputs, REUSE 1. With reuse creatures do
+fewer things (56-74 at generation 1,000 against 102-106).
+**Amended before any decision run was read** (engine session, 00:06 UTC 25 Dec): with reuse a roundabout chain counts in full in TALLEST whatever comes out, so the build now also prints the GRADE of the functions done (the engine's grade from the truth
+table; a coin flip is 234), and HARDER THINGS needs the same two lines on the hardest grade done by a tenth. A first decision launch on the old build was stopped at the amendment (partial runs in `runs-oldbuild`, unread for the decision).
+**Decision** (seeds 51-56, 2,000 generations; pick, today's = REUSE 0, pick unpaid = MODE 1), each line needing 5 of 6:
+- TALLEST going on (tenths 8-10 at least 1.2x tenths 3-5): **3 of 6** (1.38 1.28 1.16 1.15 1.20 1.18). TALLEST 1.5x today's: 6 of 6 (2.46-4.99).
+- GRADE going on: **3 of 6** (1.23 1.00 1.47 1.23 1.00 1.13). GRADE 1.5x today's: **3 of 6** (1.33 0.83 1.98 1.00 1.61 1.56). Creatures do 10+ things: 6 of 6 (pick 57-81, today 106-114).
+**HARDER THINGS FAILS**, on going-on by both rulers and on grade against today. Grade, the ruler blind to the program, sits flat from about tenth 4 in both arms (pick 13-32, today 8-18 late).
+**And TALLEST rises without selection under reuse**: the unpaid arm climbs as high (tenths 8-10 81-170 against the pick's 96-151) while the grade of what it does stays 0-2. Under REUSE, TALLEST reads chain length. The amendment was needed; the design's
+pick was made on that ruler and is weaker for it. Ruled by the engine session.
+
 ## #704 — ORGANISMS THAT GROW, BESIDE THE WORLD OF WORDS: SHIPPED in the phone world (`TASK_ASK` 1 where `TASK_NMAX` <= 9) (`lab/port/out-704/`)
 Until now nothing a creature inherits got bigger by being selected: programs sit near 16 instructions at every age (#438, #690) and the depth is in the words passed between them. Each creature now also inherits a circuit of its own, run once at birth on the
 bare inputs. The world asks for particular functions, and when a tenth of the living can do two it asks for the two put together. A newborn's program comes from the earner, as before; its circuit from the most able of seven asking for a birth that tick.
