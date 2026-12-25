@@ -1,3 +1,0 @@
-    200 mastered    84 top level  11 | now done by a tenth: 46 asks, mean level 5.7, top 11 | a creature does 38.7, length 183, best working 99 | instructions one ask needs: mean 15.3, tallest 31
-    400 mastered   114 top level  11 | now done by a tenth: 80 asks, mean level 5.5, top 11 | a creature does 65.6, length 342, best working 176 | instructions one ask needs: mean 15.5, tallest 33
-    600 mastered   151 top level  12 | now done by a tenth: 101 asks, mean level 5.8, top 11 | a creature does 83.8, length 441, best working 230 | instructions one ask needs: mean 17.3, tallest 46
