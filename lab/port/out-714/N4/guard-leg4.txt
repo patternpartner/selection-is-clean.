@@ -1,0 +1,6 @@
+A-L4-collective    creatures 1623 | LISTFREE things by 2.5% 67 grade 305 (trivial 6) | home 33.08 away - home/away - | shuffled home/away -
+A-L4-u0            creatures 1639 | LISTFREE things by 2.5% 40 grade 177 (trivial 6) | home 23.27 away - home/away - | shuffled home/away -
+A-L4-u1            creatures 1655 | LISTFREE things by 2.5% 80 grade 253 (trivial 7) | home 49.97 away - home/away - | shuffled home/away -
+B-L4-collective    creatures 1750 | LISTFREE things by 2.5% 106 grade 428 (trivial 7) | home 25.51 away 11.75 home/away 2.17 | shuffled home/away 1.03
+B-L4-u0            creatures 1743 | LISTFREE things by 2.5% 101 grade 386 (trivial 9) | home 24.48 away 10.73 home/away 2.28 | shuffled home/away 1.01
+B-L4-u1            creatures 1636 | LISTFREE things by 2.5% 147 grade 583 (trivial 10) | home 36.01 away 15.52 home/away 2.32 | shuffled home/away 1.02
