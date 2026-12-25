@@ -1,0 +1,6 @@
+A-L9-collective    creatures 1604 generation 159 | held 37.22 grade sum 169.9 mean grade 4.56 | hardest by a tenth 9 fifth hardest 9 shared 42 | best holds 41 mean 5.0 | mastered 67 open 256 | length 200.8
+A-L9-u0            creatures 1655 generation 181 | held 30.62 grade sum 136.1 mean grade 4.44 | hardest by a tenth 9 fifth hardest 9 shared 37 | best holds 32 mean 5.2 | mastered 60 open 256 | length 215.3
+A-L9-u1            creatures 1529 generation 223 | held 53.98 grade sum 296.0 mean grade 5.48 | hardest by a tenth 12 fifth hardest 10 shared 64 | best holds 61 mean 5.5 | mastered 110 open 256 | length 316.8
+B-L9-collective    creatures 1748 generation 142 | held 51.70 grade sum 192.2 mean grade 3.72 | hardest by a tenth 10 fifth hardest 10 shared 59 | best holds 55 mean 4.0 | mastered 92 open 256 | length 307.8
+B-L9-u0            creatures 1763 generation 143 | held 56.25 grade sum 185.2 mean grade 3.29 | hardest by a tenth 10 fifth hardest 6 shared 67 | best holds 62 mean 3.3 | mastered 91 open 256 | length 324.6
+B-L9-u1            creatures 1624 generation 190 | held 64.56 grade sum 246.6 mean grade 3.82 | hardest by a tenth 12 fifth hardest 11 shared 74 | best holds 70 mean 4.1 | mastered 116 open 256 | length 346.0
