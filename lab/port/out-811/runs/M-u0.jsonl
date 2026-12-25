@@ -1,2 +1,13 @@
 {"restored":1610,"carriedTrialReverted":["OUTLIER_BIRTH",2,1.7978924218429722],"law":"MET_RENT","val":0.069,"lawmut":false,"bec":0.25,"met":0.069,"metMoved":true}
 {"t":0,"alive":1610,"births":1614,"dP":0,"dA":0,"dE":0,"prey":0,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":100,"alive":1599,"births":1989,"dP":0,"dA":384,"dE":2,"prey":0,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":200,"alive":1715,"births":2504,"dP":0,"dA":773,"dE":12,"prey":0,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":300,"alive":1693,"births":2836,"dP":0,"dA":1124,"dE":15,"prey":0,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":400,"alive":1654,"births":3159,"dP":0,"dA":1480,"dE":21,"prey":0,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":500,"alive":1779,"births":3662,"dP":0,"dA":1849,"dE":30,"prey":0,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":600,"alive":1743,"births":4004,"dP":0,"dA":2221,"dE":36,"prey":0,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":700,"alive":1690,"births":4325,"dP":0,"dA":2589,"dE":42,"prey":3,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":800,"alive":1672,"births":4682,"dP":0,"dA":2958,"dE":48,"prey":41,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":900,"alive":1622,"births":5014,"dP":0,"dA":3336,"dE":52,"prey":85,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":1000,"alive":1755,"births":5512,"dP":0,"dA":3691,"dE":62,"prey":90,"law":0.069,"metMoved":1,"trial":0,"errs":0}
+{"t":1100,"alive":1718,"births":5836,"dP":0,"dA":4048,"dE":66,"prey":111,"law":0.069,"metMoved":1,"trial":0,"errs":0}
