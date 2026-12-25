@@ -8,3 +8,6 @@ graded 86 and 181 of a coin flip's 234 after 2,000 generations, against 12-32 in
 3. STILL MANY: creatures do at least 40 things at the end on 5 of 6 (a phone creature does 49 at leg 10).
 4. UNPAID holds under a tenth of HARD's skills on 6 of 6.
 All: a field design pair in the engine's circuits (world of words untouched), with its own registration. Any fails: height is closed for circuits of this kind, for good; no fourth reading. The known limit either way: with eight inputs nothing grades above about 234, and there a function is noise.
+
+## RULED 25 Dec 05:53 UTC: ALL FOUR HOLD (`rule-model.py`, `decision.txt`)
+Mean grade 2.9 to 6.8x today's (6 of 6), hardest done by a tenth 2.5 to 16x (6 of 6), going on 1.16 to 2.18 (5 of 6), 49 to 69 things held (6 of 6; today's 136 to 181), unpaid none (6 of 6). By the end the hardest graded 40 to 162. Creatures do about a third as many things.

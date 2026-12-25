@@ -36511,3 +36511,9 @@ as they come. At 0.0008 creatures do 1.31-2.05x as many things by 500 generation
 ## #709 — THE WORLD ASKS ONLY FOR HARDER THINGS (model design, two seeds; no direction worth a test) (`asks2.c UP=1`, `PAYG=1`)
 #705 closed height; #707 took away one thing that could have held it (copying errors), so it was asked once more: an ask is admitted only if its grade is above both its parts', and pays its grade. 600 generations, seeds 1 and 2.
 The hardest thing a tenth of the living do graded 35 and 18 against 19 and 14 (a coin flip is 234), flat from the third report on both but one last step; the mean stayed at 7 to 10 against 6; and a creature did 112 to 130 things against 165. A little harder once, not harder and harder. Not registered, not built.
+
+## #710 — A WORLD THAT ASKS FOR HARDER THINGS, AND FORGETS WHAT NOBODY CAN DO (model part holds; field pair running) (`lab/port/out-710/`)
+- #709's asks (harder than both their parts, paid by hardness) were lifted once and then flat. With two more changes, a stale ask dropped after 60 generations and an instruction that reads back a creature's own output, they were not: each alone does little.
+- **Model, unseen seeds 81-86, 600 generations: all four lines hold.** The hardest function a tenth of the living do graded 40 to 162 against 8 to 19 today (a coin flip 234), still rising on 5 of 6; creatures hold 49 to 69 things against 136 to 181; unpaid creatures none.
+- Works at both copying-error rates. Switched on in a grown world it climbs slower (22 to 38 against 11 to 15 after 200 generations): many easy skills are there to be used as parts. Starting the asks afresh at the switch was worse and is out.
+- **Two lids on circuits after copying errors**: 1,000 instructions and 512 asks. At the low error rate growth stops at 190 things by generation 1,000 with both; lifting either gives about 229, both 374 and rising at 2,000. A night is about 300 generations, so neither is touched now.
