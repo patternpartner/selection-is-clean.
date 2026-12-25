@@ -36655,3 +36655,18 @@ What moved: with no exchange the regions' creatures do about twice as many of th
 - **Cost**: a creature holds a fifth less, because it learns from a quarter as many.
 - A saved universe has its one list dealt out among the four. Seen in the drawing: four seed heads, one in each corner. `TASK_ASKRG=1` restores.
 - For next time: **a threshold that is a share of a group gets easier when the group is cut up**; give both arms the same number of heads. And ask someone else to break the ruler before the first reading.
+
+## #817 (measuring session; the horizon of #714's regions, pair N4 carried to leg 12): HOLDS at 4.2 hours
+Registration `lab/port/out-714/N4/PREREG-817.md` (18:08 UTC, before leg 6). x-A (52f8a40f1c3b, before #714) beside x-C (402fa3bbd4fe, the shipped #714 engine), the same two fields carried on from #816's leg 5, legs 6-12 (18:08-20:45 UTC), same host, no restart. `N4/table-817.txt`, `guard-leg6..12.txt`. No universe died out.
+| leg | different things, same heads (A / B, B/A) | grade | a creature holds (B/A) | home/away in B |
+|---|---|---|---|---|
+| 5 | 59 / 124, 2.11 | 2.35 | 0.83 | 2.19 / 2.16 / 2.31 |
+| 6 | 59 / 131, 2.22 | 2.47 | 0.84 | 2.50 / 2.21 / 2.38 |
+| 7 | 60 / 139, 2.32 | 2.42 | 0.83 | 2.43 / 2.13 / 2.42 |
+| 8 | 64 / 147, 2.29 | 2.38 | 0.82 | 2.56 / 2.26 / 2.33 |
+| 9 | 66 / 154, 2.34 | 2.51 | 0.83 | 2.62 / 2.21 / 2.57 |
+| 10 | 74 / 160, 2.17 | 2.34 | 0.84 | 2.63 / 2.19 / 2.64 |
+| 11 | 78 / 166, 2.12 | 2.21 | 0.83 | 2.57 / 2.18 / 2.59 |
+| 12 | 84 / 175, 2.08 (1.99 / 2.00 / 2.22) | 2.12 | 0.85 | 2.60 / 2.43 / 2.54 |
+The registered lines at leg 12: 1 HOLDS (things 2.08x, at least 1.5; home/away 2.43-2.60, 3 of 3 at least 1.5; shuffled labels 1.00-1.01). 2 held 0.85x: HOLDS in the 0.78-0.88 band (0.82-0.85 since leg 5; neither closes nor widens). 3 neither trigger: things far above 1.2x, and B leg 12 / leg 8 1.19 (A's 1.31), above 1.05. List-free beside (read-guard.js): 1.84x, grade 1.83x.
+What moved, and what to watch: after 4.2 hours a regions universe still does about twice the different things and its creatures still do 2.4-2.6x more of their home asks than of another region's; the lean is not fading. But the ratio PEAKED at leg 9 (2.34) and has fallen three legs running, because A's count began to climb faster from leg 9 (64 -> 84, 1.31x since leg 8, against B's 1.19x). Both arms still gain every leg. One pair, one host; nothing past 4.2 hours. By the registration, regions are done.
