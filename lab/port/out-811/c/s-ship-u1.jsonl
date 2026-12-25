@@ -21,3 +21,5 @@
 {"t":1800,"alive":498,"law":1.2,"trial":"injected","floor":0,"births":5491,"dA":4941,"dP":0,"errs":0}
 {"t":1900,"alive":403,"law":1.2,"trial":"injected","floor":0,"births":5491,"dA":5033,"dP":0,"errs":0}
 {"t":2000,"alive":620,"law":1.2,"trial":"injected","floor":0,"births":5808,"dA":5133,"dP":0,"errs":0}
+{"t":2100,"alive":512,"law":1.2,"trial":"injected","floor":0,"births":5808,"dA":5239,"dP":0,"errs":0}
+{"t":2200,"alive":411,"law":1.2,"trial":"injected","floor":0,"births":5808,"dA":5338,"dP":0,"errs":0}

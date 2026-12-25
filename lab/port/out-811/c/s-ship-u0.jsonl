@@ -25,3 +25,6 @@
 {"t":2200,"alive":524,"law":1.2,"trial":"injected","floor":0,"births":6134,"dA":5528,"dP":0,"errs":0}
 {"t":2300,"alive":425,"law":1.2,"trial":"injected","floor":0,"births":6134,"dA":5626,"dP":0,"errs":0}
 {"t":2400,"alive":613,"law":1.2,"trial":"injected","floor":0,"births":6442,"dA":5746,"dP":0,"errs":0}
+{"t":2500,"alive":497,"law":1.2,"trial":"injected","floor":0,"births":6442,"dA":5860,"dP":0,"errs":0}
+{"t":2600,"alive":398,"law":1.2,"trial":"injected","floor":0,"births":6442,"dA":5959,"dP":0,"errs":0}
+{"t":2700,"alive":607,"law":1.2,"trial":"injected","floor":0,"births":6757,"dA":6065,"dP":0,"errs":0}
