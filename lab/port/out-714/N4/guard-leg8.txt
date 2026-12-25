@@ -1,0 +1,6 @@
+A-L8-collective    creatures 1610 | LISTFREE things by 2.5% 77 grade 395 (trivial 8) | home 44.59 away - home/away - | shuffled home/away -
+A-L8-u0            creatures 1598 | LISTFREE things by 2.5% 52 grade 258 (trivial 8) | home 31.73 away - home/away - | shuffled home/away -
+A-L8-u1            creatures 1617 | LISTFREE things by 2.5% 86 grade 278 (trivial 7) | home 59.89 away - home/away - | shuffled home/away -
+B-L8-collective    creatures 1677 | LISTFREE things by 2.5% 146 grade 668 (trivial 9) | home 34.83 away 13.64 home/away 2.55 | shuffled home/away 1.01
+B-L8-u0            creatures 1673 | LISTFREE things by 2.5% 129 grade 510 (trivial 10) | home 31.68 away 14.02 home/away 2.26 | shuffled home/away 0.99
+B-L8-u1            creatures 1550 | LISTFREE things by 2.5% 189 grade 864 (trivial 10) | home 45.34 away 19.46 home/away 2.33 | shuffled home/away 1.01
