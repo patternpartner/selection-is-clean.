@@ -14,3 +14,6 @@ the container gives (logged per leg). After every leg the profile is copied, ext
 **Caveats said beside any result**: the horizon reference is a different field (N5's lineage, grown from founders on another engine for ten legs before), run on x-A.html, which holds the birth price fixed; this field starts from founders on
 an engine that does not. It is a reference level, not a paired arm. A restart mid-leg: the cut leg's lines are kept as `*-legN-cut.*`, the leg rerun from the surviving profile, and the restart said.
 If the engine session stops this run because F7 failed, it is reported as stopped, with the legs it had.
+
+**STOPPED 08:09 UTC 25 Dec at the engine session's request** (its pair F7 ruled #710 FAILED at about 08:05: going on failed, B's u0 and collective stood still from leg 3 to 5). One leg done (leg 1, 07:35-07:56: HARDEST 28 / 16 / 31, mean 25.0; held
+13.2 / 17.3 / 12.6; 1,521-1,642 creatures; ask share 0.86-1.65%); leg 2 stopped after about 12 minutes (its partial lines kept as `B-leg2-stopped.*`). No line is read: the night was not run.

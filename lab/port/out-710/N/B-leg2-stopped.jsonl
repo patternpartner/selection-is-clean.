@@ -1,0 +1,13 @@
+{"t":1320,"leg":2,"J":{"lat":5,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":34570,"N":5228,"U":3,"errs":0}
+{"t":1380,"leg":2,"J":{"lat":5,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":35876,"N":5400,"U":3,"errs":0}
+{"t":1440,"leg":2,"J":{"lat":3,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":37152,"N":5066,"U":3,"errs":0}
+{"t":1500,"leg":2,"J":{"lat":6,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":38395,"N":5400,"U":3,"errs":0}
+{"t":1560,"leg":2,"J":{"lat":5,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":39562,"N":5215,"U":3,"errs":0}
+{"t":1620,"leg":2,"J":{"lat":4,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":40773,"N":5400,"U":3,"errs":0}
+{"t":1680,"leg":2,"J":{"lat":1,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":41930,"N":5400,"U":3,"errs":0}
+{"t":1740,"leg":2,"J":{"lat":3,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":43077,"N":5206,"U":3,"errs":0}
+{"t":1800,"leg":2,"J":{"lat":2,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":44228,"N":5239,"U":3,"errs":0}
+{"t":1860,"leg":2,"J":{"lat":3,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":45354,"N":5216,"U":3,"errs":0}
+{"t":1920,"leg":2,"J":{"lat":1,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":46481,"N":5400,"U":3,"errs":0}
+{"t":1980,"leg":2,"J":{"lat":9,"lt":{"n":0,"sum":0,"max":0,"top":[]},"gap":{"n":0,"max":0,"n1s":0},"raf":{"n":0,"max":0}},"K":47630,"N":5222,"U":3,"errs":0}
+{"fatal":"page.waitForTimeout: Target page, context or browser has been closed\n    at /home/user/selection-is-clean./lab/port/field-rate.js:212:72"}
