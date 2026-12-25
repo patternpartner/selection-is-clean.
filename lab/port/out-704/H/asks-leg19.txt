@@ -1,0 +1,3 @@
+A-L19-collective   creatures 1602 generation 357 kinds 1579 | asks held 62.49 best 73 level sum 265.3 | mastered 128 top 7 held by a tenth 82 top 7 | length 402.8 best works 205 of 399
+A-L19-u0           creatures 1687 generation 451 kinds 1651 | asks held 67.57 best 74 level sum 238.3 | mastered 138 top 6 held by a tenth 75 top 6 | length 365.0 best works 184 of 376
+A-L19-u1           creatures 1635 generation 512 kinds 1620 | asks held 70.32 best 82 level sum 291.7 | mastered 146 top 7 held by a tenth 87 top 6 | length 453.1 best works 224 of 454

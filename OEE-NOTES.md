@@ -36460,6 +36460,29 @@ read back what it had already put out (REUSE=1).
 - **A complexity measured on the program rises by drift; measure the thing the program makes.** The same trap as #689 (idle is not useless) from the other side.
 - So #704 keeps its limit: creatures come to do more things, not harder ones. No more on height in this design.
 
+## #808 (measuring session; #704's horizon): N5's arm A alone for ten more legs — circuits still growing at seven hours, the ask record under its size line
+Registered by the engine session before leg 11 (its message of 00:16 UTC 25 Dec; quoted in `lab/port/out-704/hleg.sh`'s use): (1) mean asks held at leg 20 at least 1.15x leg 10 and no universe lower at 20 than at 15 = "still growing at seven hours";
+(2) SIZE: world.ask gzipped over 10% of the gzipped snapshot in any universe at leg 20 = cap ASK_CAP. Engine `out-702/x-A.html` (sha1 9a1c8e27d364: today's world with circuits growing beside it; birth price held, circuit not drawn, so not the
+shipped #704 engine), continued from N5 arm A's leg-10 profile (a copy), ONE field, all four cores (nothing compared on speed), Xeon 2.10 GHz for all ten legs, 00:17-03:52 UTC. Results `lab/port/out-704/H` (`asks-legN.txt`,
+`size-legN.txt`, `asksize.js`). Inputs 8 in all three universes every leg.
+| leg | asks held coll / u0 / u1 | mean | x leg 10 | world.ask share of gz snapshot (%) |
+|---|---|---|---|---|
+| 10 (N5) | 44.5 / 46.5 / 56.2 | 49.1 | 1.00 | 2.78 / 3.19 / 2.94 |
+| 11 | 48.2 / 48.9 / 59.4 | 52.2 | 1.06 | 3.51 / 2.69 / 2.66 |
+| 12 | 52.2 / 50.2 / 60.3 | 54.2 | 1.10 | 2.84 / 2.59 / 3.26 |
+| 13 | 53.3 / 52.9 / 62.9 | 56.4 | 1.15 | 3.40 / 2.66 / 4.09 |
+| 14 | 55.1 / 55.7 / 64.6 | 58.5 | 1.19 | 3.16 / 2.70 / 3.64 |
+| 15 | 55.6 / 59.3 / 65.2 | 60.0 | 1.22 | 4.03 / 2.33 / 3.80 |
+| 16 | 58.3 / 62.0 / 65.9 | 62.0 | 1.26 | 3.53 / 3.39 / 3.64 |
+| 17 | 57.8 / 64.5 / 66.8 | 63.0 | 1.28 | 4.13 / 3.09 / 3.17 |
+| 18 | 60.1 / 65.2 / 69.0 | 64.8 | 1.32 | 4.24 / 3.96 / 4.31 |
+| 19 | 62.5 / 67.6 / 70.3 | 66.8 | 1.36 | 6.94 / 3.09 / 3.96 |
+| 20 | 62.9 / 69.3 / 71.9 | 68.0 | 1.39 | 6.70 / 4.06 / 4.94 |
+**Line 1 HOLDS**: 1.386x leg 10, every universe above its leg 15 (62.9 > 55.6, 69.3 > 59.3, 71.9 > 65.2): still growing at seven hours. Slowing: +10.9 over legs 10-15, +8.0 over 15-20, +1.2 in the last leg; one dip (collective, leg 17).
+**Line 2: no cap.** Largest share 6.94% (collective, leg 19, when its whole gzipped snapshot fell from ~2.4-2.8 MB to 1.83 MB); the ask part grows (65-105 KB gz at leg 10, 123-166 KB at 20). The share is computed on the extracted
+record's JSON, gzipped here, which may not be byte-for-byte the worker's stored record.
+The engine session expects this arm to level off (#707: circuit rewrites at 0.008 a birth lose skills as fast as they are found). It has not levelled by seven hours here; #707's lower-rate arm runs from the same leg-10 profile next (`out-707/N`).
+
 ## #706 — CAN A UNIVERSE HOLD MORE THAN ONE KIND? (model only; failed, nothing built) (`lab/port/out-706/PREREG-model.md`)
 #697 found one kind of creature in every universe and no second job. The asking world has different things to do, so: pay a skill more the fewer have it (level x share^-0.15), parents picked as the engine picks them.
 - **Kinds appear, and only when rarity itself pays**: about two lines side by side (1.9-2.5 by the last hundred generations' ancestry, 6 of 6 unseen seeds) that each do 17-24 things the other does not. Today's pay, and the same uneven pay dealt to asks at random:
@@ -36484,3 +36507,7 @@ as they come. At 0.0008 creatures do 1.31-2.05x as many things by 500 generation
 - **Seen at once in the new picture**: 273 of 1,759 creatures sat on one ground-cell border and 161 on the border that crosses it. Something pulls to the edge from both sides. Not chased.
 - **Look at the thing.** Fifteen hours of rulers on these fields had passed over a universe that a glance shows is a dot.
 - Rigs: `substrate-test` 264/0; smoke's browser slice 23 of 24, `layers-test`'s dark-against-lit row red under load and 49/0 alone (twice; the engine before 49/0 too); `browser-test` 8 of 8 without a SKIP.
+
+## #709 — THE WORLD ASKS ONLY FOR HARDER THINGS (model design, two seeds; no direction worth a test) (`asks2.c UP=1`, `PAYG=1`)
+#705 closed height; #707 took away one thing that could have held it (copying errors), so it was asked once more: an ask is admitted only if its grade is above both its parts', and pays its grade. 600 generations, seeds 1 and 2.
+The hardest thing a tenth of the living do graded 35 and 18 against 19 and 14 (a coin flip is 234), flat from the third report on both but one last step; the mean stayed at 7 to 10 against 6; and a creature did 112 to 130 things against 165. A little harder once, not harder and harder. Not registered, not built.

@@ -1,0 +1,3 @@
+A-L11-collective   creatures 1634 generation 221 kinds 1583 | asks held 48.21 best 57 level sum 208.4 | mastered 102 top 7 held by a tenth 63 top 7 | length 278.0 best works 156 of 290
+A-L11-u0           creatures 1623 generation 265 kinds 1545 | asks held 48.88 best 53 level sum 169.2 | mastered 97 top 5 held by a tenth 55 top 5 | length 252.7 best works 134 of 253
+A-L11-u1           creatures 1637 generation 347 kinds 1597 | asks held 59.44 best 68 level sum 242.9 | mastered 131 top 7 held by a tenth 70 top 6 | length 333.4 best works 192 of 342
