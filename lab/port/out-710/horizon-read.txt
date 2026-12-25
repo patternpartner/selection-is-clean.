@@ -1,0 +1,40 @@
+== L11
+A-L11-collective   creatures 1634 generation 221 | held 48.21 grade sum 252.9 mean grade 5.25 | hardest by a tenth 14 fifth hardest 12 shared 63 | best holds 57 mean 5.5 | mastered 102 open 256 | length 278.0
+A-L11-u0           creatures 1623 generation 265 | held 48.88 grade sum 255.1 mean grade 5.22 | hardest by a tenth 12 fifth hardest 9 shared 55 | best holds 50 mean 5.7 | mastered 97 open 256 | length 252.7
+A-L11-u1           creatures 1637 generation 347 | held 59.44 grade sum 323.6 mean grade 5.44 | hardest by a tenth 12 fifth hardest 10 shared 70 | best holds 67 mean 5.8 | mastered 131 open 256 | length 333.4
+== L12
+A-L12-collective   creatures 1662 generation 238 | held 52.21 grade sum 270.8 mean grade 5.19 | hardest by a tenth 14 fifth hardest 12 shared 75 | best holds 61 mean 5.4 | mastered 107 open 256 | length 297.9
+A-L12-u0           creatures 1695 generation 285 | held 50.15 grade sum 270.1 mean grade 5.39 | hardest by a tenth 14 fifth hardest 9 shared 57 | best holds 53 mean 5.7 | mastered 102 open 256 | length 263.0
+A-L12-u1           creatures 1630 generation 367 | held 60.32 grade sum 330.2 mean grade 5.47 | hardest by a tenth 12 fifth hardest 10 shared 74 | best holds 69 mean 5.7 | mastered 134 open 256 | length 352.6
+== L13
+A-L13-collective   creatures 1649 generation 252 | held 53.28 grade sum 271.1 mean grade 5.09 | hardest by a tenth 16 fifth hardest 12 shared 73 | best holds 62 mean 5.5 | mastered 113 open 256 | length 323.6
+A-L13-u0           creatures 1624 generation 308 | held 52.94 grade sum 289.2 mean grade 5.46 | hardest by a tenth 14 fifth hardest 9 shared 58 | best holds 57 mean 5.6 | mastered 110 open 256 | length 282.3
+A-L13-u1           creatures 1688 generation 393 | held 62.89 grade sum 336.4 mean grade 5.35 | hardest by a tenth 12 fifth hardest 9 shared 81 | best holds 72 mean 5.7 | mastered 136 open 256 | length 382.2
+== L14
+A-L14-collective   creatures 1711 generation 270 | held 55.12 grade sum 292.1 mean grade 5.30 | hardest by a tenth 14 fifth hardest 12 shared 67 | best holds 64 mean 5.6 | mastered 115 open 256 | length 323.9
+A-L14-u0           creatures 1729 generation 333 | held 55.72 grade sum 304.3 mean grade 5.46 | hardest by a tenth 14 fifth hardest 9 shared 65 | best holds 61 mean 5.6 | mastered 118 open 256 | length 299.3
+A-L14-u1           creatures 1660 generation 417 | held 64.55 grade sum 346.1 mean grade 5.36 | hardest by a tenth 12 fifth hardest 10 shared 77 | best holds 73 mean 5.7 | mastered 137 open 256 | length 387.3
+== L15
+A-L15-collective   creatures 1658 generation 289 | held 55.58 grade sum 301.6 mean grade 5.43 | hardest by a tenth 14 fifth hardest 12 shared 72 | best holds 64 mean 5.8 | mastered 119 open 256 | length 335.8
+A-L15-u0           creatures 1647 generation 353 | held 59.29 grade sum 327.7 mean grade 5.53 | hardest by a tenth 14 fifth hardest 9 shared 66 | best holds 64 mean 5.7 | mastered 124 open 256 | length 314.4
+A-L15-u1           creatures 1674 generation 435 | held 65.24 grade sum 354.4 mean grade 5.43 | hardest by a tenth 12 fifth hardest 10 shared 78 | best holds 74 mean 5.7 | mastered 138 open 256 | length 399.0
+== L16
+A-L16-collective   creatures 1661 generation 307 | held 58.25 grade sum 312.5 mean grade 5.36 | hardest by a tenth 14 fifth hardest 12 shared 70 | best holds 67 mean 5.6 | mastered 122 open 256 | length 342.4
+A-L16-u0           creatures 1718 generation 380 | held 61.96 grade sum 336.7 mean grade 5.43 | hardest by a tenth 14 fifth hardest 9 shared 71 | best holds 67 mean 5.5 | mastered 126 open 256 | length 334.4
+A-L16-u1           creatures 1665 generation 451 | held 65.88 grade sum 359.3 mean grade 5.45 | hardest by a tenth 12 fifth hardest 10 shared 84 | best holds 77 mean 5.7 | mastered 140 open 256 | length 409.9
+== L17
+A-L17-collective   creatures 1635 generation 323 | held 57.76 grade sum 305.3 mean grade 5.29 | hardest by a tenth 14 fifth hardest 12 shared 75 | best holds 68 mean 5.6 | mastered 124 open 256 | length 369.6
+A-L17-u0           creatures 1616 generation 408 | held 64.46 grade sum 356.3 mean grade 5.53 | hardest by a tenth 14 fifth hardest 12 shared 76 | best holds 69 mean 5.7 | mastered 132 open 256 | length 346.3
+A-L17-u1           creatures 1623 generation 477 | held 66.78 grade sum 381.6 mean grade 5.71 | hardest by a tenth 12 fifth hardest 10 shared 81 | best holds 76 mean 6.1 | mastered 142 open 256 | length 433.3
+== L18
+A-L18-collective   creatures 1664 generation 343 | held 60.11 grade sum 314.1 mean grade 5.23 | hardest by a tenth 14 fifth hardest 12 shared 78 | best holds 70 mean 5.6 | mastered 125 open 256 | length 397.3
+A-L18-u0           creatures 1618 generation 427 | held 65.20 grade sum 362.5 mean grade 5.56 | hardest by a tenth 14 fifth hardest 11 shared 72 | best holds 70 mean 5.8 | mastered 134 open 256 | length 350.3
+A-L18-u1           creatures 1602 generation 494 | held 68.98 grade sum 391.9 mean grade 5.68 | hardest by a tenth 12 fifth hardest 10 shared 85 | best holds 78 mean 6.1 | mastered 142 open 256 | length 442.6
+== L19
+A-L19-collective   creatures 1602 generation 357 | held 62.49 grade sum 325.7 mean grade 5.21 | hardest by a tenth 14 fifth hardest 12 shared 82 | best holds 71 mean 5.6 | mastered 128 open 256 | length 402.8
+A-L19-u0           creatures 1687 generation 451 | held 67.57 grade sum 373.5 mean grade 5.53 | hardest by a tenth 14 fifth hardest 11 shared 75 | best holds 74 mean 5.6 | mastered 138 open 256 | length 365.0
+A-L19-u1           creatures 1635 generation 512 | held 70.32 grade sum 396.5 mean grade 5.64 | hardest by a tenth 12 fifth hardest 10 shared 87 | best holds 81 mean 6.0 | mastered 146 open 256 | length 453.1
+== L20
+A-L20-collective   creatures 1630 generation 363 | held 62.92 grade sum 326.0 mean grade 5.18 | hardest by a tenth 14 fifth hardest 12 shared 81 | best holds 74 mean 5.5 | mastered 128 open 256 | length 411.3
+A-L20-u0           creatures 1610 generation 469 | held 69.28 grade sum 379.6 mean grade 5.48 | hardest by a tenth 14 fifth hardest 11 shared 74 | best holds 76 mean 5.5 | mastered 139 open 256 | length 369.3
+A-L20-u1           creatures 1641 generation 528 | held 71.88 grade sum 408.5 mean grade 5.68 | hardest by a tenth 17 fifth hardest 11 shared 91 | best holds 83 mean 6.0 | mastered 150 open 256 | length 454.5
