@@ -36567,6 +36567,7 @@ charged to amplitude, which does not kill under STORE_DEATH). **BIRTH_ENERGY_COS
 `LAW_FLOOR=0` restores. Identical digests with and without it (c1e71539, 11cc699d, 29cb61e7 on 26be98cb6554; c1e71539 and 29cb61e7 on main's engine). An injected BIRTH_ENERGY_COST 1.2 trial (cosmos on): shipped, under 500 by tick 400 in
 3 of 3, min 330-332, the trial waits out its 4,000 ticks; patched, reverted 240-260 ticks in, min ~837, never under 500, ends 1,634-1,767. Passes as registered; sent to the engine session to ship.
 **Open: what killed F7's u1** (an extinction that regrew within a leg, during a MET_RENT trial that does nothing in these worlds). The floor guards the cause the record shows, not that one.
+**SHIPPED 25 Dec 10:22 UTC by the engine session** (engine fdeb661de709): digests f9d43fa9 and f1990f64 unchanged, substrate-test 264/0 at TICKS 900, 40 and FOUND=0, noerror and browser-test (0 SKIP) pass.
 
 ## #712 — A NEWBORN TAKES OVER A SKILL FROM ANOTHER CREATURE: no (model only, two seeds) (`lab/port/out-712/`, `asks2.c LRN`)
 Copying errors end the growth of circuits, so a newborn was given, with some odds, the very instructions one skill needs from another living creature. It holds 118 and 123 things after 300 generations against 69 and 78. But a random piece of the same length did as well (133, 139), and a piece of the creature's OWN circuit did as well or better (140, 136).
