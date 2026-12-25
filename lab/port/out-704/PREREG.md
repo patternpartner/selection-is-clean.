@@ -26,3 +26,5 @@ file has said since #438 that organisms do not grow and need not (about 16 instr
 ## The horizon (registered 25 Dec 00:19 UTC, before leg 11; measuring session, N5's arm A alone, legs 11-20)
 1. Asks held at leg 20 at least 1.15x leg 10 (mean of three universes) and no universe lower at 20 than at 15: the notes may say "still growing at seven hours". Otherwise the claim is cut to the leg where growth stopped. It does not decide whether #704 ships.
 2. If the circuits are over 10% of a gzipped snapshot at leg 20 in any universe, the longest circuit allowed is cut before it stays shipped.
+- **LINE 2 HOLDS**: a random asker's circuit, leg 3: 0.45 / 0.71 / 0.95 and 0.42 / 0.30 / 0.33 asks held, against F5's 23.6 / 25.8 / 39.5 (a tenth was allowed; it is a fiftieth).
+- `x-ship.html` (0aea36c63c08): digests equal the shipped engine's with TASKS at 5 inputs (f828ee74), at 8 inputs (f9d43fa9; seed 5 to 1,500 ticks 7657d808) and without TASKS (f1990f64); a reload brings back 1,657 of 1,657 circuits exactly.
