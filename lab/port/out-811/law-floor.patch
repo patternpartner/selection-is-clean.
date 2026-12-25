@@ -1,0 +1,32 @@
+--- a/engine.html	2026-12-25 09:45:14.753026477 +0000
++++ b/engine.html	2026-12-25 09:45:14.755749093 +0000
+@@ -1248,7 +1248,7 @@
+   // #183: cosmos.law already existed and now actually fires - it is a PROPOSAL, and the two verdicts
+   // are declared beside it so a run where every law was reverted is distinguishable from one where
+   // none was ever proposed.
+-  'phys.reaction','cosmos.lawKept','cosmos.lawRevert','cosmos.lawUndo','cosmos.lawRelax','cosmos.trialResumed','cosmos.lawRepair',
++  'phys.reaction','cosmos.lawKept','cosmos.lawRevert','cosmos.lawUndo','cosmos.lawFloor','cosmos.lawRelax','cosmos.trialResumed','cosmos.lawRepair',
+   'law.capacityRefused',   // #232: a proposal refused because it would lift carrying capacity past LAW_K_MAX
+   'mech.propose','mech.kept','mech.revert','mech.undo',   // #253: the switchboard - a world switching its own mechanisms
+   'probe.author','probe.drift','probe.claim','probe.promote','oee.bonus',   // #184
+@@ -2589,8 +2589,7 @@
+   // A trial in progress is judged before any new one can start. One law on probation at a time, so a
+   // verdict is always attributable to one change - the same reason this file insists on matched A/Bs.
+   if(__lawTrial){
+-    if((tick-__lawTrial.startTick)<(__lawTrial.probation!==undefined?__lawTrial.probation:LAW_PROBATION))return;
+-    const held=__lawTrial.n?(__lawTrial.sum/__lawTrial.n):0;
++    /* #811: a trial is judged AT ONCE when the living fall under LAW_FLOOR% of its baseline, in place of waiting out its probation; the verdict then reads the fallen count, so it reverts. Draws nothing: a world where no trial falls that far is byte-identical. LAW_FLOOR=0 restores. */ const _lf=((typeof globalThis!=='undefined'&&globalThis.__LAW_FLOOR!==undefined)?+globalThis.__LAW_FLOOR:50)/100; const _now=__lawPop.length?__lawPop[__lawPop.length-1]:0; const _fell=_lf>0&&__lawTrial.baseline>0&&__lawPop.length>0&&_now<__lawTrial.baseline*_lf; if(_fell){ fired('cosmos.lawFloor'); } if(!_fell&&(tick-__lawTrial.startTick)<(__lawTrial.probation!==undefined?__lawTrial.probation:LAW_PROBATION))return; const held=_fell?_now:(__lawTrial.n?(__lawTrial.sum/__lawTrial.n):0);
+     if(__lawTrial.mech!==undefined){ mechVerdict(held); return; }   // #253: a switch, judged by the same floor, logged apart
+     const row=LAW_DECLARED[__lawTrial.idx];
+     // #197: JUDGED BY THE THRESHOLD THAT STOOD WHEN THE PROPOSAL WAS MADE, not by the current one.
+--- a/harness-env.js	2026-12-25 09:45:22.814319531 +0000
++++ b/harness-env.js	2026-12-25 09:45:22.835574599 +0000
+@@ -84,7 +84,7 @@
+ // #350: TASKS=1 makes computation pay (implies REPL); TASK_CAPM pool cap per formula gate in thousandths, TASK_RATEM regrowth in
+ // thousandths, TASK_TROPHP the drain in percent, TASK_SUNP sunlight as a percent of REPL's, TASK_DRAWP percent of opcode draws that are logic ops.
+ // #397: TASK_GROUND=1 - a paid function is written into the ground cell and read back by a READ that finds no live neighbour.
+-module.exports.KNOBS = ['VIEW_FIT','TASK_ASKSEED','TASK_ASKHARD','TASK_ASKOLD','TASK_ASK','TASK_ASKSEX','TASK_ASKMU','TASK_ASKINS','TASK_ASKDEL','TASK_ASKDUP','TASK_ZREFUSE','TASK_ZTENT','TASK_PUBN','TASK_BPROBE','TASK_BPSH','TASK_WPROBE','FIELD_UPD','TASK_PUB','TASK_LOOPRD','TNB_MEMO','TASK_LOOP','TASK_RBFULL','TASK_KEEPSH','TASK_STEPX','TASK_FOUT2','PG_SKIPSAT','TNB_PRUNE','ART_BONDQ','TASK_ZSAMP','EST_SAVEMIN','TASK_NFL','TASK_LAZYR','ENTROPY_SCAN','TASK_LEAN0','LAW_TRIALSAVE', 'SUN_STORE', 'REPL_RANK', 'REPL_RANKT','TASK_OPENWFIX','TASK_GAMEM','TASK_GAMEH','TASK_GAMER','TASK_GAMEN','TASK_GAME','TASK_SEENMAX','TASK_KEEPREG','TASK_PAYS','TASK_EPOCHN','TASK_CORE','TASK_GNEW','TASK_OPEN','LIGHT_NEAR','TIME_LOAD','TASK_GLOW','TASK_ZREF','TASK_NMAX','TASK_OPENP','TASK_OPENW','TASK_N0','TASK_GROUND','TASK_IN','SAVE_WALL_MS','SAVE_WALL_TICKS','REPL_CROWD_K','REPL_BIRTH_COSTM','STORE_DEATH','COSMOS','COSMOS_LAW','AIM_FLAT','LIVE_STACK','TASK_SHUFFLE','REPL_REFUGE','LATERAL_HERIT','MEME_TRANSFER','MOTIF_SELECT','FOUND','LAW_PERSIST','MUTMAG','AIM','INHERIT','INHERIT_SD','RATION','PROV_BIRTH','RARE_BIRTH_K','OUTLIER_BIRTH_K','EXTINCT_UNDO','AIM_STILL','LAW_KCAP','PEERINS','SWITCHBOARD','MECH_PACE','GROUP_PROBE','GENE_DRAW','LAWMUT','SUN','REPL','REPL_INERT','REPL_ARMS','REPL_ATOMS','REPL_KEYD','REPL_SEX','REPL_ATOM_INERT','REPL_COST','REPL_FROZEN','MIND','MIND_MODE','MIND_SEED','TASKS','TASK_CAPM','TASK_RATEM','TASK_TROPHP','TASK_SUNP','TASK_DRAWP','TASK_FOUNDER','TASK_MUT','TASK_LEAN','TASK_TRICKLE','REPL_PREY'];
++module.exports.KNOBS = ['LAW_FLOOR','VIEW_FIT','TASK_ASKSEED','TASK_ASKHARD','TASK_ASKOLD','TASK_ASK','TASK_ASKSEX','TASK_ASKMU','TASK_ASKINS','TASK_ASKDEL','TASK_ASKDUP','TASK_ZREFUSE','TASK_ZTENT','TASK_PUBN','TASK_BPROBE','TASK_BPSH','TASK_WPROBE','FIELD_UPD','TASK_PUB','TASK_LOOPRD','TNB_MEMO','TASK_LOOP','TASK_RBFULL','TASK_KEEPSH','TASK_STEPX','TASK_FOUT2','PG_SKIPSAT','TNB_PRUNE','ART_BONDQ','TASK_ZSAMP','EST_SAVEMIN','TASK_NFL','TASK_LAZYR','ENTROPY_SCAN','TASK_LEAN0','LAW_TRIALSAVE', 'SUN_STORE', 'REPL_RANK', 'REPL_RANKT','TASK_OPENWFIX','TASK_GAMEM','TASK_GAMEH','TASK_GAMER','TASK_GAMEN','TASK_GAME','TASK_SEENMAX','TASK_KEEPREG','TASK_PAYS','TASK_EPOCHN','TASK_CORE','TASK_GNEW','TASK_OPEN','LIGHT_NEAR','TIME_LOAD','TASK_GLOW','TASK_ZREF','TASK_NMAX','TASK_OPENP','TASK_OPENW','TASK_N0','TASK_GROUND','TASK_IN','SAVE_WALL_MS','SAVE_WALL_TICKS','REPL_CROWD_K','REPL_BIRTH_COSTM','STORE_DEATH','COSMOS','COSMOS_LAW','AIM_FLAT','LIVE_STACK','TASK_SHUFFLE','REPL_REFUGE','LATERAL_HERIT','MEME_TRANSFER','MOTIF_SELECT','FOUND','LAW_PERSIST','MUTMAG','AIM','INHERIT','INHERIT_SD','RATION','PROV_BIRTH','RARE_BIRTH_K','OUTLIER_BIRTH_K','EXTINCT_UNDO','AIM_STILL','LAW_KCAP','PEERINS','SWITCHBOARD','MECH_PACE','GROUP_PROBE','GENE_DRAW','LAWMUT','SUN','REPL','REPL_INERT','REPL_ARMS','REPL_ATOMS','REPL_KEYD','REPL_SEX','REPL_ATOM_INERT','REPL_COST','REPL_FROZEN','MIND','MIND_MODE','MIND_SEED','TASKS','TASK_CAPM','TASK_RATEM','TASK_TROPHP','TASK_SUNP','TASK_DRAWP','TASK_FOUNDER','TASK_MUT','TASK_LEAN','TASK_TRICKLE','REPL_PREY'];
+ module.exports.applyKnobs = function(g){
+   for (const kn of module.exports.KNOBS)
+     if (process.env[kn] !== undefined) g['__'+kn] = parseInt(process.env[kn], 10);
