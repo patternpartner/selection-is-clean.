@@ -5,3 +5,7 @@ a. home over away at least 2.0 with none, on 6 of 6. b. A creature holds at leas
 Any fails: no field.
 **Field: two new pairs, F10 here and N4 on the measuring host**, all four arms from founders, A = `x-A.html` again, B = `x-C.html` (`x-B.html` with `TASK_ASKMIG` 0). Five legs. **The same six lines, pooled the same way, read once at leg 5** (PREREG.md with its amendment; line 5 on 300 ticks a save, on and off in turn). No run of the first experiment is used.
 All six: ships. Any fails: #714 is closed, with no third setting.
+
+## MODEL RULED 25 Dec 15:59 UTC (`decision-2.txt`): all three hold
+a. 2.39 to 4.01 with none, 6 of 6 (1.31 to 2.28 with 2%). b. 1.06x. c. 1.29x (grade 1.25x). The field pairs run.
+**Runner**: `run2.sh`, output in `F10/`; saves in f714b.
