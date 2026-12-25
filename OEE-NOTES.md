@@ -36437,3 +36437,26 @@ table; a coin flip is 234), and HARDER THINGS needs the same two lines on the ha
 **HARDER THINGS FAILS**, on going-on by both rulers and on grade against today. Grade, the ruler blind to the program, sits flat from about tenth 4 in both arms (pick 13-32, today 8-18 late).
 **And TALLEST rises without selection under reuse**: the unpaid arm climbs as high (tenths 8-10 81-170 against the pick's 96-151) while the grade of what it does stays 0-2. Under REUSE, TALLEST reads chain length. The amendment was needed; the design's
 pick was made on that ruler and is weaker for it. Ruled by the engine session.
+
+## #808 (measuring session; #704's horizon): N5's arm A alone for ten more legs — circuits still growing at seven hours, the ask record under its size line
+Registered by the engine session before leg 11 (its message of 00:16 UTC 25 Dec; quoted in `lab/port/out-704/hleg.sh`'s use): (1) mean asks held at leg 20 at least 1.15x leg 10 and no universe lower at 20 than at 15 = "still growing at seven hours";
+(2) SIZE: world.ask gzipped over 10% of the gzipped snapshot in any universe at leg 20 = cap ASK_CAP. Engine `out-702/x-A.html` (sha1 9a1c8e27d364: today's world with circuits growing beside it; birth price held, circuit not drawn, so not the
+shipped #704 engine), continued from N5 arm A's leg-10 profile (a copy), ONE field, all four cores (nothing compared on speed), Xeon 2.10 GHz for all ten legs, 00:17-03:52 UTC. Results `lab/port/out-704/H` (`asks-legN.txt`,
+`size-legN.txt`, `asksize.js`). Inputs 8 in all three universes every leg.
+| leg | asks held coll / u0 / u1 | mean | x leg 10 | world.ask share of gz snapshot (%) |
+|---|---|---|---|---|
+| 10 (N5) | 44.5 / 46.5 / 56.2 | 49.1 | 1.00 | 2.78 / 3.19 / 2.94 |
+| 11 | 48.2 / 48.9 / 59.4 | 52.2 | 1.06 | 3.51 / 2.69 / 2.66 |
+| 12 | 52.2 / 50.2 / 60.3 | 54.2 | 1.10 | 2.84 / 2.59 / 3.26 |
+| 13 | 53.3 / 52.9 / 62.9 | 56.4 | 1.15 | 3.40 / 2.66 / 4.09 |
+| 14 | 55.1 / 55.7 / 64.6 | 58.5 | 1.19 | 3.16 / 2.70 / 3.64 |
+| 15 | 55.6 / 59.3 / 65.2 | 60.0 | 1.22 | 4.03 / 2.33 / 3.80 |
+| 16 | 58.3 / 62.0 / 65.9 | 62.0 | 1.26 | 3.53 / 3.39 / 3.64 |
+| 17 | 57.8 / 64.5 / 66.8 | 63.0 | 1.28 | 4.13 / 3.09 / 3.17 |
+| 18 | 60.1 / 65.2 / 69.0 | 64.8 | 1.32 | 4.24 / 3.96 / 4.31 |
+| 19 | 62.5 / 67.6 / 70.3 | 66.8 | 1.36 | 6.94 / 3.09 / 3.96 |
+| 20 | 62.9 / 69.3 / 71.9 | 68.0 | 1.39 | 6.70 / 4.06 / 4.94 |
+**Line 1 HOLDS**: 1.386x leg 10, every universe above its leg 15 (62.9 > 55.6, 69.3 > 59.3, 71.9 > 65.2): still growing at seven hours. Slowing: +10.9 over legs 10-15, +8.0 over 15-20, +1.2 in the last leg; one dip (collective, leg 17).
+**Line 2: no cap.** Largest share 6.94% (collective, leg 19, when its whole gzipped snapshot fell from ~2.4-2.8 MB to 1.83 MB); the ask part grows (65-105 KB gz at leg 10, 123-166 KB at 20). The share is computed on the extracted
+record's JSON, gzipped here, which may not be byte-for-byte the worker's stored record.
+The engine session expects this arm to level off (#707: circuit rewrites at 0.008 a birth lose skills as fast as they are found). It has not levelled by seven hours here; #707's lower-rate arm runs from the same leg-10 profile next (`out-707/N`).
