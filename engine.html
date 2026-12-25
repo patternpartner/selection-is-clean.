@@ -10987,7 +10987,7 @@ function taskTick(){   // once per tick, before the solo programs run: the epoch
   for(let T=0;T<TASK_NF;T++)tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); }
 function taskBirth(i){ const o=i*4; tW.fill(0,o,o+4); tJ.fill(0,o,o+4); tDm.fill(0,o,o+4); tK.fill(-1,o*4,o*4+16); tLast[i]=0; tLastE[i]=-1; tLastHv[i]=0; tLastJ[i]=0xFFFFFFFF; tLastDm[i]=0; tLastK[i]=-1;
   tIc[i]=0; tPE[i]=-1; tRdE.fill(-1,o,o+4); tRdI[i]=0; tRE[i]=-1; if(TASK_OPEN)oBirth(i); if(TASK_GAME){ gHist[i]=0; gStrat[i]=0xFFFF; } }
-function taskMove(w,r){ const a=w*4, b=r*4; for(let q=0;q<4;q++){ tW[a+q]=tW[b+q]; tJ[a+q]=tJ[b+q]; tDm[a+q]=tDm[b+q]; tRd[a+q]=tRd[b+q]; tRdE[a+q]=tRdE[b+q]; } for(let q=0;q<16;q++)tK[a*4+q]=tK[b*4+q];
+function taskMove(w,r){ const a=w*4, b=r*4; if(ASK_ON)askMove(w,r); for(let q=0;q<4;q++){ tW[a+q]=tW[b+q]; tJ[a+q]=tJ[b+q]; tDm[a+q]=tDm[b+q]; tRd[a+q]=tRd[b+q]; tRdE[a+q]=tRdE[b+q]; } for(let q=0;q<16;q++)tK[a*4+q]=tK[b*4+q];
   tLast[w]=tLast[r]; tLastE[w]=tLastE[r]; tLastH[w]=tLastH[r]; tLastHv[w]=tLastHv[r]; tLastJ[w]=tLastJ[r]; tLastDm[w]=tLastDm[r]; tLastK[w]=tLastK[r]; tIc[w]=tIc[r]; tPE[w]=tPE[r]; tPN[w]=tPN[r]; if(TASK_GAME){ gHist[w]=gHist[r]; gStrat[w]=gStrat[r]; } tRdI[w]=tRdI[r]; tRx[w]=tRx[r]; tRy[w]=tRy[r]; tRE[w]=tRE[r]; tRT[w]=tRT[r]; iOut[w]=iOut[r]; iRef[w]=iRef[r]; iTriv[w]=iTriv[r]; iPay[w]=iPay[r]; iKid[w]=iKid[r]; iT0[w]=iT0[r]; rInc[w]=rInc[r]; rIncT[w]=rIncT[r]; if(TASK_OPEN)oMove(w,r); }
 // the nearest living particle in sector s (of 8, world axes) within one interaction radius, from the cells sunStep listed this tick
 /* #607: a READ in sector s skips the neighbour cells that cannot hold a creature in that sector. The cell lists are built in sunStep from
@@ -11130,6 +11130,50 @@ const TASK_KEEPREG=TASK_OPEN&&(__tk('__TASK_KEEPREG',1)|0)!==0;
 const TASK_PUB=TASK_OPEN?(__tk('__TASK_PUB',TASK_NMAX<=9?0:2)|0):0;
 const TASK_PUBN=Math.max(0,__tk('__TASK_PUBN',11)|0);   /* #655 SHIPPED (out-655/PREREG.md): default 11, so PUB acts only at 12 inputs; TASK_PUBN=0 restores (engine 9af50f3003bc). Fresh desktop fields at 20 minutes: structured new functions 3.39x, 3.58x, 1.51x, count 0.42-0.54x, inputs held 1.04-1.09x. A 20-minute verdict: #583 saw the phone world's structure decay within an hour. PUB acts only while the universe holds MORE than TASK_PUBN inputs (0: always). #652 found PUB divides structured novelty 10-15x at 8 inputs; #653 found it adds a quarter at 12 */   /* #652 SHIPPED (out-652/PREREG.md): where the ceiling is 9 inputs or fewer the default is 0 (structured new functions 13.2x, 14.9x, 10.4x in three phone pairs; count 0.73-0.76x; at 8 inputs PUB's novelty was 97-99% coin-flip tables, #650); TASK_PUB=2 restores. #640 SHIPPED (PREREG-640.md): phone chain last leg 1.057, mature 12-input geo 1.096, fresh pairs 1.82/1.71; TASK_PUB=0 restores (9f92a13ef99b) */
 if(TASK_OPEN&&TASK_NMAX<=9&&__tk('__TASK_ZTENT',-1)<0) TASK_ZTENT=true;   /* #679 SHIPPED (out-679/PREREG.md), where a world stops at nine inputs or fewer (the phone world): three pairs of fields, deep new functions 1.77x, 1.85x, 1.59x, under an eighth of noise 1.67x, 1.79x, count 1.05-1.40x, building level or up. A night decides whether it stays. TASK_ZTENT=0 restores the world before (8-input digest 29cb61e7; the new one f5092ac7) */
+/* #704: TASK_ASK=1 - ORGANISMS THAT GROW, BESIDE THE WORLD OF WORDS. Everything a creature publishes is built from words it heard, so one small pump answers every task (#690) and programs stay about 16 instructions long. Here each
+   creature also INHERITS A CIRCUIT of its own (aProg: IN, NAND, COPY, OUT on four words; nobody else's words), run once at birth on the bare inputs. The world asks for particular functions; a creature's circuit does the asks it
+   outputs. When a tenth of the living can do two things, the world asks for the two put together (NAND of two mastered functions; level = 1 + the higher level of its parts). A birth has two parents: the program comes from the
+   earner, as before, and the circuit from the most able of ASK_SEX creatures drawn from all who asked for a birth that tick (ASK_SEX=1: a random one, the drift control). Nothing a circuit does reaches the words, and it draws from
+   its own generator, so the world of words is the one without it. Tried and removed: births ranked by skill as well as income (#701), and own skills as raw material for the words (#702, #703). lab/port/bench/asks.c is the model.
+   #704 SHIPPED (out-704/PREREG.md) where a world stops at nine inputs or fewer (the phone world). Asks held a creature grew 1.38x and 1.30x between two and three and a half hours in two pairs of fields, six of six universes still rising; a random
+   asker's circuit holds a fiftieth of that; creature-ticks 1.010x the engine before; every digest unchanged. Creatures come to do MORE things, not harder ones (#802, #705). TASK_ASK=0 restores (engine bb358990a8f6). */
+const TASK_ASK=TASK_OPEN?(__tk('__TASK_ASK',TASK_NMAX<=9?1:0)|0):0, ASK_ON=TASK_ASK!==0, ASK_M=512, ASK_EV=Math.max(10,__tk('__TASK_ASKEV',200)|0), ASK_CAP=1000, ASK_FW=16, ASK_SEX=Math.max(1,__tk('__TASK_ASKSEX',7)|0), ASK_MU=__tk('__TASK_ASKMU',8)/1000, ASK_INS=__tk('__TASK_ASKINS',200)/1000, ASK_DEL=__tk('__TASK_ASKDEL',100)/1000, ASK_DUP=__tk('__TASK_ASKDUP',50)/1000, aGen=new Uint16Array(ASK_ON?CAP:0);   /* aGen: births since the circuits began, along a creature's own line */
+const aProg=ASK_ON?new Array(CAP).fill(null):null, aCan=new Uint32Array(ASK_ON?CAP*ASK_FW:0), aSum=new Float64Array(ASK_ON?CAP:0), aN=new Uint16Array(ASK_ON?CAP:0), aReg=new Uint32Array(32), aIn=new Uint32Array(64), aTmp=new Uint32Array(8);
+const askW=new Uint32Array(ASK_M*8), askL=new Int16Array(ASK_M), askOn=new Uint8Array(ASK_M), askMast=new Int32Array(ASK_M), askAt=new Map(), askKnown=new Set(), askPW=[], askPL=[]; let askDon=-1, askS=0, askN=0, askTop=0, askInit=false;
+for(let v=0;v<8;v++)for(let x=0;x<8;x++)aIn[v*8+x]=v<5?[0xAAAAAAAA,0xCCCCCCCC,0xF0F0F0F0,0xFF00FF00,0xFFFF0000][v]:((x>>(v-5))&1?0xFFFFFFFF:0);
+const ASK_F0=Uint16Array.from([0|0<<4|0<<8, 0|1<<4|1<<8, 1|2<<4|0<<8|1<<12, 3|2<<4]);   /* the founder: IN a, IN b, NAND, OUT. An instruction is op | d<<4 | s<<8 | t<<12; ops 0 IN 1 NAND 2 COPY 3 OUT, 4 a blank */
+function aR(){ askS=(askS+0x6D2B79F5)|0; let t=Math.imul(askS^(askS>>>15),1|askS); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }
+function aKey(w,o){ let h=2166136261, g=0x9E3779B9|0; for(let x=0;x<8;x++){ const v=w[o+x]; h=Math.imul(h^v,16777619); h^=h>>>13; g=Math.imul(g^v,0x85EBCA6B); g^=g>>>15; } return (h>>>0)*2097152+((g>>>0)>>>11); }
+function askEval(i){ const p=aProg[i], b=i*ASK_FW; aCan.fill(0,b,b+ASK_FW); aSum[i]=0; aN[i]=0; if(p===null)return; const r=aReg; r.fill(0); let sum=0, n=0;
+  for(let q=0;q<p.length;q++){ const x=p[q], op=x&15, d=((x>>4)&3)*8; if(op===1){ const s=((x>>8)&3)*8, t=((x>>12)&3)*8; for(let k=0;k<8;k++)r[d+k]=~(r[s+k]&r[t+k]); } else if(op===0){ const s=((x>>8)&7)*8; for(let k=0;k<8;k++)r[d+k]=aIn[s+k]; }
+    else if(op===2){ const s=((x>>8)&3)*8; for(let k=0;k<8;k++)r[d+k]=r[s+k]; } else if(op===3){ const k=askAt.get(aKey(r,d)); if(k!==undefined&&!((aCan[b+(k>>5)]>>>(k&31))&1)){ aCan[b+(k>>5)]|=1<<(k&31); sum+=askL[k]; n++; } } }
+  aSum[i]=sum; aN[i]=n; }
+function aIns(){ return ((aR()*5)|0)|(((aR()*16)|0)<<4)|(((aR()*16)|0)<<8)|(((aR()*16)|0)<<12); }
+function askMut(p){ let a=null; for(let q=0;q<p.length;q++) if(aR()<ASK_MU){ if(a===null)a=Array.from(p); const f=(aR()*4)|0, sh=f*4, v=f===0?((aR()*5)|0):((aR()*16)|0); a[q]=(a[q]&~(15<<sh))|(v<<sh); }
+  if(aR()<ASK_INS&&p.length<ASK_CAP){ if(a===null)a=Array.from(p); a.splice((aR()*(a.length+1))|0,0,aIns()); } if(aR()<ASK_DEL&&p.length>1){ if(a===null)a=Array.from(p); a.splice((aR()*a.length)|0,1); }
+  if(aR()<ASK_DUP){ if(a===null)a=Array.from(p); const l=1+((aR()*Math.min(12,a.length))|0), f=(aR()*(a.length-l+1))|0; if(a.length+l<=ASK_CAP)a.splice((aR()*(a.length+1))|0,0,...a.slice(f,f+l)); } return a===null?p:Uint16Array.from(a); }
+function askBirth(i,pa){ if(askDon>=0&&pa>=0&&palive[askDon])pa=askDon; const from=(pa>=0&&pa<N&&aProg[pa]!==null)?pa:-1; aGen[i]=from<0?0:aGen[from]+1; if(from<0){ aProg[i]=ASK_F0; askEval(i); return; } const q=askMut(aProg[from]); aProg[i]=q; if(q===aProg[from]){ aCan.copyWithin(i*ASK_FW,from*ASK_FW,from*ASK_FW+ASK_FW); aSum[i]=aSum[from]; aN[i]=aN[from]; } else askEval(i); }
+/* ASK_SEX=t: a birth has two parents. The program comes from the earner, exactly as today (births ranked by income alone); the circuit from the most able of t creatures drawn from all who asked for a birth that tick. */
+function askPick(m){ let b=-1; for(let q=0;q<ASK_SEX;q++){ const i=rAll[(aR()*m)|0]; if(palive[i]&&(b<0||aSum[i]>aSum[b]))b=i; } return b; }
+const rAll=new Int32Array(ASK_ON?CAP:0);
+function askMove(w,r){ aGen[w]=aGen[r]; aProg[w]=aProg[r]; aProg[r]=null; aCan.copyWithin(w*ASK_FW,r*ASK_FW,r*ASK_FW+ASK_FW); aSum[w]=aSum[r]; aN[w]=aN[r]; }
+function askAdd(o,lev){ const key=aKey(aTmp,0); if(askKnown.has(key))return false; let z=true, f=true; for(let x=0;x<8;x++){ if(aTmp[x]!==0)z=false; if(aTmp[x]!==0xFFFFFFFF)f=false; } if(z||f)return false; let k=-1; for(let q=0;q<ASK_M;q++) if(!askOn[q]){ k=q; break; }
+  if(k<0){ for(let q=0;q<ASK_M;q++) if(askMast[q]>0&&(k<0||askMast[q]<askMast[k]))k=q; if(k<0)return false; askAt.delete(aKey(askW,k*8)); }   /* full: the oldest mastered ask makes room */
+  askW.set(aTmp,k*8); askL[k]=lev; askOn[k]=1; askMast[k]=0; askAt.set(key,k); askKnown.add(key); return true; }
+function askGrow(){ if(!askInit){ askInit=true; let h=0; for(let i=0;i<N;i++) if(palive[i])h=(Math.imul(h,31)+((px[i]*64)|0)+((py[i]*4096)|0))|0; askS=h||1; for(let v=0;v<8;v++)askKnown.add(aKey(aIn,v*8)); for(let i=0;i<N;i++) if(palive[i]&&aProg[i]===null)aProg[i]=ASK_F0; }
+  const c=new Int32Array(ASK_M); let al=0; for(let i=0;i<N;i++){ if(!palive[i])continue; al++; for(let f=0;f<ASK_FW;f++){ let v=aCan[i*ASK_FW+f]; while(v!==0){ const t=v&-v; c[f*32+31-Math.clz32(t)]++; v^=t; } } }
+  let open=0; for(let k=0;k<ASK_M;k++){ if(!askOn[k])continue; if(askMast[k]===0&&c[k]>=0.1*al&&al>=50){ askMast[k]=++askN; askPW.push(askW.slice(k*8,k*8+8)); askPL.push(askL[k]); if(askL[k]>askTop)askTop=askL[k]; } if(askMast[k]===0)open++; }
+  let made=false; const m=askPW.length; for(let t=0;t<400&&open<ASK_M/2;t++){ let a=(aR()*(m+8))|0, b=(aR()*(m+8))|0; if(m>40&&a>=8&&aR()<0.7)a=8+m-1-((aR()*40)|0); const A=a<8?aIn:askPW[a-8], ao=a<8?a*8:0, B=b<8?aIn:askPW[b-8], bo=b<8?b*8:0, la=a<8?0:askPL[a-8], lb=b<8?0:askPL[b-8];
+    for(let x=0;x<8;x++)aTmp[x]=~(A[ao+x]&B[bo+x]); if(askAdd(0,1+Math.max(la,lb))){ open++; made=true; } }
+  if(made)for(let i=0;i<N;i++) if(palive[i])askEval(i);
+  let H=0, L=0, S=0, D=0, best=-1; for(let i=0;i<N;i++){ if(!palive[i])continue; H+=aN[i]; S+=aSum[i]; if(aProg[i]!==null)L+=aProg[i].length; if(best<0||aSum[i]>aSum[best])best=i; } for(let k=0;k<ASK_M;k++) if(askOn[k]&&c[k]>=0.1*al)D++;
+  const E=tEv; E.aMast=askN; E.aTop=askTop; E.aDone=D; E.aHeld=+(H/Math.max(1,al)).toFixed(2); E.aLev=+(S/Math.max(1,al)).toFixed(1); E.aLen=+(L/Math.max(1,al)).toFixed(1); E.aBest=best>=0?aN[best]:0; }
+function askWork(){ let b=-1; for(let i=0;i<N;i++) if(palive[i]&&(b<0||aSum[i]>aSum[b]))b=i; if(b<0||aProg[b]===null)return 0; const p=aProg[b], s=aSum[b]; let w=0; for(let q=0;q<p.length;q++){ const c=p.slice(); c[q]=4; aProg[b]=c; askEval(b); if(aSum[b]!==s)w++; } aProg[b]=p; askEval(b); return w; }   /* instructions whose loss loses an ask */
+function askB64(u){ return btoa(bytesStr(new Uint8Array(u.buffer,u.byteOffset,u.byteLength))); } function askU(s,C){ const b=atob(s), u=new Uint8Array(b.length); for(let q=0;q<b.length;q++)u[q]=b.charCodeAt(q); return new C(u.buffer); }
+let askTab=null; function askRow(i){ if(askTab===null)askTab={m:new Map(),t:[]}; const p=aProg[i]||ASK_F0; let k=askTab.m.get(p); if(k===undefined){ k=askTab.t.length; askTab.t.push(askB64(p)); askTab.m.set(p,k); } return k; }
+function askSave(){ const t=askTab===null?[]:askTab.t; askTab=null; const P=new Uint32Array(askPW.length*8); askPW.forEach((w,q)=>P.set(w,q*8)); return {v:1,s:askS,n:askN,top:askTop,w:askB64(askW),l:Array.from(askL),on:Array.from(askOn),m:Array.from(askMast),pw:askB64(P),pl:askPL.slice(),t}; }
+function askLoad(A){ if(!A||A.v!==1)return; try{ const w=askU(A.w,Uint32Array), P=askU(A.pw,Uint32Array); if(w.length!==askW.length)return; askW.set(w); for(let k=0;k<ASK_M;k++){ askL[k]=A.l[k]|0; askOn[k]=A.on[k]|0; askMast[k]=A.m[k]|0; } askInit=true; askS=A.s|0; askN=A.n|0; askTop=A.top|0; askPW.length=0; askPL.length=0; askAt.clear(); askKnown.clear();
+    for(let v=0;v<8;v++)askKnown.add(aKey(aIn,v*8)); for(let q=0;q*8<P.length;q++){ const x=P.slice(q*8,q*8+8); askPW.push(x); askPL.push(A.pl[q]|0); askKnown.add(aKey(x,0)); } for(let k=0;k<ASK_M;k++) if(askOn[k]){ const y=aKey(askW,k*8); askAt.set(y,k); askKnown.add(y); } for(let i=0;i<N;i++) if(palive[i])askEval(i); }catch(_){} }
 if(TASK_OPEN&&__tk('__TASK_ZREFUSE',-1)<0) TASK_ZREFUSE=50;   /* #584 SHIPPED (measuring session, out-656/PREREG-night.md): the phone world too (was TASK_NMAX>=10, #658b). TASK_ZREFUSE=0 restores the world before */
 /* #659 (tested, removed): TASK_ZREFUSEW, a second refusal line (a quarter of noise) for spans of 11-12 inputs: in a mature 12-input field 0.88x the count, 1.20x the deep structured, one run each; below its design bar. */
 /* #613 (tested, removed): one instruction redrawn every k ticks of a life (TASK_SOMA). Node, 12 inputs, seeds 11-12, 4,000 ticks: k=100
@@ -15172,7 +15216,7 @@ function encodePopulation(fp){   // reads arrays, draws nothing
     // leaves g.vmProgram alone; under TASKS 58% of the living run such a copy by tick 2,000 (seed 10102), and a snapshot of the genome's
     // program alone handed them back a program they had stopped running. Saved as it is, mode and all; restored desynchronised, as it was.
     let ri=-1; const rp=pProg[i]; if(rp&&rp!==g.vmProgram&&popPlain(rp,0)){ const rs=JSON.stringify(rp); if(rs!==JSON.stringify(g.vmProgram)){ ri=runTab.get(rs); if(ri===undefined){ ri=run.length; run.push(rp); runTab.set(rs,ri); } } }
-    rows.push([px[i],py[i],amp[i],page[i]|0,SUN_ON?pE[i]:0,pType[i]|0,pModeBias[i]|0,L,t,mem,pl,pPlasmidAge[i]|0,pEpigen[i]|0,pResistance[i],pProvision[i],keys,ri,pMode[i]|0]);
+    rows.push([px[i],py[i],amp[i],page[i]|0,SUN_ON?pE[i]:0,pType[i]|0,pModeBias[i]|0,L,t,mem,pl,pPlasmidAge[i]|0,pEpigen[i]|0,pResistance[i],pProvision[i],keys,ri,pMode[i]|0]); if(ASK_ON)rows[rows.length-1].push(askRow(i),aGen[i]);   /* #701 */
     genes.push(nk.map(k=>{ const v=g[k]; return (typeof v==='number'&&isFinite(v))?v:null; }));
     for(const k of ok){ const v=g[k], o=obj[k]; if(!v||typeof v!=='object'||v===genome[k]||!popPlain(v,0)){ o.i.push(-1); continue; }
       const s=JSON.stringify(v); let j=tabs[k].get(s); if(j===undefined){ j=o.t.length; o.t.push(v); tabs[k].set(s,j); } o.i.push(j); } }
@@ -15181,6 +15225,7 @@ function encodePopulation(fp){   // reads arrays, draws nothing
   else if(TASKS_ON&&TASK_IN===5){ const parts=[]; for(let q=0;q<tSet5.length;q++){ const F=tSet5[q]; if(F)parts.push(String.fromCharCode(F&255,(F>>>8)&255,(F>>>16)&255,(F>>>24)&255)); } world.seen5=btoa(parts.join('')); }   // #392: the lifetime set
   else if(TASKS_ON){ let b=''; for(let T=0;T<TASK_NF;T+=8){ let x=0; for(let k=0;k<8;k++) if(tSeen[T+k])x|=1<<k; b+=String.fromCharCode(x); } world.seen=btoa(b); }
   if(tG!==null&&tGE===null){ const u=new Uint8Array(tG.buffer,tG.byteOffset,tG.byteLength); world.ground=btoa(bytesStr(u)); /* #500 */ } if(TASKS_ON&&TASK_OPEN)oSave(world);   // #399: what the ground holds (#398: it is memory, so a reload should not erase it)
+  if(ASK_ON)world.ask=askSave();
   return JSON.stringify({v:1,fp,ticks:genome.totalTicks|0,W,H,DIMS,MEM:MEM_SIZE,rows,nk,genes,obj,world,run});
 }
 function decodePopulation(s){   // replaces the founders with the saved creatures; returns how many, or why not
@@ -15198,6 +15243,7 @@ function decodePopulation(s){   // replaces the founders with the saved creature
       if(typeof j==='number'&&j>=0&&Array.isArray(o.t)&&o.t[j]&&typeof o.t[j]==='object'&&popPlain(o.t[j],0)&&(g[k]===undefined||(g[k]&&typeof g[k]==='object')))g[k]=JSON.parse(JSON.stringify(o.t[j])); }
     if(!Array.isArray(g.vmProgram)||!g.vmProgram.length||!g.vmProgram.every(x=>Array.isArray(x)&&x.length===4))g.vmProgram=(genome.vmProgram||[]).map(x=>x.slice());
     pGenome[i]=g; pProg[i]=g.vmProgram;
+    if(ASK_ON&&P.world&&P.world.ask&&Array.isArray(P.world.ask.t)&&typeof P.world.ask.t[R[18]]==='string'){ try{ aProg[i]=askU(P.world.ask.t[R[18]],Uint16Array); aGen[i]=R[19]|0; }catch(_){} }   /* #701 */
     const ri=R[16]; if(typeof ri==='number'&&ri>=0&&Array.isArray(P.run)&&Array.isArray(P.run[ri])&&P.run[ri].length&&P.run[ri].every(x=>Array.isArray(x)&&x.length===4)&&popPlain(P.run[ri],0))
       pProg[i]=JSON.parse(JSON.stringify(P.run[ri]));   // #369: running a copied program, as when saved
     amp[i]=fin(R[2],amp[i]); page[i]=Math.max(0,R[3]|0); if(SUN_ON)pE[i]=fin(R[4],pE[i]);
@@ -15209,6 +15255,7 @@ function decodePopulation(s){   // replaces the founders with the saved creature
     pPlasmidAge[i]=Math.max(0,R[11]|0); pEpigen[i]=(R[12]|0)&255; pResistance[i]=fin(R[13],0); pProvision[i]=fin(R[14],0);
     if(REPL_ARMS&&Array.isArray(R[15])&&R[15].length===8)for(let m=0;m<4;m++){ pKey[i*4+m]=R[15][2*m]; pDef[i*4+m]=R[15][2*m+1]; } }
   const Wd=(P.world&&typeof P.world==='object')?P.world:{};   // #369
+  if(ASK_ON)askLoad(Wd.ask);   /* #701 */
   if(TASKS_ON&&TASK_IN===5&&typeof Wd.seen5==='string'){ try{ const b=atob(Wd.seen5); tSeenN=0; for(let q=0;q+3<b.length;q+=4){ const F=(b.charCodeAt(q)|(b.charCodeAt(q+1)<<8)|(b.charCodeAt(q+2)<<16)|(b.charCodeAt(q+3)<<24))>>>0; if(seen5Add(F))tSeenN++; } tSeenBoot=tSeenN; }catch(_){} }   // #392
   else if(TASKS_ON&&TASK_IN!==5&&typeof Wd.seen==='string'){ try{ const b=atob(Wd.seen); if(b.length===TASK_NF/8){ tSeenN=0;
     for(let T=0;T<TASK_NF;T++){ tSeen[T]=(b.charCodeAt(T>>3)>>(T&7))&1; tSeenN+=tSeen[T]; } tSeenBoot=tSeenN; } }catch(_){} }
@@ -22509,6 +22556,7 @@ function addParticle(x,y,tv,born,parentA,parentB){
   }
   pGenome[i]=(REPL_FROZEN&&parentA>=0&&parentA<N)?_bg:mutateChildGenome(_bg);}   // #326: frozen children are exact clones
   pProg[i]=pGenome[i].vmProgram;
+  if(ASK_ON)askBirth(i,parentA===undefined?-1:parentA);   /* #701 */
   if(__mindLatch!==false){ if(parentA>=0&&parentA<N)mindBirth(i,parentA); else pMindW[i]=0; }   // #296: the mind sees the parent and may write one instruction of the child
   if(REPL_ATOMS&&parentA>=0)replAtomBirth(i);   // #276
   if(REPL_ANCESTOR&&(parentA<0||(parentA===undefined&&tick>0))){ pGenome[i].vmProgram=REPL_ANCESTOR.map(x=>x.slice()); pProg[i]=pGenome[i].vmProgram; }   /* #359: reseeds pass NO parent, and undefined<0 is false, so this rescue never fired for them: a crashed REPL/TASKS world reseeded from its drifted germline (#356: a germline with no INPUT or OUTPUT, so the world never computed again). Boot founders (tick 0) are left as they were. */   // #284: rescue founders replicate - the germline drifts to whatever particle has the most amp (selfLearnFromBest), which under REPL need not reproduce at all
@@ -22614,6 +22662,7 @@ function addCompound(x,y,nt,nvx,nvy,na,np,nf,parentA,parentB){
   }
   pGenome[i]=mutateChildGenome(_bg);}
   pProg[i]=pGenome[i].vmProgram;
+  if(ASK_ON)askBirth(i,parentA===undefined?-1:parentA);   /* #701 */
   if(__mindLatch!==false){ if(parentA>=0&&parentA<N)mindBirth(i,parentA); else pMindW[i]=0; }   // #296: the mind sees the parent and may write one instruction of the child
   if(REPL_ATOMS&&parentA>=0)replAtomBirth(i);   // #276
   if(REPL_ANCESTOR&&(parentA<0||(parentA===undefined&&tick>0))){ pGenome[i].vmProgram=REPL_ANCESTOR.map(x=>x.slice()); pProg[i]=pGenome[i].vmProgram; }   /* #359: reseeds pass NO parent, and undefined<0 is false, so this rescue never fired for them: a crashed REPL/TASKS world reseeded from its drifted germline (#356: a germline with no INPUT or OUTPUT, so the world never computed again). Boot founders (tick 0) are left as they were. */   // #284: rescue founders replicate - the germline drifts to whatever particle has the most amp (selfLearnFromBest), which under REPL need not reproduce at all
@@ -26665,13 +26714,13 @@ function rScore(i){ const dt=tick-rIncT[i]; return dt>0?rInc[i]*Math.pow(REPL_RA
 function rPay(i,g){ rInc[i]=rScore(i)+g; rIncT[i]=tick; }
 const rSc=new Float64Array(CAP), rOrd=new Int32Array(CAP);
 function replRankPass(){ const n=replReq.length; if(n===0)return; if(N>=CAP){ replReq.length=0; return; }   /* no room: nobody is born, nothing to rank */
-  let m=0; for(let q=0;q<n;q++){ const i=replReq[q]; if(palive[i]&&pE[i]>=birthPrice()){ rOrd[m]=i; rSc[m]=rScore(i); m++; } }
+  let m=0; for(let q=0;q<n;q++){ const i=replReq[q]; if(palive[i]&&pE[i]>=birthPrice()){ rOrd[m]=i; rSc[m]=rScore(i); if(ASK_ON)rAll[m]=i; m++; } } const m0=m;
   /* #532 (tested, removed): the slots drawn by a lottery weighted by income instead of to the k best. One mature pair, one host: 1.11x
      the count (30.94M against 27.94M) on 1.24x the ticks, but new functions half the size (uncapped mean grade 439 against 827; capped
      189 against 221). #473's trade (more, shallower); not shipped by its precedent. */
   const k=CAP-N; if(m>k){ __liveness['repl.rankContest']=(__liveness['repl.rankContest']|0)+1;   /* the k best first: a partial selection, k is small (the slots one compaction opened) */
     for(let a=0;a<k;a++){ let b=a; for(let q=a+1;q<m;q++) if(rSc[q]>rSc[b])b=q; if(b!==a){ const ti=rOrd[a]; rOrd[a]=rOrd[b]; rOrd[b]=ti; const ts=rSc[a]; rSc[a]=rSc[b]; rSc[b]=ts; } } m=k; }
-  for(let q=0;q<m;q++){ if(N>=CAP)break; const i=rOrd[q]; if(!palive[i]||pE[i]<birthPrice())continue; const g0=genome; genome=pGenome[i]||genome; try{ replBirth(i); }finally{ genome=g0; } }
+  for(let q=0;q<m;q++){ if(N>=CAP)break; const i=rOrd[q]; if(!palive[i]||pE[i]<birthPrice())continue; const g0=genome; genome=pGenome[i]||genome; if(ASK_ON)askDon=askPick(m0); try{ replBirth(i); }finally{ genome=g0; askDon=-1; } }
   replReq.length=0; }
 function executeSoloVM(){ try{ executeSoloVM0(); }finally{ if(REPL_RANK)replRankPass(); } }
 function executeSoloVM0(){
@@ -27186,6 +27235,16 @@ const GROUND_GLOW=__tk('__GROUND_GLOWP',100)/100, GROUND_DEEP=24;   // GROUND_GL
    field's art was 38-48% of a universe's loop and the bonds about half of it (lab/port/out-phone605/). Drawing only; ART_BONDQ=0 restores
    one stroke a bond. Where two bonds of one bucket cross, the crossing is lit once, not twice. */
 const ART_BONDQ=(__tk('__ART_BONDQ',1)|0)!==0;
+/* #704: SEE THE ORGANISM GROW. The most able creature's inherited circuit, drawn as a seed head near the top right (under the field.s status line): one dot an instruction, first at the centre and the rest along a golden-angle spiral, a line from each to the
+   instructions whose results it uses, and a bright dot where it hands out a function the world has asked for. The spacing is fixed, so the head is as large as the circuit is long. Drawn on its own small canvas only when the circuit changes. */
+let askPic=null; function askDraw(){ if(!ASK_ON)return; if(askPic===null)askPic={c:null,p:null,at:-1,r:0}; const P=askPic; if(P.at<0||tick-P.at>=100||tick<P.at){ P.at=tick; let b=-1; for(let i=0;i<N;i++) if(palive[i]&&aProg[i]!==null&&(b<0||aSum[i]>aSum[b]))b=i;
+    if(b>=0&&aProg[b]!==P.p){ const p=aProg[b]; P.p=p; const u=Math.min(W,H)*0.0085, R=u*(Math.sqrt(p.length)+2), z=Math.ceil(2*R); if(P.c===null)P.c=__artCanvas(z,z); P.c.width=z; P.c.height=z; P.r=R; const g=P.c.getContext('2d'); if(g){ g.clearRect(0,0,z,z); g.lineWidth=Math.max(0.6,u*0.13);
+      const xy=q=>{ const a=q*2.399963, r=u*Math.sqrt(q+0.5); return [R+r*Math.cos(a),R+r*Math.sin(a)]; }, last=[-1,-1,-1,-1], seen=new Set(), r=new Uint32Array(32), hot=[];
+      g.strokeStyle='rgba(150,190,215,0.30)'; g.beginPath(); for(let q=0;q<p.length;q++){ const x=p[q], op=x&15, d=(x>>4)&3, s=(x>>8)&3, t=(x>>12)&3, from=op===1?[last[s],last[t]]:op===2?[last[s]]:op===3?[last[d]]:[], e=xy(q); for(const f of from) if(f>=0){ const a=xy(f); g.moveTo(a[0],a[1]); g.quadraticCurveTo((a[0]+e[0]+R)/3,(a[1]+e[1]+R)/3,e[0],e[1]); }
+        if(op===1){ for(let k=0;k<8;k++)r[d*8+k]=~(r[s*8+k]&r[t*8+k]); last[d]=q; } else if(op===0){ const v=((x>>8)&7)*8; for(let k=0;k<8;k++)r[d*8+k]=aIn[v+k]; last[d]=q; } else if(op===2){ for(let k=0;k<8;k++)r[d*8+k]=r[s*8+k]; last[d]=q; } else if(op===3){ const k=askAt.get(aKey(r,d*8)); if(k!==undefined&&!seen.has(k)){ seen.add(k); hot.push(q); } } } g.stroke();
+      const col=['rgba(120,200,170,0.75)','rgba(120,160,235,0.75)','rgba(150,130,190,0.5)','rgba(150,110,80,0.5)']; for(let o=0;o<4;o++){ g.fillStyle=col[o]; g.beginPath(); for(let q=0;q<p.length;q++) if((p[q]&15)===o){ const a=xy(q); g.moveTo(a[0]+u*0.26,a[1]); g.arc(a[0],a[1],u*0.26,0,6.283); } g.fill(); }
+      g.fillStyle='rgba(255,205,120,0.95)'; g.beginPath(); for(const q of hot){ const a=xy(q); g.moveTo(a[0]+u*0.42,a[1]); g.arc(a[0],a[1],u*0.42,0,6.283); } g.fill(); } } }
+  if(P.c!==null&&P.c.width>0){ X.globalCompositeOperation='source-over'; X.globalAlpha=0.5; const m=Math.min(W,H)*0.015; X.drawImage(P.c,W-P.c.width-m,H*0.125); X.globalAlpha=1; } }
 function renderArt(){
   if(!__artS||__artS.w!==W||__artS.h!==H)__artS=__artInit();
   const s=__artS;
@@ -27287,6 +27346,7 @@ function renderArt(){
   // #cleanart with the other readouts. A world that has opened nothing draws nothing.
   if(typeof TASK_OPEN!=='undefined'&&TASK_OPEN&&tNin>5&&!__cleanArt()){ const bw=W/48, bh=Math.max(2,H/90), gap=bw*0.35; X.fillStyle='rgba(255,214,150,0.6)';
     for(let k=0;k<tNin-5;k++)X.fillRect(gap+k*(bw+gap),gap,bw,bh); }
+  if(TASKS_ON)askDraw();   // #704
   // #316: SEE THE SELECTION. While someone is watching, or once watching has judged any form, a small line at the bottom centre
   // names the world's current form (its draw-program, primitive by primitive) and how many forms the watching has kept and
   // undone. Hidden under #cleanart like every other readout. Selection nobody can see is not part of the artwork.
@@ -30775,6 +30835,7 @@ function loop(){
     birthsProcessed++;
   }
   if(birthQueue.length>20)birthQueue.length=0;
+  if(ASK_ON&&tick%ASK_EV===0)askGrow();   /* #701 */
   if(tick%45===0)compact();
   if(tick%120===0)wireAtomCallSites(); // LEAP 7 (#52): authored atoms reach living programs
   if(tick%120===0)wireEffectCallSites(); // #179: and authored VERBS do too — 0 of 1,424 instructions in the field carried EFFECT_EMIT
