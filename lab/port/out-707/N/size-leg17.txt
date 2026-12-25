@@ -1,0 +1,3 @@
+A-L17-collective.json        snapshot 12036707 gz 1724860 | world.ask 1261431 gz 34378 | share of gz 1.99%
+A-L17-u0.json                snapshot 11018111 gz 2038270 | world.ask 1222563 gz 32921 | share of gz 1.62%
+A-L17-u1.json                snapshot 12370373 gz 2854297 | world.ask 1476310 gz 44019 | share of gz 1.54%

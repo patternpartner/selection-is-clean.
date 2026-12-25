@@ -1,0 +1,3 @@
+A-L19-collective.json        snapshot 12130699 gz 2435755 | world.ask 1408983 gz 34913 | share of gz 1.43%
+A-L19-u0.json                snapshot 11113551 gz 2177256 | world.ask 1422018 gz 38166 | share of gz 1.75%
+A-L19-u1.json                snapshot 12899753 gz 3095445 | world.ask 1615986 gz 45298 | share of gz 1.46%

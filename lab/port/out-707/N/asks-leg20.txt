@@ -1,0 +1,3 @@
+A-L20-collective   creatures 1714 generation 483 kinds 1036 | asks held 91.48 best 96 level sum 397.6 | mastered 145 top 7 held by a tenth 100 top 7 | length 526.0 best works 271 of 528
+A-L20-u0           creatures 1605 generation 546 kinds 1054 | asks held 97.38 best 101 level sum 337.3 | mastered 161 top 7 held by a tenth 102 top 7 | length 520.4 best works 271 of 539
+A-L20-u1           creatures 1674 generation 609 kinds 1106 | asks held 105.66 best 110 level sum 426.7 | mastered 167 top 7 held by a tenth 110 top 7 | length 587.6 best works 307 of 597

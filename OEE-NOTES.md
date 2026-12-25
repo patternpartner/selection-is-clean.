@@ -36513,6 +36513,28 @@ as they come. At 0.0008 creatures do 1.31-2.05x as many things by 500 generation
 #705 closed height; #707 took away one thing that could have held it (copying errors), so it was asked once more: an ask is admitted only if its grade is above both its parts', and pays its grade. 600 generations, seeds 1 and 2.
 The hardest thing a tenth of the living do graded 35 and 18 against 19 and 14 (a coin flip is 234), flat from the third report on both but one last step; the mean stayed at 7 to 10 against 6; and a creature did 112 to 130 things against 165. A little harder once, not harder and harder. Not registered, not built.
 
+## #809 (measuring session; #707's SECOND EXPERIMENT on pair N): circuits copied ten times more faithfully hold 1.44x the skills at seven hours and are still climbing, and the registered rule FAILS on creature-ticks by 0.006
+Registration `lab/port/out-707/PREREG.md`, "A SECOND EXPERIMENT" (engine session, 03:53 UTC 25 Dec, before any of B was seen). B = `out-707/x-B.html` (sha1 aaa4d6b88905: `out-702/x-A.html` with `TASK_ASKMU` .8, a circuit instruction rewritten with
+odds 0.0008 a birth instead of 0.008; nothing else), run from N5 arm A's leg-10 profile, legs 11-20, 03:53-07:27 UTC. A = #808's horizon run (x-A, the same profile, 00:17-03:52). Same container and host throughout (Xeon 2.10 GHz, no restart,
+uptime 7:53 at the end), one field each, four cores each, ONE AFTER THE OTHER (the PREREG names this a coarser line for speed). Results `lab/port/out-707/N` (files labelled A; the engine is B), `rule2.py` (written before leg 20), `rule2.txt`.
+Inputs 8 in all three universes every leg. Both leg-20 profiles kept (`/home/user/h704-A/prof`, `/home/user/n707-A/prof`).
+| leg | asks held B (coll / u0 / u1) | B mean | A mean | B/A | creature-ticks B / A (M) |
+|---|---|---|---|---|---|
+| 11 | 55.8 / 53.7 / 66.4 | 58.6 | 52.2 | 1.12 | 23.4 / 20.5 |
+| 12 | 62.4 / 61.3 / 73.2 | 65.6 | 54.2 | 1.21 | 25.4 / 19.8 |
+| 13 | 67.4 / 67.9 / 79.2 | 71.5 | 56.4 | 1.27 | 22.4 / 20.2 |
+| 14 | 70.1 / 73.1 / 83.8 | 75.7 | 58.5 | 1.29 | 18.4 / 21.5 |
+| 15 | 73.9 / 75.0 / 87.3 | 78.7 | 60.0 | 1.31 | 16.5 / 21.2 |
+| 16 | 77.9 / 79.7 / 91.9 | 83.2 | 62.0 | 1.34 | 15.5 / 22.0 |
+| 17 | 81.7 / 83.9 / 95.8 | 87.1 | 63.0 | 1.38 | 15.7 / 23.3 |
+| 18 | 83.8 / 85.5 / 98.5 | 89.2 | 64.8 | 1.38 | 17.4 / 20.9 |
+| 19 | 88.4 / 92.9 / 101.2 | 94.2 | 66.8 | 1.41 | 19.3 / 18.0 |
+| 20 | 91.5 / 97.4 / 105.7 | 98.2 | 68.0 | 1.44 | 19.2 / 17.3 |
+1. Things held at leg 20, B/A mean **1.443** (>= 1.3), above A in all three: PASS. 2. Level sum **1.436** (397.6 / 337.3 / 426.7 against 266.6 / 243.8 / 298.3; >= 1.15): PASS. 3. B's leg 20 over its leg 15 **1.247** (>= 1.1): PASS.
+4. Circuits at leg 20 at most 2.22% of a gzipped snapshot (<= 10%): pass; creature-ticks over legs 11-20 **0.944** (193.07M against 204.56M; >= 0.95): **FAIL by 0.006.**
+**As registered, line 4 fails and `TASK_ASKMU` stays 0.008**; the engine session rules. What travels with the number: A's own creature-ticks swung 17.3-23.3M a leg on one host, B was ahead in five legs and behind in five, and the two ran
+sequentially. The skills line is not close: B gained at least +2.1 asks held a leg in every leg (A +0.9 to +3.1, slowing), and B/A rose in every leg but one, from 1.12 to 1.44.
+
 ## #710 — A WORLD THAT ASKS FOR HARDER THINGS, AND FORGETS WHAT NOBODY CAN DO (holds in the model, fails in the field; not shipped) (`lab/port/out-710/`)
 - #709's asks (harder than both their parts, paid by hardness) were lifted once and then flat. With two more changes, a stale ask dropped after 60 generations and an instruction that reads back a creature's own output, they were not: each alone does little.
 - **Model, unseen seeds 81-86, 600 generations: all four lines hold.** The hardest function a tenth of the living do graded 40 to 162 against 8 to 19 today (a coin flip 234), still rising on 5 of 6; creatures hold 49 to 69 things against 136 to 181; unpaid creatures none.
