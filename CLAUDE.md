@@ -795,6 +795,8 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#720`: A WORLD THAT ASKS FOR WHAT SOMEBODY IS ONE STEP FROM, SHIPPED IN THE PHONE WORLD (`TASK_ASKNEAR` 1, `TASK_ASKLIST` 2048, `TASK_ASKTAIL` 60, `TASK_ASKSEX` 20).** Growth slowed because births that improve on the parent ran dry (2.0% to 0.4% in the model): an ask joined two random known things, and the more is known
   the seldomer any circuit holds both at once. Now it joins two values a living circuit does hold at once. Two pairs, both arms from one saved field, 105 minutes: skills 1.49x, different things 1.61x, grade 2.36x, made in common asked for or not 1.68x, 6 of 6, wider at every leg. `TASK_ASKNEAR=0 TASK_ASKLIST=512 TASK_ASKTAIL=0 TASK_ASKSEX=7` restores.
   It TRADES: on the starting lists it holds 0.79-0.84x. **Count the births before explaining a slowdown**: three explanations from the shape of a curve were wrong. And start both arms from one save when a lead takes hours to show.
+  **`#821`: over 4.2 hours the lead GREW** (list-free grade 3.4x) and creatures' common skills came to need more inputs: six or more in 13%, from none (the world before stays at none). Growth per leg eased in the last two legs; the trade goes on (0.70x of the starting lists).
+  **`#723`: a page that stalled 250 ms inside a save deleted the stored population; fixed, on `popstall-test.js`. A timeout may decide to go on, never to destroy.** **`#721`: a change that shone in worlds grown from founders did nothing in a grown one: design in a grown world (`SWAT` in `asks2.c`).**
 
 ## Every session removes or proves something — not only adds
 
