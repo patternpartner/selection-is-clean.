@@ -1,1 +1,1 @@
-grep -o "^SEED[^|]*| *[0-9]* home [0-9.]*\|does [0-9]*\|mean [0-9.]* \|length [0-9]* | l\|BIRTHS up [0-9.]*\|NZ [0-9/]* STRUCT [0-9]*\|SPAN [0-9 ]*OPEN [0-9]*" $1 | paste - - - - - - - | sort | cut -c1-280
+grep -o "^SEED[^|]*| *[0-9]* home [0-9.]*\|does [0-9]*\|mean [0-9.]* \|length [0-9]* | l\|BIRTHS up [0-9.]*\|NZ [0-9/]* STRUCT [0-9]* CORE [0-9]* of [0-9]*\|SPAN [0-9 ]*OPEN [0-9]*" $1 | paste - - - - - - - | sort | cut -c1-280
