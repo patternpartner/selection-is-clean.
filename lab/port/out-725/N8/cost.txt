@@ -1,0 +1,2 @@
+A-L8-collective.json {"restored":1748,"errs":0,"ticks":400,"msPerTick":312.5,"births":3.95,"usPerBirth":134,"growMs":62.6,"grows":2,"length":2861,"sharePercent":0.27}
+A-L8-u0.json {"restored":1736,"errs":0,"ticks":400,"msPerTick":361.5,"births":4.27,"usPerBirth":136.4,"growMs":74.1,"grows":2,"length":3075,"sharePercent":0.264}
