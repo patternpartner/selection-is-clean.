@@ -1,0 +1,4 @@
+A-L8-collective    common 1412 grade sum 13612 STRUCTURED 11678 over117 0.0% mean 9.6 median 8 p90 17 max 55 | share of the sum at half of noise or more 14.2% (94) a quarter or more 36.7% | by inputs needed 1-8: 0 25 404 599 191 170 23 0
+A-L8-u0            common 1563 grade sum 14982 STRUCTURED 13315 over117 0.0% mean 9.6 median 8 p90 16 max 43 | share of the sum at half of noise or more 11.1% (95) a quarter or more 34.1% | by inputs needed 1-8: 0 27 486 651 229 125 45 0
+A-L8-u1            common 1876 grade sum 17884 STRUCTURED 15496 over117 0.0% mean 9.5 median 8 p90 17 max 49 | share of the sum at half of noise or more 13.4% (138) a quarter or more 37.5% | by inputs needed 1-8: 0 38 604 738 276 170 43 7
+B-L8-collective    common 1721 grade sum 19331 STRUCTURED 17502 over117 0.0% mean 11.2 median 9 p90 21 max 55 | share of the sum at half of noise or more 9.5% (92) a quarter or more 38.0% | by inputs needed 1-8: 0 28 405 686 243 219 125 15

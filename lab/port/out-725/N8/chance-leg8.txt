@@ -1,0 +1,6 @@
+A-L8-collective    creatures 1748 | held 428.06 chance-held 48.90 HELD-CHANCE 379.16 | length 2874.4 near cap 0.00% held/100 instr 14.89 | LISTFREE 1566 grade 13860 LISTFREE>2 1412 grade 13612
+A-L8-u0            creatures 1736 | held 456.59 chance-held 50.62 HELD-CHANCE 405.97 | length 3110.9 near cap 0.00% held/100 instr 14.68 | LISTFREE 1729 grade 15255 LISTFREE>2 1563 grade 14982
+A-L8-u1            creatures 1615 | held 575.28 chance-held 61.94 HELD-CHANCE 513.34 | length 4182.8 near cap 0.00% held/100 instr 13.75 | LISTFREE 2060 grade 18188 LISTFREE>2 1876 grade 17884
+B-L8-collective    creatures 1751 | held 501.64 chance-held 43.79 HELD-CHANCE 457.84 | length 3131.0 near cap 0.00% held/100 instr 16.02 | LISTFREE 1869 grade 19565 LISTFREE>2 1721 grade 19331
+B-L8-u0            creatures 1773 | held 516.21 chance-held 41.96 HELD-CHANCE 474.25 | length 3237.9 near cap 0.00% held/100 instr 15.94 | LISTFREE 2010 grade 21744 LISTFREE>2 1851 grade 21488
+B-L8-u1            creatures 1637 | held 719.23 chance-held 60.11 HELD-CHANCE 659.11 | length 4666.8 near cap 0.00% held/100 instr 15.41 | LISTFREE 2654 grade 28938 LISTFREE>2 2482 grade 28659
