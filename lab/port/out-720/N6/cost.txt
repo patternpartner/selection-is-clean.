@@ -2,3 +2,5 @@ A-L5-collective.json {"restored":1638,"errs":0,"ticks":400,"msPerTick":277.6,"bi
 A-L5-u0.json {"restored":1661,"errs":0,"ticks":400,"msPerTick":298.6,"births":4.25,"usPerBirth":47.6,"growMs":10.7,"grows":2,"length":766,"sharePercent":0.086}
 A-L5-u1.json {"restored":1639,"errs":0,"ticks":400,"msPerTick":337.8,"births":4.2,"usPerBirth":64.7,"growMs":29.6,"grows":2,"length":979,"sharePercent":0.124}
 B-L5-collective.json {"restored":1651,"errs":0,"ticks":400,"msPerTick":293.6,"births":4.49,"usPerBirth":64.1,"growMs":55.7,"grows":2,"length":903,"sharePercent":0.193}
+B-L5-u0.json {"restored":1654,"errs":0,"ticks":400,"msPerTick":290.7,"births":4.26,"usPerBirth":59.2,"growMs":56.7,"grows":2,"length":910,"sharePercent":0.184}
+B-L5-u1.json {"restored":1738,"errs":0,"ticks":400,"msPerTick":335.1,"births":3.65,"usPerBirth":86.3,"growMs":81,"grows":2,"length":1230,"sharePercent":0.215}
