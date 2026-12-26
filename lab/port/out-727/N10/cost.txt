@@ -1,0 +1,1 @@
+A-L5-collective.json {"restored":1538,"errs":0,"teachUs":0,"heldGen":[1470.5919471153845,813.5270432692307],"ticks":400,"msPerTick":384.4,"births":3.34,"usPerBirth":265.8,"growMs":163.6,"grows":2,"length":4681,"sharePercent":0.444}
