@@ -1,0 +1,1 @@
+#822: legs 1-2 on the old shell (universe.html a46cd1a7c481, sim.worker.js 16aa87b4bbec); legs 3-5 on #723s shell (a7b0c21ba27c, 4cb454f20106), both arms. field-fpcheck after leg 2: A 3/3, B 3/3. hardkill-test HASH=#long on the new shell: restored 3 of 3.
