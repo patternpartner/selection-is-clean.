@@ -8,3 +8,4 @@ leg  7 gen 224 246 | different things, same heads 136 220 = 1.62 (1.79 1.80 1.38
 leg  8 gen 244 268 | different things, same heads 148 233 = 1.57 (1.66 1.72 1.41) | their grade 1.38 | a creature holds 37.3 68.9 = 1.85 | home/away 2.33 2.18 2.46 | regions 363/462/516/438 541/289/373/430 389/437/454/378
 leg  9 gen 260 290 | different things, same heads 154 246 = 1.59 (1.71 1.75 1.40) | their grade 1.40 | a creature holds 39.5 73.1 = 1.85 | home/away 2.34 2.17 2.48 | regions 388/468/435/429 444/534/357/378 411/346/435/475
 leg 10 gen 277 309 | different things, same heads 157 256 = 1.63 (1.67 1.77 1.51) | their grade 1.41 | a creature holds 40.8 76.5 = 1.88 | home/away 2.35 2.18 2.50 | regions 400/355/542/461 352/424/389/458 416/385/435/406
+leg 11 gen 291 330 | different things, same heads 161 270 = 1.68 (1.70 1.83 1.56) | their grade 1.50 | a creature holds 41.7 81.1 = 1.95 | home/away 2.29 2.17 2.46 | regions 433/393/405/393 458/461/332/501 378/418/393/347
