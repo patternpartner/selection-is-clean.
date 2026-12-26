@@ -36815,6 +36815,21 @@ Reported: **circuit variety HALVES** (effective number 746-767 against 1,413-1,4
 - **No richer kind of thing**: the share of common functions that need six inputs or more is level (14.0% against 14.2%, N7).
 - Checks: substrate 264/0 at TICKS 900, 40 and FOUND=0; noerror, pop, codec, roundtrip, browser, slot 15/0, phone default 6/0. Digests unchanged (f9d43fa9, 4a94a4a9, f1990f64); the switches in CLAUDE.md restore #720 exactly (same digest and same ask counts at 1,200 ticks). smoke.sh and layers-test not run.
 
+## #823 (measuring session; #722's horizon, pair N7 carried to leg 12): STAYS, and the lead GREW — not a head start
+Registration at the end of `lab/port/out-722/PREREG.md` (engine session, before anyone looked past leg 5). Arms unchanged (A x-A ed4f4e1db169, B x-B 2a8aff4ddad2), same profiles, #723's shell, legs 6-12 (08:34-11:08 UTC), no restart, nothing read until leg 12; `field-fpcheck.js` 3 of 3 in both arms after every leg. `out-722/N7`: `chance-leg12.txt`, `grades-leg12.txt`, `fixed-legs.txt` (legs 5-12), `room.txt` (`out-724/room.js`), `cost12.txt`, `size12.txt`, `fpcheck.txt`, `asks-legN.txt`.
+| leg | things on equal heads A / B (B/A) | held B/A | B effective circuits per region | fixed-list held B/A |
+|---|---|---|---|---|
+| 5 | 926 / 1,070 (1.16) | 1.21 | 187-193 | 1.10 |
+| 6 | 940 / 1,115 (1.19) | 1.24 | 173-191 | 1.11 |
+| 7 | 961 / 1,160 (1.21) | 1.26 | 177-190 | 1.12 |
+| 8 | 986 / 1,194 (1.21) | 1.28 | 174-234 | 1.14 |
+| 9 | 1,004 / 1,232 (1.23) | 1.30 | 189-209 | 1.15 |
+| 10 | 1,032 / 1,272 (1.23) | 1.31 | 185-210 | 1.16 |
+| 11 | 1,054 / 1,299 (1.23) | 1.31 | 185-214 | 1.16 |
+| 12 | 1,072 / 1,339 (1.25) | 1.34 | 178-205 | 1.17 |
+The registered lines at leg 12 (geometric means of three, B/A): held 1.335, list-free above grade 2 1.296, its grade under half of noise 1.309, each above 1.10 and above in 3 of 3; B's effective circuits per region 178-205, above 100. **STAYS: #722 and its most-able-of-60 remain.**
+What moved: the lead GREW over the seven legs (things 1.16 -> 1.25, held 1.21 -> 1.34), so the gap between F14 (a younger world, 1.45-1.65x at leg 5) and N7 (1.09-1.22x) is the world's age at the switch, not a fade. B keeps more of the old skills as it goes (1.10 -> 1.17). No region's list was full in either arm at any leg (most used 1,749 of 2,048), so neither arm was trading under #724's old ceiling. Beside: what B makes in common is a little narrower (needing six inputs or more 11.5% against A's 13.5% at leg 12, both 14% at leg 5); B's circuits 0.25-0.40% of a tick and 6.0-9.8% of a gzipped save (u1 near the 10% line, rising). One pair.
+
 ## #725 — AN ASK NOBODY MEETS IS DROPPED: growth that kept slowing no longer does, SHIPPED in the phone world
 
 #724 took away the ceiling and growth still slowed. In the model births that improve on their parent fell from 2% to 0.6% by step 4,000. I first read the slowdown as "about 100 skills per 1,000 steps at the end" and left it at that; the cause turned out to be a list again, the other half of it. A region leaves at most 1,024 asks unmastered and never takes one back. An ask is one step from the living when it is made. The ends of the circuits move on, it stays, and it holds its place out of anybody's reach. New asks then come only as fast as old ones are mastered.
@@ -36841,3 +36856,8 @@ Model decision (seeds 171-176, unseen, `out-725/PREREG.md`): held 1.38x, things 
 - **Evaluator**: 30% faster, same answers (a flat table for the Map lookup; one run for creatures with one circuit).
 - **The model was 35 times slower than it needed to be**: a leftover flag (`!DAG`, on by default) sent every output through a scan of the whole list. Same output byte for byte after the fix. **Profile a bench before planning around its speed.**
 - Checks: substrate 264/0 at TICKS 900, 40 and FOUND=0; noerror, pop, codec, roundtrip, browser, phone default, slot; a real field opened from #722's saves, 0 errors, 3 of 3 universes with their skills (191.9 a creature before, 192.1 after four minutes). smoke.sh and layers-test not run.
+
+## #824 (measuring session; #725's pair N8): AN ASK NOBODY MEETS IS DROPPED — every line holds on this pair, and what is made in common gets much WIDER (ruling pooled with F15 by the engine session)
+Registration `lab/port/out-725/PREREG.md` (engine session; amended before any reading with my three points: leg 1 is purge plus regime, line 4 carries the decision, asks mastered reported). BOTH arms from one saved field, #823's B (N7) at leg 12; A = x-A (47469efd2481, main after #724), B = x-B (860a6653f3fe: an unmastered ask older than four looks is dropped and may be asked again, at most 256 open a region, a look's asks from the ends of 64 creatures, the hardest of eight). Eight legs (11:23-14:15 UTC), no restart, nothing read before leg 8, `field-fpcheck.js` 3 of 3 in both arms after every leg. `out-725/N8`: `asks-leg8.txt`, `chance-leg8.txt`, `grades.txt`, `fixed.txt`, `room.txt`, `cost.txt`, `size.txt`, `decide.txt`, `fpcheck.txt`.
+Leg 8, decide.py on this pair: ALL. 1 held 1.19x, less chance 1.23x; 2 things on equal heads 1.27x; 3 home/away 5.5-7.5; **4 list-free grade, only functions under half of noise, 1.57x** (1.50 / 1.48 / 1.70, needs 1.25); 5 circuits 0.30-0.35% of a tick and 5.0-9.7% of a gzipped save (u1 near the 10% line). Reported: things' grade 1.57x; list-free above grade 2 1.25x, its grade 1.50x.
+What moved: **what B's creatures make in common gets WIDER** (needing six inputs or more 21.1% against 12.0%; seven inputs 431 against 111, eight 127 against 7, over three universes; mean grade of the commons 11.2-11.6 against 9.5-9.6). This time it is a real TRADE of old skills: on the starting lists B holds 0.92x A's. Circuit variety level (effective per region 216-222 against 200-235). B's lists use far fewer places after the purge (777-1,203 a region against 1,544-1,842; no list near #724's 8,192). One pair.
