@@ -16,3 +16,5 @@ F16 here from F15's B at leg 8; N9 on the measuring host from N8's B at leg 8. E
 Reported: functions made in common by inputs needed; variety; held on the starting lists; per leg.
 
 **26 Dec 14:39 UTC, in F16's leg 1, before N9 starts, nothing read:** line 5's share of a snapshot reads 9.67% in N8's u1 already, in what is A here, so a 10% line would be ruled by where that universe stands and not by the change. It is now: at most 10%, or no more than 1.25x the same universe's in A. (`decide.py` prints FAILS at 10%; this line is then read by hand against A's column in size.txt.)
+
+**26 Dec 14:42 UTC, nothing read, line 3 said exactly** (the measuring session's question): it is grades.js's "share of the sum at half of noise or more", the sum being the whole list-free grade above grade 2, noisy functions included. "Of that grade" above read as if it were the structured part, which would be 0% by construction. `decide.py` already reads the right number.
