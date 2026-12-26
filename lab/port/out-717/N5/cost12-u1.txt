@@ -1,0 +1,1 @@
+B-L12-u1.json {"restored":1694,"errs":0,"ticks":400,"msPerTick":303.9,"births":3.58,"usPerBirth":53.6,"growMs":20.4,"grows":2,"length":802,"sharePercent":0.097}
