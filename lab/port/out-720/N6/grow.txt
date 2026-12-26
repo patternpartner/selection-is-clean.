@@ -7,9 +7,10 @@ leg  A held things grade gen | B held things grade gen | B/A things grade
   6   104.4   336   1603  458 |  158.2   569   4129  514 | 1.70 2.58
   7   106.9   344   1646  473 |  165.6   609   4767  540 | 1.77 2.90
   8   108.8   355   1697  485 |  177.0   642   5191  565 | 1.81 3.06
-A things ~ t^0.44 over legs 1-8  last three legs t^0.52
-A grade ~ t^0.47 over legs 1-8  last three legs t^0.54
-A held ~ t^0.51 over legs 1-8  last three legs t^0.39
-B things ~ t^1.40 over legs 1-8  last three legs t^1.15
-B grade ~ t^2.45 over legs 1-8  last three legs t^2.18
-B held ~ t^1.29 over legs 1-8  last three legs t^1.06
+  9   111.8   359   1734  502 |  185.8   678   5631  588 | 1.89 3.25
+A things ~ t^0.44 over legs 1-9  last three legs t^0.44
+A grade ~ t^0.47 over legs 1-9  last three legs t^0.52
+A held ~ t^0.51 over legs 1-9  last three legs t^0.45
+B things ~ t^1.37 over legs 1-9  last three legs t^1.07
+B grade ~ t^2.38 over legs 1-9  last three legs t^1.66
+B held ~ t^1.26 over legs 1-9  last three legs t^1.15
