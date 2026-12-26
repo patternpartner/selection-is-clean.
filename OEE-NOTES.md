@@ -36781,4 +36781,5 @@ Reported: on the starting lists B holds 0.84x A's (82 / 79 / 93 against 96 / 91 
 - **Cause.** The worker sends the page the genome and then, in the same turn, 'pending' (its snapshot is on the way). The page read 'no pending within 250 ms' as 'this genome stands alone' (an extinction, a loaded file) and deleted the stored pair. A page held up for longer than that between the two messages deleted what the worker had just stored. Two fields on one machine do it; a slow phone can.
 - **Fix.** The worker knows which case it is and says so (`snap`). A genome with a snapshot coming is never a reason to delete.
 - **Test.** `lab/port/popstall-test.js` delays 'pending' by 900 ms: the old shell lost the stored population 2 times in 3 saves, the new one 0 in 3. `pophold-test.js` passes plain and with a slowed encode.
+- `hardkill-test.js` on a `#long` field (the measuring session): killed at 399 s, 3 of 3 universes restored.
 - **The general rule: a timeout may decide to go on, never to destroy.** #494 (4 seconds, then founders) was the same mistake.
