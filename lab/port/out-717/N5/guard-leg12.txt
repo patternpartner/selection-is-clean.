@@ -1,0 +1,20 @@
+A-L12-collective   creatures 1629 | LISTFREE things by 2.5% 173 grade 971 (trivial 10) | home 37.03 away 13.31 home/away 2.78 | shuffled home/away 1.01
+A-L12-u0           creatures 1636 | LISTFREE things by 2.5% 146 grade 876 (trivial 10) | home 37.51 away 15.73 home/away 2.39 | shuffled home/away 1.00
+A-L12-u1           creatures 1576 | LISTFREE things by 2.5% 212 grade 981 (trivial 10) | home 52.69 away 22.08 home/away 2.39 | shuffled home/away 1.00
+/home/user/selection-is-clean./lab/port/out-717/N5/read-guard.js:4
+const fs=require('fs'), path=require('path'), {sz5}=require(path.join(__dirname,'..','..','sz5.js')); const U=(s,C)=>{ const b=Buffer.from(s,'base64'), a=new Uint8Array(b.length); a.set(b); return new C(a.buffer); };
+                                                                                                                                                                                                     ^
+
+RangeError: byte length of Uint16Array should be a multiple of 2
+    at new Uint16Array (<anonymous>)
+    at U (/home/user/selection-is-clean./lab/port/out-717/N5/read-guard.js:4:198)
+    at /home/user/selection-is-clean./lab/port/out-717/N5/read-guard.js:11:78
+    at Array.map (<anonymous>)
+    at Object.<anonymous> (/home/user/selection-is-clean./lab/port/out-717/N5/read-guard.js:11:71)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+
+Node.js v22.23.5
