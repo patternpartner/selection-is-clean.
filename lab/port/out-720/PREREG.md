@@ -10,3 +10,17 @@ All six: ships. Any fails: not shipped; a part may be registered alone only if t
 
 ## MODEL RULED 26 Dec 01:05 UTC (`decision.txt`, `rule.py`): all four hold
 a. 1.97x (1.91 at least). b. 2.18x (2.01). c. 2.30x (2.04) and grade 3.14x (2.58). d. 4.21. The field pairs run: A = x-A.html (3f6349e95b39, = main), B = x-B.html (ed4f4e1db169).
+
+**Added 26 Dec 01:09 UTC, before any leg was read** (from the measuring session's criticism; `N6/fixed.js`): reported beside the lines, no line of their own: what both arms hold on the lists of the save they both started from, less chance; and the effective number of different circuits among the living. If B holds LESS than A on the old lists while it does more on every other line, that is said: it would mean B's creatures traded old skills for new ones.
+
+## FIELD RULED 26 Dec 03:20 UTC (F13 + N6, `decision-field.txt`): every line holds, SHIPS
+HOLDS 1a held 1.493 (needs 1.25) pairs 1.54 1.45 | above in 6 of 6 1.52 1.44 1.62 1.44 1.41 1.49
+HOLDS 1b held less chance 1.529 (needs 1.25) pairs 1.58 1.48 | above in 6 of 6 1.57 1.48 1.68 1.47 1.44 1.51
+HOLDS 2 things, equal heads 1.613 (needs 1.30) pairs 1.61 1.61 | above in 6 of 6 1.62 1.46 1.73 1.61 1.52 1.68
+HOLDS 3 their grade 2.363 (needs 1.30) pairs 2.39 2.34 | above in 6 of 6 2.66 2.00 2.51 2.27 2.09 2.60
+HOLDS 5a list-free above grade 2 1.684 (needs 1.30) pairs 1.70 1.67 | above in 6 of 6 1.70 1.55 1.80 1.71 1.58 1.70
+HOLDS 5b their grade 2.191 (needs 1.30) pairs 2.24 2.14 | above in 6 of 6 2.41 1.94 2.34 2.16 1.92 2.30
+HOLDS 4 home over away 6 of 6 3.90 3.68 4.90 3.08 2.99 3.09
+HOLDS 6a % of a tick [0.154, 0.195, 0.154, 0.193, 0.184, 0.215]
+HOLDS 6b % of a snapshot [2.09, 2.26, 2.66, 2.77, 2.53, 5.21]
+ALL | generations [254.0, 308.0, 439.0, 484.0]
