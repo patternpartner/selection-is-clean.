@@ -36800,3 +36800,12 @@ What moved: (a) B keeps growing, 26-46 more things on equal heads every leg for 
 - **Test.** `lab/port/popstall-test.js` delays 'pending' by 900 ms: the old shell lost the stored population 2 times in 3 saves, the new one 0 in 3. `pophold-test.js` passes plain and with a slowed encode.
 - `hardkill-test.js` on a `#long` field (the measuring session): killed at 399 s, 3 of 3 universes restored.
 - **The general rule: a timeout may decide to go on, never to destroy.** #494 (4 seconds, then founders) was the same mistake.
+
+## #722 — ASKS WHERE NEW PARTS CAN GO, AND A PART THAT SHOWS WHAT IT MAKES: SHIPPED in the phone world (engine 2a8aff4ddad2, git 41b245aacef8)
+- **What was wrong.** #720 asks for things one step from what a circuit holds ANYWHERE, while new instructions go in only among its last 60; and a new skill took two lucky births, the NAND and then the OUT that shows it.
+- **What changed.** The two held values of an ask come from the last 20 places; the hardest of four such asks is taken, near-random ones passed over; half of new instructions are a NAND with its OUT; the circuit parent is the most able of 60 (20); a tenth of the copying errors, a fifth of the deletions; circuits up to 8,000 long.
+- **Two pairs of fields, both arms from one save, read once at 105 minutes, pooled** (`out-722/decision-field.txt`): held 1.39x (less chance 1.42x), different things 1.34x, their grade 1.256x (line 1.25), list-free above grade 2 1.37x, structured grade 1.40x, home over away 3.3-5.1, up to 0.35% of a tick, up to 8.4% of a gzipped snapshot. Above in 6 of 6 on every line. Ticks 1.04x and 0.98x: not speed.
+- **What the pooling hides.** F14 gave 1.45-1.65x and N7 1.09-1.22x. N7 started from an older field and would have failed alone. A gain that is smaller the older the world is may be a head start; that is what #823 asks.
+- **The price: half the variety.** Effective number of circuits 0.52x in both pairs. It was registered as reported, not as a line, so it could not stop the ship; it is a line in #823.
+- **No richer kind of thing**: the share of common functions that need six inputs or more is level (14.0% against 14.2%, N7).
+- Checks: substrate 264/0 at TICKS 900, 40 and FOUND=0; noerror, pop, codec, roundtrip, browser, slot 15/0, phone default 6/0. Digests unchanged (f9d43fa9, 4a94a4a9, f1990f64); the switches in CLAUDE.md restore #720 exactly (same digest and same ask counts at 1,200 ticks). smoke.sh and layers-test not run.

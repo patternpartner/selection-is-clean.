@@ -1,0 +1,3 @@
+killed after 399 s (8 processes); universes before the kill 3
+restored 3 of 3
+PASS  a field survives a hard kill: at least 90% of universes restore their population
