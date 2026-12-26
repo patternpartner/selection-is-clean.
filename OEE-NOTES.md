@@ -36830,6 +36830,20 @@ Registration at the end of `lab/port/out-722/PREREG.md` (engine session, before 
 The registered lines at leg 12 (geometric means of three, B/A): held 1.335, list-free above grade 2 1.296, its grade under half of noise 1.309, each above 1.10 and above in 3 of 3; B's effective circuits per region 178-205, above 100. **STAYS: #722 and its most-able-of-60 remain.**
 What moved: the lead GREW over the seven legs (things 1.16 -> 1.25, held 1.21 -> 1.34), so the gap between F14 (a younger world, 1.45-1.65x at leg 5) and N7 (1.09-1.22x) is the world's age at the switch, not a fade. B keeps more of the old skills as it goes (1.10 -> 1.17). No region's list was full in either arm at any leg (most used 1,749 of 2,048), so neither arm was trading under #724's old ceiling. Beside: what B makes in common is a little narrower (needing six inputs or more 11.5% against A's 13.5% at leg 12, both 14% at leg 5); B's circuits 0.25-0.40% of a tick and 6.0-9.8% of a gzipped save (u1 near the 10% line, rising). One pair.
 
+## #726 — A SKILL COUNTS BY WHAT IT MAKES: the same number of skills, 1.73x the structure, SHIPPED in the phone world
+
+With #725 the circuits grow steadily, so the question was what they are selected FOR. The parent of a circuit is the most able of 60 askers, and "able" was the sum of its skills' levels: how many asks each one was built through. That is a count of steps, not of what comes out, and #465 had already shown for words that it is no depth. The sum is now of grades, the size of the formula a skill needs, which is also the ruler the asks are picked by. Twice as many new instructions a birth go with it.
+
+I had said height was closed for circuits (#710 paid by grade and failed in a field, and #802 told nobody to tune the asks for it). #710's asks were joined from random known things, out of nearly everybody's reach. #720, #722 and #725 took that cause away, and the PREREG says so.
+
+- **Model** (seeds 181-186, unseen): structured grade 2.57x at 1,000 steps after the switch, 2.92x at 2,000, held 1.07x. Near-random functions 1.2% against 2.1%.
+- **Field**, two pairs, eight legs each, pooled: structured grade 1.73x (F16 1.86x, N9 1.62x), 6 of 6; held 1.02x, different things 1.04x. The lead grew at every leg.
+- **Functions that need all eight inputs**: F16 365, 333, 907 made in common against 13, 14, 84; N9 1,457 against 268 over three universes. Mean grade 17-21 against 10-13.
+- **Not a trade, and more various**: on the starting lists 1.01-1.07x; effective circuits a region 327-378 against 199-263.
+- **#627's worry** (paying for grade selects noise) does not show: the share of the grade at or over half a coin flip's is lower with it. Asks that near to noise are never asked.
+- **One cost line failed as registered**: 12.0% of one universe's gzipped save. Every mastered ask was being written twice. Written once it is 9.2%, and the shipped engine is that one (x-C); the pairs ran x-B, whose world is the same bit for bit.
+- Checks on x-C: substrate 264/0 at 900, 40 and FOUND=0, noerror, pop, codec, roundtrip, browser, phone-default, slot 15/0, a real browser field opened from F16's saves (0 errors, 3 of 3); four digests unchanged; knobs set back give the engine before, 450 ticks identical. `smoke.sh` and `layers-test` not run.
+
 ## #725 — AN ASK NOBODY MEETS IS DROPPED: growth that kept slowing no longer does, SHIPPED in the phone world
 
 #724 took away the ceiling and growth still slowed. In the model births that improve on their parent fell from 2% to 0.6% by step 4,000. I first read the slowdown as "about 100 skills per 1,000 steps at the end" and left it at that; the cause turned out to be a list again, the other half of it. A region leaves at most 1,024 asks unmastered and never takes one back. An ask is one step from the living when it is made. The ends of the circuits move on, it stays, and it holds its place out of anybody's reach. New asks then come only as fast as old ones are mastered.
