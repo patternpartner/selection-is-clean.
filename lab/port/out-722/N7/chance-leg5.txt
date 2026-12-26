@@ -1,0 +1,2 @@
+A-L5-collective    creatures 1695 | held 231.25 chance-held 31.34 HELD-CHANCE 199.90 | length 1567.0 near cap 0.00% held/100 instr 14.76 | LISTFREE 864 grade 8455 LISTFREE>2 767 grade 8305
+A-L5-u0            creatures 1675 | held 234.90 chance-held 32.18 HELD-CHANCE 202.73 | length 1627.5 near cap 0.00% held/100 instr 14.43 | LISTFREE 914 grade 8093 LISTFREE>2 814 grade 7939
