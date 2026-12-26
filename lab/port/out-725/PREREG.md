@@ -8,3 +8,7 @@ At 2,000: a. held at least 1.25x, above on 6 of 6. b. Things by 43 heads at leas
 1. held at least 1.1x, raw and less chance, above in 5 of 6. 2. Things on equal heads at least 1.1x. 3. Home over away at least 1.5 in 5 of 6. 4. THE LINE THAT COUNTS: list-free grade counting only functions under half of noise at least 1.25x, above in 5 of 6. 5. Circuits, asks included, at most 3% of a tick and 10% of a gzipped snapshot.
 Reported: mean grade of what is made in common; inputs needed; variety; held on the starting lists; per leg.
 If #823 takes #722 back, this is void and is registered again on whatever then stands.
+
+## MODEL RULED 26 Dec 10:42 UTC (`decision.txt`, `rule.py`): all hold, 6 of 6 on each
+At 2,000: held 1.38x, things 1.45x, grade 2.04x, STRUCT 1.91x (least 1.64), home over away 8.8-13.2. At 3,000: held 1.59x, things 1.72x, STRUCT 2.45x; the lead in STRUCT grew on 6 of 6 (1.18-1.38x of what it was).
+**Engine** (26 Dec 10:44 UTC, `patch.py`): x-A.html 47469efd2481 (= main), x-B.html 860a6653f3fe. With `TASK_ASKOLD=0 TASK_ASKPOOL=0 TASK_ASKOPEN=1024 TASK_ASKNEARK=4` a grown save run 650 ticks ends with the same circuits, asks and counts as main; the four digests are unchanged with the change on; circuits, asks and counts the same after save and load; a look costs 80 ms against 39, circuits 0.35% of a tick against 0.27%. From founders the model is level for 500 steps and ahead after (`founders.txt`, seeds 1-2). F15 starts from F14's B at leg 5; `decide.py` written before any leg.
