@@ -20,3 +20,5 @@ localStorage selection_* keys: 3  snapshots: 3  fingerprint matches: 3
 == leg 9 B localStorage selection_* keys: 3  snapshots: 3  fingerprint matches: 3
 == leg 10 A localStorage selection_* keys: 3  snapshots: 3  fingerprint matches: 3
 == leg 10 B localStorage selection_* keys: 3  snapshots: 3  fingerprint matches: 3
+== leg 11 A localStorage selection_* keys: 3  snapshots: 3  fingerprint matches: 3
+== leg 11 B localStorage selection_* keys: 3  snapshots: 3  fingerprint matches: 3
