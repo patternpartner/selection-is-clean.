@@ -206,7 +206,12 @@
   function genomeWrite(g){ try { localStorage.setItem(GKEY, g); } catch(ex){} }
   // #426: a genome written WITHOUT a snapshot (no 'pending' followed: an extinction, a loaded file) also drops this universe's stored pair,
   // so a reload can never prefer an older genome-and-population over a genome someone chose since.
-  function popHoldFlush(){ if (popHoldT){ clearTimeout(popHoldT); popHoldT = 0; } if (popHold !== null){ var g = popHold; popHold = null; genomeWrite(g); popDel(); } }
+  // #723: THE PAGE GUESSED, AND A STALLED PAGE GUESSED WRONG. 'No pending within 250 ms' was read as 'this genome has no snapshot' and the
+  // stored pair was deleted; a page held up for longer than that between the two messages (a slow phone, two fields on one machine)
+  // deleted the population the worker had just stored (#821: one universe of three came back from founders). The worker knows, and says
+  // so (snap): such a genome is only ever WRITTEN by the timer, never a reason to delete. Only a genome said to stand alone deletes.
+  var popSnap = false;
+  function popHoldFlush(){ if (popHoldT){ clearTimeout(popHoldT); popHoldT = 0; } if (popHold !== null){ var g = popHold; popHold = null; genomeWrite(g); if (!popSnap) popDel(); } }
   var POPENC = (function(){ try { var m=(location.search||'').match(/[?&]popenc=(\d{1,4})/); return m?parseInt(m[1],10):0; } catch(e){ return 0; } })();   // #418: a rig's slowed encode, in ms
   var POPTEST = (function(){ try { var m=(location.search||'').match(/[?&]poptest=(\d{1,5})/); return m?parseInt(m[1],10):0; } catch(e){ return 0; } })();   // a rig's delay on the snapshot write, in ms
   function popPut(s, g){   // one write at a time; a snapshot that arrives meanwhile replaces any still waiting (and its genome with it)
@@ -408,7 +413,7 @@
       // anything else it might store passes through untouched.
       var k = (d.key === 'selection_genome') ? GKEY : (d.key === 'selection_mind') ? MKEY : d.key;
       // #409: an autosaved genome waits for its snapshot (see popPut). Anything else - a removal, the mind, another key - is written now.
-      if (k === GKEY && typeof d.value === 'string' && typeof indexedDB !== 'undefined'){ popHoldFlush(); popHold = d.value; popHoldT = setTimeout(popHoldFlush, POP_WAIT); return; }
+      if (k === GKEY && typeof d.value === 'string' && typeof indexedDB !== 'undefined'){ popHoldFlush(); popSnap = d.snap === true; popHold = d.value; popHoldT = setTimeout(popHoldFlush, popSnap ? 20000 : POP_WAIT); return; }
       if (k === GKEY) popHoldFlush();
       try { if (d.value === null) localStorage.removeItem(k); else localStorage.setItem(k, d.value); } catch(ex){}
       return;

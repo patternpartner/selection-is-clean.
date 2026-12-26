@@ -11,3 +11,5 @@ Reported: held on the starting lists; variety; per leg things and grade.
 
 ## MODEL RULED 26 Dec 06:07 UTC (`decision-1.txt`, `decision-2.txt`, `rule.py`): all hold
 At 1,000: held 1.65x (least 1.54), things 1.59x (1.49), STRUCT 1.97x (1.88), home over away 5.1. At 1,500: STRUCT 1.96x, things 1.67x, held 1.77x, circuits 1.70x as long. The field pairs run: A = x-A.html (ed4f4e1db169, = main), B = x-B.html (2a8aff4ddad2).
+
+**26 Dec 06:38 UTC, before leg 2, nothing read:** from here both arms run on a shell that cannot delete a stored population when the page stalls (#723: `universe.html`, `sim.worker.js`). It touches saving, not the world, and is the same for A and B.

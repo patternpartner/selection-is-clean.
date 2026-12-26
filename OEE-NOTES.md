@@ -36775,3 +36775,10 @@ Reported: on the starting lists B holds 0.84x A's (82 / 79 / 93 against 96 / 91 
 - **Ruled on six unseen seeds, switched on in a world 500 steps old: grade 0.99x, list-free grade 0.97x and number 0.91x.** Fails. In a grown world it buys nothing.
 - **Why the design runs misled**: they began from founders. There the first 500 steps gave the whole lead, and it shrank from there on (2.9x, 2.0, 1.7, 1.5, 1.4x at 3,000 steps). **Design a change for a grown world in a grown world**: `SWAT` in `asks2.c` does it, and a lead read from founders is a head start until a later reading says otherwise.
 - **Also learned.** (1) What a universe's creatures do in common needs 3-5 of the 8 inputs (`grades.js`); hardly anything needs seven or eight. (2) The rig read every knob with parseInt, so `TASK_ASKMU=.8` was no number and left the default standing: an 'off' arm that did not match main found it. `harness-env.js` reads fractions now; no earlier result used one.
+
+## #723 — A PAGE THAT STALLED INSIDE A SAVE DELETED THE POPULATION, fixed (`universe.html`, `sim.worker.js`; the world is untouched)
+- **Seen** in #821: after a clean page close one universe of three had its genome stored and no population. It would have come back from founders.
+- **Cause.** The worker sends the page the genome and then, in the same turn, 'pending' (its snapshot is on the way). The page read 'no pending within 250 ms' as 'this genome stands alone' (an extinction, a loaded file) and deleted the stored pair. A page held up for longer than that between the two messages deleted what the worker had just stored. Two fields on one machine do it; a slow phone can.
+- **Fix.** The worker knows which case it is and says so (`snap`). A genome with a snapshot coming is never a reason to delete.
+- **Test.** `lab/port/popstall-test.js` delays 'pending' by 900 ms: the old shell lost the stored population 2 times in 3 saves, the new one 0 in 3. `pophold-test.js` passes plain and with a slowed encode.
+- **The general rule: a timeout may decide to go on, never to destroy.** #494 (4 seconds, then founders) was the same mistake.
