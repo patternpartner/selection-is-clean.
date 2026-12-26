@@ -36725,12 +36725,12 @@ Registration `lab/port/out-717/N5/PREREG-819.md` (the engine session's lines, be
 | leg | a creature holds (A / B, B/A) | less chance (B/A) | different things, same heads | grade | home/away in B | mean length A / B | generation A / B |
 |---|---|---|---|---|---|---|---|
 | 5 | 30.0 / 52.9, 1.76 | 1.69 | 1.59 | 1.39 | 2.28 / 2.20 / 2.42 | 179 / 420 | 179 / 195 |
-| 6 | 32.3 / 58.0, 1.79 | 1.76 | 1.60 | 1.39 | 2.34 / 2.21 / 2.38 | 193 / 458 | 201 / 221 |
-| 7 | 35.0 / 63.8, 1.82 | 1.77 | 1.62 | 1.41 | 2.33 / 2.14 / 2.44 | 211 / 519 | 224 / 246 |
-| 8 | 37.3 / 68.9, 1.85 | 1.79 | 1.57 | 1.38 | 2.33 / 2.18 / 2.46 | 221 / 558 | 244 / 268 |
-| 9 | 39.5 / 73.1, 1.85 | 1.80 | 1.59 | 1.40 | 2.34 / 2.17 / 2.48 | 228 / 593 | 260 / 290 |
-| 10 | 40.8 / 76.5, 1.88 | 1.81 | 1.63 | 1.41 | 2.35 / 2.18 / 2.50 | 238 / 629 | 277 / 309 |
-| 11 | 41.7 / 81.1, 1.95 | 1.88 | 1.68 | 1.50 | 2.29 / 2.17 / 2.46 | 247 / 665 | 291 / 330 |
+| 6 | 32.3 / 58.0, 1.79 | 1.72 | 1.60 | 1.39 | 2.34 / 2.21 / 2.38 | 193 / 458 | 201 / 221 |
+| 7 | 35.0 / 63.8, 1.82 | 1.74 | 1.62 | 1.41 | 2.33 / 2.14 / 2.44 | 211 / 519 | 224 / 246 |
+| 8 | 37.3 / 68.9, 1.85 | 1.77 | 1.57 | 1.38 | 2.33 / 2.18 / 2.46 | 221 / 558 | 244 / 268 |
+| 9 | 39.5 / 73.1, 1.85 | 1.77 | 1.59 | 1.40 | 2.34 / 2.17 / 2.48 | 228 / 593 | 260 / 290 |
+| 10 | 40.8 / 76.5, 1.88 | 1.79 | 1.63 | 1.41 | 2.35 / 2.18 / 2.50 | 238 / 629 | 277 / 309 |
+| 11 | 41.7 / 81.1, 1.95 | 1.87 | 1.68 | 1.50 | 2.29 / 2.17 / 2.46 | 247 / 665 | 291 / 330 |
 | 12 | 42.4 / 85.0, 2.01 | 1.94 | 1.65 (1.61 / 1.78 / 1.59) | 1.47 | 2.28 / 2.23 / 2.46 | 256 / 696 | 307 / 349 |
 The registered lines at leg 12: (a) STAYS: held 2.01x (needed 1.35), things 1.65x (1.2), home/away 3 of 3 above 1.5 (2 of 3 needed). (b) no reversion: things far above 1.0x; lowest population over legs 5-12 1,525 (B) and 1,569 (A); circuits 0.077-0.097% of a tick and 2.03-2.41% of a gzipped save. List-free above grade 2 1.73x beside.
 What moved: four hours in, creatures with faithful, well-supplied circuits hold twice the skills of today's-before-#718, and the gap is still WIDENING (1.79 -> 2.01 over seven legs) while different things hold at about 1.6x. Circuits lengthen steadily (B 420 -> 696, A 179 -> 256) and nobody is near the 2,000 cap; per instruction B holds 0.74x A's all along, so the gain is still carrying more, not denser. Generations: B's line is 1.10x -> 1.14x A's, rising slowly, so part of the widening may be a faster line rather than better copying; not separated here. One pair, one host.
