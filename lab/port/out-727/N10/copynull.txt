@@ -10,3 +10,4 @@ u1 F1       927.85  3322           65116
 u1 F8       929.83  3319           64924                    16
 u1 held per creature: p10 881, median 904, p90 998, max 1000 (the spread is between regions, not within one).
 Reading: copying the able cannot raise held by more than ~0.6% here, and lowers things and the structured grade; line 6 (variety) is what it destroys.
+fixed.js at leg 5: REF=/home/user/n727/start REFPRE=B-L10- (N9's B leg-10 saves, N10's common start; copied there before leg 1)
