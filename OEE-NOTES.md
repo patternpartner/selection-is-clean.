@@ -36815,7 +36815,7 @@ Reported: **circuit variety HALVES** (effective number 746-767 against 1,413-1,4
 - **No richer kind of thing**: the share of common functions that need six inputs or more is level (14.0% against 14.2%, N7).
 - Checks: substrate 264/0 at TICKS 900, 40 and FOUND=0; noerror, pop, codec, roundtrip, browser, slot 15/0, phone default 6/0. Digests unchanged (f9d43fa9, 4a94a4a9, f1990f64); the switches in CLAUDE.md restore #720 exactly (same digest and same ask counts at 1,200 ticks). smoke.sh and layers-test not run.
 
-## #725 (26 Dec, running): an ask nobody meets is dropped
+## #725 — AN ASK NOBODY MEETS IS DROPPED: growth that kept slowing no longer does, SHIPPED in the phone world
 
 #724 took away the ceiling and growth still slowed. In the model births that improve on their parent fell from 2% to 0.6% by step 4,000. I first read the slowdown as "about 100 skills per 1,000 steps at the end" and left it at that; the cause turned out to be a list again, the other half of it. A region leaves at most 1,024 asks unmastered and never takes one back. An ask is one step from the living when it is made. The ends of the circuits move on, it stays, and it holds its place out of anybody's reach. New asks then come only as fast as old ones are mastered.
 
@@ -36825,7 +36825,12 @@ Design (seeds 1-4, `out-724/design2.txt`, `sw1-6.txt`). Dropped after 20 steps, 
 
 Model decision (seeds 171-176, unseen, `out-725/PREREG.md`): held 1.38x, things 1.45x, structured grade 1.91x at 1,000 steps after the switch, and 1.59x, 1.72x, 2.45x a thousand later; 6 of 6 on every line. What is made in common also gets harder (mean grade 13 against 8), which #710 tried for directly and failed.
 
-Field: F15 (here) and N8 (measuring session, after #823), eight legs each, read once at the eighth. Not ruled.
+**Field, two pairs, eight legs each (three hours), pooled: every line holds, 6 of 6.** Held 1.26x, less chance 1.31x, different things 1.32x, and the line that counts, structured grade of what is made in common, 1.64x (F15 1.71x, N8 1.57x). In F15 the lead was larger at every leg in every universe (things 1.02x at leg 1, 1.36x at leg 8), so eight legs do not show where it ends.
+- **Harder, not only more**: six or more inputs are needed by 241, 256 and 670 of the functions F15's universes make in common, against 98, 67 and 150; in N8 by 21% against 12%.
+- **A trade**: on the asks standing at the start, creatures hold 0.76-0.85x (F15) and 0.92x (N8) of what they hold without it.
+- Variety of circuits level. A look costs 80 ms against 39; circuits at most 0.54% of a tick. One universe's circuits are 9.7% of its gzipped save; its twin without the change is as near the 10% line.
+- A world saved before this has no ages for its asks: it drops all its unmet ones once, about 1,000 ticks after it is loaded. The pairs contain that.
+- Checks with it installed: substrate 264/0 at 900, 40 and FOUND=0, noerror, pop, codec, roundtrip, browser, phone-default, slot (15/0); four digests unchanged; with the four knobs set back a grown save ends 650 ticks identical to the engine before. `smoke.sh` and `layers-test` not run.
 
 ## #724 — ROOM TO GROW: the ceiling on what an organism can hold is gone, SHIPPED in the phone world
 - **The ceiling.** A region's list of asks had 2,048 places; when they are full the OLDEST MASTERED ask is dropped for every new one. From then on a skill comes in as a skill goes out. In the model that happens at about 890 skills a creature: from step 3,000 to 4,000 things mastered ever rose by a thousand and the number held by 5 (six unseen seeds). It is what #720's trade of old skills turns into. The field had used 1,280-1,460 of its places.

@@ -14,3 +14,5 @@ At 2,000: held 1.07x, things 1.10x, STRUCT 2.57x (least 2.38), home over away 10
 F16 here from F15's B at leg 8; N9 on the measuring host from N8's B at leg 8. Eight legs are about 230-600 generations.
 1. held at least 0.95x and things on equal heads at least 0.95x (nothing given up for it). 2. THE LINE THAT COUNTS: list-free grade counting only functions under half of noise at least 1.3x, above in 5 of 6. 3. Of that grade no more than 10% at or over half of noise in any B universe. 4. Home over away at least 1.5 in 5 of 6. 5. Circuits, asks included, at most 3% of a tick and 10% of a gzipped snapshot.
 Reported: functions made in common by inputs needed; variety; held on the starting lists; per leg.
+
+**26 Dec 14:39 UTC, in F16's leg 1, before N9 starts, nothing read:** line 5's share of a snapshot reads 9.67% in N8's u1 already, in what is A here, so a 10% line would be ruled by where that universe stands and not by the change. It is now: at most 10%, or no more than 1.25x the same universe's in A. (`decide.py` prints FAILS at 10%; this line is then read by hand against A's column in size.txt.)
