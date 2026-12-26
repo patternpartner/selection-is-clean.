@@ -1,0 +1,6 @@
+A-L5-collective.json places a region 1564 used 1506 1424 1264 1251 keys v,s,n,top,w,l,on,m,b,lk,pi,pw,pl,t,hx,cut lens 4658
+A-L5-u0.json places a region 1568 used 1369 1340 1198 1190 keys v,s,n,top,w,l,on,m,b,lk,pi,pw,pl,t,hx,cut lens 4295
+A-L5-u1.json places a region 1835 used 1786 1819 1751 1833 keys v,s,n,top,w,l,on,m,b,lk,pi,pw,pl,t,hx,cut lens 6232
+B-L5-collective.json places a region 2624 used 2582 2523 2461 2424 keys v,s,n,top,w,l,on,m,b,lk,pi,pw,pl,t,hx,cut lens 11222
+B-L5-u0.json places a region 1744 used 1668 1544 1670 1680 keys v,s,n,top,w,l,on,m,b,lk,pi,pw,pl,t,hx,cut lens 7852
+B-L5-u1.json places a region 2487 used 2258 2446 2487 2354 keys v,s,n,top,w,l,on,m,b,lk,pi,pw,pl,t,hx,cut lens 11207

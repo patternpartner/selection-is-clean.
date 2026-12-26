@@ -1,0 +1,6 @@
+A-L5-collective    creatures 1538 | FIXED-LIST held 719.31 less chance 664.70 | VARIETY distinct circuits 1377 effective 1300.3 per region effective 325.2
+A-L5-u0            creatures 1456 | FIXED-LIST held 692.36 less chance 641.60 | VARIETY distinct circuits 1334 effective 1241.6 per region effective 310.7
+A-L5-u1            creatures 1383 | FIXED-LIST held 957.99 less chance 887.27 | VARIETY distinct circuits 1302 effective 1248.2 per region effective 312.1
+B-L5-collective    creatures 1640 | FIXED-LIST held 738.35 less chance 655.68 | VARIETY distinct circuits 1587 effective 1564.8 per region effective 391.2
+B-L5-u0            creatures 1659 | FIXED-LIST held 760.15 less chance 691.70 | VARIETY distinct circuits 1603 effective 1579.8 per region effective 395.0
+B-L5-u1            creatures 1077 | FIXED-LIST held 1022.82 less chance 929.84 | VARIETY distinct circuits 1061 effective 1055.0 per region effective 263.8

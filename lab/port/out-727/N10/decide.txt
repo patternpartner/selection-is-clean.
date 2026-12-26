@@ -1,0 +1,15 @@
+HOLDS 1a held less chance 1.841 (needs 1.25) pairs 1.84 | above in 3 of 3 2.26 1.63 1.66
+HOLDS 1b things made in common, asked for or not, above grade 2 1.840 (needs 1.25) pairs 1.84 | above in 3 of 3 2.35 1.58 1.63
+HOLDS (held, reported) 1.836 (needs 0.00) pairs 1.84 | above in 3 of 3 2.24 1.64 1.66
+HOLDS (things on the lists, equal heads, reported) 1.811 (needs 0.00) pairs 1.81 | above in 3 of 3 2.29 1.56 1.62
+HOLDS (their grade, reported) 1.599 (needs 0.00) pairs 1.60 | above in 3 of 3 2.26 1.20 1.33
+HOLDS (their grade, reported) 1.619 (needs 0.00) pairs 1.62 | above in 3 of 3 2.29 1.22 1.35
+HOLDS 4 home over away 3 of 3 11.42 7.41 7.11
+HOLDS 5a % of a tick [3.317, 2.126, 2.155]
+HOLDS 5b bytes gzipped [282203.0, 183822.0, 248614.0]
+HOLDS 2 list-free grade, only functions under half of noise 1.618 (needs 1.25) pairs 1.62 | above in 3 of 3 2.30 1.21 1.35
+HOLDS 3 % of the grade at half of noise or more [2.5, 4.6, 3.7]
+HOLDS 6 effective circuits a region [391.2, 395.0, 263.8]
+HOLDS 7 held on the starting lists 1.064 (needs 0.90) pairs 1.06 | above in 3 of 3 1.03 1.10 1.07
+HOLDS (variety, reported) 1.108 (needs 0.00) pairs 1.11 | above in 2 of 3 1.20 1.27 0.85
+ALL
