@@ -36773,7 +36773,7 @@ Reported: on the starting lists B holds 0.84x A's (82 / 79 / 93 against 96 / 91 
 
 ## #821 (measuring session; #720's horizon, pair N6 carried to leg 12): STAYS, and what B makes gets WIDER
 Registration `lab/port/out-720/N6/PREREG-821.md` (the engine session's lines, before leg 6). Arms unchanged from #820 (A x-A 3f6349e95b39, B x-B ed4f4e1db169 = the shipped #720 engine), legs 6-12 (03:23-05:52 UTC), same host, no restart. `out-720/N6`: `chance-legN.txt`, `fixed-legN.txt`, `grow.py`/`grow.txt`, `grades.txt` (the engine session's `out-721/grades.js`), `cost12.txt`, `size12.txt`, `leg-read.sh`.
-**A fault first: A's collective universe lost its snapshot record during leg 12.** It was alive (1,631) at the leg's end and its genome is stored, but `field-fpcheck.js` finds 3 genomes and 2 snapshots: a save torn at the page's close, #426's shape, on main's engine. Not diagnosed. Leg 12 is ruled on u0 and u1 (both arms), the collective given from leg 11.
+**A fault first: A's collective universe lost its snapshot record during leg 12.** It was alive (1,631) at the leg's end and its genome is stored, but `field-fpcheck.js` finds 3 genomes and 2 snapshots: a save torn at the page's close, #426's shape, on x-A (3f6349e95b39, main before #720). Not diagnosed. Leg 12 is ruled on u0 and u1 (both arms), the collective given from leg 11.
 | leg | B things on equal heads (gain) | B grade | B/A things | B/A grade | list-free above grade 2 B/A | fixed-list held B/A | B saves: share of common outputs needing 6+ inputs |
 |---|---|---|---|---|---|---|---|
 | 5 | 528 (+44) | 3,647 | 1.61 | 2.34 | 1.67 | 0.84 | 4.2% |
