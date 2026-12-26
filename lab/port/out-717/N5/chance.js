@@ -22,6 +22,6 @@ for(const f of process.argv.slice(2)){ const P=JSON.parse(JSON.parse(fs.readFile
     for(const [k,w] of o){ if(at[g].has(k))H++; cnt.set(k,(cnt.get(k)||0)+1); if(!wv.has(k))wv.set(k,w); }
     for(let j=0;j<K;j++){ const q=new Uint16Array(p.length); for(let i=0;i<q.length;i++)q[i]=aIns(); for(const k of run(q).keys()) if(at[g].has(k))C++; } }
   let lf=0, lfz=0, lf2=0, lf2z=0; for(const [k,v] of cnt) if(v>=0.025*n&&!BARE.has(k)){ const z=Math.max(0,gr(k,wv.get(k))); lf++; lfz+=z; if(z>2){ lf2++; lf2z+=z; } }
-  let cap=0; for(const R of P.rows) if(T[R[18]].length>=1900)cap++; const held=H/n, ch=C/n/K, len=L/n;
+  let cap=0; for(const R of P.rows) if(T[R[18]].length>=+(process.env.NEAR||1900))cap++; const held=H/n, ch=C/n/K, len=L/n;
   console.log(f.split('/').pop().replace('.json','').padEnd(18),'creatures',n,'| held',held.toFixed(2),'chance-held',ch.toFixed(2),'HELD-CHANCE',(held-ch).toFixed(2),'| length',len.toFixed(1),'near cap',(100*cap/n).toFixed(2)+'%','held/100 instr',(100*held/len).toFixed(2),'| LISTFREE',lf,'grade',lfz,'LISTFREE>2',lf2,'grade',lf2z);
 }
