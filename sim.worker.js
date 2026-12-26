@@ -219,7 +219,7 @@ const BRIDGE =
   // __popHook is set, and only this bridge sets it: under node and on a standalone page nothing is encoded. The snapshot is
   // megabytes, so it does not go through the localStorage shim; the shell keeps it in IndexedDB under this universe's slot.
   // #414: with a store key from the shell, the snapshot is gzipped and stored HERE, so megabytes never cross the page's main thread.
-  'try{__popHook=function(s){if(__inst.halted)return;try{if(__inst.popEnc){var _t=Date.now()+__inst.popEnc;while(Date.now()<_t){}}var _g=__inst.genomeFlush();try{__inst.popTk=(typeof genome!=="undefined"&&genome)?(genome.totalTicks|0):0;}catch(_e){}if(__inst.pkey&&__inst.popSave)__inst.popSave(s,_g);else __inst.post({type:"pop",value:s});}catch(_e){}};}catch(_e){}' +
+  'try{__popHook=function(s){if(__inst.halted)return;try{if(__inst.popEnc){var _t=Date.now()+__inst.popEnc;while(Date.now()<_t){}}var _g=__inst.genomeFlush(true);try{__inst.popTk=(typeof genome!=="undefined"&&genome)?(genome.totalTicks|0):0;}catch(_e){}if(__inst.pkey&&__inst.popSave)__inst.popSave(s,_g);else __inst.post({type:"pop",value:s});}catch(_e){}};}catch(_e){}' +
   '__inst.api.setGene=function(k,v){try{if(typeof genome[k]!=="number"||typeof v!=="number")return false;genome[k]=v;return true;}catch(e){return false;}};' +
   // #164: set this universe's PACE live, without touching its hash. The hash route would work — the
   // engine re-reads pace on hashchange — but the hash is the CREATURE's (#cleanart, #turbo, and
@@ -506,8 +506,9 @@ function popDb() {
   return __popDbP;
 }
 // #418: post the genome the engine wrote in this turn (held by the localStorage shim), if any.
-Universe.prototype.genomeFlush = function () { if (this.gHeld === null || this.gHeld === undefined) return null; const v = this.gHeld; this.gHeld = null;
-  if (this.halted) return v; try { this.post({ type: 'persist', key: 'selection_genome', value: v }); } catch (_) {} return v; };   // #426: and returns it
+/* #723: snap says that this genome's snapshot is on its way, so the shell need not guess it from a clock */
+Universe.prototype.genomeFlush = function (snap) { if (this.gHeld === null || this.gHeld === undefined) return null; const v = this.gHeld; this.gHeld = null;
+  if (this.halted) return v; try { this.post({ type: 'persist', key: 'selection_genome', value: v, snap: snap === true }); } catch (_) {} return v; };   // #426: and returns it
 Universe.prototype.popSave = function (s, g) {   // #426: g is the genome this snapshot was taken beside
   const seq = ++this.popSeq; this.post({ type: 'pop', pending: seq });
   const rec = this.recOut; this.recOut = null;   // #502: set by oSave during the encode that produced s
