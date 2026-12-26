@@ -6,3 +6,11 @@ Tried beside it on seeds 1-2 and left out: the hardest of 32, by inputs first, m
 **Model decision**, seeds 181-186, unseen: today's rules to step 1,000, then #725's in both arms, one also with the change; read at 2,000 and 3,000; geometric means (`rule.py`).
 At 2,000: a. held at least 1.0x and things by 43 heads at least 1.0x. b. STRUCT at least 2.0x, above 1.5 on 6 of 6. c. Home over away at least 3 on 6 of 6. d. At most 3% of the list-free functions above grade 2 at or over half a coin flip's grade. At 3,000: e. the lead in STRUCT at least 0.9 of what it was at 2,000. Any fails: no field.
 **Field**: only if #725 ships. Lines are written after the model's ruling and before any leg, from the model's reading 250 steps after the switch.
+
+## MODEL RULED 26 Dec 14:24 UTC (`decision.txt`, `rule.py`): all hold, 6 of 6
+At 2,000: held 1.07x, things 1.10x, STRUCT 2.57x (least 2.38), home over away 10.8-30, 0.9-1.6% of functions at or over half a coin flip's grade (2.1% without). At 3,000: STRUCT 2.92x, its lead 1.14 of what it was. 250 steps after the switch: held 1.03x, things 1.04x, STRUCT 1.56x (1.47-1.82).
+
+## FIELD, registered now, before any leg: two pairs, both arms from ONE save each, A = #725's engine, eight legs, read once at the eighth, pooled (`decide.py`)
+F16 here from F15's B at leg 8; N9 on the measuring host from N8's B at leg 8. Eight legs are about 230-600 generations.
+1. held at least 0.95x and things on equal heads at least 0.95x (nothing given up for it). 2. THE LINE THAT COUNTS: list-free grade counting only functions under half of noise at least 1.3x, above in 5 of 6. 3. Of that grade no more than 10% at or over half of noise in any B universe. 4. Home over away at least 1.5 in 5 of 6. 5. Circuits, asks included, at most 3% of a tick and 10% of a gzipped snapshot.
+Reported: functions made in common by inputs needed; variety; held on the starting lists; per leg.
