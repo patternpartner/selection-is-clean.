@@ -36829,6 +36829,24 @@ Registration at the end of `lab/port/out-722/PREREG.md` (engine session, before 
 | 12 | 1,072 / 1,339 (1.25) | 1.34 | 178-205 | 1.17 |
 The registered lines at leg 12 (geometric means of three, B/A): held 1.335, list-free above grade 2 1.296, its grade under half of noise 1.309, each above 1.10 and above in 3 of 3; B's effective circuits per region 178-205, above 100. **STAYS: #722 and its most-able-of-60 remain.**
 What moved: the lead GREW over the seven legs (things 1.16 -> 1.25, held 1.21 -> 1.34), so the gap between F14 (a younger world, 1.45-1.65x at leg 5) and N7 (1.09-1.22x) is the world's age at the switch, not a fade. B keeps more of the old skills as it goes (1.10 -> 1.17). No region's list was full in either arm at any leg (most used 1,749 of 2,048), so neither arm was trading under #724's old ceiling. Beside: what B makes in common is a little narrower (needing six inputs or more 11.5% against A's 13.5% at leg 12, both 14% at leg 5); B's circuits 0.25-0.40% of a tick and 6.0-9.8% of a gzipped save (u1 near the 10% line, rising). One pair.
+
+## #725 — AN ASK NOBODY MEETS IS DROPPED: growth that kept slowing no longer does, SHIPPED in the phone world
+
+#724 took away the ceiling and growth still slowed. In the model births that improve on their parent fell from 2% to 0.6% by step 4,000. I first read the slowdown as "about 100 skills per 1,000 steps at the end" and left it at that; the cause turned out to be a list again, the other half of it. A region leaves at most 1,024 asks unmastered and never takes one back. An ask is one step from the living when it is made. The ends of the circuits move on, it stays, and it holds its place out of anybody's reach. New asks then come only as fast as old ones are mastered.
+
+Dropping unmet asks had been tried twice and did nothing (#720, #801). Both tries were before asks came from the ends of circuits (#722); asks made from anywhere in a circuit do not go out of reach. The null's cause was gone, so it was a question again.
+
+Design (seeds 1-4, `out-724/design2.txt`, `sw1-6.txt`). Dropped after 20 steps, 60 or 200: nearly the same from founders. In a world 1,000 steps old, 1,000 steps after the switch: held 1.35x, structured grade 1.8x. A quarter as many open places lost nothing. For the cost, a look's asks now come from the ends of 64 creatures run once each; 8 or 16 creatures were clearly worse than one creature per try, 64 was level.
+
+Model decision (seeds 171-176, unseen, `out-725/PREREG.md`): held 1.38x, things 1.45x, structured grade 1.91x at 1,000 steps after the switch, and 1.59x, 1.72x, 2.45x a thousand later; 6 of 6 on every line. What is made in common also gets harder (mean grade 13 against 8), which #710 tried for directly and failed.
+
+**Field, two pairs, eight legs each (three hours), pooled: every line holds, 6 of 6.** Held 1.26x, less chance 1.31x, different things 1.32x, and the line that counts, structured grade of what is made in common, 1.64x (F15 1.71x, N8 1.57x). In F15 the lead was larger at every leg in every universe (things 1.02x at leg 1, 1.36x at leg 8), so eight legs do not show where it ends.
+- **Harder, not only more**: six or more inputs are needed by 241, 256 and 670 of the functions F15's universes make in common, against 98, 67 and 150; in N8 by 21% against 12%.
+- **A trade**: on the asks standing at the start, creatures hold 0.76-0.85x (F15) and 0.92x (N8) of what they hold without it.
+- Variety of circuits level. A look costs 80 ms against 39; circuits at most 0.54% of a tick. One universe's circuits are 9.7% of its gzipped save; its twin without the change is as near the 10% line.
+- A world saved before this has no ages for its asks: it drops all its unmet ones once, about 1,000 ticks after it is loaded. The pairs contain that.
+- Checks with it installed: substrate 264/0 at 900, 40 and FOUND=0, noerror, pop, codec, roundtrip, browser, phone-default, slot (15/0); four digests unchanged; with the four knobs set back a grown save ends 650 ticks identical to the engine before. `smoke.sh` and `layers-test` not run.
+
 ## #724 — ROOM TO GROW: the ceiling on what an organism can hold is gone, SHIPPED in the phone world
 - **The ceiling.** A region's list of asks had 2,048 places; when they are full the OLDEST MASTERED ask is dropped for every new one. From then on a skill comes in as a skill goes out. In the model that happens at about 890 skills a creature: from step 3,000 to 4,000 things mastered ever rose by a thousand and the number held by 5 (six unseen seeds). It is what #720's trade of old skills turns into. The field had used 1,280-1,460 of its places.
 - **The change.** At most 1,024 asks unmastered at once in a region, as before; what is mastered stays (8,192 places); circuits up to 32,000 instructions (8,000). Nothing differs until a list fills, so no field pair: digests and ask counts unchanged. `TASK_ASKLIST=2048 TASK_ASKCAP=8000` restores.
