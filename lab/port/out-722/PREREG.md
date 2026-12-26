@@ -8,3 +8,6 @@ At 1,500: e. the lead in STRUCT is at least 0.9 of what it was at 1,000, and in 
 **Field**, if it holds: two pairs from grown universes, both arms from ONE save (F14 here from F13's B at leg 5; N7 on the measuring host from N6's B when #821 is done), A = main, five legs, read once at the fifth, pooled (`decide.py`):
 1. held at least 1.25x, raw and less chance, above in 5 of 6. 2. Things on equal heads at least 1.25x. 3. Their grade at least 1.25x. 4. Home over away at least 1.5 in 5 of 6. 5. THE LINE THAT COUNTS: list-free above grade 2 at least 1.25x, and its grade counting only functions under half of noise at least 1.3x (`grades.js`). 6. Circuits, asks included, at most 3% of a tick and 10% of a gzipped snapshot.
 Reported: held on the starting lists; variety; per leg things and grade.
+
+## MODEL RULED 26 Dec 06:07 UTC (`decision-1.txt`, `decision-2.txt`, `rule.py`): all hold
+At 1,000: held 1.65x (least 1.54), things 1.59x (1.49), STRUCT 1.97x (1.88), home over away 5.1. At 1,500: STRUCT 1.96x, things 1.67x, held 1.77x, circuits 1.70x as long. The field pairs run: A = x-A.html (ed4f4e1db169, = main), B = x-B.html (2a8aff4ddad2).
