@@ -4,7 +4,7 @@
 const fs=require('fs'), path=require('path'); const U=(s,C)=>{ const b=Buffer.from(s,'base64'), a=new Uint8Array(b.length); a.set(b); return new C(a.buffer); };
 const IN=[]; for(let v=0;v<8;v++){ const w=new Uint32Array(8); for(let x=0;x<8;x++)w[x]=v<5?[0xAAAAAAAA,0xCCCCCCCC,0xF0F0F0F0,0xFF00FF00,0xFFFF0000][v]:((x>>(v-5))&1?0xFFFFFFFF:0); IN.push(w); }
 const run=p=>{ const r=[0,1,2,3].map(()=>new Uint32Array(8)), o=new Set(); for(const x of p){ const op=x&15,d=(x>>4)&3,s=(x>>8)&3,t=(x>>12)&3; if(op===1)r[d]=r[s].map((v,q)=>~(v&r[t][q])); else if(op===0)r[d]=IN[(x>>8)&7]; else if(op===2)r[d]=r[s]; else if(op===3)o.add(r[d].join()); } return o; };
-const circ=A=>A.t.map(b=>A.hx===1?Uint16Array.from(b.match(/.{4}/g)||[],x=>parseInt(x,16)):U(b,Uint16Array)), N=+(process.env.N||300);
+const circ=A=>require('../ask-unpack.js')(A), N=+(process.env.N||300);
 for(const f of process.argv.slice(2)){ let h=724; const rnd=()=>{ h=(h+0x6D2B79F5)>>>0; let t=h; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; };
   const P=JSON.parse(JSON.parse(fs.readFileSync(f)).p), A=P.world.ask, T=circ(A), O=T.map(run), G=T.map(p=>{ const s=new Set(); for(let i=0;i+6<=p.length;i++)s.add(p.subarray(i,i+6).join()); return s; }), per=[[],[],[],[]]; for(const R of P.rows)per[(R[20]|0)&3].push(R[18]);
   const diff=(a,b)=>{ if(a===b)return 0; let c=0; for(const x of a)if(b.has(x))c++; return 1-c/(a.size+b.size-c); }; let F=0,S=0,same=0,n=0,far=0; for(const g of per){ if(g.length<2)continue; for(let k=0;k<N;k++){ const i=(rnd()*g.length)|0; let j=(rnd()*(g.length-1))|0; if(j>=i)j++; const a=g[i],b=g[j]; n++; if(a===b)same++; const d=diff(O[a],O[b]); F+=d; if(d>.1)far++; S+=diff(G[a],G[b]); } }
