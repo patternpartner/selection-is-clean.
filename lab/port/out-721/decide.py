@@ -15,8 +15,6 @@ ok=[line('1 grade of things, equal heads',1,3,1.25,5),line('2 list-free grade ab
 ha=[p[1]['B',u][4]/p[1]['B',u][5] for p in P for u in U]; k=sum(x>=1.5 for x in ha); ok.append(k>=5*len(ha)/6); print('HOLDS' if ok[-1] else 'FAILS','4 home over away',k,'of',len(ha),' '.join('%.2f'%x for x in ha))
 co=[float(x) for d in sys.argv[1:] for x in re.findall(r'^B-L5.*"sharePercent":([\d.]+)',open(d+'/cost.txt').read(),re.M)]; sz=[float(x) for d in sys.argv[1:] for x in re.findall(r'^B-L5.*share of gz ([\d.]+)%',open(d+'/size.txt').read(),re.M)]
 n=3*len(P); ok.append(len(co)==n and max(co)<=3); print('HOLDS' if ok[-1] else 'FAILS','6a % of a tick',co); ok.append(len(sz)==n and max(sz)<=10); print('HOLDS' if ok[-1] else 'FAILS','6b % of a snapshot',sz)
-for p in P:
-    assert open(p[0]+'/grades.txt').read().count('\nB')>=3
-    for l in open(p[0]+'/grades.txt'): 
-        if l[0]=='B': x=float(re.search(r'half of noise or more ([\d.]+)%',l)[1]); ok.append(x<=10); print('HOLDS' if x<=10 else 'FAILS','noise share',l[:18].strip(),x)
-print('ALL' if all(ok) else 'NOT ALL','| generations',[sum(p[1][a,u][0] for u in U)//3 for p in P for a in 'AB'])
+GR=[{(m[1],m[2]):[float(m[3]),float(m[4])] for m in re.finditer(r'^([AB])-L5-(\S+) .*STRUCTURED (\d+) over117 ([\d.]+)%',open(p[0]+'/grades.txt').read(),re.M)} for p in P]; assert all(len(g)==6 for g in GR)
+P=[(p[0],g) for p,g in zip(P,GR)]; ok.append(line('2b the same, only functions under half of noise',1,0,1.25)); x=[g['B',u][1] for g in GR for u in U]; ok.append(max(x)<=10); print('HOLDS' if ok[-1] else 'FAILS','share of grade at 117 or more',x)
+print('ALL' if all(ok) else 'NOT ALL')
