@@ -7,3 +7,6 @@ a. held at least 1.5x, above on 6 of 6. b. Different things by 43 heads at least
 **Field**: from grown universes, both arms from the SAME saves, so the pair starts level: F13 here from F12's B at leg 5 (today's shipped world, 105 minutes old), N6 on the measuring host from its own oldest saves of the same world. A = main (sha1 3f6349e95b39), B = the change. Five legs, read once, pooled as before (`decide.py`). Lines at the fifth leg:
 1. held at least 1.25x, raw and less what chance holds, above in 5 of 6. 2. Different things on equal heads at least 1.3x. 3. Their grade at least 1.3x. 4. Home over away at least 1.5 in 5 of 6. 5. List-free above grade 2 at least 1.3x, and its grade sum at least 1.3x: THE LINE THAT COUNTS, since a longer list makes 'held' easier. 6. Circuits, asks included, at most 3% of a tick and 10% of a gzipped snapshot in each.
 All six: ships. Any fails: not shipped; a part may be registered alone only if the field's own numbers say which part failed.
+
+## MODEL RULED 26 Dec 01:05 UTC (`decision.txt`, `rule.py`): all four hold
+a. 1.97x (1.91 at least). b. 2.18x (2.01). c. 2.30x (2.04) and grade 3.14x (2.58). d. 4.21. The field pairs run: A = x-A.html (3f6349e95b39, = main), B = x-B.html (ed4f4e1db169).

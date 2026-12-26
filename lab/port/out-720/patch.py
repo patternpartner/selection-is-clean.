@@ -21,4 +21,10 @@ r("for(let t=0;t<400&&open<ASK_M/2;t++){ let a=","const near=[]; if(ASK_NEAR)for
 r("askPW[g].length=0; askPL[g].length=0; at.clear(); kn.clear();","askPW[g].length=0; askPL[g].length=0; at.clear(); kn.clear(); askLv[g].clear();")
 r("askPW[g].push(x); askPL[g].push(pl[q]|0); kn.add(aKey(x,0)); }","askPW[g].push(x); askPL[g].push(pl[q]|0); { const y=aKey(x,0); kn.add(y); askLv[g].set(y,pl[q]|0); } }")
 r("at.set(y,k); kn.add(y); }","at.set(y,k); kn.add(y); askLv[g].set(y,askL[K]); }")
+# new material near the end, keener choice of parent, longer cap
+r("ASK_CAP=2000,","ASK_CAP=4000,")
+r("__tk('__TASK_ASKSEX',7)","__tk('__TASK_ASKSEX',20)")
+r("function askMut(p){","const ASK_TAIL=Math.max(0,__tk('__TASK_ASKTAIL',60)|0); function askSpot(n){ return ASK_TAIL>0&&n>ASK_TAIL?n-((aR()*(ASK_TAIL+1))|0):(aR()*(n+1))|0; }   /* #720: TASK_ASKTAIL - new instructions go in among a circuit's last 60, where they stand on everything before them and break nothing; 0: anywhere */\nfunction askMut(p){")
+i=s.index("function askMut(p){"); j=s.index("function askBirth("); m=s[i:j]; n=m.count("(aR()*(a.length+1))|0"); assert n==2,(n,m)
+s=s[:i]+m.replace("(aR()*(a.length+1))|0","askSpot(a.length)")+s[j:]
 open(sys.argv[2],'w').write(s)
