@@ -36814,3 +36814,18 @@ Reported: **circuit variety HALVES** (effective number 746-767 against 1,413-1,4
 - **The price: half the variety.** Effective number of circuits 0.52x in both pairs. It was registered as reported, not as a line, so it could not stop the ship; it is a line in #823.
 - **No richer kind of thing**: the share of common functions that need six inputs or more is level (14.0% against 14.2%, N7).
 - Checks: substrate 264/0 at TICKS 900, 40 and FOUND=0; noerror, pop, codec, roundtrip, browser, slot 15/0, phone default 6/0. Digests unchanged (f9d43fa9, 4a94a4a9, f1990f64); the switches in CLAUDE.md restore #720 exactly (same digest and same ask counts at 1,200 ticks). smoke.sh and layers-test not run.
+
+## #823 (measuring session; #722's horizon, pair N7 carried to leg 12): STAYS, and the lead GREW — not a head start
+Registration at the end of `lab/port/out-722/PREREG.md` (engine session, before anyone looked past leg 5). Arms unchanged (A x-A ed4f4e1db169, B x-B 2a8aff4ddad2), same profiles, #723's shell, legs 6-12 (08:34-11:08 UTC), no restart, nothing read until leg 12; `field-fpcheck.js` 3 of 3 in both arms after every leg. `out-722/N7`: `chance-leg12.txt`, `grades-leg12.txt`, `fixed-legs.txt` (legs 5-12), `room.txt` (`out-724/room.js`), `cost12.txt`, `size12.txt`, `fpcheck.txt`, `asks-legN.txt`.
+| leg | things on equal heads A / B (B/A) | held B/A | B effective circuits per region | fixed-list held B/A |
+|---|---|---|---|---|
+| 5 | 926 / 1,070 (1.16) | 1.21 | 187-193 | 1.10 |
+| 6 | 940 / 1,115 (1.19) | 1.24 | 173-191 | 1.11 |
+| 7 | 961 / 1,160 (1.21) | 1.26 | 177-190 | 1.12 |
+| 8 | 986 / 1,194 (1.21) | 1.28 | 174-234 | 1.14 |
+| 9 | 1,004 / 1,232 (1.23) | 1.30 | 189-209 | 1.15 |
+| 10 | 1,032 / 1,272 (1.23) | 1.31 | 185-210 | 1.16 |
+| 11 | 1,054 / 1,299 (1.23) | 1.31 | 185-214 | 1.16 |
+| 12 | 1,072 / 1,339 (1.25) | 1.34 | 178-205 | 1.17 |
+The registered lines at leg 12 (geometric means of three, B/A): held 1.335, list-free above grade 2 1.296, its grade under half of noise 1.309, each above 1.10 and above in 3 of 3; B's effective circuits per region 178-205, above 100. **STAYS: #722 and its most-able-of-60 remain.**
+What moved: the lead GREW over the seven legs (things 1.16 -> 1.25, held 1.21 -> 1.34), so the gap between F14 (a younger world, 1.45-1.65x at leg 5) and N7 (1.09-1.22x) is the world's age at the switch, not a fade. B keeps more of the old skills as it goes (1.10 -> 1.17). No region's list was full in either arm at any leg (most used 1,749 of 2,048), so neither arm was trading under #724's old ceiling. Beside: what B makes in common is a little narrower (needing six inputs or more 11.5% against A's 13.5% at leg 12, both 14% at leg 5); B's circuits 0.25-0.40% of a tick and 6.0-9.8% of a gzipped save (u1 near the 10% line, rising). One pair.
