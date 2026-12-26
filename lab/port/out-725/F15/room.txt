@@ -1,0 +1,6 @@
+A-L8-collective.json places a region 1483 used 1483 1451 1464 1437 keys v,s,n,top,w,l,on,m,pw,pl,t,hx,cut lens 2092
+A-L8-u0.json places a region 1550 used 1466 1550 1476 1496 keys v,s,n,top,w,l,on,m,pw,pl,t,hx,cut lens 2198
+A-L8-u1.json places a region 1740 used 1677 1740 1698 1687 keys v,s,n,top,w,l,on,m,pw,pl,t,hx,cut lens 3625
+B-L8-collective.json places a region 1328 used 739 726 695 608 keys v,s,n,top,w,l,on,m,b,lk,pw,pl,t,hx,cut lens 2421
+B-L8-u0.json places a region 1373 used 655 794 712 699 keys v,s,n,top,w,l,on,m,b,lk,pw,pl,t,hx,cut lens 2403
+B-L8-u1.json places a region 1463 used 1213 1101 1298 1232 keys v,s,n,top,w,l,on,m,b,lk,pw,pl,t,hx,cut lens 4477
