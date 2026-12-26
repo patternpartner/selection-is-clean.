@@ -1,0 +1,7 @@
+# 26 Dec: what shipped on this page, read again by the ruler of #728 (gates off, each function once), which none of it was chosen on. F13, F14, F15, F16, F17 at their last legs, three universes summed, B over A
+# pair  change                      core functions   CORE          OWN          mean grade of a core function
+F13 #720 near asks                  28 -> 70         2.69x         2.37x        8.7 -> 9.3
+F14 #722 asks at the ends           110 -> 198       1.99x         1.96x        9.2 -> 10.1
+F15 #725 stale asks dropped         351 -> 670       2.19x         1.84x        10.7 -> 12.3
+F16 #726 a skill counts by grade    1016 -> 1565     2.62x         1.45x        13.0 -> 22.1
+F17 #727 circuits learnt            2119 -> 4331     2.07x         2.05x        25.5 -> 25.8
