@@ -1,0 +1,3 @@
+const fs=require('fs'); const t=fs.readFileSync(__dirname+'/x-p.html','utf8'); const g=(a,b)=>{const i=t.indexOf(a);return t.slice(i,t.indexOf(b,i));};
+const src=g('const askPut=','let __askB=0');
+for(const P of [1,4]){ const f=new Function('ASK_PACE','ASK_MU','ASK_INS','ASK_DEL','ASK_DUP','ASK_CAP','ASK_PAIR','aR','askSpot','aIns',src+';return askMut;')(P,8e-5,0,0,0,32000,.5,Math.random,n=>n,()=>0); let d=0,hist=new Array(10).fill(0); const p=new Uint16Array(6500).fill(0xFFFF), K=30000; for(let k=0;k<K;k++){ const q=f(p); if(q!==p)for(let x=0;x<6500;x++) if(q[x]!==p[x]){ d++; hist[(x/650)|0]++; } } console.log('pace',P,'changed places a copy',(d/K).toFixed(4),'by tenth',hist.join()); }
