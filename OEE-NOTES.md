@@ -36740,3 +36740,33 @@ Registration `lab/port/out-720/PREREG.md` (engine session, 00:56 UTC; fixed-list
 Leg 5, decide.py on this pair: ALL. 1 held 1.45x (1.44 / 1.41 / 1.49), less chance 1.48x; 2 things on equal heads 1.61x; 3 grade 2.34x; 4 home/away 3.08 / 2.99 / 3.09; 5 list-free above grade 2 1.67x (1.71 / 1.58 / 1.70), grade 2.14x; 6 circuits 0.18-0.22% of a tick (A 0.09-0.12), 2.5-5.2% of a gzipped save (A 1.9-5.1). Generations A 439, B 484.
 Reported: on the starting lists B holds 0.84x A's (82 / 79 / 93 against 96 / 91 / 116; less chance 0.78x): B TRADED old skills for new, doing less of what the world asked before the change and far more of what it asks now, and list-free says the new outputs are real and harder. Effective circuits B/A 1.03 (1,207-1,371 against 1,191-1,329; per region 302-343 against 298-333): picking the most able of 20 cost no circuit variety. Per instruction B holds 1.17x A's (14.0 against 11.9 per 100), circuits 1.22x longer (933-1,281 against 771-1,011): unlike #718, B's gain is denser circuits, not only longer ones.
 **RULED by the engine session, F13 and N6 pooled: ALL LINES HOLD, #720 SHIPS** (held 1.49x, less chance 1.53x; things 1.61x; grade 2.36x; list-free above grade 2 1.68x, grade 2.19x; home/away 3.0-4.9; at most 0.22% of a tick, 5.2% of a snapshot; fixed-list 0.79x and 0.84x, written as a trade; variety level). Shipped engine git hash-object f3ff52b3d70a (sha1 ed4f4e1db169 = N6's x-B). The horizon is #821 (N6 to leg 12, `N6/PREREG-821.md`).
+
+## #720 — WHY THE CIRCUITS' GROWTH SLOWS, measured in the model (`lab/port/out-720/design1-6.txt`; design seeds only, nothing decided)
+- **The shape.** With #718's rates a creature's skills grow as about time to the 0.65. A region's list has 512 places, half of them for asks nobody meets yet, so no creature can be good at more than about 256-512 things: a ceiling of mine, 99 of it used by the busiest region of a field at 105 minutes.
+- **Three explanations that were wrong, or only a multiple.** Four times the list: 1.24x the skills, 1.45x the things, same shape. No copying errors at all: 1.1-1.2x, same shape. New instructions put in only near the end: 1.24x, same shape; as many more as the circuit is longer: nothing.
+- **So the births were counted** (`BIRTHS` in `asks2.c`). Children who can do more than the parent fall from 2.0% to 0.4% over 2,700 steps; children who can do less rise from 22% to 42%.
+- **Why improvement runs dry**: an ask is two random things the region knows, put together. A circuit can only put together what it holds at the same moment in four registers. The more a region knows, the less often two things it is asked to join are ever held together by anybody: the world asks more and more for what nobody is near.
+- **NEAR=1**: an ask is made from two values some living creature holds at once somewhere in its circuit, i.e. one instruction away from somebody. With the longer list at 1,350 steps against today's (seed 1): held 126 for 94, different things 491 for 296, their grade 3,749 for 1,433, improving births 1.4% for 0.6%. The things get harder, not only more.
+
+## #720b — A WORLD THAT ASKS FOR WHAT SOMEBODY IS ONE STEP FROM, SHIPPED IN THE PHONE WORLD (`TASK_ASKNEAR` 1, `TASK_ASKLIST` 2048, `TASK_ASKTAIL` 60, `TASK_ASKSEX` 20)
+- **The change, one experiment.** An ask is made of two values some living circuit holds at the same moment (it was two random things the region knows); a region's list has 2,048 places for 512; new instructions go in among a circuit's last 60; a circuit's parent is the most able of 20 for 7; the longest circuit is 4,000 for 2,000. `TASK_ASKNEAR=0 TASK_ASKLIST=512 TASK_ASKTAIL=0 TASK_ASKSEX=7` restores (the length cap stays). The world of words is untouched: digests f9d43fa9 and f1990f64 as before.
+- **Model**, six unseen seeds, 500 steps of today's world and then the change, 500 later: skills a creature holds 1.97x, different things 2.18x, their grade 3.14x, list-free 2.30x.
+- **Field**, two pairs, each pair's arms started from ONE saved field (F13 at 105 minutes old, N6 at 4.2 hours), five legs, read once and pooled, six universes:
+
+| | pooled | F13, N6 | above in |
+|---|---|---|---|
+| skills a creature holds | 1.49x | 1.54, 1.45 | 6 of 6 |
+| the same less what a random circuit holds | 1.53x | 1.58, 1.48 | 6 of 6 |
+| different things on equal heads | 1.61x | 1.61, 1.61 | 6 of 6 |
+| their grade | 2.36x | 2.39, 2.34 | 6 of 6 |
+| made in common above grade 2, whether asked for or not | 1.68x | 1.70, 1.67 | 6 of 6 |
+| the grade of those | 2.19x | 2.24, 2.14 | 6 of 6 |
+| home over away | 3.0-4.9 | | 6 of 6 |
+| cost | at most 0.22% of a tick, 5.2% of a gzipped save | | |
+
+- **The lead was wider at every leg in both**: grade 1.42, 1.75, 1.98, 2.13, 2.39 (F13) and 1.33, 1.53, 1.84, 2.09, 2.34 (N6). The hardest thing a universe does in common is 20-30 against 12-21 in the world before.
+- **What it cost: old skills.** On the lists of the save both arms started from, B holds 0.79x (F13) and 0.84x (N6) of what A holds, 0.70x and 0.78x less chance. B's creatures traded what the world used to ask for harder things it asks now. Reported and not a line; the list-free count says the new outputs are real. A gain in what is done, not in what is kept.
+- **Variety did not pay for the keener choice of parent**: effective number of different circuits 1.01x and 1.02x.
+- **B is also 1.10x (N6) and 1.21x (F13) further on in generations**, which is part of the lead.
+- **Not shown**: anything past 105 minutes of the change; the desktop world (no circuits there); smoke.sh and layers-test were not run.
+- **Still slowing, less.** The model with all four (`design9.txt`, one seed, not a verdict): held 88, 173, 248, 312, 363, 412 at each 500 steps. Births that improve hold at 1.3-1.7% to 3,000 steps (they fell to 0.4% before); births that LOSE skills rise 25% to 58% as circuits reach 3,000 instructions. The next thing in the way is that a longer circuit is broken by copying more often. And the longest is 4,000: a cap of mine that this world would reach.
