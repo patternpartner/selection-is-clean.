@@ -1,0 +1,4 @@
+#828 (measuring session): out-727/samecheck.js on N10's B-L5-u1 (1,077 creatures), T=650, TASKS=1 TASK_N0=8 TASK_NMAX=8, alone on the machine, 626 s.
+x-B.html B-L5-u1.json restored 1077 errs 0 generation 4042.2 length 11722 circuits 99dec6762b30 held 66d9f4961108 asks b9772c5cdd45
+x-C.html B-L5-u1.json restored 1077 errs 0 generation 4042.2 length 11722 circuits 99dec6762b30 held 66d9f4961108 asks b9772c5cdd45
+Without the TASKS env the probe crashes in 3-4 s under x-A, x-B and x-C alike (TypeError reading '0' of null in __R): no asks, the checker's own fault, not the save's.
