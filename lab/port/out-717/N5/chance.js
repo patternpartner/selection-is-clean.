@@ -15,7 +15,7 @@ const aIns=()=>((rnd()*5)|0)|(((rnd()*16)|0)<<4)|(((rnd()*16)|0)<<8)|(((rnd()*16
 const run=p=>{ const r=[0,1,2,3].map(()=>new Uint32Array(8)), o=new Map(); for(const x of p){ const op=x&15,d=(x>>4)&3,s=(x>>8)&3,t=(x>>12)&3; if(op===1)r[d]=r[s].map((v,q)=>~(v&r[t][q])); else if(op===0)r[d]=IN[(x>>8)&7]; else if(op===2)r[d]=r[s]; else if(op===3)o.set(r[d].join(),r[d].slice()); } return o; };
 const BARE=new Set([...IN.map(w=>w.join()), new Uint32Array(8).join(), new Uint32Array(8).fill(0xFFFFFFFF).join()]);
 for(const f of process.argv.slice(2)){ const P=JSON.parse(JSON.parse(fs.readFileSync(f)).p), A=P.world.ask; if(!A){ console.log(f,'no asks saved'); continue; }
-  const RG=A.v===2?4:1, M=A.on.length/RG, W=U(A.w,Uint32Array), T=A.t.map(b=>A.hx===1?Uint16Array.from(b.match(/.{4}/g)||[],x=>parseInt(x,16)):U(b,Uint16Array)), n=P.rows.length, at=[];
+  const RG=A.v===2?4:1, M=A.on.length/RG, W=U(A.w,Uint32Array), T=require('../../ask-unpack.js')(A), n=P.rows.length, at=[];
   for(let g=0;g<RG;g++){ at.push(new Set()); for(let k=0;k<M;k++) if(A.on[g*M+k])at[g].add(W.slice((g*M+k)*8,(g*M+k)*8+8).join()); }
   const puts=T.map(run); let H=0, C=0, L=0; const cnt=new Map(), wv=new Map();
   for(const R of P.rows){ const g=RG>1?(R[20]|0)&3:0, p=T[R[18]], o=puts[R[18]]; L+=p.length;

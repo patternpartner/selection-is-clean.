@@ -6,7 +6,7 @@
 const fs=require('fs'), path=require('path'); const U=(s,C)=>{ const b=Buffer.from(s,'base64'), a=new Uint8Array(b.length); a.set(b); return new C(a.buffer); };
 const IN=[]; for(let v=0;v<8;v++){ const w=new Uint32Array(8); for(let x=0;x<8;x++)w[x]=v<5?[0xAAAAAAAA,0xCCCCCCCC,0xF0F0F0F0,0xFF00FF00,0xFFFF0000][v]:((x>>(v-5))&1?0xFFFFFFFF:0); IN.push(w); }
 const run=p=>{ const r=[0,1,2,3].map(()=>new Uint32Array(8)), o=new Set(); for(const x of p){ const op=x&15,d=(x>>4)&3,s=(x>>8)&3,t=(x>>12)&3; if(op===1)r[d]=r[s].map((v,q)=>~(v&r[t][q])); else if(op===0)r[d]=IN[(x>>8)&7]; else if(op===2)r[d]=r[s]; else if(op===3)o.add(r[d].join()); } return o; };
-const circ=A=>A.t.map(b=>A.hx===1?Uint16Array.from(b.match(/.{4}/g)||[],x=>parseInt(x,16)):U(b,Uint16Array));
+const circ=A=>require('../../ask-unpack.js')(A);
 const lists=A=>{ const RG=A.v===2?4:1, M=A.on.length/RG, W=U(A.w,Uint32Array), at=[]; for(let g=0;g<RG;g++){ at.push(new Set()); for(let k=0;k<M;k++) if(A.on[g*M+k])at[g].add(W.slice((g*M+k)*8,(g*M+k)*8+8).join()); } return at; };
 const ent=m=>{ let n=0,h=0; for(const v of m.values())n+=v; for(const v of m.values()){ const p=v/n; h-=p*Math.log(p); } return Math.exp(h); };
 const K=+(process.env.K||5), REF=process.env.REF||'/home/user/n717', REFPRE=process.env.REFPRE||'B-L12-';
