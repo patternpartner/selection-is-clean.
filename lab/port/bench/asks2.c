@@ -8,7 +8,9 @@
 #include <string.h>
 #include <stdint.h>
 #include <math.h>
+#ifndef MAXL
 #define MAXL 4096
+#endif
 #define MAXP 4096
 #ifndef MAXA
 #define MAXA 4096
