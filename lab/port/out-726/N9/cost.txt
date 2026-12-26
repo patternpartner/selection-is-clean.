@@ -1,3 +1,6 @@
 A-L8-collective.json {"restored":1667,"errs":0,"ticks":400,"msPerTick":323.4,"births":3.54,"usPerBirth":190.9,"growMs":122.5,"grows":2,"length":3956,"sharePercent":0.398}
 A-L8-u0.json {"restored":1675,"errs":0,"ticks":400,"msPerTick":414.3,"births":4.36,"usPerBirth":196.1,"growMs":143.5,"grows":2,"length":3999,"sharePercent":0.379}
 A-L8-u1.json {"restored":1765,"errs":0,"ticks":400,"msPerTick":417.4,"births":3.5,"usPerBirth":321.3,"growMs":202.3,"grows":2,"length":6015,"sharePercent":0.512}
+B-L8-collective.json {"restored":1745,"errs":0,"ticks":400,"msPerTick":332.4,"births":3.46,"usPerBirth":236.1,"growMs":138.4,"grows":2,"length":3908,"sharePercent":0.454}
+B-L8-u0.json {"restored":1750,"errs":0,"ticks":400,"msPerTick":406.4,"births":3.78,"usPerBirth":246.1,"growMs":152.2,"grows":2,"length":3837,"sharePercent":0.416}
+B-L8-u1.json {"restored":1479,"errs":0,"ticks":400,"msPerTick":423,"births":2.87,"usPerBirth":344.9,"growMs":226,"grows":2,"length":5811,"sharePercent":0.501}
