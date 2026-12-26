@@ -1,0 +1,21 @@
+# #725's reading, written before any leg was read. python3 decide.py LEG DIR...  each DIR holds asks-legLEG.txt (read.js), chance-legLEG.txt (chance.js), cost.txt (ask-cost.js), size.txt ("name ... share of gz X%")
+import re,sys,math
+L=sys.argv.pop(1)
+U=('collective','u0','u1'); P=[]
+for d in sys.argv[1:]:
+    H,C={},{}
+    for l in open(d+'/asks-leg'+L+'.txt'):
+        m=re.match(r'([AB])-L'+L+r'-(\S+)\s+creatures \d+ generation (\d+) \| held ([\d.]+) .*HEADS (\d+) grade (\d+) \| home ([\d.]+) away ([\d.]+)',l); H[m[1],m[2]]=[float(m[i]) for i in range(3,9)]
+    for l in open(d+'/chance-leg'+L+'.txt'):
+        m=re.match(r'([AB])-L'+L+r'-(\S+)\s.*HELD-CHANCE ([\d.]+) .*LISTFREE>2 (\d+) grade (\d+)',l); C[m[1],m[2]]=[float(m[3]),float(m[4]),float(m[5])]
+    assert len(H)==6==len(C); P.append((d,H,C))
+def line(name,tab,k,need,each=None):
+    r=[sum(p[tab]['B',u][k] for u in U)/sum(p[tab]['A',u][k] for u in U) for p in P]; g=math.exp(sum(map(math.log,r))/len(r)); up=[p[tab]['B',u][k]/p[tab]['A',u][k] for p in P for u in U]; ab=sum(x>1 for x in up)
+    ok=g>=need and (each is None or ab>=each*len(up)/6); print(('HOLDS' if ok else 'FAILS'),name,'%.3f (needs %.2f)'%(g,need),'pairs',' '.join('%.2f'%x for x in r),'| above in',ab,'of',len(up),' '.join('%.2f'%x for x in up)); return ok
+ok=[line('1a held',1,1,1.1,5),line('1b held less chance',2,0,1.1,5),line('2 things, equal heads',1,2,1.1)]; line('(their grade, reported)',1,3,0); line('(list-free above grade 2, reported)',2,1,0); line('(their grade, reported)',2,2,0)
+ha=[p[1]['B',u][4]/p[1]['B',u][5] for p in P for u in U]; k=sum(x>=1.5 for x in ha); ok.append(k>=5*len(ha)/6); print('HOLDS' if ok[-1] else 'FAILS','3 home over away',k,'of',len(ha),' '.join('%.2f'%x for x in ha))
+co=[float(x) for d in sys.argv[1:] for x in re.findall(r'^B-L'+L+r'-.*"sharePercent":([\d.]+)',open(d+'/cost.txt').read(),re.M)]; sz=[float(x) for d in sys.argv[1:] for x in re.findall(r'^B-L'+L+r'-.*share of gz ([\d.]+)%',open(d+'/size.txt').read(),re.M)]
+n=3*len(P); ok.append(len(co)==n and max(co)<=3); print('HOLDS' if ok[-1] else 'FAILS','5a % of a tick',co); ok.append(len(sz)==n and max(sz)<=10); print('HOLDS' if ok[-1] else 'FAILS','5b % of a snapshot',sz)
+GR=[{(m[1],m[2]):[float(m[3]),float(m[4])] for m in re.finditer(r'^([AB])-L'+L+r'-(\S+) .*STRUCTURED (\d+) over117 ([\d.]+)%',open(p[0]+'/grades.txt').read(),re.M)} for p in P]; assert all(len(g)==6 for g in GR)
+P=[(p[0],g) for p,g in zip(P,GR)]; ok.append(line('4 list-free grade, only functions under half of noise',1,0,1.25,5)); x=[g['B',u][1] for g in GR for u in U]; print('(reported) share of grade at 117 or more',x)
+print('ALL' if all(ok) else 'NOT ALL')
