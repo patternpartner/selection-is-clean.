@@ -10,3 +10,5 @@ All six: ships. Any fails: not shipped; a part may be registered alone only if t
 
 ## MODEL RULED 26 Dec 01:05 UTC (`decision.txt`, `rule.py`): all four hold
 a. 1.97x (1.91 at least). b. 2.18x (2.01). c. 2.30x (2.04) and grade 3.14x (2.58). d. 4.21. The field pairs run: A = x-A.html (3f6349e95b39, = main), B = x-B.html (ed4f4e1db169).
+
+**Added 26 Dec 01:09 UTC, before any leg was read** (from the measuring session's criticism; `N6/fixed.js`): reported beside the lines, no line of their own: what both arms hold on the lists of the save they both started from, less chance; and the effective number of different circuits among the living. If B holds LESS than A on the old lists while it does more on every other line, that is said: it would mean B's creatures traded old skills for new ones.
