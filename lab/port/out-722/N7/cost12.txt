@@ -1,0 +1,2 @@
+A-L12-collective.json {"restored":1710,"errs":0,"ticks":400,"msPerTick":297.1,"births":3.84,"usPerBirth":131.7,"growMs":38.4,"grows":2,"length":1807,"sharePercent":0.235}
+A-L12-u0.json {"restored":1656,"errs":0,"ticks":400,"msPerTick":305.8,"births":4.79,"usPerBirth":142,"growMs":47.8,"grows":2,"length":1890,"sharePercent":0.3}
