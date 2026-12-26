@@ -19,3 +19,6 @@ Held 1.39x, less chance 1.42x, things 1.34x, grade 1.256x (line 1.25), home over
 
 ## HORIZON, #823, registered now, nothing read past leg 5: N7 carried on to leg 12, both arms, read once at leg 12
 Three universes, B over A, geometric means. STAYS if held, list-free above grade 2 and its grade under half of noise are each at least 1.10x and above in 2 of 3, AND the effective number of circuits per region in B is at least 100 (188-193 at leg 5). Ahead but variety under 100: the keen pick (`TASK_ASKSEX` 60) goes back to 20 as the default at once and is tested alone. Any of the three under 1.10x: #722 is reverted to #720's settings, since it was then a head start.
+
+## HORIZON RULED (#823, measuring session, read once at leg 12, `N7/`): STAYS
+Held 1.335x, list-free above grade 2 1.296x, its grade under half of noise 1.309x, above in 3 of 3 on each; effective circuits a region 178-205 in B (line 100). The lead grew from leg 5 (things 1.16x to 1.25x), so what I called doubtful after N7 alone (1.09-1.22x at leg 5) was an older world starting more slowly, not a small gain. Not all one way: the share of what is made in common that needs six or more inputs is 11.5% in B against 13.5%, and one universe's circuits are 9.8% of its gzipped save in the old format (#724's is a twentieth of the text).
