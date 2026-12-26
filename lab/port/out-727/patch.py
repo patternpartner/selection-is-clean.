@@ -3,7 +3,7 @@ import sys
 s=open(sys.argv[1]).read()
 def r(a,b):
     global s; assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,b)
-r("ASK_EV=Math.max(10,__tk('__TASK_ASKEV',200)|0),","ASK_PACE=Math.max(1,__tk('__TASK_ASKPACE',4)), ASK_EV=Math.max(10,(__tk('__TASK_ASKEV',200)/ASK_PACE)|0),")
+r("ASK_EV=Math.max(10,__tk('__TASK_ASKEV',200)|0),","ASK_PACE=Math.max(1,__tk('__TASK_ASKPACE',8)), ASK_EV=Math.max(10,(__tk('__TASK_ASKEV',200)/ASK_PACE)|0),")
 r("const rAll=new Int32Array(ASK_ON?CAP:0);","""/* #727: TASK_ASKPACE=p - A CREATURE LEARNS. A circuit used to change hands only at a birth, some 35 generations in twenty minutes, for under one part in a hundred of a tick. Now for every birth p-1 of the living, drawn at random, give up their own circuit for one learnt from the most able of
    TASK_ASKSEX askers of their region, copied with the same errors as at a birth; and the lists are looked at p times as often. The same evolution, p times the pace. 1: at births only. The world of words does not see it. */
 let askDebt=0; function askTeach(b,m){ if(ASK_PACE<=1||m<1)return; askDebt+=b*(ASK_PACE-1); for(;askDebt>=1;askDebt--){ let i=-1; for(let t=0;t<20&&i<0;t++){ const x=(aR()*N)|0; if(palive[x]&&aProg[x]!==null)i=x; } if(i<0)continue; askDonG=ASK_RG>1&&askCut!==null?aRg[i]:-1; const pa=askPick(m); askDonG=-1; if(pa<0||pa===i||aProg[pa]===null)continue;
