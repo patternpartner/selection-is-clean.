@@ -1,0 +1,6 @@
+A-L8-collective  pairs 1200 | same circuit 0.4% | things only one makes 1.97% | over 10%: 4.1% | stretches only one has 2.07%
+A-L8-u0          pairs 1200 | same circuit 0.5% | things only one makes 1.68% | over 10%: 2.5% | stretches only one has 1.90%
+A-L8-u1          pairs 1200 | same circuit 0.3% | things only one makes 1.13% | over 10%: 1.5% | stretches only one has 1.31%
+B-L8-collective  pairs 1200 | same circuit 0.1% | things only one makes 2.02% | over 10%: 4.3% | stretches only one has 2.20%
+B-L8-u0          pairs 1200 | same circuit 0.0% | things only one makes 2.20% | over 10%: 5.3% | stretches only one has 2.27%
+B-L8-u1          pairs 1200 | same circuit 0.1% | things only one makes 2.03% | over 10%: 5.3% | stretches only one has 1.42%
