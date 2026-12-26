@@ -1,0 +1,5 @@
+A-L12-u0           creatures 1730 | FIXED-LIST held 108.71 less chance 90.36 | VARIETY distinct circuits 1444 effective 1301.3 per region effective 326.9
+A-L12-u1           creatures 1640 | FIXED-LIST held 135.53 less chance 113.62 | VARIETY distinct circuits 1440 effective 1334.4 per region effective 333.7
+B-L12-collective   creatures 1648 | FIXED-LIST held 84.73 less chance 61.35 | VARIETY distinct circuits 1457 effective 1353.0 per region effective 338.5
+B-L12-u0           creatures 1679 | FIXED-LIST held 80.08 less chance 56.66 | VARIETY distinct circuits 1449 effective 1339.4 per region effective 334.9
+B-L12-u1           creatures 1670 | FIXED-LIST held 90.07 less chance 62.51 | VARIETY distinct circuits 1546 effective 1489.7 per region effective 372.5

@@ -36770,3 +36770,19 @@ Reported: on the starting lists B holds 0.84x A's (82 / 79 / 93 against 96 / 91 
 - **B is also 1.10x (N6) and 1.21x (F13) further on in generations**, which is part of the lead.
 - **Not shown**: anything past 105 minutes of the change; the desktop world (no circuits there); smoke.sh and layers-test were not run.
 - **Still slowing, less.** The model with all four (`design9.txt`, one seed, not a verdict): held 88, 173, 248, 312, 363, 412 at each 500 steps. Births that improve hold at 1.3-1.7% to 3,000 steps (they fell to 0.4% before); births that LOSE skills rise 25% to 58% as circuits reach 3,000 instructions. The next thing in the way is that a longer circuit is broken by copying more often. And the longest is 4,000: a cap of mine that this world would reach.
+
+## #821 (measuring session; #720's horizon, pair N6 carried to leg 12): STAYS, and what B makes gets WIDER
+Registration `lab/port/out-720/N6/PREREG-821.md` (the engine session's lines, before leg 6). Arms unchanged from #820 (A x-A 3f6349e95b39, B x-B ed4f4e1db169 = the shipped #720 engine), legs 6-12 (03:23-05:52 UTC), same host, no restart. `out-720/N6`: `chance-legN.txt`, `fixed-legN.txt`, `grow.py`/`grow.txt`, `grades.txt` (the engine session's `out-721/grades.js`), `cost12.txt`, `size12.txt`, `leg-read.sh`.
+**A fault first: A's collective universe lost its snapshot record during leg 12.** It was alive (1,631) at the leg's end and its genome is stored, but `field-fpcheck.js` finds 3 genomes and 2 snapshots: a save torn at the page's close, #426's shape, on main's engine. Not diagnosed. Leg 12 is ruled on u0 and u1 (both arms), the collective given from leg 11.
+| leg | B things on equal heads (gain) | B grade | B/A things | B/A grade | list-free above grade 2 B/A | fixed-list held B/A | B saves: share of common outputs needing 6+ inputs |
+|---|---|---|---|---|---|---|---|
+| 5 | 528 (+44) | 3,647 | 1.61 | 2.34 | 1.67 | 0.84 | 4.2% |
+| 6 | 569 (+41) | 4,129 | 1.70 | 2.58 | 1.73 | 0.82 | |
+| 7 | 609 (+40) | 4,767 | 1.77 | 2.90 | 1.85 | 0.77 | 7.6% |
+| 8 | 642 (+33) | 5,191 | 1.81 | 3.06 | 1.89 | 0.80 | |
+| 9 | 678 (+36) | 5,631 | 1.89 | 3.25 | 1.98 | 0.77 | 10.3% |
+| 10 | 718 (+40) | 6,211 | 1.96 | 3.49 | 2.06 | 0.75 | |
+| 11 | 744 (+26) | 6,484 | 1.98 | 3.51 | 2.04 | 0.74 | 12.8% |
+| 12 | 774 (+30) | 6,809 | 2.06 (u0+u1) | 3.68 (u0+u1) | 2.18 (u0+u1) | 0.70 (u0+u1) | 13.2% |
+The registered lines at leg 12: STAYS (list-free above grade 2 2.18x, needed 1.4; its grade 3.39x, needed 1.5; above in both paired universes, the collective 2.00x and 3.15x at leg 11; home/away 3.45 / 3.98 / 3.74). No revert: populations 1,640-1,730; circuits 0.20-0.26% of a tick and 4.4 / 4.9 / 7.6% of a gzipped save (u1's share rising from 5.2% at leg 5, toward the 10% line); none near the 4,000 cap (lengths 1,285-1,775).
+What moved: (a) B keeps growing, 26-46 more things on equal heads every leg for 4.2 hours, and A 7-15; the last two legs are B's smallest gains, a slowing to watch, not a plateau. (c) The trade of old skills goes on at about 0.02 a leg (0.84 -> 0.70) and has not stopped. (e) **What B makes in common gets wider**: needing five inputs or more, 2.4% -> 31% of its common outputs over the twelve legs, six or more 0 -> 13.2%, seven 0 -> 1.3%; A stays at three and four inputs (6+ 0.3% -> 0). So B does not only add more small functions. One pair, one host.
