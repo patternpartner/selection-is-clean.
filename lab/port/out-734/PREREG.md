@@ -1,0 +1,14 @@
+# #734: circuits of up to sixteen inputs. Registered 27 Dec 2026, 20:55 UTC, before any field run
+**Question.** #733's circuits grow in number without a bend, but over a simulated night (18 legs) the grade of what they master levels off (mean 371, 395, 413 at legs 7, 12, 18): nearly every new skill needs all twelve inputs, and twelve is a ceiling a session set. Does lifting it to sixteen let skills go on getting harder, at no loss in how many there are?
+**Arms.** A `xA.html` = main (sha1 bf1e381b1dd9). B `xB.html` (8f1c78fd7091) = A with whole tables to sixteen inputs (`TASK_ASKNMAX` 16), an input opening when 30% of the last 2,000 asks mastered need the newest (`TASK_ASKOPENN`, was 200), and faster code that alone changes no bit (checked at both widths, with and without WebAssembly). `TASK_ASKNMAX=12 TASK_ASKOPENN=200` in B is A.
+**Runs.** Pair F24 (engine session) from F23's B at leg 5; pair N16 (measuring session) from a save of its own. Five legs of 1,260 s each, arms side by side, `#long`, cores swapped each leg. One reading, after leg 5, `lab/port/ask-kinds.js` in B's engine (`TASK_ASKNMAX=12` for A's saves) and `ask-cost.js` in each arm's own.
+**Every line reads what was GAINED since the common start (leg 0), summed over a pair's three universes, B over A.**
+1. KINDS: kindsNew (made in common, asked for or not, gates off, under a quarter of noise, not a splice, each kind once): at least 1.2, and above 1 in at least 5 of the 6 universes pooled.
+2. HARDER: `raw`, the same kinds' grades summed: at least 2. (Larger for wide functions by nature; line 1 and 3 are what keep it honest.)
+3. NOT FEWER: skills a creature holds (held) and functions made in common (common): each at least 0.9.
+4. NOTHING LOST: skills a creature holds of the starting lists, B over A, a level and not a gain: at least 0.97.
+5. COST: circuits at most 10% of a tick in every universe of B; a save's asks under 6 MB gzipped; B's page at most 700 MB over A's.
+6. ALIVE: no universe of B under 1,000 creatures at the reading unless A's is too; variety of circuits at least 100 a region on average.
+**Forecast (circuits alone, u0, six legs):** kindsNew 1.50, raw about 8, held 1.00, starting lists 1.00, cost 8.9%.
+**Rule.** The two pairs are pooled (gains summed over six universes for 1-3, means for 4). All lines hold: SHIP B. Only 5 fails: B's opening is held, the cost is worked on and a second set registered. 1, 2, 3, 4 or 6 fails: NOT SHIPPED; the faster code ships alone at twelve inputs, since it changes nothing. A single pair decides nothing by itself, except that a kinds ratio under 1.0 on the first pair ends the set.
+**What each outcome leads to.** Shipped: a horizon check to leg 12 (is the grade still rising?), and the next ceiling is the sixteen inputs themselves: whole tables end there. The version without a ceiling (`win2.py`: a twelve-input window for each later input) grew slower in simulation (held 0.95, kindsNew 0.82 of today's at leg 6).
