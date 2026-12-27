@@ -1,0 +1,1 @@
+Container restart ~02:03 UTC killed leg 2 at about 16 of 21 minutes (both arms at once). Host kernel v5705 -> v5796 (Xeon 2.30GHz, 4 cores). Profiles restored 3/3 in both arms (fpcheck). Leg 2 rerun in full from that state, so both arms carry ~16 extra minutes of leg 2. Partial outputs kept as ?-leg2-partial.jsonl.
