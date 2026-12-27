@@ -36944,3 +36944,13 @@ Registration `lab/port/out-729/PREREG.md` (engine session, amended before any re
 - Reported: held 1.32x, held less chance 1.33x, common 1.48x, mean grade 1.18x, structured 1.74x, CORE 3.46x, OWN 3.76x, length 1.29x, alive 1.13x.
 - What moved: the gain is in what the skills are built from more than in how many there are. Things made in common 1.48x, skills 1.34x; but their grade gates-off under a quarter of noise 4.4-4.7x and what each adds 4.0x. Unlike #727 (more functions at a lower mean grade), the mean grade rises (1.18x).
 One pair, five legs (105 minutes) from a grown save; the pooled ruling with F20 is the engine session's.
+
+## #831 (measuring session; #729's horizon, N12 to leg 12): H1 STAYS — B's lead widens every leg and its pace does not fall
+Registration `lab/port/out-729/N12/PREREG-831.md` (engine session's rule; early-gain yardstick (ii) picked before any leg past 5 was read, because N12's leg 1-3 saves had been deleted). Legs 6-12 on y8-A (5ef6aec9718b) / y8-B (702e457b90b9, = the shipped #729 engine), same arrangement; restores 3/3 both arms every leg. Read once after leg 12 (`read12.sh`).
+- **Ratio clause:** B's sCoreQ over A's at leg 12 **7.55 / 7.85 / 10.92** (needs 2x in 3 of 3). Per leg, legs 4-12: 3.9-5.2 at leg 4 rising every leg.
+- **Pace clause:** B's summed sCoreQ gain over legs 10-12 **125,318** against the yardstick 2 x (gain start -> leg 5)/5 = **121,019**: 1.04x (needs 0.5x). B's sCoreQ 304k, 367k, 435k, 508k, 579k, 656k, 732k, 799k, 858k over legs 4-12; A's 75k -> 100k.
+- Guards at 12: starting lists 1.03 / 1.00 / 1.00; near-noise share 2.8 / 6.0 / 3.7%; variety 372 / 245 / 310; cost 2.6 / 1.2 / 1.4% of a tick (A 3.7 / 1.1 / 1.3); renderer B 1,370 MB against A 1,621 (B under A at legs 7-10 and 12); ask save gz B 1,163 / 501 / 870 KB (A 874 / 483 / 679). **The collective's ask save grows ~63 KB a leg and would reach the 1.5 MB line around leg 17.**
+- Reported per leg (B, summed): skills 58.8k -> 102.4k; sOwnQ 43k -> 116k; mean grade of skills 28.2 -> 31.9; longest circuit 44,292 -> 77,900.
+- **Width (for the eight-input ceiling):** what is made in common needing 6+ / 7+ / all 8 inputs at leg 12, B: collective 0.85 / 0.77 / 0.60, u0 0.59 / 0.49 / 0.35, u1 0.77 / 0.68 / 0.53 (A: 0.80 / 0.69 / 0.46, 0.53 / 0.37 / 0.16, 0.62 / 0.48 / 0.28); the core gates-off: B 0.43 / 0.34 / 0.43 need all eight. From leg 5 to 12 B's all-eight share rose in every universe (0.53 -> 0.60, 0.20 -> 0.35, 0.45 -> 0.53). The reader has no by-inputs table for SKILLS; these are its "by" (common) and "coreBy" (core), with coverage ~0.9.
+- B u0 held 1,031 creatures at leg 12 against A's 1,504 (u0 is the narrowest universe in both arms).
+One pair, 12 legs (4.2 hours) from N11's A. #729 stays shipped by its own rule.
