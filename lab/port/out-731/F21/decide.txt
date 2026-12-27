@@ -1,0 +1,24 @@
+HOLDS 1 KINDS of skill, gates off, under a quarter of noise 2.046 (needs 1.50) pairs 2.05 | above in 3 of 3 2.04 1.92 2.13
+HOLDS 1b the same, not counting SPLICES (an input, old or new, that only chooses between things made in common already) 5.037 (needs 1.25) pairs 5.04 | above in 3 of 3 5.82 4.55 5.01
+HOLDS 2 share of B's kinds that need a ninth input or more, at least a third 3 of 3 0.707 0.692 0.683
+HOLDS 3 skills made in common 1.191 (needs 1.05) pairs 1.19 | above in 3 of 3 1.16 1.19 1.21
+HOLDS 4 held on the starting lists 0.995 (needs 0.95) pairs 1.00 | above in 0 of 3 1.00 1.00 0.99
+HOLDS 5 the same circuits, new inputs held still: structured grade 1.008 (needs 0.85) pairs 1.01 | above in 2 of 3 0.95 1.05 1.01
+HOLDS 6 share of the grade at half of noise or more, at most a tenth 3 of 3 0.0048 0.00465 0.00299
+HOLDS 7a home over away, at least 1.5 3 of 3 37.7 43.6 57.1
+HOLDS 7b effective circuits a region, at least 100 3 of 3 393 384 362
+FAILS 8a % of a tick, at most 5 [3.341, 5.312, 5.258] A [2.557, 1.577, 3.153]
+HOLDS 8b bytes gzipped, at most 1.5 of A's [873684.0, 944996.0, 1509297.0] A [775406.0, 816062.0, 1317467.0]
+      sKindsLow 0.642 (reported) pairs 0.64 | above in 0 of 3 0.61 0.60 0.69
+      held 1.183 (reported) pairs 1.18 | above in 3 of 3 1.15 1.19 1.20
+      less 1.194 (reported) pairs 1.19 | above in 3 of 3 1.16 1.20 1.21
+      kinds 2.136 (reported) pairs 2.14 | above in 3 of 3 2.15 2.01 2.21
+      common 1.162 (reported) pairs 1.16 | above in 3 of 3 1.13 1.18 1.17
+      sCoreN 1.531 (reported) pairs 1.53 | above in 3 of 3 1.50 1.52 1.56
+      coreN 1.423 (reported) pairs 1.42 | above in 3 of 3 1.39 1.45 1.43
+      mean 4.869 (reported) pairs 4.87 | above in 3 of 3 5.01 5.25 4.41
+      len 1.022 (reported) pairs 1.02 | above in 2 of 3 1.00 1.04 1.02
+      alive 1.018 (reported) pairs 1.02 | above in 2 of 3 1.05 1.01 1.00
+A inputs [8, 8, 8] core by inputs ['0 0 498 1777 1467 2079 3657 6414 0 0 0 0', '0 0 518 1969 1466 2155 4171 7372 0 0 0 0', '0 0 624 2169 2318 3844 7466 12654 0 0 0 0']
+B inputs [12, 12, 12] core by inputs ['0 0 338 1073 1085 1641 2834 4530 1620 2174 3066 3666', '0 0 350 1027 1211 1832 3299 5491 2022 2750 3467 4113', '0 0 407 1168 1694 3066 5839 9768 2974 4712 6054 5814']
+NOT ALL (and line 9, memory, by hand)
