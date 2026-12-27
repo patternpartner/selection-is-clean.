@@ -1,6 +1,6 @@
 #!/bin/bash
-# #830 (measuring session): #729's pair N12, both arms from N11's A at the end of leg 5.  bash lab/port/out-729/N12/run.sh LEG
-cd /home/user/selection-is-clean. || exit 1; L=$1; O=lab/port/out-729/N12 X=lab/port/out-729; EA=$X/x8-A.html EB=$X/x8-B.html; H=/home/user/n729; T=$H/live; mkdir -p $T $H/A $H/B; [ -e $O/leg$L.done ] && exit 0
+# #830 (measuring session): #729's pair N12, both arms from N11's A at the end of leg 5.  bash lab/port/out-729/N12/run.sh LEG  (#831: legs 6-12 on y8-A/y8-B)
+cd /home/user/selection-is-clean. || exit 1; L=$1; O=lab/port/out-729/N12 X=lab/port/out-729; EA=$X/x8-A.html EB=$X/x8-B.html; [ $1 -ge 6 ] && EA=$X/y8-A.html EB=$X/y8-B.html; H=/home/user/n729; T=$H/live; mkdir -p $T $H/A $H/B; [ -e $O/leg$L.done ] && exit 0
 [ $((L%2)) = 1 ] && CA=0,1 CB=2,3 || CA=2,3 CB=0,1
 for a in A B; do eval C=\$C$a E=\$E$a; P=$H/$a
   taskset -c $C unshare -n python3 lab/port/own-net.py env ENGINE=$E UNION=bits PORT=8971 PROFILE=$P/prof CHAIN=$P/x.chain.json HASH='#long' DEVMEM=4 JANK=1 HIST=1 SECS=${SECS:-1260} EVERY=60 OUT=$T/$a-leg$L.jsonl timeout 1600 node lab/port/field-rate.js > $T/$a-leg$L.log 2>&1 &
