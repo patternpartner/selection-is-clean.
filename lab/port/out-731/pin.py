@@ -1,4 +1,4 @@
-# #731: python3 pin.py in.html out.html [NMAX PIN]   an inserted NAND may bring the input it reads with it: TASK_ASKPIN (thousandths of such insertions; 0: as before, bit for bit)
+# #731: python3 pin.py in.html out.html [NMAX PIN PAYN]   an inserted NAND may bring the input it reads with it: TASK_ASKPIN (thousandths of such insertions; 0: as before, bit for bit)
 import sys
 s=open(sys.argv[1]).read()
 def r(x,y,n=1):
@@ -10,4 +10,5 @@ r("const h=askHard(); if(h>bz){","let h=askHard(); if(ASK_PAYN>1&&h>0)h=askWorth
 r("let askBk=0, askBm=0,","""const ASK_PAYN=__tk('__TASK_ASKPAYN',0)|0; function askWorth(z,m){ return m>8?Math.max(1,Math.round(z*askZN[8]/askZN[m])):z; }   /* #731: TASK_ASKPAYN=1 - an ask of nine inputs or more pays as one of eight as far from a coin flip would: a grade is larger for a wide function by nature, and paid whole a wide skill was worth ten old ones. 2: asks are chosen by that too */
 let askBk=0, askBm=0,""")
 if len(sys.argv)>3: r("__tk('__TASK_ASKNMAX',8)","__tk('__TASK_ASKNMAX',%s)"%sys.argv[3])
+if len(sys.argv)>5: r("__tk('__TASK_ASKPAYN',0)","__tk('__TASK_ASKPAYN',%s)"%sys.argv[5])
 open(sys.argv[2],'w').write(s)
