@@ -8,3 +8,17 @@ A leg 4 renderer max 1346 MB, chromium sum 2124 MB
 B leg 4 renderer max 1738 MB, chromium sum 2526 MB
 A leg 5 renderer max 1428 MB, chromium sum 2207 MB
 B leg 5 renderer max 1710 MB, chromium sum 2500 MB
+A leg 6 renderer max 1282 MB, chromium sum 2045 MB
+B leg 6 renderer max 1693 MB, chromium sum 2446 MB
+A leg 7 renderer max 1361 MB, chromium sum 2139 MB
+B leg 7 renderer max 1726 MB, chromium sum 2509 MB
+A leg 8 renderer max 1502 MB, chromium sum 2282 MB
+B leg 8 renderer max 1697 MB, chromium sum 2476 MB
+A leg 9 renderer max 1415 MB, chromium sum 2204 MB
+B leg 9 renderer max 1687 MB, chromium sum 2470 MB
+A leg 10 renderer max 1242 MB, chromium sum 2017 MB
+B leg 10 renderer max 1693 MB, chromium sum 2481 MB
+A leg 11 renderer max 1347 MB, chromium sum 2130 MB
+B leg 11 renderer max 2046 MB, chromium sum 2844 MB
+A leg 12 renderer max 1458 MB, chromium sum 2243 MB
+B leg 12 renderer max 1930 MB, chromium sum 2722 MB

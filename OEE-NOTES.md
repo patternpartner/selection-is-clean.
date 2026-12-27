@@ -36987,6 +36987,16 @@ Registration `lab/port/out-731/PREREG.md` (amended before any reading at 08eeb60
 - 8b ask gz 1.53 / 0.66 / 1.10 MB against A's 1.39 / 0.61 / 1.01 (1.10x): holds. 9 renderer at leg 5 B 1,710 MB against A 1,428 (+282): holds.
 - Reported: sKindsLow 0.85x (fewer NEW narrow kinds, as the engine session said in its PREREG); mean grade 2.13x; skills held 1.09x; alive 1.14x.
 - Pooled with F21 (2.05x on line 1, 3 of 3 on line 2), line 1 is a geomean about 1.74 with 6 of 6 above, and line 2 5 of 6, so the pooled reading may hold where this pair alone does not; the ruling is the engine session's.
+
+## #833 (measuring session; #731's horizon, N13 to leg 12): H1 STAYS — B's lead widens every leg, and its pace barely eases
+Registration `lab/port/out-731/N13/PREREG-833.md` (engine session's rule). Legs 6-12: A = out-731/xA.html (831f1b3b6d7f), B = xB2.html (f14fbcc1df77, = #731 as shipped). Restores 3/3 both arms every leg. Read once after leg 12 (`read12a.sh`, `read12b.sh`; ask-read.js 08eeb601, OWN=0; the common start read separately into `start833.jsonl` because its file names collide with leg 12's).
+- **(a)** B's sKindsNew (kinds without splices) over A's at leg 12: **5.51 / 3.85 / 3.75** (needs 2x, 3 of 3). By leg, 4-12: from 2.82 / 1.46 / 2.09, rising every leg in every universe.
+- **(b)** skills made in common **1.203x** (needs 1.05; 1.07 at leg 4, rising every leg); starting lists **0.999** (needs 0.95).
+- **(c)** B's sKindsNew gain over legs 10-12: **3,216** against the yardstick 2 x (12,101 - 3,546)/5 = **3,422**: **0.94x** (needs 0.5). B's sum 10.2k, 12.1k, 14.3k, 16.3k, 18.8k, 21.1k, 23.2k, 24.7k, 26.4k over legs 4-12; A's 4.3k -> 5.7k.
+- **u0's twelfth input**: functions in the core needing input 12 went 11 at leg 5 -> 1,555 at leg 12 (collective 4,532 -> 11,783; u1 474 -> 2,675). All three universes now use every input.
+- Cost at 12 (ask-cost.js): xB2 2.05 / 2.45 / 3.62% of a tick, A 1.36 / 2.16 / 3.08%. Ask save gz B 0.81 / 1.36 / 1.99 MB, A 0.73 / 1.19 / 1.71 (1.16x). Renderer B over A at 1,200 s: +411, +365, +195, +272, +451, +699, +472 MB over legs 6-12 (peak 2,046 MB at leg 11).
+One pair, 12 legs (4.2 hours) from N12's B. #731 stays shipped by its own rule.
+
 ## #731 SHIPPED in the phone world (`TASK_ASKNMAX` 12, `TASK_ASKPIN` 100, `TASK_ASKPAYN` 1): circuits open their own inputs, to twelve
 #728 tried this with four words of working memory and only one universe in three gained (#829). With #729's sixteen it was a question again, and #729 itself stood in the way: it had made every inserted instruction a NAND with its OUT, so nothing ever loaded a new input (one function in common used the ninth after three simulated legs). Now one inserted NAND in ten brings a bare input into the word it reads; and an ask of nine inputs or more pays what one of eight as far from a coin flip pays, because a grade is larger for a wide function by nature and creatures were letting ten old skills go for one new one (0.93 of the starting lists; now 1.00).
 **The ruler: KINDS** (`sKinds` in `ask-read.js`). Neither a grade nor a plain count compares worlds of different width. A kind is what does not change when inputs are renamed or turned over or the answer is. The measuring session, asked to break it: `x9 ? f : g` with f and g known is a new kind made of old parts. So line 1b counts kinds that are not such a SPLICE by any input, in both arms.
@@ -37005,6 +37015,20 @@ Acceptance: substrate at 900, 40 and `FOUND=0` 264/0 each; noerror, pop, codec, 
 ## #732 (design only): no ceiling on what a circuit can sense; not pursued
 A whole table doubles with every input. `out-732/win.py` knows a function by what it says in a fixed set of situations, eight words more an input, and 34 inputs opened in 24 simulated legs at the cost of eight whole ones. It grew slower and simpler (36,000 skills a creature against 43,000 at leg 24; mean grade of what a leg adds 15 against 34), and twelve whole inputs had not bent by then. Kept for the day twelve binds.
 
+## #834 (measuring session; #733's first experiment, pair N14): STOPPED in leg 2
+Both arms from N13's B at leg 12; A main (f14fbcc1df77), B xB (d3545a6c77f3). Stopped at 15:56 UTC on 27 Dec, six minutes into leg 2, when the engine session closed #733 on F22 alone (1.17x where 1.25 was needed; N14 would have had to read 1.34). Leg 1 was done (B reload THE SAME, restores 3/3) and is not read. Files: `lab/port/out-733/N14/STOPPED.txt`. Its arm A, carried on 1.3 legs on main, became N15's common start.
+
+## #835 (measuring session; #733's second experiment, pair N15): ALL on this pair
+**Registration:** `lab/port/out-733/PREREG-2.md` (engine session, 16:05 UTC, before any leg), amended before leg 1 ended on my attack (gain ratios held to .01-4; a universe counts for B only if B gained and gained more; gains printed). B = `out-733/xD.html` (sha1 bf1e381b1dd9: pace 16, the drip `TASK_ASKDRIP` 45, which spreads the copies owed at a birth burst over the next 45 ticks); A = `xA.html` = main f14fbcc1df77. Both arms copied from ONE profile (N14's arm A as stopped: N13's B at leg 12 plus 1.3 legs on main), five legs of 1,260 s, `#long`, A on cores 0,1 and B on 2,3 in odd legs, all runs new, read once at leg 5 with the engine branch's `ask-read.js` (OWN=0, REF = the start's own saves) and `decide2.py`.
+**Result (`N15/decide.txt`), gained since the common start, B over A, collective / u0 / u1:**
+- functions made in common, no list: 2.76x (50,499/17,162, 39,376/16,322, 25,771/8,386); skills 2.71x.
+- kinds made in common that are not splices: 3.27x (16,659/5,357, 14,209/4,333, 7,812/2,121).
+- functions made in common under a quarter of noise, gates off: 2.93x.
+- held on the starting lists 1.002x; near noise 0.2-0.4% of the grade; home over away 32-70; 351-371 effective circuits a region.
+- cost 2.8-4.5% of a tick (A 2.8-4.0); ask save 1.2-1.3x A's gzipped, at most 2.9 MB; leg-5 page peak B 2,196 MB, A 2,056.
+- levels (reported): common 1.28x, kindsNew 1.62x; mean grade of skills B 281 / 295 / 189 against A 216 / 182 / 123.
+**Read:** the drip gave this mature 12-input world 2.7-3.3x the gain of the shipped one in five legs, on every universe, with nothing traded and the circuits as varied. It is close to the node estimate in the registration (2.76x), where F22's pace 16 without the drip gained 1.65x. B's skills are also harder (mean grade 1.3-1.6x A's). The ruling pools it with the engine session's F23.
+Checks: restores 3/3 in both arms after every leg; B's L1 u0 reload THE SAME. Renderer at 20 minutes in legs 1-4: B minus A from -151 to +287 MB. One pair; five legs (1h45).
 ## #733 (engine session, first experiment): circuits passed on twice as often: NOT SHIPPED as registered (1.17x, 1.25 needed); and why: every copy was made on one tick in forty-five
 
 **What was asked.** Everything measured since #731 says one thing sets how fast organisms grow: how often a circuit is passed on. ask-sim gave twice the skills a leg at sixteen copies a birth instead of eight. A tenth of the copying errors (`TASK_ASKERR` .03) grow as fast at half the cost, and relatives now share a trunk (`lab/port/out-733/trunk.py`: what their common first blocks do is worked out once; the same circuits bit for bit), so sixteen costs what eight did in the morning.
