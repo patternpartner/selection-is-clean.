@@ -37004,3 +37004,17 @@ Acceptance: substrate at 900, 40 and `FOUND=0` 264/0 each; noerror, pop, codec, 
 
 ## #732 (design only): no ceiling on what a circuit can sense; not pursued
 A whole table doubles with every input. `out-732/win.py` knows a function by what it says in a fixed set of situations, eight words more an input, and 34 inputs opened in 24 simulated legs at the cost of eight whole ones. It grew slower and simpler (36,000 skills a creature against 43,000 at leg 24; mean grade of what a leg adds 15 against 34), and twelve whole inputs had not bent by then. Kept for the day twelve binds.
+
+## #733 (engine session, first experiment): circuits passed on twice as often: NOT SHIPPED as registered (1.17x, 1.25 needed); and why: every copy was made on one tick in forty-five
+
+**What was asked.** Everything measured since #731 says one thing sets how fast organisms grow: how often a circuit is passed on. ask-sim gave twice the skills a leg at sixteen copies a birth instead of eight. A tenth of the copying errors (`TASK_ASKERR` .03) grow as fast at half the cost, and relatives now share a trunk (`lab/port/out-733/trunk.py`: what their common first blocks do is worked out once; the same circuits bit for bit), so sixteen costs what eight did in the morning.
+
+**What the field said** (F22, one pair, both arms from F21's arm B at leg 5, `F22/decide.txt`). At leg 5 skills made in common 1.17x, kinds that are not splices 1.21x, made in common asked for or not 1.17x. All seven growth lines (three of them list-free, from the measuring session's attack on the rule) short of 1.25x; every guard holds; both arms' lists cover the same share. The second pair (N14) was stopped in its second leg for futility: it would have had to read 1.34 from an older start. The page's memory was not sampled in those legs (my omission); in a sixth it peaked at 1,948-2,021 MB in the two arms.
+
+**Two things were wrong, and neither was the idea.**
+1. *My ruler.* A pace changes how fast things are gained; a ratio of levels says as much about the age of the common start. On what was GAINED the arm was 1.65x.
+2. *The engine.* Both arms grew at about half ask-sim's rate, and so had F21's, which I had not noticed. A full universe bears only when `compact()` frees its dead places, every 45th tick (`burst.js`: all births on 7 of 270 ticks), and the copies that go with births were made in that same tick: a thousand to 2,500 between two looks at the lists, none in the looks after. ask-sim spread births evenly; with bursts (`BURST=45`, now a knob) it says what node's whole engine and the field say.
+
+**The remedy** (`drip.py`, `TASK_ASKDRIP`): the copies are owed when births come, and made evenly until the next. In the whole engine, 540 ticks from one save: 309 skills gained a creature as shipped, 508 at pace 16, 852 with the drip. Registered as a second experiment (`PREREG-2.md`), all runs new, on gains; the arm that failed here would fail that rule too.
+
+**Lesson:** a simulation that is right about direction three times is not thereby right about size: compare its RATE with the field's, not only its ratio of arms.
