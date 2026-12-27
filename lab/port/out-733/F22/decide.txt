@@ -1,0 +1,29 @@
+FAILS 1 skills made in common 1.168 (needs 1.25) pairs 1.17 | above in 3 of 3 1.20 1.12 1.18
+FAILS 2 KINDS of skill that are not splices 1.209 (needs 1.25) pairs 1.21 | above in 3 of 3 1.31 1.03 1.27
+FAILS 3 grade of the skills, gates off, under a quarter of noise 1.168 (needs 1.25) pairs 1.17 | above in 2 of 3 1.21 0.97 1.28
+FAILS 3b made in common, asked for or not, gates off, under a quarter of noise 1.230 (needs 1.25) pairs 1.23 | above in 3 of 3 1.28 1.12 1.27
+FAILS 1b made in common, no list 1.171 (needs 1.25) pairs 1.17 | above in 3 of 3 1.21 1.12 1.18
+FAILS 2b KINDS made in common that are not splices, no list 1.223 (needs 1.25) pairs 1.22 | above in 3 of 3 1.33 1.04 1.29
+FAILS 3c B's sCoreQ against all A makes in common, list or not (coreQ) 1.100 (needs 1.25) 1.14 0.91 1.22
+      coverage (skills / made in common) A 0.84 0.84 0.86
+      coverage (skills / made in common) B 0.84 0.84 0.86
+HOLDS 4 held on the starting lists 1.004 (needs 0.97) pairs 1.00 | above in 3 of 3 1.00 1.00 1.00
+HOLDS 5 share of the grade at half of noise or more, at most a tenth 3 of 3 0.00291 0.0031 0.00231
+HOLDS 6a home over away, at least 1.5 3 of 3 48.6 53.2 70.5
+HOLDS 6b effective circuits a region, at least 100 3 of 3 359 383 379
+HOLDS 7 % of a tick, at most 6.5 [2.666, 4.179, 3.526] A [2.22, 3.794, 3.858]
+HOLDS 8 bytes gzipped, at most 2 of A's and 4 MB [1307354.0, 1365898.0, 2301456.0] A [1122019.0, 1237776.0, 1983818.0]
+      sKinds 1.227 (reported) pairs 1.23 | above in 3 of 3 1.28 1.11 1.27
+      sKindsLow 1.062 (reported) pairs 1.06 | above in 3 of 3 1.09 1.08 1.04
+      held 1.169 (reported) pairs 1.17 | above in 3 of 3 1.20 1.12 1.18
+      less 1.168 (reported) pairs 1.17 | above in 3 of 3 1.20 1.12 1.18
+      kinds 1.238 (reported) pairs 1.24 | above in 3 of 3 1.30 1.12 1.28
+      common 1.171 (reported) pairs 1.17 | above in 3 of 3 1.21 1.12 1.18
+      sCoreN 1.193 (reported) pairs 1.19 | above in 3 of 3 1.24 1.11 1.22
+      coreN 1.189 (reported) pairs 1.19 | above in 3 of 3 1.25 1.11 1.21
+      mean 0.976 (reported) pairs 0.98 | above in 1 of 3 1.00 0.89 1.05
+      len 1.143 (reported) pairs 1.14 | above in 3 of 3 1.17 1.11 1.15
+      alive 0.946 (reported) pairs 0.95 | above in 0 of 3 0.92 0.97 0.95
+A inputs [12, 12, 12] core by inputs ['0 0 365 1147 1207 1859 3164 5029 2587 3892 5819 7287', '0 0 374 1099 1315 2040 3636 6141 3179 4791 7224 8725', '0 0 457 1335 1941 3458 6508 10939 5143 8342 11815 10874']
+B inputs [12, 12, 12] core by inputs ['0 0 408 1268 1354 2090 3572 5752 3749 5530 7932 8696', '0 0 407 1205 1516 2318 4069 6865 4166 5893 7985 8241', '0 0 521 1526 2186 3731 6929 11670 6289 10707 15442 14551']
+NOT ALL (and line 9, memory, by hand)

@@ -37029,3 +37029,36 @@ Both arms from N13's B at leg 12; A main (f14fbcc1df77), B xB (d3545a6c77f3). St
 - levels (reported): common 1.28x, kindsNew 1.62x; mean grade of skills B 281 / 295 / 189 against A 216 / 182 / 123.
 **Read:** the drip gave this mature 12-input world 2.7-3.3x the gain of the shipped one in five legs, on every universe, with nothing traded and the circuits as varied. It is close to the node estimate in the registration (2.76x), where F22's pace 16 without the drip gained 1.65x. B's skills are also harder (mean grade 1.3-1.6x A's). The ruling pools it with the engine session's F23.
 Checks: restores 3/3 in both arms after every leg; B's L1 u0 reload THE SAME. Renderer at 20 minutes in legs 1-4: B minus A from -151 to +287 MB. One pair; five legs (1h45).
+## #733 (engine session, first experiment): circuits passed on twice as often: NOT SHIPPED as registered (1.17x, 1.25 needed); and why: every copy was made on one tick in forty-five
+
+**What was asked.** Everything measured since #731 says one thing sets how fast organisms grow: how often a circuit is passed on. ask-sim gave twice the skills a leg at sixteen copies a birth instead of eight. A tenth of the copying errors (`TASK_ASKERR` .03) grow as fast at half the cost, and relatives now share a trunk (`lab/port/out-733/trunk.py`: what their common first blocks do is worked out once; the same circuits bit for bit), so sixteen costs what eight did in the morning.
+
+**What the field said** (F22, one pair, both arms from F21's arm B at leg 5, `F22/decide.txt`). At leg 5 skills made in common 1.17x, kinds that are not splices 1.21x, made in common asked for or not 1.17x. All seven growth lines (three of them list-free, from the measuring session's attack on the rule) short of 1.25x; every guard holds; both arms' lists cover the same share. The second pair (N14) was stopped in its second leg for futility: it would have had to read 1.34 from an older start. The page's memory was not sampled in those legs (my omission); in a sixth it peaked at 1,948-2,021 MB in the two arms.
+
+**Two things were wrong, and neither was the idea.**
+1. *My ruler.* A pace changes how fast things are gained; a ratio of levels says as much about the age of the common start. On what was GAINED the arm was 1.65x.
+2. *The engine.* Both arms grew at about half ask-sim's rate, and so had F21's, which I had not noticed. A full universe bears only when `compact()` frees its dead places, every 45th tick (`burst.js`: all births on 7 of 270 ticks), and the copies that go with births were made in that same tick: a thousand to 2,500 between two looks at the lists, none in the looks after. ask-sim spread births evenly; with bursts (`BURST=45`, now a knob) it says what node's whole engine and the field say.
+
+**The remedy** (`drip.py`, `TASK_ASKDRIP`): the copies are owed when births come, and made evenly until the next. In the whole engine, 540 ticks from one save: 309 skills gained a creature as shipped, 508 at pace 16, 852 with the drip. Registered as a second experiment (`PREREG-2.md`), all runs new, on gains; the arm that failed here would fail that rule too.
+
+**Lesson:** a simulation that is right about direction three times is not thereby right about size: compare its RATE with the field's, not only its ratio of arms.
+
+## #733 SHIPPED (second experiment): sixteen copies a birth, made while the asks are fresh: organisms gain 2.7 times as much an hour, for the same share of a tick
+
+Registration `lab/port/out-733/PREREG-2.md`; F23 here, N15 (#835) on the measuring host; both arms of a pair from one saved field, five legs, all runs new, read once at the fifth. **Every line holds in both pairs, and the two agree to two figures.** Gained since the common start, B over A:
+
+| | F23 | N15 |
+|---|---|---|
+| functions made in common, asked for or not | 2.76 | 2.76 |
+| skills | 2.73 | 2.71 |
+| kinds that are not splices, no list | 3.01 | 3.28 |
+| under a quarter of noise, gates off, no list | 2.86 | 2.93 |
+
+Above in 6 of 6. Levels at leg 5 (1 h 45): common 1.37x and 1.28x, kinds 1.62x in both. The starting lists 1.002x: nothing traded. The mean grade of what is made in common rises faster too (230 to 325 in B, 230 to 270 in A, F23), so it is not breadth alone. Coverage of the lists identical. Cost 2.8-5.1% of a tick against 2.8-4.8%; ask save 1.3x; the page 140-180 MB larger.
+
+**The node figure predicted it**: 540 ticks of the whole engine from one save said 2.76x (`burst.js`), where ask-sim had promised a doubling the field did not show. The cheapest honest forecast of a circuit change is now that: the whole engine, a grown save, 540 ticks.
+
+- Switches: `TASK_ASKPACE=8 TASK_ASKERR=.3 TASK_ASKDRIP=0` restores #731 bit for bit (`samecheck.js`). The word world does not see it (digests 3b36c218, bdf1f93e, f5092ac7 unchanged). Lists to 262,112 asks a region, circuits to 1,000,000 instructions.
+- **Seen in the picture, not in any count** (`out-733/ship.png`): the status line read "-26499960 functions found". The page added the counts with `|0`, and a grown phone field is past two billion. Fixed in `index.html`; the engine's own count and its save were right.
+- **Not shown:** past 105 minutes at this pace (#836 carries N15 to leg 12). The largest ask save was 3.5 MB gzipped after five legs; a night will need that looked at.
+- Acceptance: substrate 900, 40 and `FOUND=0` 264/0 each; noerror, pop, codec, roundtrip ok; smoke 71 of 73 (reach-test's coincidence row fails on `main` too; `collective-test`'s returnPathIsATrickle failed inside the suite, 3 of 3 alone).
