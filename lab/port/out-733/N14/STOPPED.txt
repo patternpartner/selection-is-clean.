@@ -1,0 +1,1 @@
+N14 STOPPED 27 Dec 15:56 UTC ~6 min into leg 2 (engine session: #733 closed NOT SHIPPED on F22 for futility). Leg 1 complete and unread. Arm A's profile (/home/user/n733/A, main f14fbcc1df77) is kept as the start for the next pair.
