@@ -6,6 +6,6 @@ for a in A B; do eval C=\$C$a E=\$E$a; P=$H/$a
   taskset -c $C unshare -n python3 lab/port/own-net.py env ENGINE=$E UNION=bits PORT=8971 PROFILE=$P/prof CHAIN=$P/x.chain.json HASH='#long' DEVMEM=4 JANK=1 SECS=${SECS:-1260} EVERY=60 OUT=$T/$a-leg$L.jsonl timeout 1600 node lab/port/field-rate.js > $T/$a-leg$L.log 2>&1 &
 done; wait
 for a in A B; do rm -rf /home/user/f733/xprof; cp -a $H/$a/prof $H/xprof; PROFILE=$H/xprof PORT=8971 OUT=$H/$a-L$L unshare -n python3 lab/port/own-net.py node lab/port/out-681/extract.js > $T/x$a.log 2>&1; done
-[ $L = 5 ] || { cp $T/?-leg$L.jsonl $T/?-leg$L.log $O/; echo done > $O/leg$L.done; exit 0; }
+[ "$READ" = 1 ] || { cp $T/?-leg$L.jsonl $T/?-leg$L.log $O/; echo done > $O/leg$L.done; exit 0; }
 ls $H/[AB]-L$L-*.json | OWN=0 REF=/home/user/f731/B-L5- xargs -P4 -n1 node --max-old-space-size=3500 lab/port/ask-read.js | sort > $O/read-leg$L.jsonl
 cp $T/?-leg$L.jsonl $T/?-leg$L.log $O/; echo done > $O/leg$L.done
