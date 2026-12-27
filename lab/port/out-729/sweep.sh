@@ -1,0 +1,2 @@
+# bash sweep.sh "NAME ENGINE KNOBS"...   3 legs, u0 and collective, from F18's A at leg 5; prints against r0
+cd /home/user/s729; R=/home/user/selection-is-clean./lab/port; for x in "$@"; do set -- $x; n=$1; e=$2; shift 2; for u in u0 collective; do echo "$n $e $u $*"; done; done | xargs -P4 -L1 bash -c 'n=$0; e=$1; u=$2; shift 2; env X=1 "$@" LEGS=3 OUT=$n- node '$R'/ask-sim.js '$R'/$e /home/user/f728/A-L5-$u.json 2>&1 | tail -1 | sed "s/^.* \([0-9]* s\)$/$n $u \1/" >> times.txt'

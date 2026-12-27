@@ -1,0 +1,24 @@
+HOLDS 1 SKILLS (made in common and asked for), gates off, under a quarter of noise: grade 6.181 (needs 2.00) pairs 6.18 | above in 3 of 3 5.45 6.21 6.55
+HOLDS 1b the same, what each adds to the others 5.561 (needs 1.50) pairs 5.56 | above in 3 of 3 4.68 5.66 6.00
+HOLDS 1c B's skills against ALL A makes in common, on a list or not, under a quarter: 5.972 (needs 1.50, 6 of 6) 5.32 5.98 6.30
+         coverage: skills over things made in common 0.886 (reported) pairs 0.89 | above in 0 of 3 0.89 0.88 0.89
+HOLDS 2 the same without the quarter limit: grade 3.548 (needs 1.50) pairs 3.55 | above in 3 of 3 3.25 3.72 3.60
+HOLDS 3 skills made in common 1.539 (needs 1.10) pairs 1.54 | above in 3 of 3 1.44 1.50 1.63
+HOLDS 4 held on the starting lists 1.010 (needs 0.90) pairs 1.01 | above in 3 of 3 1.00 1.01 1.02
+HOLDS 5 share of the grade at half of noise or more, at most a tenth 3 of 3 0.0343 0.0316 0.0155
+HOLDS 6 home over away, at least 1.5 3 of 3 23.8 29.3 36.8
+HOLDS 7 effective circuits a region, at least 100 3 of 3 385 375 377
+HOLDS 8a % of a tick, at most 5 [2.498, 3.823, 4.692]
+HOLDS 8b bytes gzipped, at most 1.5 million [527602.0, 549382.0, 907893.0] A [480557.0, 482631.0, 771373.0]
+      held 1.523 (reported) pairs 1.52 | above in 3 of 3 1.42 1.48 1.62
+      less 1.538 (reported) pairs 1.54 | above in 3 of 3 1.43 1.49 1.63
+      common 1.734 (reported) pairs 1.73 | above in 3 of 3 1.62 1.70 1.83
+      mean 1.217 (reported) pairs 1.22 | above in 3 of 3 1.22 1.23 1.21
+      struct 2.092 (reported) pairs 2.09 | above in 3 of 3 1.94 2.05 2.19
+      core 4.646 (reported) pairs 4.65 | above in 3 of 3 4.29 4.77 4.75
+      own 5.150 (reported) pairs 5.15 | above in 3 of 3 4.46 5.18 5.49
+      coreQ 6.166 (reported) pairs 6.17 | above in 3 of 3 5.53 6.19 6.48
+      ownQ 5.428 (reported) pairs 5.43 | above in 3 of 3 4.70 5.50 5.79
+      len 1.494 (reported) pairs 1.49 | above in 3 of 3 1.41 1.48 1.56
+      alive 1.003 (reported) pairs 1.00 | above in 2 of 3 1.02 1.01 0.98
+ALL (and line 9, memory, by hand)
