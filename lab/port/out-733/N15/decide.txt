@@ -1,0 +1,22 @@
+HOLDS 1 common GAINED 2.762 (needs 1.75) pairs 2.76 | B/A gained 50499/17162 39376/16322 25771/8386 | level 1.279
+HOLDS 1 skills GAINED 2.713 (needs 1.75) pairs 2.71 | B/A gained 43541/14957 33256/14032 20804/6984 | level 1.279
+HOLDS 2 kindsNew GAINED 3.275 (needs 1.75) pairs 3.27 | B/A gained 16659/5357 14209/4333 7812/2121 | level 1.617
+HOLDS 3 coreQN GAINED 2.928 (needs 1.75) pairs 2.93 | B/A gained 25377/8647 20526/7445 12129/3729 | level 1.422
+HOLDS 4 held on the starting lists 1.002 (needs 0.97) [1.002049911803693]
+HOLDS 5 share of the grade near noise, at most a tenth 3 of 3 0.00194 0.00247 0.00406
+HOLDS 6a home over away, at least 1.5 3 of 3 69.9 37 32.1
+HOLDS 6b effective circuits a region, at least 100 3 of 3 371 355 351
+HOLDS 7 % of a tick, at most 6.5 [4.516, 3.577, 2.821] A [4.019, 2.818, 2.774]
+HOLDS 8 ask save gzipped, at most 2 of A's and 4 MB [2904825.0, 1495233.0, 1815637.0] A [2360254.0, 1150471.0, 1549273.0]
+HOLDS 9 page, MB, peak of leg 5: B 2196 A 2056
+        sKindsNew GAINED 3.225 (reported) pairs 3.23 | B/A gained 15229/4856 12760/3998 6654/1887 | level 1.601
+        sCoreQN GAINED 2.893 (reported) pairs 2.89 | B/A gained 23556/7977 18735/6934 10590/3370 | level 1.414
+        sCoreQ GAINED 3.835 (reported) pairs 3.83 | B/A gained 11681824/3068380 9633838/2779516 4743278/947701 | level 1.853
+        coreQ GAINED 3.863 (reported) pairs 3.86 | B/A gained 12325696/3254366 10290429/2923265 5280586/1044272 | level 1.861
+        coreN GAINED 2.915 (reported) pairs 2.92 | B/A gained 37329/12305 29972/11564 18839/5679 | level 1.380
+        held GAINED 2.707 (reported) pairs 2.71 | B/A gained 10946/3778 8378/3530 5215/1755 | level 1.272
+        len GAINED 2.715 (reported) pairs 2.72 | B/A gained 46622/16059 35603/15240 23542/7657 | level 1.221
+       S alive [1609, 1623, 1401] inputs [12, 12, 12] mean grade [194, 109.1, 107.4] skills/common ['0.84', '0.81', '0.82']
+       A alive [1616, 1660, 1702] inputs [12, 12, 12] mean grade [215.8, 181.9, 122.9] skills/common ['0.85', '0.82', '0.82']
+       B alive [1673, 1611, 1563] inputs [12, 12, 12] mean grade [281.1, 294.9, 188.5] skills/common ['0.85', '0.83', '0.82']
+ALL

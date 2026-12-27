@@ -37014,3 +37014,18 @@ Acceptance: substrate at 900, 40 and `FOUND=0` 264/0 each; noerror, pop, codec, 
 
 ## #732 (design only): no ceiling on what a circuit can sense; not pursued
 A whole table doubles with every input. `out-732/win.py` knows a function by what it says in a fixed set of situations, eight words more an input, and 34 inputs opened in 24 simulated legs at the cost of eight whole ones. It grew slower and simpler (36,000 skills a creature against 43,000 at leg 24; mean grade of what a leg adds 15 against 34), and twelve whole inputs had not bent by then. Kept for the day twelve binds.
+
+## #834 (measuring session; #733's first experiment, pair N14): STOPPED in leg 2
+Both arms from N13's B at leg 12; A main (f14fbcc1df77), B xB (d3545a6c77f3). Stopped at 15:56 UTC on 27 Dec, six minutes into leg 2, when the engine session closed #733 on F22 alone (1.17x where 1.25 was needed; N14 would have had to read 1.34). Leg 1 was done (B reload THE SAME, restores 3/3) and is not read. Files: `lab/port/out-733/N14/STOPPED.txt`. Its arm A, carried on 1.3 legs on main, became N15's common start.
+
+## #835 (measuring session; #733's second experiment, pair N15): ALL on this pair
+**Registration:** `lab/port/out-733/PREREG-2.md` (engine session, 16:05 UTC, before any leg), amended before leg 1 ended on my attack (gain ratios held to .01-4; a universe counts for B only if B gained and gained more; gains printed). B = `out-733/xD.html` (sha1 bf1e381b1dd9: pace 16, the drip `TASK_ASKDRIP` 45, which spreads the copies owed at a birth burst over the next 45 ticks); A = `xA.html` = main f14fbcc1df77. Both arms copied from ONE profile (N14's arm A as stopped: N13's B at leg 12 plus 1.3 legs on main), five legs of 1,260 s, `#long`, A on cores 0,1 and B on 2,3 in odd legs, all runs new, read once at leg 5 with the engine branch's `ask-read.js` (OWN=0, REF = the start's own saves) and `decide2.py`.
+**Result (`N15/decide.txt`), gained since the common start, B over A, collective / u0 / u1:**
+- functions made in common, no list: 2.76x (50,499/17,162, 39,376/16,322, 25,771/8,386); skills 2.71x.
+- kinds made in common that are not splices: 3.27x (16,659/5,357, 14,209/4,333, 7,812/2,121).
+- functions made in common under a quarter of noise, gates off: 2.93x.
+- held on the starting lists 1.002x; near noise 0.2-0.4% of the grade; home over away 32-70; 351-371 effective circuits a region.
+- cost 2.8-4.5% of a tick (A 2.8-4.0); ask save 1.2-1.3x A's gzipped, at most 2.9 MB; leg-5 page peak B 2,196 MB, A 2,056.
+- levels (reported): common 1.28x, kindsNew 1.62x; mean grade of skills B 281 / 295 / 189 against A 216 / 182 / 123.
+**Read:** the drip gave this mature 12-input world 2.7-3.3x the gain of the shipped one in five legs, on every universe, with nothing traded and the circuits as varied. It is close to the node estimate in the registration (2.76x), where F22's pace 16 without the drip gained 1.65x. B's skills are also harder (mean grade 1.3-1.6x A's). The ruling pools it with the engine session's F23.
+Checks: restores 3/3 in both arms after every leg; B's L1 u0 reload THE SAME. Renderer at 20 minutes in legs 1-4: B minus A from -151 to +287 MB. One pair; five legs (1h45).
