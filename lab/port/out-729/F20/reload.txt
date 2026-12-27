@@ -1,0 +1,3 @@
+x8-B.html B-L5-u1.json THE SAME 
+ before {"n":1724,"inputs":8,"held":9796.6,"skills":"a72ac4a482a6","shown":"2e6b1675beed"} 
+ after  {"n":1724,"inputs":8,"held":9796.6,"skills":"a72ac4a482a6","shown":"2e6b1675beed"}
