@@ -1,0 +1,2 @@
+# bash sweepg.sh START LEGS "NAME ENGINE KNOBS"...    START: save prefix, e.g. /home/user/s729/zA-30-
+cd /home/user/s729; R=/home/user/selection-is-clean./lab/port; S=$1; L=$2; shift 2; for x in "$@"; do set -- $x; n=$1; e=$2; shift 2; for u in ${UN:-u0 collective}; do echo "$n $e $u $* X=1"; done; done | xargs -P4 -L1 bash -c 'n=$0; e=$1; u=$2; shift 2; env "$@" LEGS='$L' OUT=$n- node '$R'/ask-sim.js '$R'/$e '$S'$u.json 2> $n-$u.log >/dev/null'
