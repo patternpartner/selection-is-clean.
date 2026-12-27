@@ -36982,6 +36982,7 @@ Two pooled pairs (F21, N13), both arms from one saved field each, five legs, rea
 In ask-sim it does not bend: 1,600 skills a creature a leg from the first simulated leg to the twenty-fourth, KINDS 1.92x / 2.50x / 3.18x at 3 / 6 / 12 legs.
 Engine sha1 f14fbcc1df77, blob 96f7130863c8. The four digests are unchanged. `TASK_ASKNMAX=8 TASK_ASKPIN=0 TASK_ASKPAYN=0` restores the circuits before, bit for bit.
 **Not shown:** past 105 minutes in a field. Twelve is the engine's ceiling, not the world's.
+Acceptance: substrate at 900, 40 and `FOUND=0` 264/0 each; noerror, pop, codec, roundtrip ok; smoke 69 of 73 (reach-test's coincidence row fails on `main` too; pool, layers and mind failed on timing rows while readings of mine were still running beside them, and passed alone: 28/0, 49/0, 14/14). A field of grown wide organisms: `out-731/ship.png`.
 
 ## #732 (design only): no ceiling on what a circuit can sense; not pursued
 A whole table doubles with every input. `out-732/win.py` knows a function by what it says in a fixed set of situations, eight words more an input, and 34 inputs opened in 24 simulated legs at the cost of eight whole ones. It grew slower and simpler (36,000 skills a creature against 43,000 at leg 24; mean grade of what a leg adds 15 against 34), and twelve whole inputs had not bent by then. Kept for the day twelve binds.
