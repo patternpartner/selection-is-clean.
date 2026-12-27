@@ -1,0 +1,8 @@
+xg-B.html B-L15-u1.json THE SAME 
+ before {"n":1642,"inputs":8,"held":3063,"skills":"dbfe2516798a","shown":"2d5d6f5e3fa5"} 
+ after  {"n":1642,"inputs":8,"held":3063,"skills":"dbfe2516798a","shown":"2d5d6f5e3fa5"}
+xg-B.html B-L15-collective.json THE SAME 
+ before {"n":1631,"inputs":9,"held":3756.3,"skills":"0686e8a77443","shown":"529d4ccd4ec7"} 
+ after  {"n":1631,"inputs":9,"held":3756.3,"skills":"0686e8a77443","shown":"529d4ccd4ec7"}
+
+[exited with code 0]
