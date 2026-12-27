@@ -1,0 +1,20 @@
+# #730: THE ORGANISMS DRAWN AGAIN.  python3 draw.py in.html out.html
+# Since #728 a circuit is kept as shared blocks and the drawing still read it as one list (p[q]: undefined), so every instruction was drawn as an input: four grey plates. And at 35,000 instructions a dot for each is under half a pixel. So: read it flat; past 1,400 instructions a
+# seed stands for a run of them, as large as the skills it makes and as warm as they are hard (by the inputs they need), with a line to where the furthest thing it stands on was made. Drawing only.
+import sys
+s=open(sys.argv[1]).read(); a=s.index("function askDrawG(G){"); b=s.index("// #708 - THE PICTURE FRAMES THE CREATURES",a)
+n=r"""function askDrawG(G){ const P=askPic[G]; if(P.at<0||tick-P.at>=100||tick<P.at){ P.at=tick; let b=-1; for(let i=0;i<N;i++) if(palive[i]&&aProg[i]!==null&&aRg[i]===G&&(b<0||aSum[i]>aSum[b]))b=i;
+    if(b>=0&&aProg[b]!==P.p){ P.p=aProg[b]; const p=askFlat(P.p), n=p.length, S=Math.ceil(n/1400)||1, M=Math.ceil(n/S);   /* #730: a circuit is kept in blocks (#728), and past 1,400 instructions a seed stands for S of them */
+      const R=Math.min(W,H)*Math.min(ASK_RG>1?0.0065*(Math.sqrt(n)+2):1,(ASK_RG>1?0.2:0.4)*Math.min(1.12,0.72+0.07*Math.log10(1+n/100))), u=R/(Math.sqrt(M)+2), z=Math.ceil(2*R); if(P.c===null)P.c=__artCanvas(z,z); P.c.width=z; P.c.height=z; P.r=R; const g=P.c.getContext('2d'); if(g){ g.clearRect(0,0,z,z); g.lineWidth=Math.max(0.6,u*0.13);
+      const xy=q=>{ const a=q*2.399963, r=u*Math.sqrt(q+0.5); return [R+r*Math.cos(a),R+r*Math.sin(a)]; }, last=Array(ASK_REG).fill(-1), w=askOW, seen=new Set(), r=new Uint32Array(ASK_REG*w), hits=new Float64Array(M), wide=new Float64Array(M), kind=new Uint16Array(M*4), far=new Int32Array(M).fill(-1), B=G*ASK_M;
+      g.strokeStyle='rgba('+['150,190,215','225,165,120','150,215,150','205,155,225'][G&3]+','+Math.max(0.10,Math.min(0.30,3.6/Math.sqrt(M))).toFixed(3)+')';   /* #718: a tint a kind, lines fainter as a circuit grows */ g.beginPath(); const line=(f,e)=>{ const a=xy(f); g.moveTo(a[0],a[1]); g.quadraticCurveTo((a[0]+e[0]+R)/3,(a[1]+e[1]+R)/3,e[0],e[1]); };
+      for(let q=0;q<n;q++){ const x=p[q], op=x&15, d=(x>>4)&ARM, s=(x>>8)&ARM, t=(x>>12)&ARM, c=(q/S)|0; if(op<4)kind[c*4+op]++; const f0=op===1?last[s]:op===2?last[s]:op===3?last[d]:-1, f1=op===1?last[t]:-1;
+        if(S===1){ const e=xy(q); if(f0>=0)line(f0,e); if(f1>=0)line(f1,e); } else for(const f of [f0,f1]) if(f>=0&&((f/S)|0)!==c&&(far[c]<0||f<far[c]*S))far[c]=(f/S)|0;
+        if(op===1){ for(let k=0;k<w;k++)r[d*w+k]=~(r[s*w+k]&r[t*w+k]); last[d]=q; } else if(op===0){ const v=((x>>8)&15)%askNI*w; for(let k=0;k<w;k++)r[d*w+k]=aIn[v+k]; last[d]=q; } else if(op===2){ for(let k=0;k<w;k++)r[d*w+k]=r[s*w+k]; last[d]=q; } else if(op===3){ const k=askAt[G].get(aKey(r,d*w,w)); if(k!==undefined&&!seen.has(k)){ seen.add(k); hits[c]++; wide[c]+=askSp[B+k]; } } }
+      if(S>1)for(let c=0;c<M;c++) if(far[c]>=0)line(far[c],xy(c)); g.stroke();
+      const col=['rgba(120,200,170,0.75)','rgba(120,160,235,0.75)','rgba(150,130,190,0.5)','rgba(150,110,80,0.5)']; for(let o=0;o<4;o++){ g.fillStyle=col[o]; g.beginPath(); for(let c=0;c<M;c++){ let m=-1; for(let y=0;y<4;y++) if(kind[c*4+y]>0&&(m<0||kind[c*4+y]>kind[c*4+m]))m=y; if(m===o){ const a=xy(c); g.moveTo(a[0]+u*0.26,a[1]); g.arc(a[0],a[1],u*0.26,0,6.283); } } g.fill(); }
+      if(S===1){ g.fillStyle='rgba(255,205,120,0.95)'; g.beginPath(); for(let c=0;c<M;c++) if(hits[c]>0){ const a=xy(c); g.moveTo(a[0]+u*0.42,a[1]); g.arc(a[0],a[1],u*0.42,0,6.283); } g.fill(); }
+      else for(let c=0;c<M;c++) if(hits[c]>0){ const a=xy(c), m=wide[c]/hits[c]/askNI, rr=u*Math.min(0.95,0.25+0.9*Math.sqrt(hits[c]/S)); g.fillStyle='hsla('+Math.round(200-165*Math.pow(m,1.5))+',85%,'+Math.round(48+24*m)+'%,0.92)'; g.beginPath(); g.arc(a[0],a[1],rr,0,6.283); g.fill(); } } } }
+  if(P.c!==null&&P.c.width>0){ X.globalCompositeOperation='source-over'; X.globalAlpha=0.6; const m=Math.min(W,H)*0.015; X.drawImage(P.c,ASK_RG>1&&G<2?m:W-P.c.width-m,ASK_RG>1&&(G&1)?H-P.c.height-H*0.06:H*0.125); X.globalAlpha=1; } }
+"""
+s=s[:a]+n+s[b:]; open(sys.argv[2],'w').write(s)
