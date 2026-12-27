@@ -223,5 +223,6 @@ lab/port/out-728/N11/*.chain.json*
 lab/port/out-729/N12/*.chain.json*
 lab/port/out-729/**/*.chain.json*
 lab/port/out-729/F20/mem-leg5.txt
+lab/port/out-731/N13/*.chain.json*
 lab/port/out-731/**/*.chain.json*
 lab/port/out-731/F21/mem-leg*.txt
