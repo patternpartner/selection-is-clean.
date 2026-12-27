@@ -1,0 +1,21 @@
+FAILS 1 core: grade of what is made in common, gates taken off 0.898 (needs 1.25) pairs 0.90 | above in 0 of 3 0.89 0.91 0.90
+FAILS 1b own: what each core function adds to the others 0.877 (needs 0.90) pairs 0.88 | above in 0 of 3 0.92 0.91 0.84
+HOLDS 1c own, a core function 0.999 (needs 0.90) pairs 1.00 | above in 2 of 3 1.00 1.00 1.00
+FAILS 2 share of own that comes from functions needing a ninth or tenth input, at least a tenth 0 of 3 0.00297 0.0429 0.0418
+FAILS 3 the same circuits with the new inputs held at 0: structured grade 0.801 (needs 0.90) pairs 0.80 | above in 0 of 3 0.84 0.82 0.77
+HOLDS 4 things made in common 0.920 (needs 0.90) pairs 0.92 | above in 0 of 3 0.94 0.95 0.89
+HOLDS 5 held on the starting lists 0.978 (needs 0.90) pairs 0.98 | above in 0 of 3 0.99 0.98 0.97
+HOLDS 6 share of the grade at half of noise or more, at most a tenth 3 of 3 0.0319 0.0274 0.0235
+HOLDS 7 home over away, at least 1.5 3 of 3 12.7 13.9 16.1
+HOLDS 8 effective circuits a region, at least 100 3 of 3 407 395 412
+HOLDS 9a % of a tick, at most 5 [1.595, 2.417, 2.831]
+FAILS 9b bytes gzipped, at most 512000 [364626.0, 376746.0, 637014.0]
+      less 0.812 (reported) pairs 0.81 | above in 0 of 3 0.84 0.85 0.77
+      struct 0.873 (reported) pairs 0.87 | above in 0 of 3 0.86 0.90 0.87
+      coreN 0.877 (reported) pairs 0.88 | above in 0 of 3 0.92 0.91 0.84
+      mean 0.956 (reported) pairs 0.96 | above in 0 of 3 0.92 0.96 0.99
+      len 1.001 (reported) pairs 1.00 | above in 1 of 3 1.00 1.03 0.99
+      alive 0.943 (reported) pairs 0.94 | above in 0 of 3 0.97 0.93 0.93
+A inputs [8, 8, 8] core by inputs ['0 0 99 293 241 341 410 404 0 0 0 0', '0 0 102 206 229 345 427 417 0 0 0 0', '0 0 170 481 444 677 954 970 0 0 0 0']
+B inputs [9, 10, 10] core by inputs ['0 0 113 325 234 303 357 308 4 0 0 0', '0 0 121 247 226 296 341 292 32 18 0 0', '0 0 160 429 387 559 750 728 64 29 0 0']
+NOT ALL
