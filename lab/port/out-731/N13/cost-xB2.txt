@@ -1,0 +1,3 @@
+B-L5-collective.json {"restored":1730,"errs":0,"teachUs":289442.1,"heldGen":[31071.4960582171,16929.582171012735],"ticks":400,"msPerTick":347.6,"births":3.22,"usPerBirth":326,"growMs":97.6,"grows":16,"length":97590,"sharePercent":3.299}
+B-L5-u0.json {"restored":1604,"errs":0,"teachUs":215037.3,"heldGen":[13851.607761194029,6835.272835820895],"ticks":400,"msPerTick":372.7,"births":3,"usPerBirth":207.4,"growMs":71.1,"grows":16,"length":42883,"sharePercent":2.084}
+B-L5-u1.json {"restored":1264,"errs":0,"teachUs":286911.6,"heldGen":[23368.0850931677,11987.170807453416],"ticks":400,"msPerTick":371.9,"births":3.08,"usPerBirth":291.7,"growMs":88.2,"grows":16,"length":71772,"sharePercent":2.733}
