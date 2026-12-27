@@ -36987,3 +36987,12 @@ Registration `lab/port/out-731/PREREG.md` (amended before any reading at 08eeb60
 - 8b ask gz 1.53 / 0.66 / 1.10 MB against A's 1.39 / 0.61 / 1.01 (1.10x): holds. 9 renderer at leg 5 B 1,710 MB against A 1,428 (+282): holds.
 - Reported: sKindsLow 0.85x (fewer NEW narrow kinds, as the engine session said in its PREREG); mean grade 2.13x; skills held 1.09x; alive 1.14x.
 - Pooled with F21 (2.05x on line 1, 3 of 3 on line 2), line 1 is a geomean about 1.74 with 6 of 6 above, and line 2 5 of 6, so the pooled reading may hold where this pair alone does not; the ruling is the engine session's.
+
+## #833 (measuring session; #731's horizon, N13 to leg 12): H1 STAYS — B's lead widens every leg, and its pace barely eases
+Registration `lab/port/out-731/N13/PREREG-833.md` (engine session's rule). Legs 6-12: A = out-731/xA.html (831f1b3b6d7f), B = xB2.html (f14fbcc1df77, = #731 as shipped). Restores 3/3 both arms every leg. Read once after leg 12 (`read12a.sh`, `read12b.sh`; ask-read.js 08eeb601, OWN=0; the common start read separately into `start833.jsonl` because its file names collide with leg 12's).
+- **(a)** B's sKindsNew (kinds without splices) over A's at leg 12: **5.51 / 3.85 / 3.75** (needs 2x, 3 of 3). By leg, 4-12: from 2.82 / 1.46 / 2.09, rising every leg in every universe.
+- **(b)** skills made in common **1.203x** (needs 1.05; 1.07 at leg 4, rising every leg); starting lists **0.999** (needs 0.95).
+- **(c)** B's sKindsNew gain over legs 10-12: **3,216** against the yardstick 2 x (12,101 - 3,546)/5 = **3,422**: **0.94x** (needs 0.5). B's sum 10.2k, 12.1k, 14.3k, 16.3k, 18.8k, 21.1k, 23.2k, 24.7k, 26.4k over legs 4-12; A's 4.3k -> 5.7k.
+- **u0's twelfth input**: functions in the core needing input 12 went 11 at leg 5 -> 1,555 at leg 12 (collective 4,532 -> 11,783; u1 474 -> 2,675). All three universes now use every input.
+- Cost at 12 (ask-cost.js): xB2 2.05 / 2.45 / 3.62% of a tick, A 1.36 / 2.16 / 3.08%. Ask save gz B 0.81 / 1.36 / 1.99 MB, A 0.73 / 1.19 / 1.71 (1.16x). Renderer B over A at 1,200 s: +411, +365, +195, +272, +451, +699, +472 MB over legs 6-12 (peak 2,046 MB at leg 11).
+One pair, 12 legs (4.2 hours) from N12's B. #731 stays shipped by its own rule.
