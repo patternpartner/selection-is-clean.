@@ -6,3 +6,5 @@ A leg 3 renderer max 2182 MB, chromium sum 2981 MB
 B leg 3 renderer max 2115 MB, chromium sum 2911 MB
 A leg 4 renderer max 2200 MB, chromium sum 3007 MB
 B leg 4 renderer max 2289 MB, chromium sum 3080 MB
+A leg 5 renderer max 2028 MB, chromium sum 2824 MB
+B leg 5 renderer max 2262 MB, chromium sum 3064 MB
