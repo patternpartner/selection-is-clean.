@@ -17,4 +17,10 @@ cut("  if(askCame.length===0)return; if(askDirty[g])askTable(g);","function askG
   for(const i of L){ const p=aProg[i]; if(p===null)continue; const b=i*ASK_FW, B=p.b!==undefined?p.b:askChunk(p); let j=0; if(p.k!==null){ put(i,b,trunk(p.k)); j=p.k.j; } for(;j<B.length;j++)put(i,b,of(B[j])); } }
 """)
 a="askNI=n; askOW=W; for(const p of P){"; assert s.count(a)==1; s=s.replace(a,"askNI=n; askOW=W; for(const p of P){ p.k=null;")
+def r(a,b,n=1):
+    global s; assert s.count(a)==n,(s.count(a),a[:110]); s=s.replace(a,b)
+# how many asks are done, and how many different ones: for show, counted every eighth look
+r("const uni=ASK_RG>1?new Set():null;","const shw=(askLook&7)===1||tEv.aDone===undefined, uni=ASK_RG>1&&shw?new Set():null;")
+r("for(let k=0;k<E;k++) if(askOn[Bk+k]&&c[k]>=0.1*al){ D++;","if(shw)for(let k=0;k<E;k++) if(askOn[Bk+k]&&c[k]>=0.1*al){ D++;")
+r("E.aDone=D;","if(shw)E.aDone=D;")
 open(sys.argv[2],'w').write(s)
