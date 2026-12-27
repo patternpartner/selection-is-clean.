@@ -1,0 +1,3 @@
+xB.html B-L5-u0.json restored 1604 errs 0 generation 13798.2 length 42711 alive 1697 holds 6805.1 world 32ac9bf74e0c circuits 658566e6fa3c held 909d4ed69b90 asks 67471766bbef
+xB2.html B-L5-u0.json restored 1604 errs 0 generation 13798.2 length 42711 alive 1697 holds 6805.1 world 32ac9bf74e0c circuits 658566e6fa3c held 909d4ed69b90 asks 67471766bbef
+(u1: samecheck.js crashed before comparing, RangeError: Invalid string length in JSON.stringify of the state, the checker's limit at 12 inputs)
