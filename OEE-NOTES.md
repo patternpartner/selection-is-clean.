@@ -37062,3 +37062,24 @@ Above in 6 of 6. Levels at leg 5 (1 h 45): common 1.37x and 1.28x, kinds 1.62x i
 - **Seen in the picture, not in any count** (`out-733/ship.png`): the status line read "-26499960 functions found". The page added the counts with `|0`, and a grown phone field is past two billion. Fixed in `index.html`; the engine's own count and its save were right.
 - **Not shown:** past 105 minutes at this pace (#836 carries N15 to leg 12). The largest ask save was 3.5 MB gzipped after five legs; a night will need that looked at.
 - Acceptance: substrate 900, 40 and `FOUND=0` 264/0 each; noerror, pop, codec, roundtrip ok; smoke 71 of 73 (reach-test's coincidence row fails on `main` too; `collective-test`'s returnPathIsATrickle failed inside the suite, 3 of 3 alone).
+
+## #734 (design; registered, running): SKILLS STOPPED GETTING HARDER AT TWELVE INPUTS
+
+**A correction to #733's reading.** I had read "harder ones" off the mean grade. A simulated night of #733's world (`ask-sim.js`, BURST=45, 1,530 ticks a leg, 18 legs, u0) says what that was:
+- how many skills a creature holds grows by about 2,400 a leg with no bend (24,700 to 67,600), and so do the new kinds made in common (29,000, 53,000, 77,600, 101,900 at legs 0, 6, 12, 18);
+- but the mean grade of what is mastered levels off: 304 at the start, then 371, 395, 413 at legs 7, 12, 18. Within any one number of inputs it does not move. All of the rise was skills moving to twelve inputs, and twelve was a ceiling I set in #731.
+
+**What one skill rests on** (the instructions its answer depends on, `cone.js`, median): 830, 4,700, 11,600, 30,300 from #729's start to the end of that night, 10,000 NANDs deep. Not a measure of difficulty (#705: length read off a program rises by drift). It is written here so that nobody takes it for one.
+
+**Sixteen inputs, made affordable.** A word at sixteen inputs is 2,048 numbers, not 128. Every step below was checked to leave the circuits, the lists and the save the same to the last bit, at twelve inputs with and without WebAssembly and at sixteen:
+- NAND, equality and the key of a wide word in a WebAssembly module written out by hand in the engine (3.5-5x faster; the plain loops stand beside it where there is none);
+- registers kept at one block in eight and run again from there when needed (a tenth of the memory);
+- the pool of circuit ends keeps one word a place, not sixteen; a grade is worked out on as many words as say it all, for a function and its opposite at once; a circuit's last block is short, since that is where a copy differs;
+- the drawing of an organism reads what its blocks already know and runs nothing (at sixteen inputs it would have cost half a second each time).
+Cost with grown circuits (188,000 instructions): 6.0% of a tick before, 4.7% at twelve inputs now, 8.9% at sixteen.
+
+**The forecast (circuits alone, u0):** the same number of skills (55,745 a creature at leg 13 against 55,505), nothing lost of the old ones, new kinds gained 1.50x at leg 6, and the mean grade of what is mastered 460, 1,190, 1,860, 2,440, 3,507 at legs 1, 3, 5, 7, 14, still rising.
+
+**No ceiling at all, tried again and refused again** (`win2.py`: whole tables to twelve inputs, then for each later input one table of twelve, itself and eleven drawn from before it). It opens inputs for as long as it runs at a fixed cost an input, and grows slower: 1,500-1,900 skills a leg against 2,400, and 0.8x the new kinds. A function of twenty inputs, looked at with eight of them held still, mostly looks like something known already. So whole tables, and sixteen is where they end.
+
+**`ask-kinds.js` reads a grown save in under a minute** where `ask-read.js` took 5 to 20, with the same figures (the measuring session checked two saves it had not seen). It works by blocks: each shared piece of circuit is run once, whoever carries it.
