@@ -8,7 +8,7 @@ for a in A B; do eval C=\$C$a E=\$E$a; P=$H/$a
 done
 # renderer memory per arm, 1,200 s into the leg (largest renderer and the sum of the arm's chromium RSS, MB)
 ( sleep 1200; for a in A B; do eval p=\$PID$a; d=$p; q=$p; while [ -n "$q" ]; do q=$(for x in $q; do pgrep -P $x; done); d="$d $q"; done; ps -o rss=,args= -p $(echo $d | tr ' ' ,) 2>/dev/null | awk -v a=$a -v L=$L '/chrom/{s+=$1; if(/type=renderer/&&$1>m)m=$1} END{printf "%s leg %s renderer max %.0f MB, chromium sum %.0f MB\n",a,L,m/1024,s/1024}'; done >> $O/mem20.txt ) &
-[ "$L" = 5 ] && { : > $O/mem.txt; bash lab/port/out-733/mem.sh $O/mem.txt 21 & }
+{ M=$O/mem-leg$L.txt; [ "$L" = 5 ] && M=$O/mem.txt; : > $M; bash lab/port/out-733/mem.sh $M 21 & }
 wait $PIDA $PIDB; sleep 5
 for a in A B; do rm -rf /home/user/n737/xprof; cp -a $H/$a/prof $H/xprof; PROFILE=$H/xprof PORT=8971 OUT=$H/$a-L$L unshare -n python3 lab/port/own-net.py node lab/port/out-681/extract.js > $T/x$a.log 2>&1; done
 cp $T/?-leg$L.jsonl $T/?-leg$L.log $O/; echo done > $O/leg$L.done
