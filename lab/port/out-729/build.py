@@ -1,4 +1,4 @@
-# #729: python3 build.py in(out-727/x-C = out-728/x-A.html) outA outB   the engine with circ.js; B: 16 words, 0.3 errors a copy, asks under a quarter of noise [NMAX: inputs a circuit may open, both arms]
+# #729: python3 build.py in(out-727/x-C = out-728/x-A.html) outA outB   the engine with circ.js; B: 16 words, 0.3 errors a copy, asks under a quarter of noise, every new instruction with its OUT, 1,024 places kept open, the ablest of 200 a parent, 65,504 places a region [NMAX: inputs a circuit may open, both arms]
 import sys,os,subprocess
 H=os.path.dirname(os.path.abspath(__file__)); i,a,b=sys.argv[1:4]; nm=sys.argv[4] if len(sys.argv)>4 else '8'
 subprocess.check_call(['python3',H+'/../out-728/keys.py',i,a,H+'/circ.js']); s=open(a).read()
@@ -11,4 +11,6 @@ r("for(let k=0;k<8;k++)r[d*8+k]=~(r[s*8+k]&r[t*8+k]); last[d]=q;","for(let k=0;k
 r("const v=((x>>8)&7)*8; for(let k=0;k<8;k++)r[d*8+k]=aIn[v+k];","const v=((x>>8)&15)%askNI*w; for(let k=0;k<w;k++)r[d*w+k]=aIn[v+k];")
 r("for(let k=0;k<8;k++)r[d*8+k]=r[s*8+k];","for(let k=0;k<w;k++)r[d*w+k]=r[s*w+k];"); r("askAt[G].get(aKey(r,d*8))","askAt[G].get(aKey(r,d*w,w))")
 r("__tk('__TASK_ASKNMAX',8)","__tk('__TASK_ASKNMAX',%s)"%nm); open(a,'w').write(s)
-r("__tk('__TASK_ASKREG',4)","__tk('__TASK_ASKREG',16)",s.count("__tk('__TASK_ASKREG',4)")); r("__tk('__TASK_ASKERR',0)","__tk('__TASK_ASKERR',.3)"); r("__tk('__TASK_ASKNOISE',2)","__tk('__TASK_ASKNOISE',4)"); open(b,'w').write(s)
+r("__tk('__TASK_ASKREG',4)","__tk('__TASK_ASKREG',16)",s.count("__tk('__TASK_ASKREG',4)")); r("__tk('__TASK_ASKERR',0)","__tk('__TASK_ASKERR',.3)"); r("__tk('__TASK_ASKNOISE',2)","__tk('__TASK_ASKNOISE',4)"); 
+for k,x,y in (('PAIR',500,1000),('OPEN',256,1024),('SEX',60,200),('LIST',32768,65504)): r("__tk('__TASK_ASK%s',%d)"%(k,x),"__tk('__TASK_ASK%s',%d)"%(k,y),s.count("__tk('__TASK_ASK%s',%d)"%(k,x)))
+open(b,'w').write(s)
