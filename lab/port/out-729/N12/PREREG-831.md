@@ -12,3 +12,6 @@ Registered 27 Dec 2026 06:20 UTC before leg 6. Design and rule are the engine se
 - Guards at leg 12: starting lists >= 0.9, near-noise share <= 10%, variety >= 100, cost <= 5% of a tick, renderer <= A + 1 GB,
   ask save <= 1.5 MB gz.
 - Reported per leg 5-12: skills, sCoreQ, sOwnQ, mean grade of skills, length, share of skills needing 6+, 7+, 8 inputs.
+- EARLY GAIN (engine session's pick, 06:20 UTC, before any leg past 5 was read): (ii). Summed over the three universes, B's
+  sCoreQ gain from the common start (N11's A-L5 saves, the same for both arms) to leg 5, divided by 5, times 2, against B's
+  sCoreQ gain from leg 10 to leg 12. H1's second clause holds if the second is at least half the first.
