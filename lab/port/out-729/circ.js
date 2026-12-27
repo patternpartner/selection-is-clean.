@@ -61,8 +61,8 @@ function askFill(L){ askPc=0; if(L.length===0)return; const r=aReg, S=ASK_REG*as
     for(let q=f, rec=p.length-n;k<B.length;k++)for(const x of B[k].o){ askStep(x); if(q>=rec)askPr.set(r,(askPc*ASK_TAIL+q-rec)*S); q++; } askPn[askPc++]=n; } }
 function askStep(x){ const r=aReg, W=askOW, op=x&15, d=((x>>4)&ARM)*W, s=((x>>8)&ARM)*W; if(op===1){ const t=((x>>12)&ARM)*W; for(let k=0;k<W;k++)r[d+k]=~(r[s+k]&r[t+k]); } else if(op===0){ const f=((x>>8)&15)%askNI*W; for(let k=0;k<W;k++)r[d+k]=aIn[f+k]; } else if(op===2){ for(let k=0;k<W;k++)r[d+k]=r[s+k]; } }
 function askNear(g){ let bz=0; if(askPc===0)return 0; const W=askOW; for(let q=0;q<ASK_NEARK;q++){ const z=(aR()*askPc)|0, o=(z*ASK_TAIL+((aR()*askPn[z])|0))*ASK_REG*W, u=(aR()*ASK_REG)|0, w=(aR()*ASK_REG)|0; if(u===w)continue; for(let k=0;k<W;k++)aTmp[k]=~(askPr[o+u*W+k]&askPr[o+w*W+k]); const y=aKey(aTmp,0,W); if(askKnown[g].has(y))continue; const h=askHard(); if(h>bz){ bz=h; askBw.set(aTmp); askBk=y; askBm=askM; } } return bz; }   /* the grade of the ask found, 0 for none; its key and span in askBk, askBm */
-let askBk=0, askBm=0, askFree=0; function askAdd(gr,g){ const B=g*ASK_M; let k=askFree; while(k<ASK_M&&askOn[B+k])k++; askFree=k; if(k===ASK_M){ k=-1; for(let q=0;q<ASK_M;q++) if(askMast[B+q]>0&&(k<0||askMast[B+q]<askMast[B+k]))k=q; if(k<0)return false; askAt[g].delete(askKy[B+k]); }   /* full: the oldest mastered ask makes room */
-  askPut(B+k,askBk,gr,askBm,0,askLook); askAt[g].set(askBk,k); askDirty[g]=true; askKnown[g].add(askBk); return true; }
+let askBk=0, askBm=0, askFree=0; function askAdd(gr,g){ const B=g*ASK_M; let k=askFree; while(k<ASK_M&&askOn[B+k])k++; askFree=k; if(k===ASK_M){ k=-1; for(let q=0;q<ASK_M;q++) if(askMast[B+q]>0&&(k<0||askMast[B+q]<askMast[B+k]))k=q; if(k<0)return false; askFull=true; askAt[g].delete(askKy[B+k]); }   /* full: the oldest mastered ask makes room */
+  askPut(B+k,askBk,gr,askBm,0,askLook); askAt[g].set(askBk,k); askDirty[g]=true; askKnown[g].add(askBk); askCame.push(k); return true; }
 function askPut(K,key,gr,sp,mast,born){ askKy[K]=key; askGr[K]=gr; askSp[K]=sp; askOn[K]=1; askMast[K]=mast; askBorn[K]=born; const f=((K%ASK_M)>>5)+1; if(f>askHi)askHi=f; }
 function askSpot(n){ return n>ASK_TAIL?n-((aR()*(ASK_TAIL+1))|0):(aR()*(n+1))|0; }   /* #720: new instructions go in among a circuit's last places, where they stand on everything before them and break nothing */
 const ASK_LQ=Math.log(1-ASK_MU), ASK_ERR=__tk('__TASK_ASKERR',0);
@@ -81,13 +81,21 @@ let askDebt=0; function askTeach(b,m){ if(ASK_PACE<=1||m<1)return; askDebt+=b*(A
   aGen[i]=aGen[pa]+1; const q=askMut(aProg[pa]); aProg[i]=q; if(q===aProg[pa])askCopy(i,pa); else askEval(i); } }
 const rAll=new Int32Array(ASK_ON?CAP:0);
 function askMove(w,r){ aGen[w]=aGen[r]; aRg[w]=aRg[r]; aProg[w]=aProg[r]; aProg[r]=null; askCopy(w,r); }
+/* #729: THE SAME LOOK FOR LESS. How many of a region do each thing is counted for 32 at once, in binary, one word a digit (askCount); and when a list changes a creature's row is put right where it changed: what was dropped is taken off (askDrop), and what is new is looked for in
+   each block once (askNews). Only a full list, which gives a mastered place away, has every circuit read again */
+const askGone=[], askCame=[]; let askFull=false;
+function askCount(L,c){ const D=12, P=new Int32Array(askHi*D); for(const i of L)for(let f=0, b=i*ASK_FW, j0=0;f<askHi;f++,j0+=D){ let v=aCan[b+f]|0, j=j0; while(v!==0){ const t=P[j]; P[j]=t^v; v&=t; j++; } } for(let f=0;f<askHi;f++)for(let d=0;d<D;d++){ let v=P[f*D+d]; while(v!==0){ const t=v&-v; c[f*32+31-Math.clz32(t)]+=1<<d; v^=t; } } }
+function askDrop(L,Bk){ for(const k of askGone){ const f=k>>5, m=1<<(k&31), z=askGr[Bk+k]; for(const i of L){ const q=i*ASK_FW+f; if((aCan[q]&m)!==0){ aCan[q]&=~m; aSum[i]-=z; aN[i]--; } } } }
+function askNews(L,g){ if(askFull){ const same=new Map(); for(const i of L){ const f=same.get(aProg[i]); if(f===undefined){ askEval(i); same.set(aProg[i],i); } else askCopy(i,f); } return; }
+  if(askCame.length===0)return; if(askDirty[g])askTable(g); const V=askVer[g], lb=g*ASK_M, is=new Uint8Array(ASK_M), none=[]; for(const k of askCame)is[k]=1; const got=new Map();
+  for(const i of L){ const p=aProg[i]; if(p===null)continue; const b=i*ASK_FW; for(const z of p.b!==undefined?p.b:askChunk(p)){ let w=got.get(z); if(w===undefined){ const H=z.v===V?z.h:askHits(z,g); w=none; for(let q=0;q<H.length;q++) if(is[H[q]]!==0){ if(w===none)w=[]; w.push(H[q]); } got.set(z,w); } for(let q=0;q<w.length;q++){ const k=w[q], f=b+(k>>5), m=1<<(k&31); if((aCan[f]&m)===0){ aCan[f]|=m; aSum[i]+=askGr[lb+k]; aN[i]++; } } } } }
 function askGrow(){ if(!askInit){ askInit=true; let h=0; for(let i=0;i<N;i++) if(palive[i])h=(Math.imul(h,31)+((px[i]*64)|0)+((py[i]*4096)|0))|0; askS=h||1; askBare(); askCutNow(); for(let i=0;i<N;i++) if(palive[i]&&aProg[i]===null){ aProg[i]=ASK_F0; aRg[i]=askRgAt(px[i],py[i]); } }
   else askCutNow();
   askLook++; let H=0, L=0, S=0, D=0, tot=0, most=0; const uni=ASK_RG>1?new Set():null;
-  for(let g=0;g<ASK_RG;g++){ const Bk=g*ASK_M, near=[]; for(let i=0;i<N;i++) if(palive[i]&&aRg[i]===g)near.push(i); const al=near.length, E=askHi*32, c=new Int32Array(E); for(const i of near)for(let f=0, b=i*ASK_FW;f<askHi;f++){ let v=aCan[b+f]; while(v!==0){ const t=v&-v; c[f*32+31-Math.clz32(t)]++; v^=t; } }
-    let open=0, made=false; for(let k=0;k<E;k++){ const K=Bk+k; if(!askOn[K]||askMast[K]!==0)continue; if(c[k]>=0.1*al&&al>=50)askMast[K]=++askN; else if(ASK_OLD>0&&askLook-askBorn[K]>ASK_OLD){ const y=askKy[K]; askOn[K]=0; askAt[g].delete(y); askKnown[g].delete(y); askDirty[g]=made=true; } else open++; }
-    if(open<ASK_OPEN){ askFree=0; askFill(near); for(let t=0;t<400&&open<ASK_OPEN&&al>0;t++){ const z=askNear(g); if(z>0&&askAdd(z,g)){ open++; made=true; } } }
-    if(made){ const same=new Map(); for(const i of near){ const f=same.get(aProg[i]); if(f===undefined){ askEval(i); same.set(aProg[i],i); } else askCopy(i,f); } }   /* #724: one circuit, one run */
+  for(let g=0;g<ASK_RG;g++){ const Bk=g*ASK_M, near=[]; for(let i=0;i<N;i++) if(palive[i]&&aRg[i]===g)near.push(i); const al=near.length, E=askHi*32, c=new Int32Array(E); askCount(near,c);
+    let open=0, made=false; askGone.length=askCame.length=0; askFull=false; for(let k=0;k<E;k++){ const K=Bk+k; if(!askOn[K]||askMast[K]!==0)continue; if(c[k]>=0.1*al&&al>=50)askMast[K]=++askN; else if(ASK_OLD>0&&askLook-askBorn[K]>ASK_OLD){ const y=askKy[K]; askGone.push(k); askOn[K]=0; askAt[g].delete(y); askKnown[g].delete(y); askDirty[g]=made=true; } else open++; }
+    askDrop(near,Bk); if(open<ASK_OPEN){ askFree=0; askFill(near); for(let t=0;t<400&&open<ASK_OPEN&&al>0;t++){ const z=askNear(g); if(z>0&&askAdd(z,g)){ open++; made=true; } } }
+    if(made)askNews(near,g);
     let best=-1; for(const i of near){ H+=aN[i]; S+=aSum[i]; if(aProg[i]!==null)L+=aProg[i].length; if(best<0||aSum[i]>aSum[best])best=i; } for(let k=0;k<E;k++) if(askOn[Bk+k]&&c[k]>=0.1*al){ D++; if(uni!==null&&al>=50)uni.add(askKy[Bk+k]); }
     if(ASK_SEED&&al>=50&&best>=0&&aN[best]>0){ askSeed[g]=aProg[best]; askSeedG[g]=aGen[best]; } tot+=al; if(best>=0&&aN[best]>most)most=aN[best]; }
   if(askNI<ASK_NMAX&&askN>=200){ let n=0; for(let K=0;K<ASK_MM;K++) if(askOn[K]&&askMast[K]>askN-200&&askSp[K]>=askNI)n++; if(n>=ASK_OPENQ*200)askWide(askNI+1); }
