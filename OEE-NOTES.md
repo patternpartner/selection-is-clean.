@@ -36996,3 +36996,21 @@ Registration `lab/port/out-731/N13/PREREG-833.md` (engine session's rule). Legs 
 - **u0's twelfth input**: functions in the core needing input 12 went 11 at leg 5 -> 1,555 at leg 12 (collective 4,532 -> 11,783; u1 474 -> 2,675). All three universes now use every input.
 - Cost at 12 (ask-cost.js): xB2 2.05 / 2.45 / 3.62% of a tick, A 1.36 / 2.16 / 3.08%. Ask save gz B 0.81 / 1.36 / 1.99 MB, A 0.73 / 1.19 / 1.71 (1.16x). Renderer B over A at 1,200 s: +411, +365, +195, +272, +451, +699, +472 MB over legs 6-12 (peak 2,046 MB at leg 11).
 One pair, 12 legs (4.2 hours) from N12's B. #731 stays shipped by its own rule.
+
+## #731 SHIPPED in the phone world (`TASK_ASKNMAX` 12, `TASK_ASKPIN` 100, `TASK_ASKPAYN` 1): circuits open their own inputs, to twelve
+#728 tried this with four words of working memory and only one universe in three gained (#829). With #729's sixteen it was a question again, and #729 itself stood in the way: it had made every inserted instruction a NAND with its OUT, so nothing ever loaded a new input (one function in common used the ninth after three simulated legs). Now one inserted NAND in ten brings a bare input into the word it reads; and an ask of nine inputs or more pays what one of eight as far from a coin flip pays, because a grade is larger for a wide function by nature and creatures were letting ten old skills go for one new one (0.93 of the starting lists; now 1.00).
+**The ruler: KINDS** (`sKinds` in `ask-read.js`). Neither a grade nor a plain count compares worlds of different width. A kind is what does not change when inputs are renamed or turned over or the answer is. The measuring session, asked to break it: `x9 ? f : g` with f and g known is a new kind made of old parts. So line 1b counts kinds that are not such a SPLICE by any input, in both arms.
+Two pooled pairs (F21, N13), both arms from one saved field each, five legs, read once (`out-731/decision.txt`):
+- KINDS **1.73x** (2.05, 1.47), 6 of 6; not counting splices **3.68x** (5.04, 2.68), 6 of 6. A third to 71% of B's kinds need a ninth input or more (5 of 6 at a third).
+- Skills made in common 1.14x, held 1.13x, the starting lists 1.00x. The same circuits with the new inputs held still: 0.98x. Near noise 0.3-3.8% of the grade; variety 296-394.
+- Memory +180-280 MB a page; the ask save 1.1x.
+- **Cost failed as run** (3.2-5.3% of a tick, 5 allowed in each) and came off first, as registered: a child starts from what its parent's first blocks do, so only what changed is read (`speed.py`). The same world by `samecheck` on three saves, 2.1-3.8%.
+- **What it costs in kind:** fewer NEW narrow things (kinds of a grade of 58 at most 0.74x, 0 of 6 above). What is new is wide; the old is kept.
+- N13 alone fails lines 1 and 2 (its u0 hardly uses the twelfth input). The rule pools, and was written to.
+In ask-sim it does not bend: 1,600 skills a creature a leg from the first simulated leg to the twenty-fourth, KINDS 1.92x / 2.50x / 3.18x at 3 / 6 / 12 legs.
+Engine sha1 f14fbcc1df77, blob 96f7130863c8. The four digests are unchanged. `TASK_ASKNMAX=8 TASK_ASKPIN=0 TASK_ASKPAYN=0` restores the circuits before, bit for bit.
+**Not shown:** past 105 minutes in a field. Twelve is the engine's ceiling, not the world's.
+Acceptance: substrate at 900, 40 and `FOUND=0` 264/0 each; noerror, pop, codec, roundtrip ok; smoke 69 of 73 (reach-test's coincidence row fails on `main` too; pool, layers and mind failed on timing rows while readings of mine were still running beside them, and passed alone: 28/0, 49/0, 14/14). A field of grown wide organisms: `out-731/ship.png`.
+
+## #732 (design only): no ceiling on what a circuit can sense; not pursued
+A whole table doubles with every input. `out-732/win.py` knows a function by what it says in a fixed set of situations, eight words more an input, and 34 inputs opened in 24 simulated legs at the cost of eight whole ones. It grew slower and simpler (36,000 skills a creature against 43,000 at leg 24; mean grade of what a leg adds 15 against 34), and twelve whole inputs had not bent by then. Kept for the day twelve binds.
