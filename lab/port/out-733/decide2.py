@@ -8,9 +8,10 @@ for d in D:
     assert len(T)==9,(d,sorted(T)); P.append(T)
 ok=[]; gm=lambda r:math.exp(sum(map(math.log,r))/len(r))
 def gain(n,k,need):
-    r=[sum(p['B',u][k]-p['S',u][k] for u in U)/sum(p['A',u][k]-p['S',u][k] for u in U) for p in P]; up=[(p['B',u][k]-p['S',u][k])/(p['A',u][k]-p['S',u][k]) for p in P for u in U]; lv=gm([sum(p['B',u][k] for u in U)/sum(p['A',u][k] for u in U) for p in P]); g=gm(r) if min(r)>0 else 0
-    if need: ok.append(g>=need and min(up)>1)
-    print(('HOLDS' if ok[-1] else 'FAILS') if need else '     ',n,k,'GAINED %.3f'%g,'(needs %.2f)'%need if need else '(reported)','pairs',' '.join('%.2f'%x for x in r),'|',' '.join('%.2f'%x for x in up),'| level %.3f'%lv)
+    G=lambda p,a,u:p[a,u][k]-p['S',u][k]; q=lambda b,a:0.01 if b<=0 else 4. if a<=0 else max(.01,min(4.,b/a))   # a ratio of gains, held between .01 and 4: an arm that hardly gained cannot carry the mean
+    r=[q(sum(G(p,'B',u) for u in U),sum(G(p,'A',u) for u in U)) for p in P]; up=[(G(p,'B',u),G(p,'A',u)) for p in P for u in U]; lv=gm([sum(p['B',u][k] for u in U)/sum(p['A',u][k] for u in U) for p in P]); g=gm(r)
+    if need: ok.append(g>=need and all(b>0 and b>a for b,a in up))
+    print(('HOLDS' if ok[-1] else 'FAILS') if need else '     ',n,k,'GAINED %.3f'%g,'(needs %.2f)'%need if need else '(reported)','pairs',' '.join('%.2f'%x for x in r),'| B/A gained',' '.join('%d/%d'%x for x in up),'| level %.3f'%lv)
 def each(name,f,test,k):
     v=[f(p['B',u]) for p in P for u in U]; n=sum(test(x) for x in v); ok.append(n>=k*len(v)/6); print('HOLDS' if ok[-1] else 'FAILS',name,n,'of',len(v),' '.join('%.3g'%x for x in v))
 for n,k in(('1','common'),('1','skills'),('2','kindsNew'),('3','coreQN')): gain(n,k,1.75)
