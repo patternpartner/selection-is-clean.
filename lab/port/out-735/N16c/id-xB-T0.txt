@@ -1,0 +1,3 @@
+xB.html B-L12-u0.json THE SAME 
+ before {"n":1665,"inputs":16,"held":58632.9,"skills":"a35e553f0d79","shown":"4678c8dd206e"} 
+ after  {"n":1665,"inputs":16,"held":58632.9,"skills":"a35e553f0d79","shown":"4678c8dd206e"}
