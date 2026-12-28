@@ -10,3 +10,8 @@ of the candidates not known yet 12.0, 5.9 and 2.2% are refused, and not one refu
 - At least 8 of the 12 lines of an arm climb: a circuit-level game is designed for the engine, in that arm's shape (HOF 0 if both).
 - 4 to 7: skill comes by luck at this size; one more look, 1,000 players on the same seeds, and no third.
 - Fewer than 4: the game is closed at this horizon too.
+
+**The reading (28 Dec, 04:40 UTC, all twelve runs in; `read.py`): 0 of 12 lines climb with an archive of old opponents (HOF .5) and 0 of 12 without: CLOSED, no game between circuits is designed.**
+With an archive a line's late record against strangers is 0.52-0.62 (0.65 needed), without one 0.48-0.59; against the other line's players of the middle of the run it is 0.32-0.58 and 0.38-0.63, on both sides of a coin toss. Programs filled their allowance of 400 instructions in every line, and that bought nothing.
+What an archive does is keep a line slightly better than a stranger; it does not make it go on getting better. With #694 (a creature-level game, 1,500 generations: memorising) this is the second refusal of matching pennies, now at 6,000 generations with long programs.
+One thing the runs did that the rule did not foresee: my first batch was stopped at the 30-minute limit after four of twelve. I read the archive arm when all of ITS runs were in and the other arm's were still running; nothing was changed after that look.
