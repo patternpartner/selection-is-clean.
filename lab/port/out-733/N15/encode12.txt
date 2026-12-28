@@ -1,0 +1,4 @@
+A-L12-collective.json xA.html encode ms 1032 1021 959 gzip ms 491 473 472 chars 20630373 gz 7332552
+A-L12-u0.json xA.html encode ms 712 646 639 gzip ms 262 273 283 chars 17829695 gz 4933364
+B-L12-collective.json xD.html encode ms 1680 1576 1544 gzip ms 557 556 561 chars 24334486 gz 8367403
+B-L12-u0.json xD.html encode ms 951 918 894 gzip ms 331 330 328 chars 20266839 gz 5943025

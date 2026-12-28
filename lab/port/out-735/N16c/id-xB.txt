@@ -1,0 +1,3 @@
+xB.html B-L12-u0.json DIFFERENT 
+ before {"n":1650,"inputs":16,"held":59213.9,"skills":"3c401766eb4b","shown":"c5f2b23bf990"} 
+ after  {"n":1650,"inputs":8,"held":0,"skills":"623bfef5fbe8","shown":"947f9645a867"}
