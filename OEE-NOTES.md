@@ -37083,3 +37083,35 @@ Cost with grown circuits (188,000 instructions): 6.0% of a tick before, 4.7% at 
 **No ceiling at all, tried again and refused again** (`win2.py`: whole tables to twelve inputs, then for each later input one table of twelve, itself and eleven drawn from before it). It opens inputs for as long as it runs at a fixed cost an input, and grows slower: 1,500-1,900 skills a leg against 2,400, and 0.8x the new kinds. A function of twenty inputs, looked at with eight of them held still, mostly looks like something known already. So whole tables, and sixteen is where they end.
 
 **`ask-kinds.js` reads a grown save in under a minute** where `ask-read.js` took 5 to 20, with the same figures (the measuring session checked two saves it had not seen). It works by blocks: each shared piece of circuit is run once, whoever carries it.
+
+### #734, the first set's ruling (27 Dec, 23:55 UTC): HELD, on the page's memory
+F24 and N16 (#837), five legs each, what was gained since the common start, sixteen inputs over twelve:
+
+| | F24 | N16 |
+|---|---|---|
+| new kinds of skill | 1.38 | 1.40 |
+| the same, a half known by its kind counted as known | 1.47 | 1.51 |
+| their grades, as a share of noise at their own width | 1.17 | 1.19 |
+| functions made in common | 0.96 | 0.97 |
+| skills a creature holds | 0.98 | 0.99 |
+| skills held of the starting lists (a level) | 1.00 | 1.00 |
+| new kinds that need twelve inputs or fewer | 0.11 | 0.14 |
+
+All six universes opened all sixteen inputs. Every line on the circuits held. **What it is: wider, not harder.** The mean grade at each number of inputs is the same in both arms, a little lower at 13 to 16, and new narrow kinds almost stop.
+**The page line failed on both pairs.** For about a minute after a reload the page stood 2.0 and 2.8 GB over today's (700 MB allowed), level afterwards. I read F24, did not see it, and wrote "every line holds" in the commit; the measuring session called it on N16 and it was in my file too. **Read every registered line before writing that they hold, above all the one that is not in the summary table.**
+
+## #735: a reload that does not swell, and a smaller save (the world bit for bit the same)
+**Why it swelled.** A reload runs every circuit again, and each block's registers (128 KB at sixteen inputs) were written down until the next look thinned them: 1,162 MB for one grown universe. `lean.py` dropped them as it went (354 MB) and passed its three page runs (+531, +658, +553 MB), but the same loader with a new save format gave -360 and +804: **a peak swings by a gigabyte with when the browser clears up, and a pass near the line is not a pass to lean on.** `lean2.py` runs a circuit straight through and writes registers down only at the blocks that keep them, one in 32 at wide tables: 37 MB. The page then peaked 504, 145 and 509 MB UNDER today's, and stands level with it after three minutes (it was 230 over). The circuits' share of a tick rises half a point, to 9.1% at most.
+**The ruler.** A reading once a minute misses a peak of seconds (the measuring session's four reloads read +2.8, -0.2, +1.2, +2.2 GB on one engine). `mem2.sh` reads the kernel's own high-water mark. The old engine was run first to show that it sees the fault: +2,900.
+**The save (v 4).** Keys were two fifths of a grown save's asks, and 53 random bits do not compress. Nearly every ask on a list is shown by a living circuit, and the circuits are in the save: so an ask is now the number of its function in the order the saved circuits first show it. 5.06 MB to 3.46 for the largest universe, 0.14 s more a save. A checksum over every key in its place (the measuring session's demand, after looking for saves that could load wrongly in silence) refuses a list that does not add up; tested by spoiling one digit. State the same at every load and save (`state.js`), THE SAME in a fresh process. An engine before this one starts the lists again on such a save; `ask-read.js` reads v 3 only, `ask-kinds.js` both.
+
+## #736: IT IS SELECTION: with donors drawn at random nothing is learned
+Today's engine, circuits alone, three grown universes, five legs (`out-736`, registered first). A donor is the ablest of 200 as shipped, or one drawn at random: the same births, copies, errors and lists.
+
+| gained since the start | ablest | random | share |
+|---|---|---|---|
+| skills a creature holds | +35,462 | -3,495 | -0.10 |
+| functions made in common | 165,161 | 43,499 | 0.26 |
+| new kinds | 59,567 | 13,495 | 0.23 |
+
+Under the registered 0.25 on both deciding lines: the growth is selected. With nobody chosen a creature LOSES skills, the old ones too (0.96 of the starting lists, against 1.00). The 0.23 is what comes and goes by itself in circuits that are copied with errors: a new kind counts when a tenth of a universe shows it, and a lineage that spreads by chance brings its own. **So of a count of new kinds here about a fifth is turnover and not learning; skills held has none.** Simulated circuits, not a field; one draw of the errors in each universe.
