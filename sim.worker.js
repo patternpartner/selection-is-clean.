@@ -260,7 +260,7 @@ const BRIDGE =
     'for(var i=0;i<N;i++){if(!palive[i])continue;alive++;' +
       'if(tRE[i]>=e-1&&tRT[i]>=0)r[tRT[i]]=(r[tRT[i]]|0)+1;' +
       'var pe=tPE[i];if((pe!==e&&pe!==e-1)||tLastE[i]!==pe)continue;var K=tLastK[i];if(K<0)continue;paid++;' +
-      'var o=f[K];if(!o)o=f[K]={n:0,w:tLast[i]>>>0,x:0,rd:0,cur:0};o.n++;o.x+=px[i];if(tRE[i]===pe)o.rd++;if(pe===e)o.cur++;}' +
+      'var o=f[K];if(!o)o=f[K]={n:0,w:(typeof tLastW==="function"?tLastW(i):tLast[i]>>>0),x:0,rd:0,cur:0};o.n++;o.x+=px[i];if(tRE[i]===pe)o.rd++;if(pe===e)o.cur++;}' +
     'var v=Object.keys(f).map(function(k){var o=f[k];return [+k,o.n,o.w,+(o.x/o.n/W).toFixed(3),(typeof TASK_SZ!=="undefined"?TASK_SZ:TASK_SZ4)[+k],+(o.rd/o.n).toFixed(2)];})' +
       '.sort(function(a,b){return b[1]-a[1];}).slice(0,8);' +
     'var h=Object.keys(r).map(function(k){return [+k,r[k],(typeof TASK_SZ!=="undefined"?TASK_SZ:TASK_SZ4)[+k]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,3);' +
