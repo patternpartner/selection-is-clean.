@@ -1,0 +1,2 @@
+# #737: the word world 8-10% cheaper a tick, the same world
+`fastw.py` on #735's engine: a word built on every output that nothing reads any more, the rebuild's order by counting, the refill's power looked up, the pending keys by their first 16 bits. ask-cost, 120 ticks from F24's B leg 5, three runs each, alternated, a digest running beside some: u0 338-365 ms to 311-333, u1 453-463 to 410-418; every new run under every old one. Same digest from founders at 8 inputs (4a94a4a9).
