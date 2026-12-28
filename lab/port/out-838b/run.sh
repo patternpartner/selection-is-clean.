@@ -8,7 +8,7 @@ rm -rf $H/xprof; cp -a $P/prof $H/xprof; PROFILE=$H/xprof PORT=8971 OUT=$H/B-L$L
 rm -rf $H/fp; cp -a $P/prof $H/fp; rm -f $H/fp/Singleton*; echo "== leg $L $(PROFILE=$H/fp PORT=8971 timeout 300 unshare -n python3 lab/port/own-net.py node lab/port/field-fpcheck.js 2>&1 | grep snapshots:)" >> $O/fpcheck.txt; rm -rf $H/fp
 python3 -c "
 m=0;r=[]
-for l in open("$T/mem-leg$L.txt"):
+for l in open('$T/mem-leg$L.txt'):
     w=l.split()
     if len(w)>=4 and w[1]=='0,1': m=max(m,int(w[3]))
 print('leg $L peak page (VmHWM, largest renderer) MB',m)" >> $O/peak.txt
