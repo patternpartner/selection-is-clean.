@@ -37091,3 +37091,66 @@ One pair. The ruling pools it with the engine session's F24.
 **#735's page set on N16's leg-12 profiles (`lab/port/out-735/N16c/`), xS 6949ef070db5 beside xA, run24c.sh with the kernel's high-water mark every 2 s, alone on the machine:** reload 1 peak A 3,612 B 3,281 (**-331**), reload 2 A 3,385 B 3,291 (**-94**); after 3 minutes B is 72-117 MB under A. xS's circuits at leg 12: 9.61 / 8.73 / 6.37% of a tick (line 10%). Identity on B-L12-u0, reload.js T=400: xS THE SAME (n 1,650, 16 inputs, held 59,213.9).
 **CORRECTED the same night: there is NO save fault in xB. It was the rig.** `reload.js` wrote its intermediate save to one fixed path, `/tmp/rl.json`, and I ran the xB and xS checks side by side, so xB's second load read xS's save: an instrumented copy logged that load as format v4, which xB rejects (askInit false, held 0). Alone, xB on the same save at T=400 is THE SAME; re-run with the race, it fails again, the same way. `reload.js` now writes `/tmp/rl-PID.json` (or `RLTMP`). The same race weakens the xC identity of #838's leg 6 and the first xS identity (both run in pairs); xS re-run alone at T=400: THE SAME. xS's margins on that load (`N16c/xS-load-margins.txt`): longest circuit string 1.05 M chars, the save 40.3 M chars, array buffers 226 MB after a v4 load against 938 MB after the v3 one. **Never run two reload.js at once on a fixed temp path; check any rig's temp files before running it in parallel.** What I first wrote: **A save fault in xB, found by that check:** the same reload.js on the same save with **xB** came back DIFFERENT: after 400 ticks, its own save reloaded in a fresh process with 8 inputs and held 0, the whole ask record lost. With T=0 (a save written straight after loading) xB is THE SAME; xA on A-L12-u0 at T=400 is THE SAME. So xB's save breaks somewhere just past leg 12's state, and xS's format (save4) does not. If xB had run on, a field reload would have restarted its circuits' lists. Not diagnosed.
 One pair, twelve legs.
+
+## #734 (design; registered, running): SKILLS STOPPED GETTING HARDER AT TWELVE INPUTS
+
+**A correction to #733's reading.** I had read "harder ones" off the mean grade. A simulated night of #733's world (`ask-sim.js`, BURST=45, 1,530 ticks a leg, 18 legs, u0) says what that was:
+- how many skills a creature holds grows by about 2,400 a leg with no bend (24,700 to 67,600), and so do the new kinds made in common (29,000, 53,000, 77,600, 101,900 at legs 0, 6, 12, 18);
+- but the mean grade of what is mastered levels off: 304 at the start, then 371, 395, 413 at legs 7, 12, 18. Within any one number of inputs it does not move. All of the rise was skills moving to twelve inputs, and twelve was a ceiling I set in #731.
+
+**What one skill rests on** (the instructions its answer depends on, `cone.js`, median): 830, 4,700, 11,600, 30,300 from #729's start to the end of that night, 10,000 NANDs deep. Not a measure of difficulty (#705: length read off a program rises by drift). It is written here so that nobody takes it for one.
+
+**Sixteen inputs, made affordable.** A word at sixteen inputs is 2,048 numbers, not 128. Every step below was checked to leave the circuits, the lists and the save the same to the last bit, at twelve inputs with and without WebAssembly and at sixteen:
+- NAND, equality and the key of a wide word in a WebAssembly module written out by hand in the engine (3.5-5x faster; the plain loops stand beside it where there is none);
+- registers kept at one block in eight and run again from there when needed (a tenth of the memory);
+- the pool of circuit ends keeps one word a place, not sixteen; a grade is worked out on as many words as say it all, for a function and its opposite at once; a circuit's last block is short, since that is where a copy differs;
+- the drawing of an organism reads what its blocks already know and runs nothing (at sixteen inputs it would have cost half a second each time).
+Cost with grown circuits (188,000 instructions): 6.0% of a tick before, 4.7% at twelve inputs now, 8.9% at sixteen.
+
+**The forecast (circuits alone, u0):** the same number of skills (55,745 a creature at leg 13 against 55,505), nothing lost of the old ones, new kinds gained 1.50x at leg 6, and the mean grade of what is mastered 460, 1,190, 1,860, 2,440, 3,507 at legs 1, 3, 5, 7, 14, still rising.
+
+**No ceiling at all, tried again and refused again** (`win2.py`: whole tables to twelve inputs, then for each later input one table of twelve, itself and eleven drawn from before it). It opens inputs for as long as it runs at a fixed cost an input, and grows slower: 1,500-1,900 skills a leg against 2,400, and 0.8x the new kinds. A function of twenty inputs, looked at with eight of them held still, mostly looks like something known already. So whole tables, and sixteen is where they end.
+
+**`ask-kinds.js` reads a grown save in under a minute** where `ask-read.js` took 5 to 20, with the same figures (the measuring session checked two saves it had not seen). It works by blocks: each shared piece of circuit is run once, whoever carries it.
+
+### #734, the first set's ruling (27 Dec, 23:55 UTC): HELD, on the page's memory
+F24 and N16 (#837), five legs each, what was gained since the common start, sixteen inputs over twelve:
+
+| | F24 | N16 |
+|---|---|---|
+| new kinds of skill | 1.38 | 1.40 |
+| the same, a half known by its kind counted as known | 1.47 | 1.51 |
+| their grades, as a share of noise at their own width | 1.17 | 1.19 |
+| functions made in common | 0.96 | 0.97 |
+| skills a creature holds | 0.98 | 0.99 |
+| skills held of the starting lists (a level) | 1.00 | 1.00 |
+| new kinds that need twelve inputs or fewer | 0.11 | 0.14 |
+
+All six universes opened all sixteen inputs. Every line on the circuits held. **What it is: wider, not harder.** The mean grade at each number of inputs is the same in both arms, a little lower at 13 to 16, and new narrow kinds almost stop.
+**The page line failed on both pairs.** For about a minute after a reload the page stood 2.0 and 2.8 GB over today's (700 MB allowed), level afterwards. I read F24, did not see it, and wrote "every line holds" in the commit; the measuring session called it on N16 and it was in my file too. **Read every registered line before writing that they hold, above all the one that is not in the summary table.**
+
+## #735: a reload that does not swell, and a smaller save (the world bit for bit the same)
+**Why it swelled.** A reload runs every circuit again, and each block's registers (128 KB at sixteen inputs) were written down until the next look thinned them: 1,162 MB for one grown universe. `lean.py` dropped them as it went (354 MB) and passed its three page runs (+531, +658, +553 MB), but the same loader with a new save format gave -360 and +804: **a peak swings by a gigabyte with when the browser clears up, and a pass near the line is not a pass to lean on.** `lean2.py` runs a circuit straight through and writes registers down only at the blocks that keep them, one in 32 at wide tables: 37 MB. The page then peaked 504, 145 and 509 MB UNDER today's, and stands level with it after three minutes (it was 230 over). The circuits' share of a tick rises half a point, to 9.1% at most.
+**The ruler.** A reading once a minute misses a peak of seconds (the measuring session's four reloads read +2.8, -0.2, +1.2, +2.2 GB on one engine). `mem2.sh` reads the kernel's own high-water mark. The old engine was run first to show that it sees the fault: +2,900.
+**The save (v 4).** Keys were two fifths of a grown save's asks, and 53 random bits do not compress. Nearly every ask on a list is shown by a living circuit, and the circuits are in the save: so an ask is now the number of its function in the order the saved circuits first show it. 5.06 MB to 3.46 for the largest universe, 0.14 s more a save. A checksum over every key in its place (the measuring session's demand, after looking for saves that could load wrongly in silence) refuses a list that does not add up; tested by spoiling one digit. State the same at every load and save (`state.js`), THE SAME in a fresh process. An engine before this one starts the lists again on such a save; `ask-read.js` reads v 3 only, `ask-kinds.js` both.
+
+## #736: IT IS SELECTION: with donors drawn at random nothing is learned
+Today's engine, circuits alone, three grown universes, five legs (`out-736`, registered first). A donor is the ablest of 200 as shipped, or one drawn at random: the same births, copies, errors and lists.
+
+| gained since the start | ablest | random | share |
+|---|---|---|---|
+| skills a creature holds | +35,462 | -3,495 | -0.10 |
+| functions made in common | 165,161 | 43,499 | 0.26 |
+| new kinds | 59,567 | 13,495 | 0.23 |
+
+Under the registered 0.25 on both deciding lines: the growth is selected. With nobody chosen a creature LOSES skills, the old ones too (0.96 of the starting lists, against 1.00). The 0.23 is what comes and goes by itself in circuits that are copied with errors: a new kind counts when a tenth of a universe shows it, and a lineage that spreads by chance brings its own. **So of a count of new kinds here about a fifth is turnover and not learning; skills held has none.** Simulated circuits, not a field; one draw of the errors in each universe.
+
+## #734-#737 SHIPPED, 28 Dec 2026: SIXTEEN INPUTS, A LEAN RELOAD, A SMALLER SAVE, A CHEAPER TICK
+**Engine** `out-737/xW.html`, sha1 74a219461dc3. Defaults: `TASK_ASKNMAX` 16 (was 12), `TASK_ASKOPENN` 2000 (was 200), `TASK_ASKSIMD` 1. `TASK_ASKNMAX=12 TASK_ASKOPENN=200` is the world before, circuit for circuit.
+**The rule, line by line.** F24 and N16 at leg 5, gained since the common start, B/A: kinds not counting splices 1.38 and 1.40 (needs 1.2), the strict count 1.47 and 1.51 (1.1), grade as a share of noise 1.17 and 1.19 (1.1), made in common 0.96 and 0.97 and held 0.98 and 0.99 (0.9), starting lists 1.00.
+Leg 12 (#838, gains over legs 6-12): 1.49, 1.60, 1.23, 1.02, 1.05, 1.00: the lead grew. The page: line 5 failed on the first engine (+2 to +4 GB on a reload); on xS five reloads of five stood UNDER today's peak (-504, -145, -509, -331, -94 MB; at most +700 allowed). Cost on N16's leg-12 fields 9.61, 8.73, 6.37% of a tick (10% allowed).
+**What it is and is not.** Wider, not harder: B's lead is all in functions of 13 to 16 inputs, and new kinds of twelve inputs or fewer fall to a tenth (0.11 and 0.14 at leg 5, 0.067 over legs 6-12). A quarter to a third of the new kinds need all sixteen, so this ceiling is reached too. A table doubles with each input and #738's bench says what might replace it does not pay before 18 or 19.
+**#737.** The word world for less, bit for bit the same: the rebuild's order by counting, the refill's power looked up, the pending keys by their first 16 bits, the sound's word made when somebody listens. ask-cost, three runs each, alternated: u0 347-351 ms a tick to 306-320, u1 449-458 to 411-419. The circuits take the same milliseconds of a shorter tick, so their share reads 9.0-9.3 and 7.6-7.7% where it read 8.3-8.5 and 7.0; on N16's largest universe that would be about 10.4%. The 10% line was registered on, and read on, xS.
+**My first version of it silenced the sound**, and every digest passed: I had searched the engine alone for readers of a word that the worker's `score()` reads. sound-test caught it.
+**Open.** The measuring session found the first engine (xB) dropping a whole ask record on one reload (N16 B u0, leg 12, after 400 ticks: 8 inputs, nothing held). xS does not do it on that save. The cause is not known yet; it is being looked for before the next mechanism.
+**Checks.** substrate 900 / 40 / FOUND=0 264 each, noerror, codec, roundtrip; reload in a fresh process THE SAME (u1, 400 ticks); digests as the engine before at default, 8 and 12 inputs on two seeds (8 inputs: compared with xS, as sixteen inputs change the circuits' own counters); thirteen browser rigs on the first #737 engine, sound and mind on the shipped one, popstall alone.

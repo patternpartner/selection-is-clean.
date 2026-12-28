@@ -1,0 +1,12 @@
+u0 xS "errs":0 "heldGen":[49619.46422018349,35497.964525993884 "msPerTick":346.7 "sharePercent":8.53 
+u0 xS "errs":0 "heldGen":[49619.46422018349,35497.964525993884 "msPerTick":349.3 "sharePercent":8.446 
+u0 xS "errs":0 "heldGen":[49619.46422018349,35497.964525993884 "msPerTick":351 "sharePercent":8.336 
+u0 xW "errs":0 "heldGen":[49619.46422018349,35497.964525993884 "msPerTick":306.2 "sharePercent":9.047 
+u0 xW "errs":0 "heldGen":[49619.46422018349,35497.964525993884 "msPerTick":307.5 "sharePercent":9.288 
+u0 xW "errs":0 "heldGen":[49619.46422018349,35497.964525993884 "msPerTick":320.3 "sharePercent":9.047 
+u1 xS "errs":0 "heldGen":[86230.48249027238,62507.97146562905 "msPerTick":448.8 "sharePercent":6.986 
+u1 xS "errs":0 "heldGen":[86230.48249027238,62507.97146562905 "msPerTick":450.4 "sharePercent":6.958 
+u1 xS "errs":0 "heldGen":[86230.48249027238,62507.97146562905 "msPerTick":457.8 "sharePercent":7.044 
+u1 xW "errs":0 "heldGen":[86230.48249027238,62507.97146562905 "msPerTick":410.8 "sharePercent":7.704 
+u1 xW "errs":0 "heldGen":[86230.48249027238,62507.97146562905 "msPerTick":418.6 "sharePercent":7.559 
+u1 xW "errs":0 "heldGen":[86230.48249027238,62507.97146562905 "msPerTick":418.6 "sharePercent":7.578 
