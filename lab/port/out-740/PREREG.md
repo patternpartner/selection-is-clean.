@@ -4,3 +4,5 @@ A phone universe with grown circuits needed 1,326 MB for seconds at a reload and
 today's engine unpacks the table again for every creature and did not come back in sixteen minutes (stopped by me); the new one goes on in seconds with the circuits that came before the bad row, and new lists.
 **Runs.** `run40.sh` 1 and 2, cores swapped: A today's engine (74a219461dc3), B `xZ.html`, both from copies of one phone field saved in today's format, six minutes. The number is the page's highest memory (the kernel's mark).
 **Rule.** It ships if B's peak is under A's in both and all acceptance rigs pass. If not under in both, it does not ship as a memory fix and I look for where the page's memory is instead. A save of the older format (v 3) is unpacked as before, once.
+
+**04:30 UTC, before any page run.** B is now `xH.html` (sha1 a2ec324f9d15): xZ and `head.py` (#741), which changes only the angle at which an organism's seeds are drawn. What ships is what is measured. `index.html` and `sim.worker.js` (the status line says what an organism does) are the same for both arms.

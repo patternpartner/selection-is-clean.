@@ -897,10 +897,10 @@
       var fr=[]; for(var i=0;i<cells.length;i++)fr.push(cells[i].firstChild);
       var bl=document.querySelectorAll('#below .deep, #below .grown'); for(var j=0;j<bl.length;j++)fr.push(bl[j]);
       var ms=await Promise.all(fr.map(ask)), n=0, nl=0, seen=0, wrote=0, b0=0, b1=0, k0=0, k1=0;
-      var fn=0, lo=99, hi=0;   // #444: what the field has found and the inputs its universes hold
-      for(var q=0;q<ms.length;q++){ var st=ms[q]; if(!st)continue; fn+=+st.fn||0; if(st.nin){ if(st.nin<lo)lo=st.nin; if(st.nin>hi)hi=st.nin; } var m=(st.mind&&st.mind.mode!=='off')?st.mind:null; if(!m)continue; n++; if(m.mode==='learn')nl++; seen+=+m.seen||0; wrote+=+m.uses||0;
+      var fn=0, lo=99, hi=0, an=0, ah=0, au=0, ai=0;   // #444: what the field has found and the inputs its universes hold; #741: its organisms: things one can do (mean over universes), different things done (summed, as the functions are), the most inputs one reads
+      for(var q=0;q<ms.length;q++){ var st=ms[q]; if(!st)continue; fn+=+st.fn||0; if(st.nin){ if(st.nin<lo)lo=st.nin; if(st.nin>hi)hi=st.nin; } if(st.ask){ an++; ah+=+st.ask[0]||0; au+=+st.ask[1]||0; if(st.ask[2]>ai)ai=st.ask[2]; } var m=(st.mind&&st.mind.mode!=='off')?st.mind:null; if(!m)continue; n++; if(m.mode==='learn')nl++; seen+=+m.seen||0; wrote+=+m.uses||0;
         if(m.born){ b0+=+m.born[0]||0; b1+=+m.born[1]||0; } if(m.kids){ k0+=+m.kids[0]||0; k1+=+m.kids[1]||0; } }
-      var found=fn?('<b>'+k(fn)+'</b> functions found'+(hi?' · inputs <b>'+(lo===hi?lo:lo+'\u2013'+hi)+'</b>':'')):'';
+      var found=fn?('<b>'+k(fn)+'</b> functions found'+(hi?' · inputs <b>'+(lo===hi?lo:lo+'\u2013'+hi)+'</b>':'')):''; if(an&&au>0)found+=(found?' · ':'')+'an organism does <b>'+k(Math.round(ah/an))+'</b> things, <b>'+k(au)+'</b> different in all, on up to <b>'+ai+'</b> inputs';
       if(!n){ if(found){ el.innerHTML=found; el.style.display='block'; } else el.style.display='none'; return; }
       var sc=(b0>=50&&b1>=20&&k0>0)?(k1/b1)/(k0/b0):null;
       // #431: under TASKS a mind draws its writes and does not learn, and the line says so
