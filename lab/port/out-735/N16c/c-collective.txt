@@ -1,0 +1,1 @@
+B-L12-collective.json {"restored":1717,"errs":0,"teachUs":26.8,"heldGen":[118715.8856975381,87191.72743259085],"ticks":250,"dripUs":15013.6,"msPerTick":353.9,"births":4.17,"usPerBirth":317.2,"growMs":210.3,"grows":21,"length":392321,"sharePercent":9.607}

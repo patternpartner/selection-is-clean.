@@ -1,0 +1,3 @@
+xS B-L12-collective "restored":1717 "errs":0 "sharePercent":9.607 
+xS B-L12-u0 "restored":1665 "errs":0 "sharePercent":8.732 
+xS B-L12-u1 "restored":1560 "errs":0 "sharePercent":6.373 
