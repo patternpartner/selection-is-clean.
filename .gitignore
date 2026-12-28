@@ -233,3 +233,4 @@ lab/port/out-733/**/*.chain.json*
 lab/port/out-733/**/*.tmp
 lab/port/out-734/**/*.chain.json*
 lab/port/out-734/**/*.tmp
+lab/port/bench/bench-penny
