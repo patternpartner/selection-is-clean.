@@ -26,3 +26,10 @@ Gained since the start, B over A, pooled (geo) and by universe (collective, u0, 
 - New kinds that need twelve inputs or fewer 6.7x A's: the first change since #731 that makes more of the narrow ones too.
 So on this pair alone: HELD, as registered. The way out is #727's and #735's: the same world, bit for bit, for less; the cost line is then timed again on these saves and on N19's.
 The reading took fifty minutes, so the reader's table work went into C (`lab/port/ask-kinds/k.c`): the same line of output, 53 s to 15 s on an old save; F27's last six parts were read with it.
+
+## #748: the same world for less (`cheap.py`: xD -> xE), and how line 5 is measured again. Written 14:54 UTC, before the measuring
+xE writes a register down once however many circuits hold it (199 MB to 87 in the largest universe under node), sums a register's key once, remembers grades by key and works them out in C (`gl.c`), makes the side-by-side table of a merge in C, looks for an edit from the end, counts only the open asks on seven looks in eight, and writes a save from where relatives' shared blocks end. ask-sim's saves are byte-identical to xD's on four worlds, over a reload.
+- **Circuits' share of a tick**: `ask-cost.js`, 250 ticks, xE on each of F27's three B saves at leg 5, as before: at most 15% in every universe.
+- **Memory**: the peak of one leg is set by which saves fall together (the SAME build read 2,881, 2,911, 3,285 and 3,370 MB from the same field), so one leg cannot carry the line. A (xA, from A's profile at leg 5) and B (xE, from B's) side by side for 420 s, twice, cores swapped (`memtest2.sh`): the mean of the two differences between the kernel's marks is at most 400 MB, and so is the difference of the mean levels.
+- **Asks' save**: not changed by xE, 6.92 MB of 7. It stands as read.
+What it leads to: all under, F27 passes with xE and N19 decides (its own cost line timed with xE too); one over, still held.
