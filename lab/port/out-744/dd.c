@@ -9,7 +9,7 @@ typedef unsigned int u; typedef int i32;
 
 typedef struct { u w[8]; } L8; typedef struct { u l,h,nx,a,b,p,q; u v:8, ub:10, mk:14; L8 w; } N; static u stp, big=1000;   /* 64 bytes: a cache line */
 static N*nd; static u*hd; static u hm, cap, nn, fr, nfree; static u*ca; static u cm; 
-E u full, lost; E u R[16], I[256], KA[1024], KB[1024], K2[2]; E unsigned short O[1024]; static u rm=15, vis;
+E u full, lost, shown; static u at=0xFFFFFFFFu; E u R[16], I[256], KA[1024], KB[1024], K2[2]; E unsigned short O[1024]; static u rm=15, vis;
 
 __attribute__((import_module("e"),import_name("g"))) extern i32 grade5(i32 w);
 static inline u mix(u x){ x^=x>>15; x*=0x85EBCA6Bu; x^=x>>13; x*=0xC2B2AE35u; x^=x>>16; return x; }
@@ -44,10 +44,11 @@ E u stamp(void){ if(++stp>16000){ for(u k=1;k<nn;k++)nd[k].mk=0; stp=1; } return
 static u cnt; static void cn(u k,u st){ N*n=nd+k; if(n->mk==st||cnt>big)return; n->mk=st; cnt++; if(n->v){ cn(n->l>>1,st); cn(n->h>>1,st); } }
 static inline u fit(u e){ u k=e>>1; if(nd[k].ub<=big)return e; cnt=0; cn(k,stamp()); if(cnt<=big){ nd[k].ub=cnt; return e; } lost++; return 2; }
 E void limit(u n){ big=n; }
+E void sweepat(u n){ at=n; }
 static inline void key(u e,u*o){ N*n=nd+(e>>1); u s=e&1; o[0]=n->a^(s*0x5A5A5A5Au); o[1]=n->b^(s*0x3C3C3C3Cu); }
 E void keyof(u e){ key(e,K2); }
-/* the first n instructions of O on the registers R: IN, NAND, COPY and OUT; the key of everything shown goes to KA (32 bits) and KB (21) in turn. Returns how many were shown */
-E i32 run(i32 n,u ni){ i32 m=0; for(i32 q=0;q<n;q++){ u x=O[q], op=x&15, d=(x>>4)&rm; if(op==1)R[d]=fit(and(R[(x>>8)&rm],R[(x>>12)&rm])^1); else if(op==0)R[d]=I[(ni>16?x>>8:(x>>8)&15)%ni]; else if(op==2)R[d]=R[(x>>8)&rm]; else if(op==3){ u k[2]; key(R[d],k); KA[m]=k[0]; KB[m++]=k[1]>>11; } } return m; }
+/* the first n instructions of O on the registers R: IN, NAND, COPY and OUT; the key of everything shown goes to KA (32 bits) and KB (21) in turn. It stops short and says where when more nodes than at are in use: a sweep is due (askRun) */
+E i32 run(i32 q,i32 n,u ni){ i32 m=q?shown:0; for(;q<n;q++){ if(nn-1-nfree>at){ shown=m; return q; } u x=O[q], op=x&15, d=(x>>4)&rm; if(op==1)R[d]=fit(and(R[(x>>8)&rm],R[(x>>12)&rm])^1); else if(op==0)R[d]=I[(ni>16?x>>8:(x>>8)&15)%ni]; else if(op==2)R[d]=R[(x>>8)&rm]; else if(op==3){ u k[2]; key(R[d],k); KA[m]=k[0]; KB[m++]=k[1]>>11; } } shown=m; return n; }
 E u nand(u f,u g){ return fit(and(f,g)^1); }
 E void regs(u n){ rm=n-1; }
 /* the registers as one number, the same in every run */
@@ -64,3 +65,22 @@ E u inputs(u e,u st){ for(u q=0;q<8;q++)need[q]=0; np5=0; vis=0; nw(e>>1,st); u 
 E void mark(u e,u st){ u k=e>>1; N*n=nd+k; if(k>=nn||n->v==0xFF){ full|=2; return; } if(n->mk==st)return; n->mk=st; if(n->v){ mark(n->l,st); mark(n->h,st); } }
 E void sweep(u st){ for(u q=0;q<=hm;q++)hd[q]=0; for(u q=0;q<=cm;q++){ u*c=ca+q*4; if(c[0]&&(nd[c[0]>>1].mk!=st||nd[c[1]>>1].mk!=st||nd[c[2]>>1].mk!=st))c[0]=0; }   /* what is known of the living stays known */
   fr=0; nfree=0; for(u k=nn-1;k>=1;k--){ N*n=nd+k; if(n->mk!=st&&k>1){ n->l=fr; n->v=0xFF; fr=k; nfree++; continue; } u x=(n->l*0x9E3779B1u)^(n->h*0x85EBCA6Bu)^((u)n->v*0xC2B2AE35u); x=n->v==0?n->h&hm:(x^(x>>15))&hm; n->nx=hd[x]; hd[x]=k; } }
+/* a function with one input held (cof); with its gates taken off (strip): an input that only lets it through, or turns it over, is no part of what it does */
+static u cof1(u e,u v,u b){ u k=e>>1; N*n=nd+k; if(v<8){ if(n->v==0){ L8 t; static const u F5[5]={0x55555555u,0x33333333u,0x0F0F0F0Fu,0x00FF00FFu,0x0000FFFFu}; if(v<5){ u h=1u<<v; for(u q=0;q<8;q++){ u y=(b?n->w.w[q]>>h:n->w.w[q])&F5[v]; t.w[q]=y|(y<<h); } } else { u h=1u<<(v-5); for(u q=0;q<8;q++)t.w[q]=n->w.w[b?q|h:q&~h]; } return leaf(t.w)^(e&1); } }
+  else { if(n->v+7u<v)return e; if(n->v+7u==v)return (b?n->h:n->l)^(e&1); } u f=e&~1u, g=0x80000000u|v<<1|b; u*c=ca+(((f*0x9E3779B1u^g*0x85EBCA6Bu)>>7)&cm)*4; if(c[0]==f&&c[1]==g)return c[2]^(e&1); u V=n->v, l=n->l, h=n->h, r=mk(V,cof1(l,v,b),cof1(h,v,b)); c[0]=f; c[1]=g; c[2]=r; return r^(e&1); }
+E u cof(u e,u v,u b){ return cof1(e,v,b); }
+E u hasin(u v){ return v<8?(np5>>v)&1:(need[(v-7)>>5]>>((v-7)&31))&1; }
+E u strip(u e){ for(u go=1;go;){ go=0; if(e<4)return e&~1u; inputs(e,stamp()); for(u v=0;v<256&&e>=4;v++){ if(!hasin(v))continue; u a=cof1(e,v,0), b=cof1(e,v,1); if(a<4){ if(a!=b){ e=b; go=1; } } else if(b<4||a==(b^1)){ e=a; go=1; } if(go)break; } } return e&~1u; }
+#ifdef RULER
+/* for the ruler (ask-kindd.js) only: how often it says yes and how often each input turns it over (infl) */
+#define XN (1u<<22)
+static double pr[XN], rc[XN]; static u li[1<<16], nl, X1[1<<19][2]; static double X2[1<<19]; E double IF[257];
+static u pc8(const u*w,const u*x,u c){ u n=0; for(u q=0;q<8;q++)n+=__builtin_popcount(w[q]^x[q]^c); return n; }
+static double dx(u f,u g){ if(f==g)return 0; if(f==(g^1))return 1; u s=(f^g)&1; f&=~1u; g&=~1u; if(f>g){ u t=f; f=g; g=t; } u x=((f*0x9E3779B1u)^(g*0x85EBCA6Bu)); x=(x^(x>>13))&0x7FFFF; double d; if(X1[x][0]==f&&X1[x][1]==g)d=X2[x]; else { N*a=nd+(f>>1),*b=nd+(g>>1); if(!(a->v|b->v))d=pc8(a->w.w,b->w.w,0)/256.0; else { u v=a->v>b->v?a->v:b->v; d=(dx(a->v==v?a->l:f,b->v==v?b->l:g)+dx(a->v==v?a->h:f,b->v==v?b->h:g))*0.5; } X1[x][0]=f; X1[x][1]=g; X2[x]=d; } return s?1-d:d; }
+E void forget(void){ for(u x=0;x<(1<<19);x++)X1[x][0]=0; }   /* after a sweep the numbers mean other functions */
+static void li1(u k,u st){ N*n=nd+k; if(n->mk==st||nl>=(1<<16))return; n->mk=st; rc[k]=0; if(n->v){ li1(n->l>>1,st); li1(n->h>>1,st); } li[nl++]=k; }
+/* IF[256]: the share of yeses; IF[v]: how often input v turns the answer over */
+E void infl(u e){ for(u v=0;v<257;v++)IF[v]=0; nl=0; u k0=e>>1; li1(k0,stamp()); static const u F5[5]={0x55555555u,0x33333333u,0x0F0F0F0Fu,0x00FF00FFu,0x0000FFFFu}; static const u Z[8]; rc[k0]=1; static u by[1<<16], ct[258]; for(u q=0;q<258;q++)ct[q]=0; for(u q=0;q<nl;q++)ct[nd[li[q]].v+1]++; for(u q=1;q<258;q++)ct[q]+=ct[q-1]; for(u q=0;q<nl;q++)by[ct[nd[li[q]].v]++]=li[q];
+  for(u q=nl;q-->0;){ u k=by[q]; N*n=nd+k; double r=rc[k]; if(n->v){ IF[n->v+7]+=r*dx(n->l,n->h); rc[n->l>>1]+=r*0.5; rc[n->h>>1]+=r*0.5; } else { const u*w=n->w.w; for(u v=0;v<5;v++){ u c=0; for(u y=0;y<8;y++)c+=__builtin_popcount(((w[y]>>(1u<<v))^w[y])&F5[v]); IF[v]+=r*c/128.0; } for(u v=0;v<3;v++){ u c=0; for(u y=0;y<8;y++) if(!(y&(1u<<v)))c+=__builtin_popcount(w[y]^w[y|(1u<<v)]); IF[5+v]+=r*c/128.0; } } }
+  IF[256]=dx(e,2); }
+#endif
