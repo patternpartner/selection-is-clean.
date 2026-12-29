@@ -37258,3 +37258,12 @@ A look at the lists changes some hundreds of asks, but the list's index, what ea
 - **Circuits alone**: 46-49 to 34-38 ms a tick at 418,000 instructions, 70-84 to 46-60 at 772,000; garbage 14.3 to 4.9 MB a tick. The whole engine from F27's saves 0-3.5% faster today.
 - **The walls**: a region's list 262,112 to 524,256 places, a circuit 1 to 4 million instructions. Nothing changes until the old ones would have been met.
 - substrate 900 / 40 / FOUND=0 264 each; noerror, roundtrip, codec, pop, reload THE SAME; a page of three grown universes for seven minutes beside the old engine: 0 thrown, memory level (peak 2,605 and 2,722 MB).
+
+## #845 (measuring session; #747's horizon, N19 legs 6-12): merging STAYS, and B's pace does not bend
+N19 (`#844`) run on: A `out-745/xA.html` (cc73346ad6d6) unchanged, B from its leg-5 saves on `out-747/xE.html` (abd4efc978c7 = the shipped engine 5c493b06 minus a comment, the same world as xD). Seven more legs of 1,260 s side by side, cores swapped, alone. The rule was registered by the engine session at 16:34 UTC, before leg 6 ended (`N19/HORIZON.md`). Read by `N19/read12.sh` (written before leg 12): A-L5, B-L5, A-L12, B-L12 each scored with the leg-0 lists as start and the UNION of A's and B's lists at leg 12, so the leg-5 starts and the leg-12 ends are scored on one list.
+- **Alive and whole every leg**: reloads 3/3 in both arms; B never collapsed (1,539-1,796 distinct circuits a universe, most shared by 1-2; A most shared 4-8). Word ticks B/A per leg 1.012, 1.041, 1.030, 0.980, 1.014, 1.013, 0.975 (1.008 over legs 6-12): with xE B is as fast as A.
+- **Gained over legs 6-12, B over A, pooled**: new kinds not splices **2.689** (2.83, 2.64, 2.63), strict 2.631, grade as a share of noise 1.870, made in common 2.544, on the leg-12 union list: kinds among asked-for 2.210, held **2.153**; starting lists (leg 0) 1.000; alive 1,541-1,791 (A 1,599-1,781); variety 364-541 a region.
+- **No bend in either arm**: gain a leg over legs 6-12 against legs 1-5: A new kinds 0.99x, grade 0.97x, common 0.96x; B 1.06x, 1.06x, 1.04x. B's lead over A in new kinds is 2.53x over legs 1-5 and 2.69x over 6-12.
+- **Cost at leg 12**: circuits 14.3 / 13.5 / 11.3% of a tick in B (A 12.0 / 11.7 / 10.8), under the 20% line.
+- **Ruling: STAYS** (kindsNew 2.689 and uHeld 2.153 both above 1.0, start 1.000, alive and variety held, circuits under 20%).
+modes.js's informative sites were not read: the machine went to `#752`'s day-long field. One pair, 4.2 hours.
