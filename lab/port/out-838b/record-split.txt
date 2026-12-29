@@ -1,0 +1,6 @@
+B-L12-collective.json  asks raw  16.3 MB gz 6.99 MB | rest raw   9.7 MB gz 0.97 MB (gz of the rest = whole gz - asks gz, approx)
+B-L12-u0.json          asks raw  11.0 MB gz 4.69 MB | rest raw   9.2 MB gz 0.50 MB (gz of the rest = whole gz - asks gz, approx)
+B-L12-u1.json          asks raw  14.0 MB gz 6.03 MB | rest raw  10.6 MB gz 1.40 MB (gz of the rest = whole gz - asks gz, approx)
+B-L18-collective.json  asks raw  14.3 MB gz 5.69 MB | rest raw   9.3 MB gz 0.85 MB (gz of the rest = whole gz - asks gz, approx)
+B-L18-u0.json          asks raw   9.8 MB gz 3.86 MB | rest raw   8.5 MB gz 0.44 MB (gz of the rest = whole gz - asks gz, approx)
+B-L18-u1.json          asks raw  13.2 MB gz 5.28 MB | rest raw  11.2 MB gz 1.95 MB (gz of the rest = whole gz - asks gz, approx)
