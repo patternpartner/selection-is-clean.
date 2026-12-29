@@ -1,0 +1,7 @@
+15 UP zam4
+21 UP axum
+22 UP 4kci
+zam4 ticks 420 alive 1642 > 1584 | skills held 96216.6 > 97428.7 | circuits 1489 > 1577 | most shared by 8 > 2 | looks at the asks 35
+axum ticks 240 alive 1714 > 1746 | skills held 132082.8 > 132865 | circuits 1588 > 1744 | most shared by 4 > 2 | looks at the asks 20
+4kci ticks 330 alive 1792 > 1734 | skills held 131626.2 > 132604.4 | circuits 1652 > 1733 | most shared by 3 > 2 | looks at the asks 27
+FIT | threw 0 | xD.html
