@@ -13,7 +13,8 @@ for d in sys.argv[1:]:
         for f in sorted(glob.glob(d+'/%s-leg[1-5].jsonl'%a)):
             K=[j['K'] for j in map(json.loads,open(f)) if 'K' in j]; tk[a]+=K[-1]-K[0]
 r={k:v[1]/v[0] for k,v in G.items()}; t=tk['B']/max(1,tk['A']); print('POOLED',' '.join('%s %.3f'%x for x in r.items()),'start %.3f'%(st[1]/st[0]),'kinds up in',up,'of',n,'alive',al,'ticks B/A %.3f'%t)
-print('1 KINDS',r['kindsNew']>=1.25 and up*6>=5*n and r['strict']>=1.2,'| 2 GRADE',r['sum']>=1.2,'| 3 MORE',r['held']>=1.1 and r['common']>=1.1,'| 4 NOTHING LOST',st[1]/st[0]>=.97,'| 5 (part) TICKS',t>=.92,'| 6 ALIVE',all(b>=1000 or a<1000 for a,b in al) and sum(va)/len(va)>=100)
+f=max(1,t); print('ruled on (over ticks when B ran more):',' '.join('%s %.3f'%(k,r[k]/f) for k in('kindsNew','strict','sum','common'))); r={k:v/f for k,v in r.items()}
+print('1 KINDS',r['kindsNew']>=1.25 and up*6>=5*n and r['strict']>=1.2,'| 2 GRADE',r['sum']>=1.2,'| 3 MORE',r['common']>=1.1,'| 4 NOTHING LOST',st[1]/st[0]>=.97,'| 5 (part) TICKS',t>=.92,'| 6 ALIVE',all(b>=1000 or a<1000 for a,b in al) and sum(va)/len(va)>=100)
 for d in sys.argv[1:]:
     for f in('cost.txt','size.txt'):
         try: print(open(d+'/'+f).read()[:3000])

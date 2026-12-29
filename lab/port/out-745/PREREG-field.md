@@ -13,3 +13,9 @@
 **Forecast** 1.70, 1.67, 1.6, 1.75, 1.00.
 **Rule.** All hold: SHIP. Only 5 fails: held, the cost worked on, the page or cost run again. 1, 2, 3, 4 or 6 fails: merging and wider asking are NOT shipped; the garbage fix ships alone after its page set. kindsNew under 1.0 on the first pair ends the set.
 **After**: shipped, the horizon goes to leg 12 on N17, and MODES' complexity is read on it. Not shipped: `#744`'s width arm is finished instead.
+
+## Amended 29 Dec 2026, 05:23 UTC, during leg 1, before any reading (the measuring session's attacks)
+- **Speed must not pass for finding.** The garbage fix is in B alone, so B's ticks may come cheaper. When B's words ticks over the five legs are more than A's, the ratios of lines 1-3 are divided by the ratio of ticks before they are ruled on (`decide.py` prints both). The arms stay as they are: leg 1 was running.
+- **Line 3 is ruled on `common` alone** (made in common whatever any list asks). `held` counts against each arm's own lists, and B's are four times as open; it is reported.
+- **Lines 1 and 2 credit merging and wider asking together**, not either. In simulation (540 ticks): asking alone 1.39x, merging alone 1.54x, both 2.19x new kinds. How often a merge is made, there: tried on 14,279 of some 28,000 copies; 2,298 too far apart, 3,326 with nothing new, 8,655 made, 8.6 instructions brought each.
+- **Line 5, size**: under 7 MB in F25; in N17, which starts at 5.7 MB and more, at most 1.4 times A's.
