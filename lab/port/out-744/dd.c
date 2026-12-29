@@ -1,25 +1,63 @@
-/* #744: functions as shared decision diagrams, no table. clang --target=wasm32 -O3 -nostdlib -Wl,--no-entry -Wl,--export-dynamic -Wl,--import-memory ...
-   a node: v (0: a leaf, l = the word of inputs 0-4; else input v+4 decides: l when it is 0, h when it is 1), two halves of a structural hash (the function's key, the same in any run), g its grade.
-   Ids are ints; node 0 is never used. The caller owns the memory and its layout. */
+/* #744: functions as shared decision diagrams with free negation. An edge is a node's number times two, plus one when the function is the opposite of what the node says.
+   A node: input v+7 decides (v>=1), l when it is 0 and h when it is 1, l never an opposite; or v=0, a leaf: the table of inputs 0-7, eight words kept in lf, its lowest bit 0. 32 bytes. a, b: the function's key, the same in every run. p, q: the engine's grade of the function and of its opposite (askSz), worked out when asked for. */
+#ifdef __wasm_simd128__
+#include <wasm_simd128.h>
+#endif
+#define NOG 0x80000000
 typedef unsigned int u; typedef int i32;
 #define E __attribute__((visibility("default")))
-typedef struct { i32 v,l,h; u a,b; i32 nx; float g; i32 mk; } N;   /* 32 bytes: one half of a cache line */
-static N*nd; static i32*hd; static u hm, cap; static u nn, fr; static i32*ca; static u cm; static u leafg; static unsigned char*lg;
-E u steps,full;
+typedef struct { u l,h,nx,a,b,p,q; unsigned short v; unsigned short mk; } N; static unsigned short*ub; static u stp, big=1000;
+typedef struct { u w[8]; } L8; static L8*lf; static N*nd; static u*hd; static u hm, cap, nn, fr, nfree; static u*ca; static u cm; 
+E u full, lost; E u R[16], I[256], KA[1024], KB[1024], K2[2]; E unsigned short O[1024]; static u rm=15, vis;
+
+__attribute__((import_module("e"),import_name("g"))) extern i32 grade5(i32 w);
 static inline u mix(u x){ x^=x>>15; x*=0x85EBCA6Bu; x^=x>>13; x*=0xC2B2AE35u; x^=x>>16; return x; }
-E u setup(u base,u nodes_log2,u heads_log2,u cache_log2){ nd=(N*)base; cap=1u<<nodes_log2; hd=(i32*)(base+cap*32); hm=(1u<<heads_log2)-1; ca=(i32*)((u)hd+(hm+1)*4); cm=(1u<<cache_log2)-1; nn=1; fr=0; full=0; for(u q=0;q<=hm;q++)hd[q]=0; for(u q=0;q<=cm;q++){ ca[q*4]=0; } return (u)ca+(cm+1)*16; }
-E i32 mk(i32 v,i32 l,i32 h){ if(v&&l==h)return l; u x=(((u)l*0x9E3779B1u)^((u)h*0x85EBCA6Bu)^((u)v*0xC2B2AE35u)); x=(x^(x>>15))&hm; for(i32 k=hd[x];k;k=nd[k].nx) if(nd[k].l==l&&nd[k].h==h&&nd[k].v==v)return k;
-  i32 k; if(fr){ k=fr; fr=nd[k].l; } else if(nn<cap)k=nn++; else { full=1; return l; } N*n=nd+k; n->v=v; n->l=l; n->h=h; n->nx=hd[x]; hd[x]=k; n->mk=0; n->g=-1;
-  if(v==0){ n->a=mix((u)l^0x5bd1e995u); n->b=mix((u)l*0x9E3779B1u+7); } else { N*p=nd+l,*q=nd+h; n->a=mix(p->a*31u+q->a*17u+(u)v*0x9E3779B1u); n->b=mix(p->b*0x01000193u^(q->b+(u)v*0x85EBCA6Bu)); } return k; }
-static i32 ONE,ZERO;
-E i32 consts(i32 w){ ZERO=mk(0,0,0); ONE=mk(0,-1,0); return w?ONE:ZERO; }
-E i32 nand(i32 f,i32 g){ if(f==ZERO||g==ZERO)return ONE; if(f>g){ i32 t=f; f=g; g=t; } N*p=nd+f,*q=nd+g; i32 vf=p->v, vg=q->v; if((vf|vg)==0)return mk(0,~(p->l&q->l),0);
-  u x=(((u)f*0x9E3779B1u)^((u)g*0x85EBCA6Bu)); x=(x^(x>>15))&cm; i32*c=ca+x*4; if(c[0]==f&&c[1]==g)return c[2]; steps++;
-  i32 v=vf>vg?vf:vg, f0=f,f1=f,g0=g,g1=g; if(vf==v){ f0=p->l; f1=p->h; } if(vg==v){ g0=q->l; g1=q->h; } i32 r0=nand(f0,g0), r1=nand(f1,g1), r=mk(v,r0,r1); c[0]=f; c[1]=g; c[2]=r; return r; }
-/* run a circuit's instructions on 16 registers of ids; IN places are ids too; shown ids are written to out; returns how many */
-E i32 run(unsigned short*o,i32 n,i32*r,i32*in,i32 ni,i32*out){ i32 m=0; for(i32 q=0;q<n;q++){ u x=o[q], op=x&15, d=(x>>4)&15, s=(x>>8)&15, t=(x>>12)&15; if(op==1)r[d]=nand(r[s],r[t]); else if(op==0)r[d]=in[s%(u)ni]; else if(op==2)r[d]=r[s]; else if(op==3)out[m++]=r[d]; } return m; }
-E u count(void){ return nn; }
-E i32 fld(i32 k,i32 w){ return ((i32*)(nd+k))[w]; }
-/* size: nodes under k (needs a fresh stamp) */
-static i32 sz(i32 k,i32 st){ N*n=nd+k; if(n->mk==st)return 0; n->mk=st; return n->v?1+sz(n->l,st)+sz(n->h,st):1; }
-E i32 size(i32 k,i32 st){ return sz(k,st); }
+E u setup(u base,u nl,u hl,u cl){ nd=(N*)base; cap=1u<<nl; lf=(L8*)(base+cap*32); hd=(u*)(base+cap*64); hm=(1u<<hl)-1; ca=(u*)((u)hd+(hm+1)*4); cm=(1u<<cl)-1; nn=1; fr=0; nfree=0; full=0; for(u q=0;q<=hm;q++)hd[q]=0; for(u q=0;q<=cm;q++)ca[q*4]=0; ub=(unsigned short*)((u)ca+(cm+1)*16); stp=0; lost=0; return (u)ub+cap*2; }
+static inline i32 lim(i32 x){ return x>1000000000?1000000000:x; } static inline i32 two(i32 a,i32 b,i32 A,i32 B){ return a<0&&b<0?(a==-1?0:1):a==-1?lim(b+4):b==-1?lim(a+5):a==-2?lim(1+B):b==-2?lim(2+A):lim(a+b+4); }
+static u slot(void){ u k; if(fr){ k=fr; fr=nd[k].l; nfree--; } else if(nn<cap)k=nn++; else { full=1; return 0; } return k; }
+static u mkn(u v,u l,u h){ u x=(l*0x9E3779B1u)^(h*0x85EBCA6Bu)^(v*0xC2B2AE35u); x=(x^(x>>15))&hm; for(u k=hd[x];k;k=nd[k].nx) if(nd[k].l==l&&nd[k].h==h&&nd[k].v==v)return k;
+  u k=slot(); if(!k)return 1; N*n=nd+k; n->v=v; n->l=l; n->h=h; n->nx=hd[x]; hd[x]=k; n->mk=0; n->p=n->q=NOG; { u z=1u+ub[l>>1]+ub[h>>1]; ub[k]=z>65535?65535:z; }
+  N*c=nd+(l>>1),*d=nd+(h>>1); u s=h&1; n->a=mix(c->a*31u+(d->a^(s*0x55555555u))*17u+v*0x9E3779B1u); n->b=mix((c->b*0x01000193u)^((d->b^(s*0x33333333u))+v*0x85EBCA6Bu)); return k; }
+/* the leaf that says w (taken as it is, or turned over when its lowest bit is 1): an edge */
+static u hash8(const u*w){ u h=2166136261u; for(u q=0;q<8;q+=2){ h=(h^w[q])*0x9E3779B1u; h^=h>>15; h=(h+w[q+1])*0x85EBCA6Bu; h^=h>>13; } return h; }
+static u leafn(const L8*w){ u H=hash8(w->w), x=H&hm; for(u k=hd[x];k;k=nd[k].nx) if(nd[k].v==0&&nd[k].h==H){ const u*z=lf[k].w; u d=0; for(u q=0;q<8;q++)d|=z[q]^w->w[q]; if(!d)return k; }
+  u k=slot(); if(!k)return 1; N*n=nd+k; n->v=0; n->l=0; n->h=H; n->nx=hd[x]; hd[x]=k; n->mk=0; n->p=n->q=NOG; ub[k]=1; lf[k]=*w; n->a=mix(H^0x5bd1e995u); u g=0x1234567u; for(u q=0;q<8;q++){ g=(g^w->w[q])*0xC2B2AE35u; g^=g>>14; } n->b=mix(g); return k; }
+E u leaf(u*w){ u c=w[0]&1; L8 t; for(u q=0;q<8;q++)t.w[q]=w[q]^-c; return leafn(&t)*2+c; }
+/* grades */
+static i32 LP,LQ; static void lz(const u*w,u n){ if(n==1){ u x=w[0]; if(x==0){ LP=-1; LQ=-2; return; } if(x==0xFFFFFFFFu){ LP=-2; LQ=-1; return; } LP=grade5(x); LQ=grade5(~x); return; } u h=n>>1, e=0; for(u q=0;q<h;q++)e|=w[q]^w[q+h]; lz(w,h); if(!e)return; i32 P=LP,Q=LQ; lz(w+h,h); i32 R=LP,T=LQ; LP=two(P,R,Q,T); LQ=two(Q,T,P,R); }
+static void gr(u k){ N*n=nd+k; if(n->p!=NOG)return; if(n->v==0){ lz(lf[k].w,8); n->p=LP; n->q=LQ; return; } gr(n->l>>1); gr(n->h>>1); N*c=nd+(n->l>>1),*d=nd+(n->h>>1); u s=n->h&1; i32 P=c->p,Q=c->q,R=s?d->q:d->p,T=s?d->p:d->q; n->p=two(P,R,Q,T); n->q=two(Q,T,P,R); }
+E i32 grade(u e){ gr(e>>1); N*n=nd+(e>>1); i32 a=n->p,b=n->q; return a<b?a:b; }
+E u mk(u v,u l,u h){ if(l==h)return l; u c=l&1; return mkn(v,l^c,h^c)*2+c; }
+E u and(u f,u g){ if(f==g)return f; if((f^g)==1)return 2; if(f==2||g==2)return 2; if(f==3)return g; if(g==3)return f; if(f>g){ u t=f; f=g; g=t; } N*p=nd+(f>>1),*q=nd+(g>>1); u vf=p->v, vg=q->v, cf=f&1, cg=g&1; if((vf|vg)==0){ L8 t; const L8*A=lf+(f>>1),*B=lf+(g>>1);
+#ifdef __wasm_simd128__
+    v128_t m=wasm_i32x4_splat(-(i32)cf), o=wasm_i32x4_splat(-(i32)cg), a0=wasm_v128_and(wasm_v128_xor(wasm_v128_load(A->w),m),wasm_v128_xor(wasm_v128_load(B->w),o)), a1=wasm_v128_and(wasm_v128_xor(wasm_v128_load(A->w+4),m),wasm_v128_xor(wasm_v128_load(B->w+4),o)); u c=wasm_i32x4_extract_lane(a0,0)&1; v128_t z=wasm_i32x4_splat(-(i32)c); wasm_v128_store(t.w,wasm_v128_xor(a0,z)); wasm_v128_store(t.w+4,wasm_v128_xor(a1,z));
+#else
+    u c=(A->w[0]^-cf)&(B->w[0]^-cg)&1; for(u y=0;y<8;y++)t.w[y]=((A->w[y]^-cf)&(B->w[y]^-cg))^-c;
+#endif
+    return leafn(&t)*2+c; }
+  u x=(f*0x9E3779B1u)^(g*0x85EBCA6Bu); x=(x^(x>>15))&cm; u*c=ca+x*4; if(c[0]==f&&c[1]==g)return c[2];
+  u v=vf>vg?vf:vg, f0=f,f1=f,g0=g,g1=g; if(vf==v){ f0=p->l^cf; f1=p->h^cf; } if(vg==v){ g0=q->l^cg; g1=q->h^cg; } u r0=and(f0,g0), r1=and(f1,g1), r=mk(v,r0,r1); c[0]=f; c[1]=g; c[2]=r; return r; }
+E u stamp(void){ if(++stp>65000){ for(u k=1;k<nn;k++)nd[k].mk=0; stp=1; } return stp; }
+/* A WORD TOO BIG TO DRAW IS LOST: more than big nodes, and the register reads 0. ub is a bound on a node's size, the exact size once it has been counted; so the answer never depends on what was there before */
+static u cnt; static void cn(u k,u st){ N*n=nd+k; if(n->mk==st||cnt>big)return; n->mk=st; cnt++; if(n->v){ cn(n->l>>1,st); cn(n->h>>1,st); } }
+static inline u fit(u e){ u k=e>>1; if(ub[k]<=big)return e; cnt=0; cn(k,stamp()); if(cnt<=big){ ub[k]=cnt; return e; } lost++; return 2; }
+E void limit(u n){ big=n; }
+static inline void key(u e,u*o){ N*n=nd+(e>>1); u s=e&1; o[0]=n->a^(s*0x5A5A5A5Au); o[1]=n->b^(s*0x3C3C3C3Cu); }
+E void keyof(u e){ key(e,K2); }
+/* the first n instructions of O on the registers R: IN, NAND, COPY and OUT; the key of everything shown goes to KA (32 bits) and KB (21) in turn. Returns how many were shown */
+E i32 run(i32 n,u ni){ i32 m=0; for(i32 q=0;q<n;q++){ u x=O[q], op=x&15, d=(x>>4)&rm; if(op==1)R[d]=fit(and(R[(x>>8)&rm],R[(x>>12)&rm])^1); else if(op==0)R[d]=I[(ni>16?x>>8:(x>>8)&15)%ni]; else if(op==2)R[d]=R[(x>>8)&rm]; else if(op==3){ u k[2]; key(R[d],k); KA[m]=k[0]; KB[m++]=k[1]>>11; } } return m; }
+E u nand(u f,u g){ return fit(and(f,g)^1); }
+E void regs(u n){ rm=n-1; }
+/* the registers as one number, the same in every run */
+E void state(void){ u h=2166136261u, g=0x9E3779B9u; for(u d=0;d<=rm;d++){ u k[2]; key(R[d],k); h=(h^k[0])*16777619u; h^=h>>13; g=(g^k[1])*0x85EBCA6Bu; g^=g>>15; } K2[0]=h; K2[1]=g; }
+/* the table of an edge as saves up to v 4 knew it, 8<<v words, and its key then (aKey) */
+static u TB[8*2048]; static void put(u e,u v,u*w){ N*n=nd+(e>>1); u c=-(e&1); if(v==0){ u*z=lf[e>>1].w; for(u q=0;q<8;q++)w[q]=z[q]^c; return; } u h=8u<<(v-1); if(n->v==v){ put(n->l^(e&1),v-1,w); put(n->h^(e&1),v-1,w+h); } else { put(e,v-1,w); for(u q=0;q<h;q++)w[h+q]=w[q]; } }
+E void oldkey(u e){ u v=nd[e>>1].v, n=8u<<v, L[16], *w=TB; if(v>11){ K2[0]=K2[1]=0; return; } put(e,v,w); if(n>128){ for(u q=0;q<16;q++){ u h=((q+1)*0x9E3779B1u)^2166136261u, z=13+(q>>2); for(u y=q;y<n;y+=16){ h=(h^w[y])*16777619u; h^=h>>z; } L[q]=h; } w=L; n=16; } u h=2166136261u, g=0x9E3779B9u; for(u y=0;y<n;y++){ h=(h^w[y])*16777619u; h^=h>>13; g=(g^w[y])*0x85EBCA6Bu; g^=g>>15; } K2[0]=h; K2[1]=g; }
+E u count(void){ return nn-1-nfree; }
+E u fld(u k,u w){ return ((u*)(nd+k))[w]; }
+E u seen(void){ return vis; }   /* how many nodes inputs() went through: the size of the diagram */
+static u need[8], np5; static const u K5[5]={0x55555555u,0x33333333u,0x0F0F0F0Fu,0x00FF00FFu,0x0000FFFFu}; static void nw(u k,u st){ N*n=nd+k; if(n->mk==st)return; n->mk=st; vis++; if(n->v==0){ const u*w=lf[k].w; for(u v=0;v<5;v++) if(!((np5>>v)&1))for(u y=0;y<8;y++) if(((w[y]>>(1u<<v))^w[y])&K5[v]){ np5|=1u<<v; break; } for(u v=0;v<3;v++)for(u y=0;y<8;y++) if(!(y&(1u<<v))&&w[y]!=w[y|(1u<<v)]){ np5|=32u<<v; break; } return; } need[n->v>>5]|=1u<<(n->v&31); nw(n->l>>1,st); nw(n->h>>1,st); }
+E u inputs(u e,u st){ for(u q=0;q<8;q++)need[q]=0; np5=0; vis=0; nw(e>>1,st); u c=__builtin_popcount(np5); for(u q=0;q<8;q++)c+=__builtin_popcount(need[q]); return c; }
+/* what is still used is marked with st by mark(); sweep(st) frees the rest and empties the memory of ANDs done */
+E void mark(u e,u st){ u k=e>>1; N*n=nd+k; if(k>=nn||n->v==0xFFFF){ full|=2; return; } if(n->mk==st)return; n->mk=st; if(n->v){ mark(n->l,st); mark(n->h,st); } }
+E void sweep(u st){ for(u q=0;q<=hm;q++)hd[q]=0; for(u q=0;q<=cm;q++)ca[q*4]=0; fr=0; nfree=0; for(u k=nn-1;k>=1;k--){ N*n=nd+k; if(n->mk!=st&&k>1){ n->l=fr; n->v=0xFFFF; fr=k; nfree++; continue; } u x=(n->l*0x9E3779B1u)^(n->h*0x85EBCA6Bu)^((u)n->v*0xC2B2AE35u); x=n->v==0?n->h&hm:(x^(x>>15))&hm; n->nx=hd[x]; hd[x]=k; } }
