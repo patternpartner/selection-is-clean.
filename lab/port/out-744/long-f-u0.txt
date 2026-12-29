@@ -1,0 +1,4 @@
+1 {"aMast":156125,"aDone":149824,"aNI":18,"aUni":148668,"aHeld":37530.59,"aLev":1276390.8,"aLen":171900.8,"aBest":37740} 58.5 ms a tick 98 s
+2 {"aMast":165176,"aDone":158654,"aNI":18,"aUni":157500,"aHeld":39738.58,"aLev":1405424.2,"aLen":181658.5,"aBest":39899} 65.1 ms a tick 106 s
+3 {"aMast":174114,"aDone":167514,"aNI":18,"aUni":166359,"aHeld":41932.98,"aLev":1537076.3,"aLen":191398.9,"aBest":42153} 75.4 ms a tick 123 s
+4 {"aMast":183281,"aDone":176549,"aNI":18,"aUni":175392,"aHeld":44155.51,"aLev":1670909.1,"aLen":201142,"aBest":44479} 89.1 ms a tick 147 s
