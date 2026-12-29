@@ -1,0 +1,2 @@
+u0 n 12 | hyperbola ceiling 10414635 = 33.6x leg 45, half at leg 1995, rms 1302 | power exponent 0.975 rms 1198 | AIC hyperbola minus power 2.0 | straight line: 5066 a leg, first half 5124 second half 5077
+collective n 12 | hyperbola ceiling 4963541 = 16.4x leg 45, half at leg 891, rms 2301 | power exponent 0.975 rms 2437 | AIC hyperbola minus power -1.4 | straight line: 5226 a leg, first half 5191 second half 5052
