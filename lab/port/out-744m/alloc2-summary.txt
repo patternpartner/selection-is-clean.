@@ -1,0 +1,24 @@
+minutes 2 MB/min 5095
+  U16 askFlat                     1767.5 MB/min  34.7%
+  .slice askBlock                 1000.0 MB/min  19.6%
+  F64 taskRebuild5                 624.0 MB/min  12.2%
+  U32 seen5Put                     341.5 MB/min   6.7%
+  U32 taskRebuild5                 208.0 MB/min   4.1%
+  I32 taskRebuild5                 208.0 MB/min   4.1%
+  I32 taskKeep                     187.2 MB/min   3.7%
+  .slice askGo                     181.8 MB/min   3.6%
+  .slice taskRebuild5              152.0 MB/min   3.0%
+  U8 taskRebuild5                  104.0 MB/min   2.0%
+  .slice askHits                    72.0 MB/min   1.4%
+  U16 taskRebuild5                  52.0 MB/min   1.0%
+  I32 askRank                       46.4 MB/min   0.9%
+  .slice oSave                      36.1 MB/min   0.7%
+by function:
+  askFlat                 34.7%
+  taskRebuild5            26.5%
+  askBlock                19.6%
+  seen5Put                 6.7%
+  taskKeep                 3.7%
+  askGo                    3.6%
+  askHits                  1.4%
+  askRank                  0.9%

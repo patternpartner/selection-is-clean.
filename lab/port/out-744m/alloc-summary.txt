@@ -1,0 +1,21 @@
+instances 3 reports 18
+minute 0 reports 3 MB 9268
+minute 1 reports 3 MB 4663
+minute 2 reports 3 MB 8165
+minute 3 reports 3 MB 4416
+minute 4 reports 3 MB 8722
+minute 5 reports 3 MB 5043
+after the first round: 5 minutes, 6202 MB a minute in all (>=16 KB by caller 6007, small 195)
+  .slice TP.                    1896.5 MB/min   30.6%
+  U16 askFlat                   1402.6 MB/min   22.6%
+  F64 taskRebuild5               931.2 MB/min   15.0%
+  U32 seen5Put                   512.7 MB/min    8.3%
+  U32 taskRebuild5               310.4 MB/min    5.0%
+  I32 taskRebuild5               310.4 MB/min    5.0%
+  I32 taskKeep                   279.3 MB/min    4.5%
+  U8 taskRebuild5                155.2 MB/min    2.5%
+  U16 taskRebuild5                77.6 MB/min    1.3%
+  I32 askRank                     42.0 MB/min    0.7%
+  I32 askGrow                     35.6 MB/min    0.6%
+  U8 askNews                      24.0 MB/min    0.4%
+  small by type: {'.slice': 175.3, 'U32': 14.1, 'U16': 5.1, 'I32': 0.3, 'F32': 0.1, 'I8': 0.0}
