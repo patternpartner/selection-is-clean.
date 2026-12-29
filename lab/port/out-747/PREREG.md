@@ -13,3 +13,7 @@
 6. ALIVE: every universe of B at 1,000 or more unless A's is under; variety a region at least 100 on average.
 **What each outcome leads to.** All hold: B ships, and N19's field runs on to leg 12. Only 5 fails: held, the cost is worked on. Any other line fails: not shipped, and merging is closed unless a measured fault in the build explains it. New kinds under 1.0 on the first pair read: the set ends.
 **Liveness may be looked at after every leg** (circuits shared by many, ticks thrown in, looks at the lists); nothing in the lines may be.
+
+## Amended 29 Dec 2026, 11:28 UTC, during leg 1, before any reading
+- **Line 3b is scored on ONE list for both arms** (the measuring session's attack: `sKinds` and `held` count against each arm's own lists, and B's are four times as open). The list is the union of A's and B's at leg 5, region by region: `uKinds` at least 1.2 and `uHeld` at least 1.1, gained since the start (the start is scored on the same union, so what both arms gain is what each came to do of it). Own-list figures are reported beside it.
+- **How the starting lists are read**: `ask-kinds.js` REF= knew saves of version 3 only, and this pair starts from saves of version 4. Lists are now written out by the engine itself (`ask-lists.js`) and read from those files (REFL=, ULIST=). The line is as it was.
