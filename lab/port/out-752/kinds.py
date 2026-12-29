@@ -12,14 +12,15 @@ r("function askPick(m){ askSec=-1; const b=askPick1(m);","""const ASK_KIN=__tk('
 function askIsKin(p,q){ if(p===q)return true; const A=p.b!==undefined?p.b:askChunk(p), B=q.b!==undefined?q.b:askChunk(q), j=Math.min(A.length,B.length)-1-ASK_KG; if(j<0)return true; const z=A[j]; for(let d=-4;d<=4;d++) if(B[j+d]===z)return true; return false; }
 function askKinds(c){ const R=[], S=[], best=[]; for(let i=0;i<N;i++) if(palive[i]&&aProg[i]!==null){ let k=0; while(k<R.length&&!askIsKin(aProg[R[k]],aProg[i]))k++; if(k===R.length){ R.push(i); S.push(0); best.push(i); } S[k]++; aKd[i]=k; if(aSum[i]>aSum[best[k]])best[k]=i; } kdN=R.length; kdS=S; kdW=new Float64Array(kdN);
   const cc=c||(()=>{ const c=new Int32Array(askHi*32), L=[]; for(let i=0;i<N;i++) if(palive[i])L.push(i); askCount(L,c,null); return c; })(); for(let k=0;k<kdN;k++){ const b=best[k]*ASK_FW; let w=0; for(let f=0;f<askHi;f++){ let v=aCan[b+f]|0; while(v!==0){ const t=v&-v, q=f*32+31-Math.clz32(t); w+=askGr[q]/(cc[q]||1); v^=t; } } kdW[k]=w; }
-  let H=0, T=0; for(const x of S)T+=x; for(const x of S)H-=x/T*Math.log2(x/T); tEv.kinds=kdN; tEv.kEff=+Math.pow(2,H).toFixed(2); tEv.kBig=S.filter(x=>x>=0.025*T).length; tEv.kSizes=S.slice().sort((a,b)=>b-a).slice(0,12).join(','); }
-function askOfKind(m,k,not){ let b=-1; for(let q=0,t=0;q<ASK_SEX&&t<4*ASK_TRY;t++){ const i=rAll[(aR()*m)|0]; if(!palive[i]||aKd[i]!==k||aProg[i]===null||aProg[i]===not)continue; q++; if(b<0||aSum[i]>aSum[b])b=i; } return b; }
+  let H=0, T=0; for(const x of S)T+=x; for(const x of S)H-=x/T*Math.log2(x/T); kdAt=-1; tEv.kinds=kdN; tEv.kEff=+Math.pow(2,H).toFixed(2); tEv.kBig=S.filter(x=>x>=0.025*T).length; tEv.kSizes=S.slice().sort((a,b)=>b-a).slice(0,12).join(','); }
+let kdL=null, kdA=null, kdAt=-1; function kdLists(){ kdAt=1; kdA=new Int32Array(kdN+1); for(let i=0;i<N;i++) if(palive[i]&&aProg[i]!==null&&aKd[i]<kdN)kdA[aKd[i]+1]++; for(let k=0;k<kdN;k++)kdA[k+1]+=kdA[k]; kdL=new Int32Array(kdA[kdN]); const w=kdA.slice(); for(let i=0;i<N;i++) if(palive[i]&&aProg[i]!==null&&aKd[i]<kdN)kdL[w[aKd[i]]++]=i; }
+function askOfKind(m,k,not){ if(kdAt<0)kdLists(); const a=kdA[k], n=kdA[k+1]-a; if(n<=0)return -1; let b=-1; for(let q=0;q<ASK_SEX;q++){ const i=kdL[a+((aR()*n)|0)]; if(!palive[i]||aKd[i]!==k||aProg[i]===null||aProg[i]===not)continue; if(b<0||aSum[i]>aSum[b])b=i; } return b; }   /* lists of who is of which kind, made again at every batch of copies and after every move of slots */
 let askKdOf=-1; function askPickKin(m){ askSec=-1; let k=askKdOf; askKdOf=-1; if(kdN===0)askKinds(null); if(k<0){ let w=-1; for(let q=0;q<ASK_KT;q++){ const i=rAll[(aR()*m)|0]; if(!palive[i])continue; const v=ASK_KT>1?kdW[aKd[i]]:0; if(v>w){ w=v; k=aKd[i]; } } if(k<0)return -1; } const b=askOfKind(m,k,undefined); if(b<0||ASK_MERGE<=0)return b; askSec=askOfKind(m,k,aProg[b]); return b; }
 function askPick(m){ if(ASK_KIN)return askPickKin(m); askSec=-1; const b=askPick1(m);""")
 r("askDonG=ASK_RG>1&&askCut!==null?aRg[i]:-1; const pa=askPick(m);","askDonG=ASK_RG>1&&askCut!==null?aRg[i]:-1; if(ASK_KIN){ if(kdN===0)askKinds(null); askKdOf=aKd[i]; } const pa=askPick(m);")
 r("const q=askKid(pa); aProg[i]=q;","const q=askKid(pa); aProg[i]=q; aKd[i]=aKd[pa];")
 r("const q=askKid(from); aProg[i]=q;","const q=askKid(from); aProg[i]=q; aKd[i]=aKd[from];")
-r("function askMove(w,r){","function askMove(w,r){ aKd[w]=aKd[r];")
+r("function askMove(w,r){","function askMove(w,r){ aKd[w]=aKd[r]; kdAt=-1;")
 r("const E=tEv; E.aMast=askN;","const E=tEv; if(ASK_KIN&&shw)askKinds(null); E.aMast=askN;")
 r("(A.v>=3?A.rg!==ASK_RG:","(A.v>=3?A.rg!==ASK_RG&&!(ASK_RG===1&&A.rg>1):")
 r("askInit=true; askS=A.s|0;","askInit=true; if(ASK_RG===1&&A.rg>1)return askFoldIn(A,ky,am,om); askS=A.s|0;")
@@ -28,7 +29,7 @@ r("function askLoad(A){","""function askFoldIn(A,ky,am,om){ askS=A.s|0; askN=A.n
 function askLoad(A){""")
 r("const ASK_LQ=","const ASK_MIN=__tk('__TASK_ASKMIN',ASK_RG>1?.1:.025); const ASK_LQ=")
 # --- a table of what each creature can do that grows as it is needed (one list for all kinds would be half a gigabyte a universe laid out whole)
-r("ASK_FW=ASK_M>>5,",""); r("aCan=new Uint32Array(ASK_ON?CAP*ASK_FW:0),",""); r("const aProg=ASK_ON?","let ASK_FW=Math.min(ASK_M>>5,ASK_RG>1?ASK_M>>5:2048), aCan=new Uint32Array(ASK_ON?CAP*ASK_FW:0); function askRoom(f){ let n=ASK_FW; while(n<f)n*=2; n=Math.min(n,ASK_M>>5); const a=new Uint32Array(CAP*n); for(let i=0;i<CAP;i++)a.set(aCan.subarray(i*ASK_FW,i*ASK_FW+Math.min(ASK_FW,askHi)),i*n); aCan=a; ASK_FW=n; }\nconst aProg=ASK_ON?")
+r("ASK_FW=ASK_M>>5,",""); r("aCan=new Uint32Array(ASK_ON?CAP*ASK_FW:0),",""); r("const aProg=ASK_ON?","let ASK_FW=Math.min(ASK_M>>5,ASK_RG>1?ASK_M>>5:2048), aCan=new Uint32Array(ASK_ON?CAP*ASK_FW:0); function askRoom(f){ let n=ASK_FW; while(n<f)n=(n*1.25+63)&~63; n=Math.min(n,ASK_M>>5); const a=new Uint32Array(CAP*n); for(let i=0;i<CAP;i++)a.set(aCan.subarray(i*ASK_FW,i*ASK_FW+Math.min(ASK_FW,askHi)),i*n); aCan=a; ASK_FW=n; }\nconst aProg=ASK_ON?")
 r("const f=((K%ASK_M)>>5)+1; if(f>askHi)askHi=f; }","const f=((K%ASK_M)>>5)+1; if(f>ASK_FW)askRoom(f); if(f>askHi)askHi=f; }")
 # --- kinds keep their names: a kind is the one most of its members were in, the larger of two that were one
 r("kdN=R.length; kdS=S;","""{ const was=kdId, V=R.map(()=>new Map()); if(was.length>0)for(let i=0;i<N;i++) if(palive[i]&&aProg[i]!==null&&kdOld[i]>=0){ const m=V[aKd[i]]; m.set(kdOld[i],(m.get(kdOld[i])||0)+1); }
@@ -44,4 +45,7 @@ r("aRg[i]===G&&(b<0||aSum[i]>aSum[b]))b=i;","(ASK_KIN?aKd[i]===P.k:aRg[i]===G)&&
 r("const Rw=Math.min(W,H)*0.2;","const Rw=ASK_KIN?Math.min(Math.min(W,H)*0.2,Math.max(W,H)/8.6)*Math.max(0.5,Math.min(1,Math.sqrt(4*P.s/Math.max(1,N)))):Math.min(W,H)*0.2;")
 r("askAt[G].has((B[j].a[q]>>>0)","askAt[ASK_RG>1?G:0].has((B[j].a[q]>>>0)"); r("B=G*ASK_M;\n","B=ASK_RG>1?G*ASK_M:0;\n"); r("askAt[G].get(ks[kq++])","askAt[ASK_RG>1?G:0].get(ks[kq++])")
 r("const m=Math.min(W,H)*0.015; X.drawImage(P.c,","const m=Math.min(W,H)*0.015; if(ASK_KIN){ const wide=W>=H, y=(G>>1)+0.5, a=(wide?W:H*0.94)/4*y, far=(G&1)===1, w=P.c.width; if(wide)X.drawImage(P.c,a-w/2,far?H-w-H*0.06:H*0.1); else X.drawImage(P.c,far?W-w-m:m,H*0.03+a-w/2); } else X.drawImage(P.c,")
+r("function askCopies(k,m){ ","function askCopies(k,m){ kdAt=-1; ")
+if len(sys.argv)>3:   # B: the knobs as defaults
+    for k,x,y,n in [('TASK_ASKRG','4','1',2),('TASK_ASKKIN','0','1',1),('TASK_ASKKG','24','2',1),('TASK_ASKLIST','524256','2097120',1),('TASK_ASKOPEN','4096','16384',1),('TASK_ASKTRIES','1600','6400',1),('TASK_ASKPOOL','64','256',1)]: r("'__%s',%s)"%(k,x),"'__%s',%s)"%(k,y),n)
 open(sys.argv[2],'w').write(s)
