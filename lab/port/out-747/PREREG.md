@@ -17,3 +17,12 @@
 ## Amended 29 Dec 2026, 11:28 UTC, during leg 1, before any reading
 - **Line 3b is scored on ONE list for both arms** (the measuring session's attack: `sKinds` and `held` count against each arm's own lists, and B's are four times as open). The list is the union of A's and B's at leg 5, region by region: `uKinds` at least 1.2 and `uHeld` at least 1.1, gained since the start (the start is scored on the same union, so what both arms gain is what each came to do of it). Own-list figures are reported beside it.
 - **How the starting lists are read**: `ask-kinds.js` REF= knew saves of version 3 only, and this pair starts from saves of version 4. Lists are now written out by the engine itself (`ask-lists.js`) and read from those files (REFL=, ULIST=). The line is as it was.
+
+## F27, read 29 Dec 2026, 14:07 UTC (one reading, after leg 5; `F27/decide.txt`)
+Gained since the start, B over A, pooled (geo) and by universe (collective, u0, u1):
+- 1 kinds not splices **2.55** (2.66, 2.44, 2.56), strict 2.50: holds. 2 grade as a share of noise 1.74: holds. 3 made in common 2.38: holds.
+- 3b skills, both arms on ONE list: kinds **2.08**, held 2.01: holds (the own-list figures are the same to 0.01, so the longer open lists were not what counted). 4 starting lists 1.00: holds. 6 alive and variety (354-543 a region against 251-500): holds.
+- **5 COST FAILS, by two of its four parts**: circuits 11.2 / **17.0** / 14.8% of a tick (15 allowed; A 6.9 / 10.4 / 10.1); memory **+432 MB** (400 allowed). Ticks 0.954 and the asks' save 6.92 MB gz (7 allowed) hold, the last by a hair.
+- New kinds that need twelve inputs or fewer 6.7x A's: the first change since #731 that makes more of the narrow ones too.
+So on this pair alone: HELD, as registered. The way out is #727's and #735's: the same world, bit for bit, for less; the cost line is then timed again on these saves and on N19's.
+The reading took fifty minutes, so the reader's table work went into C (`lab/port/ask-kinds/k.c`): the same line of output, 53 s to 15 s on an old save; F27's last six parts were read with it.
