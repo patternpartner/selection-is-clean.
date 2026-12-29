@@ -1,6 +1,7 @@
 // A world's digest under node: positions, stores, amplitudes, the ground, the lifetime count and the next random draw, after TICKS.
+// THE ENGINE COMES FROM INDEX=, NOT FROM AN ARGUMENT (#740: an argument is now refused, because it was silently ignored).
 // Two engines that print the same line ran the same world.   SEED=3 TICKS=2000 TASKS=1 [INDEX=other-engine.html] node lab/port/digest.js
-const fs=require('fs'), path=require('path'), crypto=require('crypto'); const ROOT=path.join(__dirname,'..','..');
+const fs=require('fs'), path=require('path'), crypto=require('crypto'); if(process.argv.length>2){ console.error('digest.js takes no argument: INDEX='+process.argv[2]+' node digest.js'); process.exit(2); } const ROOT=path.join(__dirname,'..','..');
 require(path.join(ROOT,'harness-env.js')).applyKnobs(globalThis);
 require(path.join(ROOT,'harness-env.js'))(globalThis);
 const code=fs.readFileSync(process.env.INDEX||path.join(ROOT,'engine.html'),'utf8').match(/<script>([\s\S]*)<\/script>/)[1];
