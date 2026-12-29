@@ -7,7 +7,7 @@
 typedef unsigned int u; typedef int i32;
 #define E __attribute__((visibility("default")))
 
-typedef struct { u w[8]; } L8; typedef struct { u l,h,nx,a,b,p,q; u v:8, ub:10, mk:14; L8 w; } N; static u stp, big=1000;   /* 64 bytes: a cache line */
+typedef struct { u w[8]; } L8; typedef struct { u l,h,nx,a,b,p,q; u v:8, ub:10, ok:1, mk:13; L8 w; } N; static u stp, big=1000, big2=1000;   /* 64 bytes: a cache line */
 static N*nd; static u*hd; static u hm, cap, nn, fr, nfree; static u*ca; static u cm; 
 E u full, lost, shown; static u at=0xFFFFFFFFu; E u R[16], I[256], KA[1024], KB[1024], K2[2]; E unsigned short O[1024]; static u rm=15, vis;
 
@@ -18,12 +18,12 @@ E void room(u at,u n){ nd=(N*)at; cap=n; }   /* the nodes come last, so that the
 static inline i32 lim(i32 x){ return x>1000000000?1000000000:x; } static inline i32 two(i32 a,i32 b,i32 A,i32 B){ return a<0&&b<0?(a==-1?0:1):a==-1?lim(b+4):b==-1?lim(a+5):a==-2?lim(1+B):b==-2?lim(2+A):lim(a+b+4); }
 static u slot(void){ u k; if(fr){ k=fr; fr=nd[k].l; nfree--; } else if(nn<cap)k=nn++; else { full=1; return 0; } return k; }
 static u mkn(u v,u l,u h){ u x=(l*0x9E3779B1u)^(h*0x85EBCA6Bu)^(v*0xC2B2AE35u); x=(x^(x>>15))&hm; for(u k=hd[x];k;k=nd[k].nx) if(nd[k].l==l&&nd[k].h==h&&nd[k].v==v)return k;
-  u k=slot(); if(!k)return 1; N*n=nd+k; n->v=v; n->l=l; n->h=h; n->nx=hd[x]; hd[x]=k; n->mk=0; n->p=n->q=NOG; { u z=1u+nd[l>>1].ub+nd[h>>1].ub; n->ub=z>1023?1023:z; }
+  u k=slot(); if(!k)return 1; N*n=nd+k; n->v=v; n->l=l; n->h=h; n->nx=hd[x]; hd[x]=k; n->mk=0; n->p=n->q=NOG; { u z=1u+nd[l>>1].ub+nd[h>>1].ub; n->ub=z>1023?1023:z; n->ok=0; }
   N*c=nd+(l>>1),*d=nd+(h>>1); u s=h&1; n->a=mix(c->a*31u+(d->a^(s*0x55555555u))*17u+v*0x9E3779B1u); n->b=mix((c->b*0x01000193u)^((d->b^(s*0x33333333u))+v*0x85EBCA6Bu)); return k; }
 /* the leaf that says w (taken as it is, or turned over when its lowest bit is 1): an edge */
 static u hash8(const u*w){ u h=2166136261u; for(u q=0;q<8;q+=2){ h=(h^w[q])*0x9E3779B1u; h^=h>>15; h=(h+w[q+1])*0x85EBCA6Bu; h^=h>>13; } return h; }
 static u leafn(const L8*w){ u H=hash8(w->w), x=H&hm; for(u k=hd[x];k;k=nd[k].nx) if(nd[k].v==0&&nd[k].h==H){ const u*z=nd[k].w.w; u d=0; for(u q=0;q<8;q++)d|=z[q]^w->w[q]; if(!d)return k; }
-  u k=slot(); if(!k)return 1; N*n=nd+k; n->v=0; n->l=0; n->h=H; n->nx=hd[x]; hd[x]=k; n->mk=0; n->p=n->q=NOG; n->ub=1; nd[k].w=*w; n->a=mix(H^0x5bd1e995u); u g=0x1234567u; for(u q=0;q<8;q++){ g=(g^w->w[q])*0xC2B2AE35u; g^=g>>14; } n->b=mix(g); return k; }
+  u k=slot(); if(!k)return 1; N*n=nd+k; n->v=0; n->l=0; n->h=H; n->nx=hd[x]; hd[x]=k; n->mk=0; n->p=n->q=NOG; n->ub=1; n->ok=1; nd[k].w=*w; n->a=mix(H^0x5bd1e995u); u g=0x1234567u; for(u q=0;q<8;q++){ g=(g^w->w[q])*0xC2B2AE35u; g^=g>>14; } n->b=mix(g); return k; }
 E u leaf(u*w){ u c=w[0]&1; L8 t; for(u q=0;q<8;q++)t.w[q]=w[q]^-c; return leafn(&t)*2+c; }
 /* grades */
 static i32 LP,LQ; static void lz(const u*w,u n){ if(n==1){ u x=w[0]; if(x==0){ LP=-1; LQ=-2; return; } if(x==0xFFFFFFFFu){ LP=-2; LQ=-1; return; } LP=grade5(x); LQ=grade5(~x); return; } u h=n>>1, e=0; for(u q=0;q<h;q++)e|=w[q]^w[q+h]; lz(w,h); if(!e)return; i32 P=LP,Q=LQ; lz(w+h,h); i32 R=LP,T=LQ; LP=two(P,R,Q,T); LQ=two(Q,T,P,R); }
@@ -39,11 +39,11 @@ E u and(u f,u g){ if(f==g)return f; if((f^g)==1)return 2; if(f==2||g==2)return 2
     return leafn(&t)*2+c; }
   u x=(f*0x9E3779B1u)^(g*0x85EBCA6Bu); x=(x^(x>>15))&cm; u*c=ca+x*4; if(c[0]==f&&c[1]==g)return c[2];
   u v=vf>vg?vf:vg, f0=f,f1=f,g0=g,g1=g; if(vf==v){ f0=p->l^cf; f1=p->h^cf; } if(vg==v){ g0=q->l^cg; g1=q->h^cg; } u r0=and(f0,g0), r1=and(f1,g1), r=mk(v,r0,r1); c[0]=f; c[1]=g; c[2]=r; return r; }
-E u stamp(void){ if(++stp>16000){ for(u k=1;k<nn;k++)nd[k].mk=0; stp=1; } return stp; }
+E u stamp(void){ if(++stp>8000){ for(u k=1;k<nn;k++)nd[k].mk=0; stp=1; } return stp; }
 /* A WORD TOO BIG TO DRAW IS LOST: more than big nodes, and the register reads 0. ub is a bound on a node's size, the exact size once it has been counted; so the answer never depends on what was there before */
-static u cnt; static void cn(u k,u st){ N*n=nd+k; if(n->mk==st||cnt>big)return; n->mk=st; cnt++; if(n->v){ cn(n->l>>1,st); cn(n->h>>1,st); } }
-static inline u fit(u e){ u k=e>>1; if(nd[k].ub<=big)return e; cnt=0; cn(k,stamp()); if(cnt<=big){ nd[k].ub=cnt; return e; } lost++; return 2; }
-E void limit(u n){ big=n; }
+static u cnt, cv[8], cl; static void cn(u k,u st){ N*n=nd+k; if(n->mk==st||cnt>big)return; n->mk=st; cnt++; if(n->v){ cv[n->v>>5]|=1u<<(n->v&31); cn(n->l>>1,st); cn(n->h>>1,st); } else for(u v=0;v<8&&cl!=255;v++) if(!((cl>>v)&1)){ const u*w=n->w.w; static const u F5[5]={0x55555555u,0x33333333u,0x0F0F0F0Fu,0x00FF00FFu,0x0000FFFFu}; for(u y=0;y<8;y++) if(v<5?(((w[y]>>(1u<<v))^w[y])&F5[v])!=0:!((y>>(v-5))&1)&&w[y]!=w[y|(1u<<(v-5))]){ cl|=1u<<v; break; } } }
+static inline u fit(u e){ u k=e>>1; N*n=nd+k; if(n->ok||n->ub<=big2)return e; cnt=0; cl=0; for(u q=0;q<8;q++)cv[q]=0; cn(k,stamp()); if(cnt<=big){ n->ub=cnt; if(cnt<=big2){ n->ok=1; return e; } u m=__builtin_popcount(cl); for(u q=0;q<8;q++)m+=__builtin_popcount(cv[q]); if(m<=16){ n->ok=1; return e; } } lost++; return 2; }
+E void limit(u n,u m){ big=n; big2=m; }
 E void sweepat(u n){ at=n; }
 static inline void key(u e,u*o){ N*n=nd+(e>>1); u s=e&1; o[0]=n->a^(s*0x5A5A5A5Au); o[1]=n->b^(s*0x3C3C3C3Cu); }
 E void keyof(u e){ key(e,K2); }
