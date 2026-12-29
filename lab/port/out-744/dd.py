@@ -30,16 +30,19 @@ cut("/* #734: FOUR WORDS AT A TIME.","/* the state of the registers as one numbe
    numbers are the same, and one that reads the fortieth input costs what it says and not what it could say. The functions of the first eight inputs are the leaves (256 bits each). An edge is a node's number times two, plus one for the opposite. Written in C (lab/port/out-744/dd.c, cc.sh) and carried here as WebAssembly; tables and SIMD are gone.
    R the registers, I the inputs, O the instructions run is to do, KA and KB the keys of what it showed. A key is worked out from the diagram, the same in every run. Nodes nobody holds are swept away by askGc */
 const ASK_WASM='%s';
-let askX=null, askPr=null, askOb=null, askKA=null, askKB=null, askK2=null, askLf=null, askGcAt=1<<17, askOut=null, askSrc=null, askGcN=0, askLive=0; const ASK_NL=__tk('__TASK_ASKNODES',20)|0, ASK_SIZE=__tk('__TASK_ASKSIZE',1000)|0;   /* TASK_ASKSIZE: a word that takes more nodes than this to draw is lost (any function of sixteen inputs takes at most 511) */
-function askMem(){ const b=atob(ASK_WASM), u=new Uint8Array(b.length); for(let q=0;q<b.length;q++)u[q]=b.charCodeAt(q); const nb=2**ASK_NL, hl=Math.max(12,ASK_NL-3), cl=Math.max(12,ASK_NL-5), np=ASK_POOL*(ASK_TAIL+ASK_REG), M=new WebAssembly.Memory({initial:4+Math.ceil((nb*66+2**hl*4+2**cl*16+np*4+262144)/65536)}); askX=new WebAssembly.Instance(new WebAssembly.Module(u),{env:{memory:M},e:{g:x=>taskSz5(x|0)}}).exports;
-  const X=askX, at=(g,n)=>new Uint32Array(M.buffer,g.value,n), e=X.setup((X.__heap_base.value+63)&~63,ASK_NL,hl,cl); aReg=at(X.R,ASK_REG); aIn=at(X.I,256); askKA=new Int32Array(M.buffer,X.KA.value,1024); askKB=new Int32Array(M.buffer,X.KB.value,1024); askK2=at(X.K2,2); askOb=new Uint16Array(M.buffer,X.O.value,1024); askLf=new Uint32Array(M.buffer,(e+15)&~15,8); askPr=new Uint32Array(M.buffer,askLf.byteOffset+32,np); X.regs(ASK_REG); X.limit(ASK_SIZE);
+let askX=null, askPr=null, askOb=null, askKA=null, askKB=null, askK2=null, askLf=null, askLfAt=0, askGcAt=0, askOut=null, askSrc=null, askGcN=0, askLive=0; const ASK_GCN=1<<17, ASK_NL=__tk('__TASK_ASKNODES',21)|0, ASK_SIZE=__tk('__TASK_ASKSIZE',1000)|0;   /* TASK_ASKSIZE: a word that takes more nodes than this to draw is lost (any function of sixteen inputs takes at most 511) */
+let askWm=null, askBase=0, askCap=0;
+function askMem(){ const b=atob(ASK_WASM), u=new Uint8Array(b.length); for(let q=0;q<b.length;q++)u[q]=b.charCodeAt(q); const np=ASK_POOL*(ASK_TAIL+ASK_REG); askWm=new WebAssembly.Memory({initial:4+Math.ceil((2**19*4+2**16*16+np*4+65536)/65536)}); askX=new WebAssembly.Instance(new WebAssembly.Module(u),{env:{memory:askWm},e:{g:x=>taskSz5(x|0)}}).exports;
+  askLfAt=askX.setup((askX.__heap_base.value+63)&~63,19,16); askBase=(askLfAt+32+np*4+63)&~63; askX.regs(ASK_REG); askX.limit(ASK_SIZE); askRoom(ASK_GCN);
   askWord(()=>0); aReg.fill(2); askR0=new Uint32Array(ASK_REG).fill(2); askInputs(0); }
+/* room for n nodes before the next sweep, and a quarter more for the operation that crosses the line; the memory only ever grows, up to 2**TASK_ASKNODES nodes of 64 bytes */
+function askRoom(n){ const X=askX, c=Math.min(2**ASK_NL,Math.ceil(n*1.25)); if(c>askCap){ const more=Math.ceil((askBase+c*64-askWm.buffer.byteLength)/65536); if(more>0)askWm.grow(more); askCap=c; X.room(askBase,c); const B=askWm.buffer, at=(g,m)=>new Uint32Array(B,g.value,m); aReg=at(X.R,ASK_REG); aIn=at(X.I,256); askKA=new Int32Array(B,X.KA.value,1024); askKB=new Int32Array(B,X.KB.value,1024); askK2=at(X.K2,2); askOb=new Uint16Array(B,X.O.value,1024); askLf=new Uint32Array(B,askLfAt,8); askPr=new Uint32Array(B,askLfAt+32,ASK_POOL*(ASK_TAIL+ASK_REG)); askRx=null; } askGcAt=Math.min(n,askCap*0.8); }
 function askWord(f){ const t=new Uint32Array(8); for(let y=0;y<8;y++)t[y]=f(y); askLf.set(t); return askX.leaf(askLf.byteOffset); }   /* the function of inputs 0 to 7 with this table */
 function askInputs(f){ for(let v=f;v<askNI;v++)aIn[v]=v<5?askWord(()=>[0xAAAAAAAA,0xCCCCCCCC,0xF0F0F0F0,0xFF00FF00,0xFFFF0000][v]):v<8?askWord(y=>(y>>(v-5))&1?0xFFFFFFFF:0):askX.mk(v-7,2,3); }
 /* every block anybody living stands on, once each (askThin walks them the same way) */
 function askBlocks(f){ const P=new Set(), Z=new Set(), see=(B,j,n)=>{ for(;j<n;j++){ const z=B[j]; if(!Z.has(z)){ Z.add(z); f(z); } } }, one=p=>{ if(p===null||p===undefined||p.b===undefined||P.has(p))return; P.add(p); let j=0; for(let k=p.k;k!==null;k=k.up){ if(P.has(k))continue; P.add(k); see(k.B,k.up===null?0:k.up.j,k.j); } if(p.k!==null)j=p.k.j; see(p.b,j,p.b.length); }; for(const p of aProg)one(p); for(const p of askSeed)one(p); one(ASK_F0); for(const B of [askOut,askSrc]) if(B!==null)see(B,0,B.length); for(const L of askIn.values())see(L,0,L.length); }
 const askHold=[];   /* functions held elsewhere: lists of edges (the drawing's) */
-function askGc(e){ const X=askX, st=askX.stamp(), all=a=>{ if(a!==null&&a!==undefined)for(let q=0;q<a.length;q++)X.mark(a[q],st); }; all(aReg); all(askR0); all(askRx); all(e); for(let v=0;v<askNI;v++)X.mark(aIn[v],st); for(let q=0, n=askPc*(ASK_TAIL+ASK_REG);q<n;q++)X.mark(askPr[q],st); askBlocks(z=>{ all(z.e); all(z.x); }); for(const a of askHold)all(a); X.sweep(st); askLive=X.count(); askGcN++; askGcAt=Math.min(2**ASK_NL*0.8,Math.max(1<<17,2*askLive)); }
+function askGc(e){ const X=askX, st=askX.stamp(), all=a=>{ if(a!==null&&a!==undefined)for(let q=0;q<a.length;q++)X.mark(a[q],st); }; all(aReg); all(askR0); all(askRx); all(e); for(let v=0;v<askNI;v++)X.mark(aIn[v],st); for(let q=0, n=askPc*(ASK_TAIL+ASK_REG);q<n;q++)X.mark(askPr[q],st); askBlocks(z=>{ all(z.e); all(z.x); }); for(const a of askHold)all(a); X.sweep(st); askLive=X.count(); askGcN++; askRoom(Math.max(ASK_GCN,2*askLive)); }
 function askRun(o){ const n=o.length; if(n>1024){ let m=0; for(let f=0;f<n;f+=1024)m=askRun(o.subarray(f,f+1024)); return m; } askOb.set(o); return askX.run(n,askNI); }
 function askNoise(m){ return m<=16?askZN[m]:61004*2**(m-16); }   /* a coin flip's grade for m inputs: it doubles with each */
 """%B64)
@@ -48,11 +51,11 @@ cut("function askWho(w)","function aKey(","")
 fn('aKey',"function aKey(e){ askX.keyof(e); return askK2[0]*2097152+(askK2[1]>>>11); }")
 r(" let askR0=new Uint32Array(8*Math.max(4,Math.min(16,__tk('__TASK_ASKREG',16)|0))), askS0=0,"," let askR0=null, askS0=0,")
 r("askKa=new Int32Array(ASK_BL+8), askKb=new Int32Array(ASK_BL+8), ","")
-fn('askBlock',"""function askBlock(o,e,i,end,go){ const r=aReg; if(askX.count()>askGcAt)askGc(e); if(go!==true&&(e!==askRx||r!==askRr))r.set(e); const n=askRun(o);
+fn('askBlock',"""function askBlock(o,e,i,end,go){ if(askX.count()>askGcAt)askGc(e); const r=aReg; if(go!==true&&(e!==askRx||r!==askRr))r.set(e); const n=askRun(o);
   askRx=end?null:r.slice(); askRr=r; return {o,e,x:askRx,i,j:askState(),a:askKA.slice(0,n),b:askKB.slice(0,n),v:0,h:null}; }""")
 fn('askGo',"function askGo(B,k,f,e){ if(k===f)return e; if(askX.count()>askGcAt)askGc(e); askRx=null; aReg.set(e); for(;k<f;k++)askRun(B[k].o); askRx=aReg.slice(); askRr=aReg; return askRx; }")
 r("askF=f; const out=B.slice(0,f);","askF=f; const out=B.slice(0,f); askOut=out; askSrc=B;")
-r("const askEvery=()=>askOW>=512?31:7;   /* of a circuit's blocks one in this many (and one) keeps its registers: 128 KB each at sixteen inputs */","const askEvery=()=>7;   /* of a circuit's blocks one in this many (and one) keeps its registers */")
+r("const askEvery=()=>askOW>=512?31:7;   /* of a circuit's blocks one in this many (and one) keeps its registers: 128 KB each at sixteen inputs */","const askEvery=()=>ASK_EVB, ASK_EVB=__tk('__TASK_ASKEVB',7)|0;   /* of a circuit's blocks one in this many (and one) keeps its registers */")
 r("function askChunk(P){ const p=P.raw, out=[], M=askEvery();","function askChunk(P){ const p=P.raw, out=[], M=askEvery(); askOut=out;")
 i=s.index("function askWide(n,load){"); 
 fn('askWide',"""function askWide(n,load){ const o=askNI; if(n<=o)return; const fix=a=>{ const b=a.slice(); for(let q=0;q<b.length;q++) if((b[q]&15)===0)b[q]=n>16?(b[q]&0xF0)|((o>16?b[q]>>8:(b[q]>>8)&15)%o)<<8:(b[q]&~0xF00)|(((b[q]>>8)&15)%o)<<8; return b; }, Z=new Map(), P=new Set([ASK_F0]);
@@ -65,7 +68,8 @@ fn('askGrade',"function askGrade(e){ askM=0; const z=askX.grade(e); if(z>0)askM=
 r("/* the grade of the table w; how many inputs it needs is left in askM */","/* the grade of a function; how many inputs it needs is left in askM */")
 fn('askHard',"function askHard(){ const z=askGrade(aTmp); return z<1||(askM>4&&ASK_NZ*z>=askNoise(askM))?-1:z; } let aTmp=0;")
 r("let askPr=new Uint32Array(ASK_ON?ASK_POOL*(ASK_TAIL+ASK_REG)*8:0), askPc=0;","let askPc=0;")
-r("const r=aReg, W=askOW, Q=new Uint16Array(ASK_REG);","if(askX.count()>askGcAt)askGc(null); askPr.fill(2); const r=aReg, W=1, Q=new Uint16Array(ASK_REG);")
+r("const r=aReg, W=askOW, Q=new Uint16Array(ASK_REG);","if(askX.count()>askGcAt)askGc(null); askPr.fill(2); let r=aReg; const W=1, Q=new Uint16Array(ASK_REG);")
+r("{ const e=askAtB(B,k); askRx=null; r.set(e); }","{ const e=askAtB(B,k); askRx=null; r=aReg; r.set(e); }")
 fn('askStep',"function askStep(x){ askRx=null; askOb[0]=x; return askX.run(1,askNI); }")
 r("{ const a=askPq[o+u]*W, b=askPq[o+w]*W; if(askX!==null&&W>=32)askX.n(4*askTo,4*(askPo+a),4*(askPo+b),4*W); else for(let k=0;k<W;k++)aTmp[k]=~(askPr[a+k]&askPr[b+k]); } const y=aKey(aTmp,0,W);","aTmp=askX.nand(askPr[askPq[o+u]],askPr[askPq[o+w]]); const y=aKey(aTmp);")
 r("bz=h; askBw.set(aTmp); askBk=y;","bz=h; askBk=y;")
