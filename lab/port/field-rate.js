@@ -146,9 +146,9 @@ const readField = (page, ms, from, cap) => page.evaluate(async ([ms, from, cap])
     return { lat, lt: { n: j.lt.length, sum: j.lt.reduce((x, y) => x + y[1], 0), max: j.lt.reduce((x, y) => Math.max(x, y[1]), 0), top }, gap: { n: j.gaps.length, max: j.gaps.reduce((x, y) => Math.max(x, y[1]), 0), n1s: j.gaps.filter(g => g[1] >= 1000).length }, raf: { n: j.raf.length, max: j.raf.reduce((x, y) => Math.max(x, y[1]), 0) }, noLT: j.noLT }; };
   const smallRead = () => page.evaluate(async () => { const els = [...document.querySelectorAll('.cell')].map(c => c.firstChild).filter(Boolean).concat([...document.querySelectorAll('#below .deep, #below .grown')]);
     const rs = await Promise.all(els.map(el => { try { const a = el.contentWindow && el.contentWindow.__field; return a ? Promise.race([a.stat(), new Promise(z => setTimeout(() => z(null), 30000))]) : null; } catch (e) { return null; } }));
-    let K = 0, A = 0, U = 0; for (const r of rs) if (r) { U++; K += r.totalTicks | 0; A += r.N | 0; } return { K, A, U }; });
+    let K = 0, A = 0, U = 0, X = 0; for (const r of rs) if (r) { U++; K += r.totalTicks | 0; A += r.N | 0; X += r.errs | 0; } return { K, A, U, X }; });   // #745: X, ticks the universes threw in since they booted (the engine counts and swallows them; F25's every merge threw and this rig said errs 0)
   const sample = async (final, at) => {
-    if (JANK && !final) { const J = await jank(); const q = await smallRead(); emit({ t: T_OFF + at, leg: LEG, J, K: q.K, N: q.A, U: q.U, errs: errs.length }); return; }
+    if (JANK && !final) { const J = await jank(); const q = await smallRead(); emit({ t: T_OFF + at, leg: LEG, J, K: q.K, N: q.A, U: q.U, threw: q.X, errs: errs.length }); return; }
     const J0 = JANK ? await jank() : undefined;
     // JANK: at the last sample, how big the saved population snapshots are (gzipped blobs in IndexedDB, one per universe). The raw
     // string each worker posts to this page at every save is several times that.
