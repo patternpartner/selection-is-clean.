@@ -237,3 +237,4 @@ lab/port/out-838b/*.chain.json*
 lab/port/out-838b/r/*.tmp
 lab/port/out-838b/r/*.tmpR
 lab/port/bench/bench-penny
+lab/port/out-745/N17/*.chain.json*

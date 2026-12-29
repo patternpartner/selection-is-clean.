@@ -1,0 +1,1 @@
+paused after leg 22 at 05:11 for N17 (#745b), the engine session's request of 05:02 UTC; resumes from /home/user/n738/B as leg 22 left it
