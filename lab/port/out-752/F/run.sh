@@ -9,8 +9,8 @@ case " 2 4 8 16 24 32 40 48 56 68 " in *" $L "*) rm -rf $H/xprof; cp -a $H/prof 
 python3 - $T/leg$L.jsonl $T/mem$L.txt $L >> $O/legs.txt <<'P'
 import json,sys
 J=[json.loads(l) for l in open(sys.argv[1]) if l.startswith('{')]; K=[j['K'] for j in J if 'K' in j]
-m=[int(l.split()[3]) for l in open(sys.argv[2]) if len(l.split())==4]
+R=[l.split() for l in open(sys.argv[2]) if len(l.split())==4]; m=[int(v[3]) for v in R]; fl=min([int(v[2]) for v in R if float(v[0])>240] or [0])
 S=[j for j in J if 'slots' in j]; last=S[-1]['slots'] if S else []
-print('leg',sys.argv[3],'ticks',(K[-1]-K[0]) if K else 0,'peakMB',max(m) if m else 0,'alive',' '.join('%s:%s'%(x[0],x[2]) for x in last),'lifeticks',' '.join('%s:%s'%(x[0],x[1]) for x in last))
+print('leg',sys.argv[3],'ticks',(K[-1]-K[0]) if K else 0,'peakMB',max(m) if m else 0,'floorMB',fl,'alive',' '.join('%s:%s'%(x[0],x[2]) for x in last),'lifeticks',' '.join('%s:%s'%(x[0],x[1]) for x in last))
 P
 cp $T/leg$L.jsonl $T/leg$L.log $T/mem$L.txt $O/; echo done > $O/leg$L.done
