@@ -1,0 +1,27 @@
+lab/port/out-747/N19 collective kindsNew 2.09 strict 2.05 new12 5.79 sum 1.43 common 1.95 held 1.64 core 2.03 sKinds 1.70 uKinds 1.70 uHeld 1.64 start 0.999 variety A 336 345 398 384 B 366 468 366 462 
+   newBy A 0 0 0 4 0 1 91 2209 2509 8363 21777 42915 13267 27616 60733 107095 
+   newBy B 0 0 0 4 0 2 94 2265 2807 9068 23215 45738 17777 34383 69645 112610
+lab/port/out-747/N19 u0 kindsNew 3.17 strict 3.11 new12 9.67 sum 2.14 common 2.91 held 2.46 core 3.08 sKinds 2.57 uKinds 2.57 uHeld 2.46 start 1.000 variety A 316 348 299 338 B 334 407 435 404 
+   newBy A 0 0 0 2 0 2 47 878 1756 5742 15114 30963 10845 22494 48183 88664 
+   newBy B 0 0 0 2 0 4 53 953 2098 6667 16857 34165 16647 31961 62626 101487
+lab/port/out-747/N19 u1 kindsNew 2.48 strict 2.41 new12 8.88 sum 1.67 common 2.34 held 1.93 core 2.44 sKinds 2.01 uKinds 2.01 uHeld 1.93 start 1.000 variety A 281 304 353 279 B 419 374 440 463 
+   newBy A 0 0 0 7 0 0 99 1878 2622 7334 17033 30002 15592 33557 74632 137473 
+   newBy B 0 0 0 7 0 1 105 1986 3241 8812 20208 35100 23455 45201 89086 148124
+POOLED kindsNew 2.531 strict 2.472 new12 7.977 sum 1.715 common 2.356 held 1.971 core 2.471 sKinds 2.051 uKinds 2.052 uHeld 1.968 start 1.000 kinds up in 3 of 3 alive [(1790, 1666), (1591, 1586), (1538, 1706)] ticks B/A 0.950
+ruled on (over ticks when B ran more): kindsNew 2.531 strict 2.472 sum 1.715 common 2.356
+1 KINDS True | 2 GRADE True | 3 MORE True | 3b SKILLS, not cargo True | 4 NOTHING LOST True | 5 (part) TICKS True | 6 ALIVE True
+A A-L5-collective.json {"restored":1790,"errs":0,"teachUs":22,"heldGen":[186827.4792032806,143317.5992970123],"ticks":250,"dripUs":16906.7,"msPerTick":369.2,"births":3.46,"usPerBirth":453.3,"growMs":307.8,"grows":21,"length":622950,"sharePercent":12.01}
+A A-L5-u0.json {"restored":1591,"errs":0,"teachUs":16.5,"heldGen":[135030.7754982415,105535.00996483001],"ticks":250,"dripUs":16244.7,"msPerTick":327.8,"births":3.07,"usPerBirth":327.8,"growMs":220.6,"grows":21,"length":449231,"sharePercent":10.915}
+A A-L5-u1.json {"restored":1538,"errs":0,"teachUs":24.8,"heldGen":[190498.44962143272,147619.40594059406],"ticks":250,"dripUs":23649.7,"msPerTick":463.2,"births":3.7,"usPerBirth":424.2,"growMs":286.6,"grows":21,"length":634123,"sharePercent":10.642}
+B B-L5-collective.json {"restored":1666,"errs":0,"teachUs":18.2,"heldGen":[180082.36488915517,151241.83223487117],"ticks":250,"dripUs":27425.5,"msPerTick":384.2,"births":3.56,"usPerBirth":627.4,"growMs":404.5,"grows":21,"length":662069,"sharePercent":16.563}
+B B-L5-u0.json {"restored":1586,"errs":0,"teachUs":17.1,"heldGen":[132238.77187864645,118948.3821470245],"ticks":250,"dripUs":33248.7,"msPerTick":355.8,"births":3.64,"usPerBirth":525.6,"growMs":346.9,"grows":21,"length":511034,"sharePercent":18.073}
+B B-L5-u1.json {"restored":1706,"errs":0,"teachUs":29.5,"heldGen":[183385.3862586605,161905.44572748267],"ticks":250,"dripUs":33424.6,"msPerTick":488,"births":4.26,"usPerBirth":659,"growMs":425,"grows":21,"length":704000,"sharePercent":14.739}
+
+A-L5-collective.json         snapshot 29395934 gz 8618004 | world.ask 19299937 gz 7706306 | share of gz 89.42%
+A-L5-u0.json                 snapshot 22880146 gz 6076095 | world.ask 14099613 gz 5610655 | share of gz 92.34%
+A-L5-u1.json                 snapshot 30292948 gz 9914577 | world.ask 19753960 gz 7907776 | share of gz 79.76%
+B-L5-collective.json         snapshot 30317388 gz 9237656 | world.ask 20874285 gz 8347430 | share of gz 90.36%
+B-L5-u0.json                 snapshot 25112231 gz 6996710 | world.ask 16384503 gz 6549067 | share of gz 93.60%
+B-L5-u1.json                 snapshot 33788660 gz 11203330 | world.ask 22292848 gz 8974779 | share of gz 80.11%
+
+lab/port/out-747/N19 highest memory by cores (leg 5: A on 0,1 and B on 2,3): {'0,1': 3872, '2,3': 4216}
