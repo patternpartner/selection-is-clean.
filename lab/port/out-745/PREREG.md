@@ -10,3 +10,9 @@ Fit to each curve, by least squares: hyperbola a+b t/(t+c) (bounded), power a+b(
 - else open.
 What follows: unbounded goes into the claim (README) in these words with its horizon. Bounded: growth in skills is then breadth on a fixed amount of information, and the next mechanism has to be about what a circuit can carry (what errors take away), not about what it is asked. Open: the same reading on the measuring session's field to leg 30.
 Beside it, not ruled on: the share of sites that are informative, and skills lost per informative site (how much is built on each).
+
+# #745b: MODES' ecology and what it pointed at (design, 29 Dec)
+
+`lineage.js`: in a grown universe (B-L5-u0) 1,557 different circuits; after one generation 603 have descendants, after four 31, after eight 5, after sixteen 4: one a region. The entropy of the lineages falls to 2.000 bits: the four regions I set, and nothing else. **MODES' ecological hallmark is not met by itself here; it is as large as I made it.**
+A region coalesces in five to eight generations, so what 400 creatures find in a generation is kept only where one of them found it. `merge.py`: a child has the ablest's circuit and, each in its place, what the second ablest's last 256 places have that its own have not (a merge of two versions of one file, not chromosomes: #713's loss was fifteen empty ones, #812 found the second parent itself worth 1.85x).
+Alone it did nothing to skills held (0.99x) and 1.54x to new kinds; four times the tries for new asks (1,600 a look, 4,096 open) alone 1.44x and 1.39x; together 1.76x and 2.19x (second seed 1.83x and 2.04x). Two limits in series again (#563, #600). 540 ticks, circuits alone.

@@ -2,3 +2,9 @@
 2 {"aMast":165176,"aDone":158654,"aNI":18,"aUni":157500,"aHeld":39738.58,"aLev":1405424.2,"aLen":181658.5,"aBest":39899} 65.1 ms a tick 106 s
 3 {"aMast":174114,"aDone":167514,"aNI":18,"aUni":166359,"aHeld":41932.98,"aLev":1537076.3,"aLen":191398.9,"aBest":42153} 75.4 ms a tick 123 s
 4 {"aMast":183281,"aDone":176549,"aNI":18,"aUni":175392,"aHeld":44155.51,"aLev":1670909.1,"aLen":201142,"aBest":44479} 89.1 ms a tick 147 s
+5 {"aMast":192063,"aDone":185213,"aNI":18,"aUni":184054,"aHeld":46307.19,"aLev":1794953.6,"aLen":210774.5,"aBest":46560} 88.0 ms a tick 145 s
+6 {"aMast":200647,"aDone":193681,"aNI":19,"aUni":192523,"aHeld":48415.39,"aLev":1924274.2,"aLen":220333.1,"aBest":48627} 87.3 ms a tick 142 s
+7 {"aMast":209443,"aDone":202320,"aNI":19,"aUni":201160,"aHeld":50559.39,"aLev":2049419.3,"aLen":229977,"aBest":50971} 87.3 ms a tick 143 s
+8 {"aMast":218592,"aDone":211371,"aNI":19,"aUni":210211,"aHeld":52806.05,"aLev":2190507.9,"aLen":240250.5,"aBest":53261} 114.2 ms a tick 186 s
+9 {"aMast":227403,"aDone":219518,"aNI":20,"aUni":218355,"aHeld":54978.41,"aLev":2331599.3,"aLen":250043.3,"aBest":55437} 137.7 ms a tick 225 s
+10 {"aMast":236300,"aDone":228242,"aNI":20,"aUni":227077,"aHeld":57184.05,"aLev":2472930.4,"aLen":259865.7,"aBest":57690} 271.4 ms a tick 431 s
