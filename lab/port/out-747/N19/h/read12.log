@@ -1,0 +1,10 @@
+collective kindsNew 2.83 strict 2.78 sum 2.01 common 2.66 held 2.27 uKinds 2.32 uHeld 2.27 sKinds 2.32 | alive A 1781 B 1738 | variety B 405 370 490 465
+u0 kindsNew 2.64 strict 2.57 sum 1.81 common 2.54 held 2.17 uKinds 2.22 uHeld 2.17 sKinds 2.22 | alive A 1666 B 1541 | variety B 374 380 414 369
+u1 kindsNew 2.63 strict 2.57 sum 1.82 common 2.47 held 2.07 uKinds 2.13 uHeld 2.07 sKinds 2.14 | alive A 1599 B 1791 | variety B 541 364 512 370
+POOLED legs 6-12 kindsNew 2.689 strict 2.631 sum 1.870 common 2.544 held 2.156 uKinds 2.210 uHeld 2.153 sKinds 2.212 | start (leg-0 lists) 1.000 | ticks B/A legs 6-12 1.008
+per leg, legs 1-5 against 6-12 (gain/5 vs gain/7):
+  kindsNew A 17629 -> 17508 (x0.99)  B 44620 -> 47082 (x1.06)
+  sum A 595517 -> 576257 (x0.97)  B 1021315 -> 1077541 (x1.06)
+  common A 31387 -> 30236 (x0.96)  B 73938 -> 76922 (x1.04)
+ticks per leg A [4799, 4745, 5417, 4399, 4177, 4184, 4269, 4206, 5162, 4751, 4590, 4666] B [4677, 4338, 5098, 4217, 4027, 4235, 4444, 4334, 5057, 4816, 4648, 4548]
+RULE: kindsNew>=1 True | uHeld>=1 True | start>=0.97 True | alive>=1000 True | variety>=100 True (min 364)
