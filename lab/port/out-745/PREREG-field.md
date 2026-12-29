@@ -25,3 +25,8 @@
 F25 was read in part (six of nine saves) before the fault was looked for: B held 5,640 to 25,358 skills where it had begun with 32,394 to 62,312. That says nothing about merging. No reading of a working B in a field exists.
 **Mended**: xC.html (sha1 5b23e477365e200842f818680e9d71766e679381): the counter has a name of its own, nothing else differs (five lines). **New gate**: `lab/port/page-check.js` runs an engine in a page from a grown field and reports everything thrown and how many circuits are left; xB fails it within two minutes, xC passes.
 **The rule, the lines and the amendments above stand as they are**, with xC for xB, F26 for F25 and N18 for N17; both arms are run again from the same start. One reading after leg 5.
+
+## Ruling on F26, 29 Dec 10:54 UTC: NOT SHIPPED (lines 1, 2 and 5 fail)
+Gained since the start, B over A, pooled over three universes: kinds not splices 1.186 (1.25 asked; up in 3 of 3), strict 1.154 (1.2), grade 0.930 (1.2), made in common 1.236 (1.1: holds), held 1.265, starting lists 1.000 (holds). B's word ticks 0.736 of A's (0.92 asked). Circuits 6.7-11.0% of a tick, saves 2.6-4.9 MB gz, highest memory 2,678 against 2,672 MB, variety 312-416, no collapse, nothing thrown.
+**Why B was slow is not the merging.** Whole engine, one save, 150 ticks, twice: xA 403 and 386 ms a tick; garbage.py alone 536 and 512; merge.py alone 394 and 384. The rebuild that moves fourteen columns of five types through one loop is what cost the third. It was checked for sameness, never for speed, and it won nothing it was made for: the pages' peaks are level. Out.
+This build cannot ship, whatever N18 reads. Merging without it is a new arm and a new registration.

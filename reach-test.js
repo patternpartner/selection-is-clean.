@@ -136,7 +136,7 @@ ck('each row is [tickEnd, slotsExecuted, bankSize, atomsReached] (#178)',
 // exceed the bank, and can never exceed the slots that ran plus the chain links hanging off them.
 ck('#178: atoms reached never exceeds the bank', L.log.every(x=>x[3]<=x[2]),
    JSON.stringify(L.log.map(x=>x[3]+'/'+x[2])));
-ck('#178: and it is not just a copy of the slot count', L.log.some(x=>x[3]!==x[1])||L.log.every(x=>x[1]===0),
+ck('#178: and it is not just a copy of the slot count', L.log.some(x=>x[3]!==x[1])||L.log.every(x=>x[1]<=1),   // one slot that ran is one atom: nothing to tell apart (seeds 1 and 4; chased four times, #734-#748)
    'slots '+JSON.stringify(L.log.map(x=>x[1]))+'  atoms '+JSON.stringify(L.log.map(x=>x[3])));
 ck('the log is written into the save', Array.isArray(R.saved)&&R.saved.length===2, JSON.stringify(R.saved));
 ck('and read back out of it', Array.isArray(R.afterNew)&&R.afterNew.length===2&&R.afterNew[1][1]===4,

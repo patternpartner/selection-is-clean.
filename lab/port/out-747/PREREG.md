@@ -17,3 +17,21 @@
 ## Amended 29 Dec 2026, 11:28 UTC, during leg 1, before any reading
 - **Line 3b is scored on ONE list for both arms** (the measuring session's attack: `sKinds` and `held` count against each arm's own lists, and B's are four times as open). The list is the union of A's and B's at leg 5, region by region: `uKinds` at least 1.2 and `uHeld` at least 1.1, gained since the start (the start is scored on the same union, so what both arms gain is what each came to do of it). Own-list figures are reported beside it.
 - **How the starting lists are read**: `ask-kinds.js` REF= knew saves of version 3 only, and this pair starts from saves of version 4. Lists are now written out by the engine itself (`ask-lists.js`) and read from those files (REFL=, ULIST=). The line is as it was.
+
+## F27, read 29 Dec 2026, 14:07 UTC (one reading, after leg 5; `F27/decide.txt`)
+Gained since the start, B over A, pooled (geo) and by universe (collective, u0, u1):
+- 1 kinds not splices **2.55** (2.66, 2.44, 2.56), strict 2.50: holds. 2 grade as a share of noise 1.74: holds. 3 made in common 2.38: holds.
+- 3b skills, both arms on ONE list: kinds **2.08**, held 2.01: holds (the own-list figures are the same to 0.01, so the longer open lists were not what counted). 4 starting lists 1.00: holds. 6 alive and variety (354-543 a region against 251-500): holds.
+- **5 COST FAILS, by two of its four parts**: circuits 11.2 / **17.0** / 14.8% of a tick (15 allowed; A 6.9 / 10.4 / 10.1); memory **+432 MB** (400 allowed). Ticks 0.954 and the asks' save 6.92 MB gz (7 allowed) hold, the last by a hair.
+- New kinds that need twelve inputs or fewer 6.7x A's: the first change since #731 that makes more of the narrow ones too.
+So on this pair alone: HELD, as registered. The way out is #727's and #735's: the same world, bit for bit, for less; the cost line is then timed again on these saves and on N19's.
+The reading took fifty minutes, so the reader's table work went into C (`lab/port/ask-kinds/k.c`): the same line of output, 53 s to 15 s on an old save; F27's last six parts were read with it.
+
+## #748: the same world for less (`cheap.py`: xD -> xE), and how line 5 is measured again. Written 14:54 UTC, before the measuring
+xE writes a register down once however many circuits hold it (199 MB to 87 in the largest universe under node), sums a register's key once, remembers grades by key and works them out in C (`gl.c`), makes the side-by-side table of a merge in C, looks for an edit from the end, counts only the open asks on seven looks in eight, and writes a save from where relatives' shared blocks end. ask-sim's saves are byte-identical to xD's on four worlds, over a reload.
+- **Circuits' share of a tick**: `ask-cost.js`, 250 ticks, xE on each of F27's three B saves at leg 5, as before: at most 15% in every universe.
+- **Memory**: the peak of one leg is set by which saves fall together (the SAME build read 2,881, 2,911, 3,285 and 3,370 MB from the same field), so one leg cannot carry the line. A (xA, from A's profile at leg 5) and B (xE, from B's) side by side for 420 s, twice, cores swapped (`memtest2.sh`): the mean of the two differences between the kernel's marks is at most 400 MB, and so is the difference of the mean levels.
+- **Asks' save**: not changed by xE, 6.92 MB of 7. It stands as read.
+What it leads to: all under, F27 passes with xE and N19 decides (its own cost line timed with xE too); one over, still held.
+**Measured (15:25 UTC): line 5 holds with xE.** Circuits 8.5 / 12.6 / 11.5% of a tick (collective, u0, u1; xD 11.2 / 17.0 / 14.8; the shipped engine on its own field 6.8 / 10.2 / 10.2). Memory, B over A: peaks +226 and +357 MB (mean +292), levels +217 and +189. Saves are written in half the time (3.3 s of a grown universe's rows to 1.4 under node). Same world: ask-sim's saves byte for byte on five worlds, the two digests (f5092ac7, 83baa087), THE SAME over a reload in a fresh process on two grown saves, page-check FIT with 0 thrown. **So F27 passes, all lines; N19 decides.**
+Found on the way: a page's memory peaks are its SAVES (2.4 GB with saves off, 3.0 with them), and most of that is text built for the world of words, in every version. That is the next thing to mend: the user's phone holds 6 GB in all.
