@@ -1,0 +1,15 @@
+A-L4-collective.json rows 1746 distinct circuits 1571 top shared 8,4,4 lk 8622 t 1571
+A-L4-u0.json rows 1683 distinct circuits 1541 top shared 5,3,3 lk 7711 t 1541
+A-L4-u1.json rows 1690 distinct circuits 1528 top shared 5,4,4 lk 13024 t 1528
+A-L5-collective.json rows 1633 distinct circuits 1498 top shared 7,7,6 lk 8772 t 1498
+A-L5-u0.json rows 1544 distinct circuits 1437 top shared 5,4,4 lk 7829 t 1437
+A-L5-u1.json rows 1712 distinct circuits 1563 top shared 5,5,4 lk 13236 t 1563
+B-L4-collective.json rows 1573 distinct circuits 497 top shared 1038,4,3 lk 8150 t 497
+B-L4-u0.json rows 1515 distinct circuits 254 top shared 1218,4,4 lk 7487 t 254
+B-L4-u1.json rows 1603 distinct circuits 326 top shared 1243,3,3 lk 12698 t 326
+B-L5-collective.json rows 1603 distinct circuits 526 top shared 1032,4,3 lk 8174 t 526
+B-L5-u0.json rows 1519 distinct circuits 270 top shared 1207,3,3 lk 7567 t 270
+B-L5-u1.json rows 1604 distinct circuits 296 top shared 1270,6,4 lk 12820 t 296
+S-L0-collective.json rows 1783 distinct circuits 1614 top shared 6,6,5 lk 8054 t 1614
+S-L0-u0.json rows 1613 distinct circuits 1468 top shared 7,6,4 lk 7186 t 1468
+S-L0-u1.json rows 1675 distinct circuits 1528 top shared 6,5,4 lk 12223 t 1528

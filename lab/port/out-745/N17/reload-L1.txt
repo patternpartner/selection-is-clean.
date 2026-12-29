@@ -1,0 +1,6 @@
+xB.html B-L1-u0.json THE SAME 
+ before {"n":1616,"inputs":16,"held":76369.6,"skills":"5edc108501ba","shown":"c80f808be360"} 
+ after  {"n":1616,"inputs":16,"held":76369.6,"skills":"5edc108501ba","shown":"c80f808be360"}
+xA.html A-L1-u0.json THE SAME 
+ before {"n":1608,"inputs":16,"held":84040.7,"skills":"177e047c89db","shown":"03ff1a5bf24a"} 
+ after  {"n":1608,"inputs":16,"held":84040.7,"skills":"177e047c89db","shown":"03ff1a5bf24a"}

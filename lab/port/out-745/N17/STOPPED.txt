@@ -1,0 +1,4 @@
+N17 (#745b) STOPPED after leg 5, not read (the engine session's request, 29 Dec 07:30 UTC). Arm B (xB 3487447fd5b7) is broken in a running field, as in F25:
+in B's saves 1,032-1,270 of 1,515-1,604 creatures share ONE circuit (254-526 distinct) at legs 4 and 5, against A's 1,437-1,571 distinct with the most shared by 5-8;
+B's list looks rose 24 / 80 / 122 from leg 4 to 5 against A's 150 / 118 / 212. share-check.txt has the counts. A mended engine comes under a new registration.
+The partial reading (size.txt, cost files) is not a result. #842 resumes from /home/user/n738/B as leg 22 left it.

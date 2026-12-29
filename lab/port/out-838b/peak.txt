@@ -1,0 +1,12 @@
+leg 13 peak page (VmHWM, largest renderer) MB 3362
+leg 14 peak page (VmHWM, largest renderer) MB 3304
+leg 15 peak page (VmHWM, largest renderer) MB 3908
+leg 16 peak page (VmHWM, largest renderer) MB 3842
+leg 17 peak page (VmHWM, largest renderer) MB 3502
+leg 18 peak page (VmHWM, largest renderer) MB 4673
+leg 19 peak page (VmHWM, largest renderer) MB 3231
+leg 20 peak page (VmHWM, largest renderer) MB 3587
+leg 21 peak page (VmHWM, largest renderer) MB 3697
+leg 22 peak page (VmHWM, largest renderer) MB 3611
+leg 23 peak page (VmHWM, largest renderer) MB 3344
+leg 24 peak page (VmHWM, largest renderer) MB 3462

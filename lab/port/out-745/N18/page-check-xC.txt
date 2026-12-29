@@ -1,0 +1,7 @@
+9 UP xj4g
+12 UP 2njs
+12 UP sap7
+xj4g ticks 480 alive 1632 > 1543 | skills held 85991.1 > 87133.3 | circuits 1488 > 1466 | most shared by 9 > 5 | looks at the asks 40
+sap7 ticks 390 alive 1786 > 1681 | skills held 119282.5 > 120279.6 | circuits 1638 > 1592 | most shared by 5 > 4 | looks at the asks 32
+2njs ticks 300 alive 1735 > 1679 | skills held 116819.3 > 117412.5 | circuits 1568 > 1601 | most shared by 5 > 4 | looks at the asks 25
+FIT | threw 0 | xC.html
