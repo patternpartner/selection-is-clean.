@@ -1,0 +1,6 @@
+t   60s renderer rss 1771 anon 1626 | array_buffer 1569  v8 290 (workers 285: 0 0 284 0 0)  malloc 148  canvas 30  pa/buffer 26  blink_gc 3  cc 3 | gpu proc 25 | wasm per worker []
+t  180s renderer rss 1787 anon 1634 | array_buffer 1263  v8 281 (workers 276: 0 0 275 0 0)  malloc 156  canvas 38  pa/buffer 27  blink_gc 4  cc 3 | gpu proc 32 | wasm per worker []
+t  300s renderer rss 1657 anon 1501 | array_buffer 1265  v8 280 (workers 274: 0 0 274 0 0)  malloc 157  canvas 34  pa/buffer 27  blink_gc 4  cc 3 | gpu proc 36 | wasm per worker []
+t  480s renderer rss 1812 anon 1656 | array_buffer 1247  v8 284 (workers 279: 0 0 278 0 0)  malloc 163  canvas 35  pa/buffer 27  blink_gc 4  cc 3 | gpu proc 36 | wasm per worker []
+t  660s renderer rss 1741 anon 1585 | array_buffer 1122  v8 283 (workers 278: 0 0 278 0 0)  malloc 168  canvas 38  pa/buffer 27  blink_gc 4  cc 3 | gpu proc 36 | wasm per worker []
+t  900s renderer rss 1741 anon 1585 | array_buffer 1239  v8 289 (workers 284: 0 0 284 0 0)  malloc 171  canvas 35  pa/buffer 27  blink_gc 5  cc 3 | gpu proc 36 | wasm per worker []
