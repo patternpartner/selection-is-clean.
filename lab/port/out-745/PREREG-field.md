@@ -19,3 +19,9 @@
 - **Line 3 is ruled on `common` alone** (made in common whatever any list asks). `held` counts against each arm's own lists, and B's are four times as open; it is reported.
 - **Lines 1 and 2 credit merging and wider asking together**, not either. In simulation (540 ticks): asking alone 1.39x, merging alone 1.54x, both 2.19x new kinds. How often a merge is made, there: tried on 14,279 of some 28,000 copies; 2,298 too far apart, 3,326 with nothing new, 8,655 made, 8.6 instructions brought each.
 - **Line 5, size**: under 7 MB in F25; in N17, which starts at 5.7 MB and more, at most 1.4 times A's.
+
+## F25 and N17 are void, 29 Dec 2026; second registration, 08:06 UTC, before F26 starts
+**What went wrong.** xB counted its merges in `globalThis.__askMg` and read it back by its bare name. Under node that is one thing; in a page a universe's globalThis is an object of its own and the name is not defined, so EVERY merge threw, the engine swallowed it (as it does what a birth throws), and the newborn was left without a circuit of its own. In both sessions' fields about 1,000 of 1,650 creatures came to share one circuit. All my checks were under node. The field ran five legs on each machine for nothing.
+F25 was read in part (six of nine saves) before the fault was looked for: B held 5,640 to 25,358 skills where it had begun with 32,394 to 62,312. That says nothing about merging. No reading of a working B in a field exists.
+**Mended**: xC.html (sha1 5b23e477365e200842f818680e9d71766e679381): the counter has a name of its own, nothing else differs (five lines). **New gate**: `lab/port/page-check.js` runs an engine in a page from a grown field and reports everything thrown and how many circuits are left; xB fails it within two minutes, xC passes.
+**The rule, the lines and the amendments above stand as they are**, with xC for xB, F26 for F25 and N18 for N17; both arms are run again from the same start. One reading after leg 5.
