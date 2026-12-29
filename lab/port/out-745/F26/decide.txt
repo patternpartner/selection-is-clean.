@@ -1,0 +1,27 @@
+lab/port/out-745/F26 collective kindsNew 1.14 strict 1.11 new12 4.02 sum 0.81 common 1.19 held 1.23 core 1.19 sKinds 1.20 start 1.001 variety A 334 289 343 369 B 403 357 416 366 
+   newBy A 0 0 0 2 0 1 41 669 1071 3479 8260 15706 3652 6689 13876 22937 
+   newBy B 0 0 0 2 0 1 44 701 1241 3924 9159 17301 5931 9068 14886 17902
+lab/port/out-745/F26 u0 kindsNew 1.20 strict 1.16 new12 4.91 sum 1.01 common 1.25 held 1.27 core 1.23 sKinds 1.25 start 1.001 variety A 347 387 394 318 B 372 389 312 363 
+   newBy A 0 0 0 2 0 1 46 958 1302 4113 10141 15895 3437 7126 14001 22548 
+   newBy B 0 0 0 2 0 1 50 989 1551 4715 11172 17607 5885 9740 14997 17855
+lab/port/out-745/F26 u1 kindsNew 1.21 strict 1.17 new12 4.25 sum 0.96 common 1.25 held 1.28 core 1.23 sKinds 1.26 start 1.000 variety A 325 363 331 343 B 343 389 376 416 
+   newBy A 0 0 0 6 0 1 92 1825 2365 7343 17407 27422 6138 12949 28290 45106 
+   newBy B 0 0 0 6 0 1 99 1882 2713 8256 19427 30729 11192 18471 30204 36409
+POOLED kindsNew 1.186 strict 1.154 new12 4.341 sum 0.930 common 1.236 held 1.265 core 1.220 sKinds 1.240 start 1.000 kinds up in 3 of 3 alive [(1608, 1760), (1771, 1621), (1649, 1716)] ticks B/A 0.736
+ruled on (over ticks when B ran more): kindsNew 1.186 strict 1.154 sum 0.930 common 1.236
+1 KINDS False | 2 GRADE False | 3 MORE True | 4 NOTHING LOST True | 5 (part) TICKS False | 6 ALIVE True
+A A-L5-collective.json {"restored":1608,"errs":0,"teachUs":28.4,"heldGen":[58824.55673758865,43393.9793144208],"ticks":250,"dripUs":12514.5,"msPerTick":437.4,"births":3.09,"usPerBirth":233.7,"growMs":198.7,"grows":21,"length":193653,"sharePercent":6.841}
+A A-L5-u0.json {"restored":1771,"errs":0,"teachUs":18.9,"heldGen":[62257.749850746266,45749.00776119403],"ticks":250,"dripUs":12860.2,"msPerTick":321.7,"births":3.71,"usPerBirth":261.9,"growMs":214.3,"grows":21,"length":205235,"sharePercent":9.895}
+A A-L5-u1.json {"restored":1649,"errs":0,"teachUs":16.7,"heldGen":[111114.82701711492,82959.09107579463],"ticks":250,"dripUs":17097.1,"msPerTick":397.6,"births":3.94,"usPerBirth":433.8,"growMs":255.1,"grows":21,"length":366477,"sharePercent":10.119}
+B B-L5-collective.json {"restored":1760,"errs":0,"teachUs":14.8,"heldGen":[54115.67117647059,46083.29235294118],"ticks":250,"dripUs":16385.6,"msPerTick":587.7,"births":3.51,"usPerBirth":295,"growMs":264.1,"grows":21,"length":203297,"sharePercent":6.74}
+B B-L5-u0.json {"restored":1621,"errs":0,"teachUs":19.1,"heldGen":[58119.634777376654,48872.19915764139],"ticks":250,"dripUs":23330.6,"msPerTick":451.4,"births":4.37,"usPerBirth":470.5,"growMs":290.2,"grows":21,"length":216348,"sharePercent":11.025}
+B B-L5-u1.json {"restored":1716,"errs":0,"teachUs":26.3,"heldGen":[103041.6447445684,88767.834997064],"ticks":250,"dripUs":23626.7,"msPerTick":522.1,"births":3.98,"usPerBirth":561.3,"growMs":326.5,"grows":21,"length":387669,"sharePercent":10.207}
+
+A-L5-collective.json         snapshot 16944702 gz 4674429 | world.ask 6072574 gz 2372002 | share of gz 50.74%
+A-L5-u0.json                 snapshot 18864300 gz 6028163 | world.ask 6399742 gz 2506794 | share of gz 41.58%
+A-L5-u1.json                 snapshot 21216759 gz 5420163 | world.ask 11426886 gz 4494565 | share of gz 82.92%
+B-L5-collective.json         snapshot 19028091 gz 4741197 | world.ask 6711742 gz 2616817 | share of gz 55.19%
+B-L5-u0.json                 snapshot 18528827 gz 5943298 | world.ask 7065962 gz 2786015 | share of gz 46.88%
+B-L5-u1.json                 snapshot 22673826 gz 5953599 | world.ask 12477632 gz 4941848 | share of gz 83.01%
+
+lab/port/out-745/F26 highest memory by cores (leg 5: A on 0,1 and B on 2,3): {'0,1': 2672, '2,3': 2678}
