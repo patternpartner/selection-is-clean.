@@ -29,3 +29,4 @@ leg 28 ticks 7464 peakMB 6427 floorMB 3880 alive u0:1661 u1:1617 collective:1646
 leg 29 ticks 8183 peakMB 6375 floorMB 4115 alive u0:1654 u1:1667 collective:1693 lifeticks u0:100850 u1:116483 collective:112598
 leg 30 ticks 6695 peakMB 6466 floorMB 4296 alive u0:1688 u1:1672 collective:1660 lifeticks u0:103311 u1:118426 collective:114724
 leg 31 ticks 6089 peakMB 6960 floorMB 4270 alive u0:1645 u1:1706 collective:1783 lifeticks u0:105582 u1:120179 collective:116585
+leg 32 ticks 6188 peakMB 7425 floorMB 4367 alive u0:1611 u1:1702 collective:1710 lifeticks u0:107912 u1:121978 collective:118615
