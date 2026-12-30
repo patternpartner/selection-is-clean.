@@ -1,0 +1,4 @@
+# ab.sh TAG SAVE KNOBS..: engine.html against xW
+cd /home/user/selection-is-clean.; S=/tmp/claude-0/s/325846013040/scratchpad; T=$1 F=$2; shift 2; export TASKS=1 TASK_N0=8 TASK_NMAX=8 BURST=45 LEGS=${LEGS:-2} TICKS=${TICKS:-250} SEED=5 "$@"; E=/home/user/evo
+(OUT=$E/ab$T-A- node --max-old-space-size=5000 lab/port/ask-sim.js engine.html $F > $S/ab$T-A 2>&1) & (OUT=$E/ab$T-B- node --max-old-space-size=5000 lab/port/ask-sim.js ${XB:-lab/port/out-753/xW.html} $F > $S/ab$T-B 2>&1) & wait
+a=$(cat $E/ab$T-A-* | sha1sum | cut -c1-12) b=$(cat $E/ab$T-B-* | sha1sum | cut -c1-12); echo "$T $([ $a = $b ] && echo SAME || echo DIFFERENT) $a $b | $(tail -n1 $S/ab$T-A | grep -o '"aMast.*' | cut -c1-200) | $(tail -n1 $S/ab$T-B | grep -o '[0-9.]* ms a tick.*') | $(grep -c rror $S/ab$T-B)"; rm -f $E/ab$T-?-*

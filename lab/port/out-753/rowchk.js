@@ -1,0 +1,1 @@
+{ const _g=askGrow; let c=0, bad=0, n=0; askGrow=function(){ const r=_g(); const w=askRowCheck(); n++; if(w>0&&bad===0)console.log("FIRST WRONG at look",askLook,w,"full",askFull,"hi",askHi); bad+=w; if(n%20===0)console.log("rows checked at",n,"looks, wrong",bad); return r; }; }
