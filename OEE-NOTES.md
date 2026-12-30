@@ -37367,3 +37367,13 @@ Copies better than their parent bring about 6,500 new asked-for things a leg in 
 | a gzipped save | 1.06 | 1.19 | 1.12 | under 1.5 |
 Every reload whole, nothing thrown, 1,599-1,798 alive. Told beside: strict 1.57x, new kinds of twelve inputs or fewer 1.73x, skills a creature holds 1.15x, asked-for kinds 1.35x. It shows nothing about where novelty comes from. A grown universe now reaches in a night what took a night and a half, its memory and the size of its save too. `TASK_ASKPACE=16` restores; digests unchanged (83baa087, f5092ac7).
 **What memory a grown universe holds** (`live.js`, u1 of F31, 180,000 skills a creature): 180 MB in typed arrays, nearly all of it tables of fixed size, 215 MB of heap, 100 MB in small arrays. From leg 5 to leg 8 it grew 55 MB. The day field's lowest reading a leg climbs by about 115 MB for three universes, so about half of that climb is alive and the rest is garbage waiting.
+**#764, checked by the measuring session three ways (#846): both counts stand.** What gets mastered is mostly fresh (half of it was done by nobody two generations earlier) and has already appeared when it is asked for.
+
+## #765 SHIPPED, 30 Dec 2026: ORGANISMS IN THE FIELD A COMPUTER OPENS (`index.html`, `lab/port/out-765/PREREG.md`; `#noface` restores)
+Everything built since #704 (circuits that grow, kinds, the river, skills as pictures) was in the phone's field alone; the bare link on a computer opens 27 universes with none of it. This changes what is shown, and is no claim that the field finds more. One fresh field an arm, 21 minutes, 1280 by 800, alone on the machine:
+| | page's highest | ticks | found by the 18 underneath | |
+|---|---|---|---|---|
+| nine on the face | 1.059 | 0.862 | 0.836 | fails (0.85 needed) |
+| the last row: two universes and the collective | 1.009 | 0.913 | 0.870 | holds |
+Two reloads: 27 of 27 back each time, nothing thrown, the page's highest 7.5 and 8.2 GB. The other 24 stay open to twelve inputs. One field an arm cannot tell 0.87 from 0.84 for certain; the rule was written first and followed.
+**Looking at it found a fault no number showed**: skill pictures are handed out every 100 ticks, and right after a load no kind is known yet, so in a slow field the corners stood empty for over a minute. They are handed out now as soon as there is a kind (drawing only; digests 83baa087, f5092ac7).
