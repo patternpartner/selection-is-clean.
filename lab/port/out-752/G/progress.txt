@@ -1,0 +1,1 @@
+leg 8 reading (706 s, own lists, x753 reader): kindsNew 648620 / 489181 / 417933 (collective/u0/u1) = 1555734 over 130805 word ticks legs 1-8 = 11.89 a tick; F at leg 8: 1488520 over 129707 = 11.48 (ratio 1.036, not line 7's horizon). Floor slope: legs 1-6 on #753 ~241 MB a leg (1317->2524); legs 7-9 on #754 -26, +129, +129 (~77 a leg).
