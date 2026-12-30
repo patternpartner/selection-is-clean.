@@ -37397,3 +37397,21 @@ A long run's page had reached 5.5 GB by hour eight (#752's day field, leg 22). `
 1. *A faster sort of the save's table* (4.1 s to 2.6) was faster only in the first seconds after a load; seventy ticks later the old one was as fast. What was slow was circuits that did not share, which is what was put right. Time the running state, not the state after a load.
 2. *`memory.grow()` made every tick 8% dearer*, spread over functions nobody had touched: it detaches a buffer, and after one detached buffer V8 checks for it at every read of every typed array. The pool moves to a new memory instead. Nothing in an engine should ever grow a WebAssembly memory or transfer a buffer.
 3. *A line finer than the instrument.* The second rule asked for ticks at 0.97 of the shipped field's; two fields with nothing between them differed by 7% (1.066 in the fourth run). Where two worlds are the same tick for tick, a tick is timed under node, side by side with the cores swapped (0.997, four pairs). The rule was changed before those runs and the change is in the PREREG.
+
+## #767, stopped after two legs: a second field from founders (`lab/port/out-767/`)
+The claim's test on another field (CLAIM.md) had run two legs on #766's engine when #768 turned up: that engine's list of asks fills in about ten hours and then growth turns into decline, so the field would have measured an array. It starts again from founders on #768's engine. Two legs of 21 minutes: alive 1,597-1,655 at every reading, page's highest 1,790 and 1,959 MB, nothing thrown. No line was read.
+
+## #768 SHIPPED, 30 Dec 2026: THE LIST OF ASKS HAS NO LAST PLACE IN REACH (8,388,576 places for 2,097,120; `lab/port/out-768/PREREG.md`, `room.py`)
+**First, a mechanism that did not work: a learner that tries four changes and keeps the one worth most** (`play.py`, circuits alone, one leg, one universe). 0.94x the new kinds of skill, 0.86x by the strict count, as hard, 1.38x made in common, for 2.5 times the cost. With #758 (every skill paid 1: as many new kinds) this says the same thing twice: choosing harder brings more of what is asked, not more that is new. How many copies are tried sets that. Closed.
+**Then the wall.** G, the measuring session's day field, was climbing past 7 GB at leg 32. Looking for what grows I tried what a full list does (circuits alone, u1 of F31's arm B, one seed; `TASK_ASKLIST=885000` against room):
+| | leg 1 | leg 2 |
+|---|---|---|
+| skills held a creature, list full | 184,393 | 179,135 |
+| with room | 187,128 | 190,705 |
+| ms a tick, list full | 130 | 241 |
+| with room | 100 | 102 |
+A full list drops its oldest mastered ask for every new one (#724's exchange) and every look makes the big table again. I had put the last place at two million in #751, called that room, and did not write down when a field would reach it: by G's readings about ten hours, its legs 20 to 25. **A ceiling needs its date written beside it.** The next is 8.4 million asks, or 16 million instructions a circuit. If asks go on being mastered at G's pace that is some forty hours; if the pace rises, sooner. No field has shown which.
+**What changed.** The index of asks gives 23 bits to a place and 9 to the key (21 and 11 before); the arrays of a list grow a quarter at a time instead of standing at full size from the start; the tables of who does what are made with 131,072 asks to spare, not to fit.
+**The same world**: digests 83baa087, f5092ac7; saves byte for byte the same from two grown universes; and **past the old wall**: a universe padded with 1.6 million mastered asks nobody meets, so that every new ask lands past place 2,097,120, does exactly what the unpadded one does (skills, sums, the random state), before a save and after it is read back in a fresh process (`fat.js`). Time a tick 1.027, 0.963, 0.960, 1.044 of the engine's before (mean 0.998).
+A save written past the old wall cannot be read by an engine from before this one: it starts such a universe's circuits afresh.
+Acceptance: substrate-test TICKS=40 264/0 with FOUND on and off; noerror, pop-test 11 ok, open-save 6 ok; page-check threw 0; phone-default 7/0; hard kill 27 of 27 back; layers-test 47/2 straight after another rig, then 49/0 alone three times (the engine before: 49/0 twice; its known timing rows). collective-test, pool-test and slot-test not run.

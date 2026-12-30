@@ -1,0 +1,12 @@
+// #768: A WORLD PAST THE OLD LAST PLACE (2,097,120).  E=engine.html F=save.json PAD=n TASKS=1 TASK_N0=8 TASK_NMAX=8 node fat.js
+// loads a grown universe, pads its list with n mastered asks nobody meets, so every new ask lands behind them; runs, saves, loads the save in a fresh process and runs both on. PAD=0 is the world without padding
+const cp=require('child_process'),fs=require('fs'),path=require('path'),ROOT=path.join(__dirname,'..','..','..'),H=require(path.join(ROOT,'harness-env.js')); H.applyKnobs(globalThis); H(globalThis); globalThis.localStorage={getItem:()=>null,setItem(){},removeItem(){}}; globalThis.__inst={recBin:true};
+const code=fs.readFileSync(process.env.E,'utf8').match(/<script>([\s\S]*)<\/script>/)[1], M=require('module'), m=new M('/tmp/sm.js'); m.filename='/tmp/sm.js'; m.paths=M._nodeModulePaths(ROOT);
+m._compile(code+`;globalThis.__L=(p,g)=>{ __popGenomeStr=g; return decodePopulation(p); }; globalThis.__T=T=>{ for(let t=0;t<T;t++){ globalThis.__detMs+=5; loop(); } }; globalThis.__E=c=>encodePopulation(popHash(encodeGenome()),c); globalThis.__G=()=>encodeGenome();
+globalThis.__P=n=>{ let s=12345, k=0; const r=()=>{ s=(s+0x6D2B79F5)|0; let t=Math.imul(s^(s>>>15),1|s); t=(t+Math.imul(t^(t>>>7),61|t))^t; return (t^(t>>>14))>>>0; }; for(let q=0;q<n;q++){ while(askOn[k])k++; const y=r()*2097152+(r()>>>11); askPut(k,y,1,1,1,0); askAt[0].set(y,k); } askDirty[0]=true; askFree=askLow[0]=0; };
+globalThis.__W=()=>{ let w=0, big=0, o=0; for(let i=0;i<N;i++) if(palive[i]){ w+=aN[i]; o+=aSum[i]; } const L=[]; for(let i=0;i<N;i++) if(palive[i])L.push(i); const c=new Int32Array(askHi*32); askCount(L,c,null); for(let k=2097120;k<c.length;k++) if(c[k]>0)big++; return {held:w,sum:o,asks:askAt[0].size,room:askOn.length,hi:askHi*32,known:askKnown[0].size,metPast:big,look:askLook,askN,s:askS}; };`,'/tmp/sm.js');
+const o=x=>console.log(JSON.stringify(x)), T=+(process.env.T||450);
+if(process.env.SECOND){ const r=JSON.parse(fs.readFileSync(process.env.F,'utf8')); o({back:!!__L(r.p,r.g)}); o(__W()); __T(T); o(__W()); process.exit(0); }
+const r=JSON.parse(fs.readFileSync(process.env.F,'utf8')); __L(r.p,r.g); if(+process.env.PAD)__P(+process.env.PAD); o(__W()); let t=Date.now(); __T(T); o({...__W(),ms:+((Date.now()-t)/T).toFixed(1)});
+const f=process.env.OUTF; let p=__E(false); fs.writeFileSync(f,JSON.stringify({p,g:__G()})); o({saved:p.length}); __T(T); o(__W());
+console.log(cp.spawnSync(process.execPath,['--max-old-space-size=6000',__filename],{env:{...process.env,SECOND:'1',F:f},encoding:'utf8',maxBuffer:1e8}).stdout);

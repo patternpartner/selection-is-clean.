@@ -1,0 +1,6 @@
+# #768 (written 30 Dec 2026, 18:10 UTC): the list of asks without a last place in reach
+**Why.** The one list holds 2,097,120 asks. Full, it drops its oldest mastered ask for every new one (#724). Circuits alone, u1 of F31's arm B, two legs: with a list of 885,000 places (full from the first leg) skills held a creature 184,393 then 179,135 and 241 ms a tick; with room 187,128 then 190,705 and 102 ms (`TASK_ASKLIST=885000`; one universe, one seed). A phone field gets to 2.1M asks in about ten hours by the day field's readings.
+**What.** 8,388,576 asks, circuits to 16M instructions; a list's arrays grow with it. The world must be THE SAME until the old list would have filled, and is not a design question past it.
+**Ships if** 1. digests 83baa087 and f5092ac7; saves byte for byte the same from two grown universes; 2. a world padded past 2,097,120 places does what the unpadded one does, before and after a save read back in a fresh process (`fat.js`); 3. time a tick under node, two universes, cores swapped: geometric mean of the four ratios at most 1.02, none above 1.06; 4. acceptance rigs green.
+If 3 fails: the padding of askHi (131,072 at a time) is taken out first and timed again.
+1 and 2 were seen to hold before this was written; 3 and 4 were not run.

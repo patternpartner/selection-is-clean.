@@ -1,0 +1,8 @@
+u0 cores 2,3 xM.html 411.0 ms a tick; cpu 462.1
+u0 cores 0,1 engine.html 429.1 ms a tick; cpu 487.1
+u0 cores 2,3 engine.html 400.2 ms a tick; cpu 451.8
+u0 cores 0,1 xM.html 413.4 ms a tick; cpu 466.3
+u1 cores 2,3 xM.html 529.4 ms a tick; cpu 588.9
+u1 cores 0,1 engine.html 546.4 ms a tick; cpu 613.4
+u1 cores 2,3 engine.html 551.2 ms a tick; cpu 622.8
+u1 cores 0,1 xM.html 570.7 ms a tick; cpu 635.8
