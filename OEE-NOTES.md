@@ -37284,6 +37284,90 @@ Restore: `TASK_ASKKIN=0 TASK_ASKRG=4 TASK_ASKLIST=524256 TASK_ASKOPEN=4096 TASK_
 ## #753 SHIPPED WITH IT: ONE INDEX WHERE THERE WERE THREE (same world, `out-753/lean.py`)
 The day field's page climbs: 2.1 GB at its first leg's peak, 5.4 at its sixteenth, the lowest reading 1.4 to 3.5. Under forced collection what is LIVE hardly differs between a field of four legs and one a day older (1.4-1.9 GB in both), so most of the climb is garbage a browser lets wait, and it lets more wait the larger the live JavaScript heap. A universe of 715,000 instructions had 213 MB of it, a quarter in a Map, a Set and three tables that all index the same asks. They are one typed table a region now: 155 MB, the process 920 to 771. Saves the same to the byte in four worlds over reloads, with and without #752, at the same speed. **Not yet read in a page's running high**, which is what it is for.
 
+## #754 SHIPPED, 30 Dec 2026: WHO DOES WHAT, KEPT AS DIFFERENCES FROM RELATIVES (same world, a page that grows less with age; `lab/port/out-753/rows.py`)
+`out-753/live.js` (typed arrays still alive after a collection, by the engine line that made them) found one table holding 167 of a grown universe's 341 MB: a bit a creature an ask. It grew with the list, and every growth copied it. Relatives do nearly the same things, so now they share one row and each creature keeps the places where it differs: 24-118 places at the median, of 160,000 skills. 13 MB. A circuit's registers are kept at one block in 64 (was 32) for 24 MB more at no cost; at 128 a tick is a tenth dearer.
+- **The same saves to the byte** in seven worlds (young, old, 27 legs of kinds over four reloads, 12,000 ticks from founders, four regions, a list that fills, the whole engine at 150 ticks), digests 83baa087 and f5092ac7, the same speed (327 ms a tick for 327, 417 for 415).
+- **Every row was read again from its circuit** at every look (`rowchk.js`), and that found what six comparisons had not: founders carry a circuit nobody has evaluated, so they held the shared empty row and the update wrote into it. It showed only where a world starts bare.
+- **In a page**, one grown field on both engines side by side, 21 minutes: mean 2,527 to 2,386 MB, highest 3,068 to 2,820, lowest 2,169 to 2,031. Peaks swing by 250-500 MB between runs of one build, so the size of that is loose; the slope with age is what the day field will show.
+
+## #755 SHIPPED, 30 Dec 2026: A RIVER OF KINDS (drawing, and names that last; `lab/port/out-755/river.py`)
+Since #752 kinds arise, split and die out by themselves, and a viewer saw one number of it. Now the whole life of a universe's kinds runs along its foot, left to right: a band is a kind, as wide as its share of the living; a new kind opens beside the one it came from, in a colour near it; one that dies out pinches shut. Nothing is chosen for the picture: a kind of 1% of the living or more is drawn at every look (about 100 ticks), and at 200 columns every second one goes, so it always holds everything from the first column on.
+- **A kind now keeps its name through a reload** (a creature's row in a save carries it, and the river itself is 1-3 KB more). Kinds are still found afresh after a load exactly as they were; the old names are only used to call them what they were called.
+- **The world is the same**: digests 83baa087 and f5092ac7; four legs of circuits over four reloads give the same saves with the river's own two fields taken out.
+- Looked at on a grown field, twice, the second time after two reloads: lines that hold for the whole hour, a takeover, and kinds that come and go within ten minutes.
+
+## #756 SHIPPED WITH IT: A CIRCUIT'S LIST OF BLOCKS IN SHARED PIECES (same world, `lab/port/out-753/chain.py`)
+What #754 left growing with a circuit's length was its list of blocks: 5,000 places a circuit, written out again for every copy. A list is now pieces of 64 places, and a copy shares every piece before its first change. A grown universe's heap 162 to 93 MB (circuits alone), the same saves to the byte in six worlds and in the whole engine at 150 ticks, the circuits 0-8% cheaper and never dearer.
+
+## #757 (design, circuits alone, not built): KINDS WITH A PLACE (`lab/port/out-757/`)
+Kinds have no geography: in three universes of a real field a creature's eight nearest are of its own kind exactly as often as chance has it (0.17 0.15 0.17 against 0.18 0.15 0.17). `TASK_ASKKN=60`: each of the three creatures a newborn may take its kind from is the nearest to the birthplace of 60 drawn at random. Two universes, eight legs, places held still in the simulator:
+| | u0 as today | near | u1 as today | near |
+|---|---|---|---|---|
+| neighbours of my kind, over chance | 0.93 | 1.7 | 0.9 | 1.7 |
+| kinds, effective | 8.6 | 10.6 | 10.5 | 10.0 |
+| different things done | 309 k | 324 k | 310 k | 316 k |
+| skills a creature | 62.4 k | 59.4 k | 60.0 k | 59.5 k |
+Territories form slowly (births turn the living over three times a leg, and a kind changes hands only at a birth) and nothing else moves. Before the eight legs I had set myself a bar of twice chance; that bar was not written down in the repository beforehand. Not taken to a field.
+
+## #758 (design, circuits alone, nothing shipped): THE SUPPLY OF NOVELTY DOES NOT REST ON MY GRADE (`lab/port/out-758/worth.py`)
+A skill pays its grade, a number I defined, divided by how many do it. Is the grade needed? Gained since the common start, flat pay (every skill worth 1) over today's:
+| | u0, 4 legs | u0, 8 legs | u1, 8 legs |
+|---|---|---|---|
+| new kinds of skill | 1.02 | 1.01 | 1.00 |
+| strict (halves counted by kind) | 1.00 | 1.00 | 0.98 |
+| kinds needing twelve inputs or fewer | 1.15 | 1.13 | 1.09 |
+| skills a creature | 1.00 | 0.99 | 0.98 |
+| mean hardness of what is new (234 = a coin flip) | 17.6 for 21.7 | 17.4 for 21.8 | 17.6 for 22.0 |
+- **As much that is new, a fifth less hard, and neither figure moves between leg 4 and leg 8.** The grade tilts what is found; it does not make finding go on. It stays. The line that refuses noise, and the least grade of 3, still use it in both arms.
+- **Sharing pay inside a kind as well** (`TASK_ASKRARE=1`: the ablest of a kind is the one whose skills few others have): 27 effective kinds for 9 and NO growth (33,500 skills a creature after four legs, 32,800 at the start; today 48,300). As #701 and #706: pay that is shared makes creatures swap, pay that adds up makes them collect. It must be shared between kinds and add up within one.
+- So what sets the pace is supply: how many copies are tried and what each brings, as #733 and #748 found.
+
+## #759 SHIPPED, 30 Dec 2026: A RING OF ITS KIND'S COLOUR ROUND EACH DISC (drawing only, `lab/port/out-755/ring.py`)
+The discs show the ablest organism of each large kind and the river (#755) the kinds' history, and nothing said which was which. The ring is the colour of the kind's band.
+
+## #760 (design, circuits alone, held): NOVELTY IS COPIES TIMES A CONSTANT (`lab/port/out-758/pace.sh`)
+u0, four legs, gained since the start, over today's pace of 16 copies a birth:
+| pace | new kinds | strict | twelve inputs or fewer | skills a creature | mean hardness of the new | circuits, ms a tick |
+|---|---|---|---|---|---|---|
+| 8 | 0.54 | 0.54 | 0.52 | 0.42 | 22.6 | 15 |
+| 16 (today) | 1 | 1 | 1 | 1 | 21.7 | 28-35 |
+| 32 | 1.68 | 1.66 | 1.96 | 1.19 | 21.6 | 50-55 |
+| 32, lists looked at as often as today | 1.53 | 1.51 | 1.91 | 1.00 | 21.8 | 47-50 |
+- With #758: what is paid does not change how much is new, how many are tried does, nearly in proportion, and the hardness of what is new is the same at every pace. So the rate at which a universe finds new kinds of skill is the computing it is given times a constant, and selection says which.
+- At 32 a tick of the whole engine would be about 6% dearer, so perhaps 1.6 times the new kinds an hour. **Held:** a universe would also fill a page's memory that much sooner, and whether the page still climbs is what the day field is measuring on #756. Lifting the pace again is a setting, not a discovery (see what #601 says of allowances).
+- Where the copying time goes (one universe of 300,000 instructions): copies 50% (of it running the last block again 21%, running up to a place whose registers are not kept 11%, looking up what a child does 12%, joining two parents 8%), looks at the lists 46% (making and grading asks 21%). A place to restart from inside the last block would save about a tenth of it: not built.
+
+## #761-#762 (design, circuits alone, nothing kept): KINDS ARE NOT JUDGED BY HOW THEY VARY; AN ASK KEPT WHILE SOMEBODY MEETS IT
+**#761** (`out-761/two.py`, `MARK=` in `ask-sim.js`). Copying rates carried by each circuit had drifted (#707, #750) because a region descended from one ancestor every few generations. Kinds live for legs (#752), so the null was a question again. The test that must pass first: half the living, whole kinds at a time, keep three new pieces a copy and the other half get one, a rule that made a whole universe 2.5 times poorer in #747. After six legs the better half holds 853 and 1,120 of 1,670 (each half given it once); with no difference the same halves hold 803 and 867 on average. So +9 points in two hours for 2.5 times the supply. Pay shared by all of a kind holds each kind near the size its stock of skills pays for, and a stock of 33,000 is not outgrown in six legs. Smaller differences would be lost in chance: inherited rates stay closed, now with the reason measured.
+**#762** (`yield.py`, `keep.py`). In two legs 170,000 copies: 7.7% better than their parent (by one skill), 12.5% worse, 80% the same. Of the asks, 52,000 were mastered, 63,000 were met by somebody (three times in four by fewer than four) and lost, 46,000 were dropped by the four-look rule (#725) while somebody still met them, 713,000 were met by nobody. Keeping an ask as long as somebody meets it (12 or 60 looks): 1.07, 1.11 and 0.95 of the new kinds over four legs. No direction: what the rule cut would mostly have been lost to chance.
+
+## #764 (30 Dec 2026): NINE TENTHS OF THE "SKILLS" WERE DONE BEFORE THEY WERE ASKED FOR (`lab/port/out-764/fresh.py`)
+Copies better than their parent bring about 6,500 new asked-for things a leg in a universe, and 24,500 asks are mastered. So most must have been done by somebody already when they were asked. Counted at the moment an ask is made (two universes, one leg of 1,530 ticks, the same world):
+| how many of 1,670 already did it when it was asked | mastered, u0 | mastered, u1 |
+|---|---|---|
+| nobody | 2,925 | 2,600 |
+| 1 to 3 | 2,648 | 2,330 |
+| 4 to 41 | 7,986 | 7,066 |
+| 42 or more (it is mastered on the spot) | 11,152 | 12,200 |
+- **An ask is made of two values one circuit holds at one moment, and its relatives have often put out that very thing already.** It is then paid, and counted as learned, though nobody learned it because it was asked.
+- So "skills held" and "asks mastered" (#704 to #760, and the field's line on the page) count mostly what circuits put out anyway and were later paid for. What they were chosen for is about a ninth of it. The measure made in common, asked for or not (`kindsNew`), never claimed more than that; the words "learn" and "skill" did. That the circuits are SELECTED stands (#736: copied from random creatures they gain a quarter of it and hold none), and so does everything read as made in common.
+- It also explains #758: the pay hardly matters to how much is new because most of what is new is a by-product.
+**Amended the same morning: my last line above was wrong, and paying for what is done already is not a flaw.** With `TASK_ASKFRESH=1` an ask that anybody already did when it was made is taken back unpaid. After four legs from the same saves (one seed each) such a universe has found 0.32 and 0.64 of the new kinds of skill the same world finds without it, made in common, asked for or not, at about the same hardness. So the pay matters after all: a by-product that is asked for is kept and handed on, one that is not is lost, and the next thing is built on what was kept. What the asks do is mostly KEEP, not call forth. (#758 changed how much each ask pays, not which are paid, and that still changes nothing.) The words stand corrected as above: "held" is what a creature does and is paid for, mostly not something it was led to. Not built.
+
+## #763 SHIPPED IN THE PHONE WORLD, 30 Dec 2026: TWICE THE COPIES (`TASK_ASKPACE` 32, was 16; `lab/port/out-763/PREREG.md`)
+**A setting, not a mechanism.** #758 and #760 said that what sets how many new kinds of skill a universe finds is how many copies of its circuits it tries, nearly in proportion. It had been held on memory; #754 and #756 brought a page down by 700 MB. Two pairs, both arms of each from one saved field, three legs (63 minutes), rules written first, each read once:
+| line | F31 (a grown field) | F32 (a young one) | pooled | needed |
+|---|---|---|---|---|
+| new kinds of skill gained in the same time | 1.73 1.56 1.49 | 1.44 1.66 1.66 | **1.59, 6 of 6** | 1.30 |
+| their mean hardness | 0.96 | 0.99 | 0.98 | 0.90 |
+| ticks | 0.955 | 0.92 | 0.94 | 0.85 |
+| kinds of creature of 2.5% or more | 1.31 | 1.34 | 1.33 | 0.80 |
+| page's highest in leg 3 | 2,781 > 3,134 MB | 2,200 > 2,589 | +371 | under +600 |
+| the start's own list still done | 1.00 | 1.01 | 1.01 | 0.90 |
+| a gzipped save | 1.06 | 1.19 | 1.12 | under 1.5 |
+Every reload whole, nothing thrown, 1,599-1,798 alive. Told beside: strict 1.57x, new kinds of twelve inputs or fewer 1.73x, skills a creature holds 1.15x, asked-for kinds 1.35x. It shows nothing about where novelty comes from. A grown universe now reaches in a night what took a night and a half, its memory and the size of its save too. `TASK_ASKPACE=16` restores; digests unchanged (83baa087, f5092ac7).
+**What memory a grown universe holds** (`live.js`, u1 of F31, 180,000 skills a creature): 180 MB in typed arrays, nearly all of it tables of fixed size, 215 MB of heap, 100 MB in small arrays. From leg 5 to leg 8 it grew 55 MB. The day field's lowest reading a leg climbs by about 115 MB for three universes, so about half of that climb is alive and the rest is garbage waiting.
+
 ## #846 (measuring session; the engine session's #764 tried from saves, three ways): what is mastered is mostly FRESH against two generations before, and already shown by somebody when it is asked
 All on G (`#752`'s day field restarted on #753, `lab/port/out-752/G/`), circuits read on `x756.html` (3a577714cc75), `lab/port/out-752/c764/`.
 - **Eight legs apart** (`run.sh`, L8 -> L16, ~2,000-2,600 looks): asks mastered on L16's lists and on no L8 list, 698,545 / 502,140 / 635,236 (collective / u0 / u1); put out by L8's living: by nobody 99.8% in all three, by 2.5% or more 0.15-0.17%. What is asked in between is new against the field eight legs before. That does not test #764.
