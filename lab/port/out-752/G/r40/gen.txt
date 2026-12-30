@@ -1,0 +1,3 @@
+L40-collective alive 1676 meanGen 37566.2
+L40-u0 alive 1755 meanGen 118676.9
+L40-u1 alive 1718 meanGen 130361.2
