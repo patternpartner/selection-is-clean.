@@ -37353,3 +37353,17 @@ Copies better than their parent bring about 6,500 new asked-for things a leg in 
 - So "skills held" and "asks mastered" (#704 to #760, and the field's line on the page) count mostly what circuits put out anyway and were later paid for. What they were chosen for is about a ninth of it. The measure made in common, asked for or not (`kindsNew`), never claimed more than that; the words "learn" and "skill" did. That the circuits are SELECTED stands (#736: copied from random creatures they gain a quarter of it and hold none), and so does everything read as made in common.
 - It also explains #758: the pay hardly matters to how much is new because most of what is new is a by-product.
 **Amended the same morning: my last line above was wrong, and paying for what is done already is not a flaw.** With `TASK_ASKFRESH=1` an ask that anybody already did when it was made is taken back unpaid. After four legs from the same saves (one seed each) such a universe has found 0.32 and 0.64 of the new kinds of skill the same world finds without it, made in common, asked for or not, at about the same hardness. So the pay matters after all: a by-product that is asked for is kept and handed on, one that is not is lost, and the next thing is built on what was kept. What the asks do is mostly KEEP, not call forth. (#758 changed how much each ask pays, not which are paid, and that still changes nothing.) The words stand corrected as above: "held" is what a creature does and is paid for, mostly not something it was led to. Not built.
+
+## #763 SHIPPED IN THE PHONE WORLD, 30 Dec 2026: TWICE THE COPIES (`TASK_ASKPACE` 32, was 16; `lab/port/out-763/PREREG.md`)
+**A setting, not a mechanism.** #758 and #760 said that what sets how many new kinds of skill a universe finds is how many copies of its circuits it tries, nearly in proportion. It had been held on memory; #754 and #756 brought a page down by 700 MB. Two pairs, both arms of each from one saved field, three legs (63 minutes), rules written first, each read once:
+| line | F31 (a grown field) | F32 (a young one) | pooled | needed |
+|---|---|---|---|---|
+| new kinds of skill gained in the same time | 1.73 1.56 1.49 | 1.44 1.66 1.66 | **1.59, 6 of 6** | 1.30 |
+| their mean hardness | 0.96 | 0.99 | 0.98 | 0.90 |
+| ticks | 0.955 | 0.92 | 0.94 | 0.85 |
+| kinds of creature of 2.5% or more | 1.31 | 1.34 | 1.33 | 0.80 |
+| page's highest in leg 3 | 2,781 > 3,134 MB | 2,200 > 2,589 | +371 | under +600 |
+| the start's own list still done | 1.00 | 1.01 | 1.01 | 0.90 |
+| a gzipped save | 1.06 | 1.19 | 1.12 | under 1.5 |
+Every reload whole, nothing thrown, 1,599-1,798 alive. Told beside: strict 1.57x, new kinds of twelve inputs or fewer 1.73x, skills a creature holds 1.15x, asked-for kinds 1.35x. It shows nothing about where novelty comes from. A grown universe now reaches in a night what took a night and a half, its memory and the size of its save too. `TASK_ASKPACE=16` restores; digests unchanged (83baa087, f5092ac7).
+**What memory a grown universe holds** (`live.js`, u1 of F31, 180,000 skills a creature): 180 MB in typed arrays, nearly all of it tables of fixed size, 215 MB of heap, 100 MB in small arrays. From leg 5 to leg 8 it grew 55 MB. The day field's lowest reading a leg climbs by about 115 MB for three universes, so about half of that climb is alive and the rest is garbage waiting.
