@@ -1,0 +1,11 @@
+F33 collective forgot | A {'gain': 78002, 'grade': 17.33024794236045, 'kinds': 86348, 'alive': 1701, 'big': 10, 'held': 105316.4, 'asks': 519993, 'back': True} | B {'gain': 86850, 'grade': 16.314991364421417, 'kinds': 105166, 'alive': 1656, 'big': 10, 'held': 71628.3, 'asks': 379220, 'back': True}
+F33 u0 forgot | A {'gain': 115313, 'grade': 17.520244898667105, 'kinds': 131511, 'alive': 1598, 'big': 10, 'held': 116533, 'asks': 586875, 'back': True} | B {'gain': 101852, 'grade': 16.999635536205044, 'kinds': 122266, 'alive': 1713, 'big': 10, 'held': 52792.4, 'asks': 325543, 'back': True}
+F33 u1 forgot | A {'gain': 192207, 'grade': 17.01128470867346, 'kinds': 219193, 'alive': 1688, 'big': 12, 'held': 200403.3, 'asks': 1044100, 'back': True} | B {'gain': 195265, 'grade': 16.84854445722738, 'kinds': 218109, 'alive': 1721, 'big': 10, 'held': 53939.8, 'asks': 432396, 'back': True}
+F33 line 4 page in leg 3 (highest, floor) A (3135, 2079) B (2955, 1834) holds
+universes that forgot 3 (four needed over both pairs)
+line 1 newly mastered                 0.996 needs 0.90  holds
+line 2 kinds not at the start         1.019 needs 0.90  holds
+line 3 grade of the newly mastered    0.973 needs 0.95  holds
+line 5 ticks                          1.038 needs 0.95  holds
+line 6 lines of descent               0.938 needs 0.70  holds
+line 1 lowest universe 0.88 needs 0.70 | line 6 back, alive, nothing thrown True
