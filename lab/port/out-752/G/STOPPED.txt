@@ -1,0 +1,6 @@
+G stopped after leg 47 (30 Dec 22:45 UTC), on purpose, 21 legs short of 68.
+Reason: by CLAIM.md line 5 (reloads 3/3, no allowance) the claim FAILS at leg 38. leg38.jsonl's first slots row has the collective
+restored null, popMs -1: it booted from FOUNDERS (the engine session's reading, verified here). My earlier "population restored,
+circuits reset" was wrong: lifetime ticks live in the genome, which survives a lost population. Line 6 also failed at L40 (0/10/2).
+No remaining leg could change the verdict; the machine goes to diagnosing the lost save (#770 probe, runpf.sh, popfail.txt).
+Every other leg 1-47 restored 3/3. Profile kept at /home/user/n753/prof (resumable); saves at /home/user/n753/saves L2-L40.
