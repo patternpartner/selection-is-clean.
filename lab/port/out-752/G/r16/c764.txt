@@ -1,0 +1,6 @@
+early look 3825 late look 6429 mastered late 1482993 of them not on the early lists 698545
+{"alive":1633,"keys":698545,"none":697257,"one_to_3":36,"under_2_5pct":114,"at_least_2_5pct":1138}
+early look 3507 late look 5541 mastered late 1111222 of them not on the early lists 502140
+{"alive":1663,"keys":502140,"none":501149,"one_to_3":46,"under_2_5pct":103,"at_least_2_5pct":842}
+early look 3654 late look 6311 mastered late 1215575 of them not on the early lists 635236
+{"alive":1681,"keys":635236,"none":633977,"one_to_3":46,"under_2_5pct":291,"at_least_2_5pct":922}
