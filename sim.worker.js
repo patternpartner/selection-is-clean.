@@ -457,7 +457,7 @@ Universe.prototype.boot = async function (d) {
   this.started = true;
   // #414: where this universe's population snapshot lives (IndexedDB 'selection_pop', store 'pop'), so the worker writes it itself
   this.pkey = (typeof d.pkey === 'string' && d.pkey && typeof indexedDB !== 'undefined' && typeof CompressionStream !== 'undefined') ? d.pkey : null;
-  this.recBin = this.pkey !== null; this.recOut = null;   // #502: the engine hands its record over as typed arrays (oSave)
+  this.recBin = this.pkey !== null; this.popCut = this.pkey !== null; /* #766: the engine hands a snapshot over in pieces of a few million characters */ this.recOut = null;   // #502: the engine hands its record over as typed arrays (oSave)
   this.popRec = (d.popRec && d.popRec.k) ? d.popRec : null;   // #502: the record stored beside the boot snapshot, read by oLoad
   this.popDelay = Math.max(0, Math.min(60000, d.poptest | 0)); this.popSeq = 0; this.popNext = null; this.popBusy = false;
   this.popEnc = Math.max(0, Math.min(5000, d.popenc | 0));   // #418: a rig's slowed encode (pophold-test ENC): a busy wait inside the snapshot hook
@@ -516,13 +516,15 @@ Universe.prototype.popSave = function (s, g) {   // #426: g is the genome this s
 };
 Universe.prototype.popDrain = async function () {
   while (this.popNext && !this.halted) {
-    const job = this.popNext; this.popNext = null; this.popBusy = true;
+    const job = this.popNext; this.popNext = null; this.popBusy = true; let blob = null;
     try {
       if (this.popDelay) await new Promise(r => setTimeout(r, this.popDelay));   // a rig's slowed write (pophold-test)
       /* #633: compressed as ONE chunk. Blob.stream() fed the gzip in pieces, each waiting for the engine's tick to yield (a mature tick is
          a second or more); one chunk needs about a third of the yields. The stored bytes are the same format (a gzip Blob). */
-      const blob = await (async () => { const cs = new CompressionStream('gzip'), w = cs.writable.getWriter(); w.write(new TextEncoder().encode(job.s)); w.close();
-        const rd = cs.readable.getReader(), ch = []; for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); } return new Blob(ch); })();
+      blob = await (async () => { const cs = new CompressionStream('gzip'), w = cs.writable.getWriter(); 
+        /* #766: a grown snapshot is 40 million characters and comes in pieces; each is turned into bytes when the one before it has been taken in, and let go of, so the whole text and its bytes never stand side by side */
+        const cut = Array.isArray(job.s) ? job.s : [job.s], E = new TextEncoder(), put = (async () => { for (let q = 0; q < cut.length; q++) { await w.ready; w.write(E.encode(cut[q])).catch(() => {}); if (cut.length > 1) cut[q] = null; } await w.close(); })(); put.catch(() => {});
+        const rd = cs.readable.getReader(), ch = []; for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); } await put; return new Blob(ch); })();
       const db = await popDb();
       await new Promise((res, rej) => { try { const tx = db.transaction('pop', 'readwrite'); tx.objectStore('pop').put(job.rec ? { g: job.g, b: blob, rk: job.rec.k, rz: job.rec.z, rm: job.rec.m } : (job.g ? { g: job.g, b: blob } : blob), this.pkey);   /* #426: one record, one write: a hard kill keeps both or neither */ tx.oncomplete = res; tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
         /* #633: commit NOW. Left to auto-commit, the transaction held the store until this worker yielded and took its success event, and
@@ -531,7 +533,9 @@ Universe.prototype.popDrain = async function () {
       this.popLanded = (this.popLanded | 0) + 1; this.popLandT = job.tk; this.popLandMs = Date.now() - job.at;   /* #633 */
       if (!this.halted) this.post({ type: 'pop', landed: job.seq });
     } catch (e) {
-      if (!this.halted) this.post({ type: 'pop', value: job.s, seq: job.seq });   // the old path: the shell stores it
+      /* the old path: the shell stores it. #766: pieces already let go of are read back from the packed copy, if it got that far; if not, this snapshot is lost and the last stored pair stands */
+      let v = Array.isArray(job.s) ? (job.s.includes(null) ? null : job.s.join('')) : job.s; if (v === null && blob !== null) try { v = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).text(); } catch (_) {}
+      if (!this.halted && v !== null) this.post({ type: 'pop', value: v, seq: job.seq });
     }
     this.popBusy = false;
   }
