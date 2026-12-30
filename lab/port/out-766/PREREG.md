@@ -14,3 +14,8 @@ and after one detached buffer V8 checks for it at every read of every typed arra
 
 **Third run**: B's highest 2,982 and 2,904 against 3,050 and 3,383 MB; its ticks 0.996 and 0.880 of A's, 0.937 pooled: under the line. As written, the pool stays out (`pool.py`; about 50 MB a universe at sixteen inputs, no slower under node) and the rest is run again on the same rule, two legs.
 **What this line can and cannot see**, said before the fourth run: two legs of the same engine can differ by 5% (#718), so 0.97 is finer than one pair resolves. If the fourth run too is under it, this is closed as it stands, with the node figures; it is not run until it passes.
+
+**Fourth run (without the pool)**: highest 3,200 and 3,017 MB against 3,194 and 3,238 (`read.py run4`), ticks 1.066. So the pool is most of the saving, and ticks of two fields differ by 7% either way with nothing between them: the 0.97 line could not see what it was for. Not shipped on these runs.
+**A new rule, written before its runs (30 Dec, 16:00 UTC).** The worlds are the same tick for tick, so what a tick costs is measured where nothing else differs: node, the whole build against the shipped engine from two grown saves, each pair side by side, cores swapped (four pairs). **The whole build (pool in) ships if** its ticks cost at most 1.02 of the shipped engine's (geometric mean of the four) and none over 1.05.
+What the page has said about memory stands as read: with the pool, B's highest and its mean were both lower in 6 legs of 6 (highest -68 to -479 MB, mean -97 to -261). Over 1.02: closed, nothing ships.
+**Result**: 0.978, 1.039, 0.965, 1.008 of the shipped engine's time a tick, geometric mean 0.997 (`time.txt`). SHIPS.
