@@ -1,0 +1,2 @@
+// a simulator's circuits put into a whole saved universe: node graft.js whole.json sim.json out.json
+const fs=require('fs'),[,,w,s,o]=process.argv,J=JSON.parse(fs.readFileSync(w)),P=JSON.parse(J.p),Q=JSON.parse(JSON.parse(fs.readFileSync(s)).p); P.rows.forEach((R,i)=>{ const x=Q.rows[i%Q.rows.length]; R[18]=x[18]; R[19]=x[19]; R[20]=x[20]; }); P.world.ask=Q.world.ask; J.p=JSON.stringify(P); fs.writeFileSync(o,JSON.stringify(J));
