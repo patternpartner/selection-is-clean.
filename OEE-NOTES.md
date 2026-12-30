@@ -37385,3 +37385,15 @@ Everything built since #704 (circuits that grow, kinds, the river, skills as pic
 | the last row: two universes and the collective | 1.009 | 0.913 | 0.870 | holds |
 Two reloads: 27 of 27 back each time, nothing thrown, the page's highest 7.5 and 8.2 GB. The other 24 stay open to twelve inputs. One field an arm cannot tell 0.87 from 0.84 for certain; the rule was written first and followed.
 **Looking at it found a fault no number showed**: skill pictures are handed out every 100 ticks, and right after a load no kind is known yet, so in a slow field the corners stood empty for over a minute. They are handed out now as soon as there is a kind (drawing only; digests 83baa087, f5092ac7).
+
+## #766 SHIPPED, 30 Dec 2026: A GROWN UNIVERSE HELD IN LESS MEMORY (the same world and the same save; `lab/port/out-766/`, `lean.py`, `pool.py`, `sim.worker.js`)
+A long run's page had reached 5.5 GB by hour eight (#752's day field, leg 22). `snap.js` says what a grown universe holds, every byte charged to the engine variable that keeps it.
+- **The pool from which asks are made** kept 256 circuits' last twenty places, sixteen registers each: 76 MB at sixteen inputs. Two thirds of those tables are the same as another. Each once now: about 25.
+- **A circuit that came from a save had its own copy of its list of blocks**, where circuits born share theirs (#756). A load shares them now: the heap after a load 240 MB to 124.
+- **Each creature restored from a save had its own copy of the germline's coupling record**, which nothing reads from a creature. Shared: 13 MB.
+- **A save leaves in pieces** of 5-9 million characters in place of one of 40, and **the universes of a page take turns to save**: their clocks all started at the load, so every two minutes they saved together, and those were the peaks.
+**In a page**: highest 68 to 479 MB lower and mean 97 to 261 lower, 6 legs of 6 (three pairs of 12-15 minutes from one saved field). Without the pool the peak was level.
+**Three things went wrong on the way.**
+1. *A faster sort of the save's table* (4.1 s to 2.6) was faster only in the first seconds after a load; seventy ticks later the old one was as fast. What was slow was circuits that did not share, which is what was put right. Time the running state, not the state after a load.
+2. *`memory.grow()` made every tick 8% dearer*, spread over functions nobody had touched: it detaches a buffer, and after one detached buffer V8 checks for it at every read of every typed array. The pool moves to a new memory instead. Nothing in an engine should ever grow a WebAssembly memory or transfer a buffer.
+3. *A line finer than the instrument.* The second rule asked for ticks at 0.97 of the shipped field's; two fields with nothing between them differed by 7% (1.066 in the fourth run). Where two worlds are the same tick for tick, a tick is timed under node, side by side with the cores swapped (0.997, four pairs). The rule was changed before those runs and the change is in the PREREG.
