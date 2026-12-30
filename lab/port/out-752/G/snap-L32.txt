@@ -1,0 +1,42 @@
+buffers 487 heap 337 MB
+snapshot 900 MB
+  562.9   438193 (unreached) native
+  191.5   560222 (unreached) array
+  117.3  1649452 (unreached) object
+   11.0   684563 (unreached) number
+    5.5    12923 (unreached) code
+    5.0      515 (unreached) string
+    4.6   113839 (unreached) hidden
+    0.5     5574 (unreached) object shape
+    0.3     5338 (unreached) closure
+    0.3        1 [][].number_string_cache
+    0.0        1 [][].21.properties
+    0.0      335 (unreached) concatenated string
+    0.0        1 [][].2396[]
+    0.0        1 [][].2.slow_template_instantiations_cache
+    0.0        1 [][].2.fast_template_instantiations_cache
+    0.0        1 [][].19.properties
+    0.0        1 [][].serialized_objects
+    0.0        1 [][].2.retained_maps
+    0.0        1 2.properties
+    0.0        1 [][].1052[]
+    0.0        1 [][].2936[]
+    0.0        1 [][].2572[]
+    0.0        1 [][].2263[]
+    0.0        1 [][].3335[]
+    0.0        1 [][].1202[]
+    0.0        1 [][].1235[]
+    0.0        1 [][].array_buffer_detaching_protector.dependent_code
+    0.0        6 [][].85
+    0.0        1 [][].builtins_constants_table
+    0.0        5 []
+    0.0        1 [][].no_undetectable_objects_protector.dependent_code
+    0.0        1 2.Math.map.dependent_code
+    0.0        5 [][].2
+    0.0       44 (unreached) regexp
+    0.0        2 paramHexTable
+    0.0        2 hexTable
+    0.0        1 [][].1931[]
+    0.0        1 [][].2842[]
+    0.0        1 [][].1707[]
+    0.0        1 [][].single_character_string_table
