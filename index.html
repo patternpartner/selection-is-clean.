@@ -404,7 +404,8 @@
   function armQ(){ if(CORE) return '&knob='+CORE_OFF.map(function(n){ return n+':0'; }).join(','); if(FACT) return factQ(); if(!ARMS) return ''; return '&knob='+ARMS.list[ARMS.n++ % ARMS.list.length]; }
   // #765: ORGANISMS ON THE CUBE'S FACE. Circuits that grow (#704 on), their kinds and their river live only where a universe's words stop at
   // eight inputs: until now that was the phone's field alone, and a computer opening the bare link saw none of it. In the bare field the
-  // universes on the FACE are of that kind, the collective too; the ones underneath stay as they were, open to twelve inputs. #face asks for it beside
+  // last row of the FACE, two universes and the collective, is of that kind; the other twenty-four stay as they were, open to twelve inputs (nine of the kind
+  // cost the ones underneath a sixth of what they find: out-765/PREREG.md). #face asks for it beside
   // other options, #noface is the bare field without it. Any other hash is taken as written.
   var FACEQ = ((raw===''||/(?:^|,)face(?:,|$)/.test(raw))&&!/(?:^|,)noface(?:,|$)/.test(raw)&&!ARMS&&!CORE&&!FACT)?'&knob=TASK_NMAX:8':'';
   // #424: #tourney gives every universe (surface, layers, grown) the tournament (universe.html); #tourp=N sets its period in seconds.
@@ -495,7 +496,7 @@
     // (#153 gave it one precisely because the shared key kept overwriting it), which is now just the
     // general case rather than a special one.
     f.src='universe.html?pool='+POOL_RUN+'x'+(i%pool)
-         +'&slot='+(isColl?'collective':('u'+i))+WORLDQ+(FACEQ||armQ())+TOURQ
+         +'&slot='+(isColl?'collective':('u'+i))+WORLDQ+((i>=total-3&&FACEQ)||armQ())+TOURQ
          +withMind(passHash||((clean||prune)?('#'+[clean?'cleanart':'',prune?'prune':''].filter(Boolean).join(',')):''),isColl);
     f.title=isColl?'The collective':('Universe '+(i+1));
     f.setAttribute('allow','autoplay');
