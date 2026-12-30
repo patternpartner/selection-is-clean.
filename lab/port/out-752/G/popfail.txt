@@ -1,0 +1,6 @@
+== close 1 23:11
+popfail keys: 0
+localStorage selection_* keys: 3  snapshots: 3  fingerprint matches: 3
+collective  snap ticks 178135 genome ticks null match true
+u0          snap ticks 139279 genome ticks null match true
+u1          snap ticks 153556 genome ticks null match true
