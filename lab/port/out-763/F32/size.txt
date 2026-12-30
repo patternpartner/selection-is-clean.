@@ -1,0 +1,6 @@
+A-L3-collective.json         snapshot 20217224 gz 7113740 | world.ask 9415939 gz 4057616 | share of gz 57.04%
+A-L3-u0.json                 snapshot 22823308 gz 7872233 | world.ask 11452888 gz 4944776 | share of gz 62.81%
+A-L3-u1.json                 snapshot 26522006 gz 8755630 | world.ask 14981307 gz 6432237 | share of gz 73.46%
+B-L3-collective.json         snapshot 23054125 gz 7625700 | world.ask 11159221 gz 4824461 | share of gz 63.27%
+B-L3-u0.json                 snapshot 24276859 gz 8672619 | world.ask 13830217 gz 5976285 | share of gz 68.91%
+B-L3-u1.json                 snapshot 33837249 gz 12395180 | world.ask 21875792 gz 9538978 | share of gz 76.96%
