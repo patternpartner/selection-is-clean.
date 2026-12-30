@@ -1,0 +1,5 @@
+#752 day field on #751 (x751.html 6f72267cee41), from founders 19:58 UTC 29 Dec: STOPPED after leg 18 (02:34 UTC 30 Dec), by agreement with the engine session (02:32 UTC):
+the claim is to be about the shipped world, and #753 (main) changes the one MODES line found imposed (ecology) and its memory.
+Every leg 1-18: reloads 3/3; alive 1,534-1,784 per universe at each leg's end; no collapse. Word ticks a leg 24,392 -> 9,261 (summed).
+Page peak / floor MB rose 2,108/1,394 (leg 1) -> 5,842/3,622 (leg 17), 5,657/3,813 (leg 18).
+Saves kept at legs 2, 4, 8, 16 (/home/user/n752/saves), keys of L8, L16 in /home/user/n752/keys: the comparison for the restarted field's 0.85 line.
