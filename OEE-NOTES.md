@@ -37375,6 +37375,47 @@ All on G (`#752`'s day field restarted on #753, `lab/port/out-752/G/`), circuits
 - **At the moment each ask is made** (`decide.sh`: the same continuation on x756 + `out-762/yield.py` + `out-764/fresh.py`, counters only, `f.m`): of 1,011 asks mastered in the 60 ticks, 396 / 75 / 298 / 242 by nobody / 1-3 / under 2.5% / 2.5% or more. But `fresh.py`'s count is kept only for asks MADE in the run (aC0 is not saved), so the ~351 mastered asks made before the load read as "nobody" by construction. Taking them out (1,011 - 660 = 351 from the first bin) the 660 made in the window read about 7 / 11 / 45 / 37%: near the engine session's 11 / 11 / 33 / 45, far from 53 / 5 / 23 / 19. (The subtraction assumes the two windows saw the same asks made; it is an estimate, not a count.)
 - **Ruling: both counts stand, and the sentence is the engine session's corrected one.** About half of what is mastered did not exist two generations (five looks, ~3,400 copies) earlier, and almost all of it was already shown by somebody when it was asked for. So G's "skills held" and "asks mastered" count things asked for AFTER they appeared, mostly fresh, not old by-products and not answers to asks. One universe, one window.
 
+**#764, checked by the measuring session three ways (#846): both counts stand.** What gets mastered is mostly fresh (half of it was done by nobody two generations earlier) and has already appeared when it is asked for.
+
+## #765 SHIPPED, 30 Dec 2026: ORGANISMS IN THE FIELD A COMPUTER OPENS (`index.html`, `lab/port/out-765/PREREG.md`; `#noface` restores)
+Everything built since #704 (circuits that grow, kinds, the river, skills as pictures) was in the phone's field alone; the bare link on a computer opens 27 universes with none of it. This changes what is shown, and is no claim that the field finds more. One fresh field an arm, 21 minutes, 1280 by 800, alone on the machine:
+| | page's highest | ticks | found by the 18 underneath | |
+|---|---|---|---|---|
+| nine on the face | 1.059 | 0.862 | 0.836 | fails (0.85 needed) |
+| the last row: two universes and the collective | 1.009 | 0.913 | 0.870 | holds |
+Two reloads: 27 of 27 back each time, nothing thrown, the page's highest 7.5 and 8.2 GB. The other 24 stay open to twelve inputs. One field an arm cannot tell 0.87 from 0.84 for certain; the rule was written first and followed.
+**Looking at it found a fault no number showed**: skill pictures are handed out every 100 ticks, and right after a load no kind is known yet, so in a slow field the corners stood empty for over a minute. They are handed out now as soon as there is a kind (drawing only; digests 83baa087, f5092ac7).
+
+## #766 SHIPPED, 30 Dec 2026: A GROWN UNIVERSE HELD IN LESS MEMORY (the same world and the same save; `lab/port/out-766/`, `lean.py`, `pool.py`, `sim.worker.js`)
+A long run's page had reached 5.5 GB by hour eight (#752's day field, leg 22). `snap.js` says what a grown universe holds, every byte charged to the engine variable that keeps it.
+- **The pool from which asks are made** kept 256 circuits' last twenty places, sixteen registers each: 76 MB at sixteen inputs. Two thirds of those tables are the same as another. Each once now: about 25.
+- **A circuit that came from a save had its own copy of its list of blocks**, where circuits born share theirs (#756). A load shares them now: the heap after a load 240 MB to 124.
+- **Each creature restored from a save had its own copy of the germline's coupling record**, which nothing reads from a creature. Shared: 13 MB.
+- **A save leaves in pieces** of 5-9 million characters in place of one of 40, and **the universes of a page take turns to save**: their clocks all started at the load, so every two minutes they saved together, and those were the peaks.
+**In a page**: highest 68 to 479 MB lower and mean 97 to 261 lower, 6 legs of 6 (three pairs of 12-15 minutes from one saved field). Without the pool the peak was level.
+**Three things went wrong on the way.**
+1. *A faster sort of the save's table* (4.1 s to 2.6) was faster only in the first seconds after a load; seventy ticks later the old one was as fast. What was slow was circuits that did not share, which is what was put right. Time the running state, not the state after a load.
+2. *`memory.grow()` made every tick 8% dearer*, spread over functions nobody had touched: it detaches a buffer, and after one detached buffer V8 checks for it at every read of every typed array. The pool moves to a new memory instead. Nothing in an engine should ever grow a WebAssembly memory or transfer a buffer.
+3. *A line finer than the instrument.* The second rule asked for ticks at 0.97 of the shipped field's; two fields with nothing between them differed by 7% (1.066 in the fourth run). Where two worlds are the same tick for tick, a tick is timed under node, side by side with the cores swapped (0.997, four pairs). The rule was changed before those runs and the change is in the PREREG.
+
+## #767, stopped after two legs: a second field from founders (`lab/port/out-767/`)
+The claim's test on another field (CLAIM.md) had run two legs on #766's engine when #768 turned up: that engine's list of asks fills in about ten hours and then growth turns into decline, so the field would have measured an array. It starts again from founders on #768's engine. Two legs of 21 minutes: alive 1,597-1,655 at every reading, page's highest 1,790 and 1,959 MB, nothing thrown. No line was read.
+
+## #768 SHIPPED, 30 Dec 2026: THE LIST OF ASKS HAS NO LAST PLACE IN REACH (8,388,576 places for 2,097,120; `lab/port/out-768/PREREG.md`, `room.py`)
+**First, a mechanism that did not work: a learner that tries four changes and keeps the one worth most** (`play.py`, circuits alone, one leg, one universe). 0.94x the new kinds of skill, 0.86x by the strict count, as hard, 1.38x made in common, for 2.5 times the cost. With #758 (every skill paid 1: as many new kinds) this says the same thing twice: choosing harder brings more of what is asked, not more that is new. How many copies are tried sets that. Closed.
+**Then the wall.** G, the measuring session's day field, was climbing past 7 GB at leg 32. Looking for what grows I tried what a full list does (circuits alone, u1 of F31's arm B, one seed; `TASK_ASKLIST=885000` against room):
+| | leg 1 | leg 2 |
+|---|---|---|
+| skills held a creature, list full | 184,393 | 179,135 |
+| with room | 187,128 | 190,705 |
+| ms a tick, list full | 130 | 241 |
+| with room | 100 | 102 |
+A full list drops its oldest mastered ask for every new one (#724's exchange) and every look makes the big table again. I had put the last place at two million in #751, called that room, and did not write down when a field would reach it: by G's readings about ten hours, its legs 20 to 25. **A ceiling needs its date written beside it.** The next is 8.4 million asks, or 16 million instructions a circuit. If asks go on being mastered at G's pace that is some forty hours; if the pace rises, sooner. No field has shown which.
+**What changed.** The index of asks gives 23 bits to a place and 9 to the key (21 and 11 before); the arrays of a list grow a quarter at a time instead of standing at full size from the start; the tables of who does what are made with 131,072 asks to spare, not to fit.
+**The same world**: digests 83baa087, f5092ac7; saves byte for byte the same from two grown universes; and **past the old wall**: a universe padded with 1.6 million mastered asks nobody meets, so that every new ask lands past place 2,097,120, does exactly what the unpadded one does (skills, sums, the random state), before a save and after it is read back in a fresh process (`fat.js`). Time a tick 1.027, 0.963, 0.960, 1.044 of the engine's before (mean 0.998).
+A save written past the old wall cannot be read by an engine from before this one: it starts such a universe's circuits afresh.
+Acceptance: substrate-test TICKS=40 264/0 with FOUND on and off; noerror, pop-test 11 ok, open-save 6 ok; page-check threw 0; phone-default 7/0; hard kill 27 of 27 back; layers-test 47/2 straight after another rig, then 49/0 alone three times (the engine before: 49/0 twice; its known timing rows). collective-test, pool-test and slot-test not run.
+
 ## #847 (measuring session; #752's day field G ruled): REFUSED at leg 38 on its reload line, and the save it lost is undiagnosed
 G (`lab/port/out-752/G/`, `CLAIM.md` with its amendments): one phone field from founders (`#long`, three universes), alone on four cores, 1,260 s legs with a reload between, engines #753 -> #754 -> #756 -> #766 -> #768 (each the same world, logged before its first leg). Stopped after leg 47 of 68 (`G/STOPPED.txt`, about 16.5 hours).
 - **Line 5 FAILS at leg 38.** The collective booted from FOUNDERS at the 37 -> 38 reload: `leg38.jsonl`'s first slots row reads restored null, popMs -1 (u0 1,636, u1 1,656 restored). G's own `field-fpcheck` on a copy of the profile AFTER leg 37's close already found 2 snapshots of 3, so the record was gone at or before the close. Every other leg 1-47 restored 3/3; alive 1,534-1,791 at every leg's end; page peaks 5.0-7.8 GB.

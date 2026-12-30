@@ -25,6 +25,7 @@ const ENGINE = process.env.ENGINE ? path.resolve(process.env.ENGINE) : path.join
 const SECS = +(process.env.SECS || 1800), EVERY = +(process.env.EVERY || 60);
 const OUT = process.env.OUT || '';
 const HASH = process.env.HASH || '';
+const VIEW = (m => m ? { width: +m[1], height: +m[2] } : { width: 412, height: 915 })((process.env.VIEW || '').match(/^(\d+)x(\d+)$/));   // VIEW=1280x800: a computer's window (#765)
 // RELOAD_AT=s reloads the page once at s seconds, as a viewer's tab kill does; the union carries on across it, and the first sample
 // after it records, per universe, the T it booted with (bootT) and what its population snapshot restored (pop).
 const RELOAD_AT = +(process.env.RELOAD_AT || 0);
@@ -122,8 +123,8 @@ const readField = (page, ms, from, cap) => page.evaluate(async ([ms, from, cap])
   // #404: with PROFILE the browser keeps its storage in that directory, so the next launch (same PORT, so the same origin) reloads the
   // same universes - their creatures, lifetime records and ground - the way a viewer's tab does after being killed.
   const browser = PROFILE ? null : await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
-  const ctx = PROFILE ? await chromium.launchPersistentContext(PROFILE, { executablePath: CHROME, args: ['--no-sandbox', '--disable-dev-shm-usage'], viewport: { width: 412, height: 915 } })
-                      : await browser.newContext({ viewport: { width: 412, height: 915 } });
+  const ctx = PROFILE ? await chromium.launchPersistentContext(PROFILE, { executablePath: CHROME, args: ['--no-sandbox', '--disable-dev-shm-usage'], viewport: VIEW })
+                      : await browser.newContext({ viewport: VIEW });
   // FREEZE PROBE (JANK=1): the user's overnight field kept ticking while its page stopped answering, so the page's MAIN THREAD
   // was blocked. Installed before any frame loads, top window only: every long task (>50 ms, with the frame it came from), every gap
   // over 150 ms in a 50 ms timer, every animation-frame gap over 250 ms. Read-only. In this mode the samples between the first and the
