@@ -1,0 +1,33 @@
+gained kindsNew  B/A 0.97 0.98 0.93  geo 0.961
+gained kinds     B/A 1.01 1.04 0.98  geo 1.009
+gained sKinds    B/A 1.00 1.03 0.97  geo 1.000
+gained new12     B/A 1.89 2.34 1.83  geo 2.007
+gained strict    B/A 0.94 0.94 0.90  geo 0.927
+gained sum       B/A 0.88 0.94 0.92  geo 0.912
+gained held      B/A 1.06 0.98 0.94  geo 0.992
+gained common    B/A 1.13 1.16 1.09  geo 1.128
+mean grade, share of noise 0.98 0.99 1.00  geo 0.991
+alive [('collective', 1669, 1684), ('u0', 1790, 1660), ('u1', 1779, 1779)]
+held [('collective', 81531.7, 82717.5), ('u0', 87963.3, 87444.4), ('u1', 161832.7, 159434.1)]
+ticks B/A 1.004
+-- lines.txt
+{"f":"A-L5-collective.json","past":341720,"alive":1669,"lines":4,"eff":3.99,"sizes":"444 436 426 363","kin":null,"over":0}
+{"f":"B-L5-collective.json","past":348528,"alive":1684,"lines":4,"eff":4.04,"sizes":"472 427 400 382 1 1 1","kin":[5,5.54,"464,385,371,243,174,11,7,4,3,3,3,2"],"over":null}
+{"f":"A-L5-u0.json","past":364687,"alive":1790,"lines":4,"eff":4,"sizes":"466 452 451 421","kin":null,"over":0}
+{"f":"B-L5-u0.json","past":360941,"alive":1660,"lines":5,"eff":4.5,"sizes":"533 438 323 256 110","kin":[7,6.04,"489,432,247,192,125,110,44,4,3,3,3,2"],"over":null}
+{"f":"A-L5-u1.json","past":660951,"alive":1779,"lines":4,"eff":3.98,"sizes":"505 462 420 392","kin":null,"over":0}
+{"f":"B-L5-u1.json","past":658767,"alive":1779,"lines":5,"eff":4.53,"sizes":"478 457 435 311 98","kin":[7,6.54,"435,432,309,213,165,98,98,17,3,2,1,1"],"over":null}
+-- cost.txt
+A A-L5-collective.json {"restored":1669,"errs":0,"teachUs":15.4,"heldGen":[73189.68347509114,82318.19380315917],"ticks":250,"dripUs":17070,"msPerTick":504.6,"births":3.59,"usPerBirth":375.4,"growMs":194.7,"grows":21,"length":367424,"sharePercent":6.89}
+A A-L5-u0.json {"restored":1790,"errs":0,"teachUs":17.8,"heldGen":[78468.27681246256,88749.49430796884],"ticks":250,"dripUs":18989,"msPerTick":365.6,"births":3.74,"usPerBirth":366.3,"growMs":193.2,"grows":21,"length":398779,"sharePercent":10.007}
+A A-L5-u1.json {"restored":1779,"errs":0,"teachUs":16.5,"heldGen":[140662.44279786604,162563.25370480143],"ticks":250,"dripUs":20396.4,"msPerTick":464.8,"births":3.23,"usPerBirth":518.8,"growMs":236.3,"grows":21,"length":717244,"sharePercent":9.019}
+B B-L5-collective.json {"restored":1684,"errs":0,"teachUs":19.5,"heldGen":[74226.6539140671,83585.47439670394],"ticks":250,"dripUs":18877.6,"msPerTick":379.1,"births":3.97,"usPerBirth":464.6,"growMs":216.4,"grows":21,"length":377133,"sharePercent":10.261}
+B B-L5-u0.json {"restored":1660,"errs":0,"teachUs":25.5,"heldGen":[78897.51593505712,88386.13168971738],"ticks":250,"dripUs":25242.9,"msPerTick":360.1,"births":3.98,"usPerBirth":507.2,"growMs":234.5,"grows":21,"length":402020,"sharePercent":13.042}
+B B-L5-u1.json {"restored":1779,"errs":0,"teachUs":17.9,"heldGen":[141004.68131224372,159861.67311072056],"ticks":250,"dripUs":23195.2,"msPerTick":433.3,"births":3.75,"usPerBirth":580.2,"growMs":287.6,"grows":21,"length":714740,"sharePercent":11.431}
+-- size.txt
+A-L5-collective.json         snapshot 22661965 gz 6773192 | world.ask 11839765 gz 4738464 | share of gz 69.96%
+A-L5-u0.json                 snapshot 25176836 gz 8222078 | world.ask 12696669 gz 5109477 | share of gz 62.14%
+A-L5-u1.json                 snapshot 33157254 gz 10129187 | world.ask 22636381 gz 9154397 | share of gz 90.38%
+B-L5-collective.json         snapshot 23583503 gz 6796684 | world.ask 12389136 gz 5002014 | share of gz 73.59%
+B-L5-u0.json                 snapshot 25099218 gz 8841575 | world.ask 13415416 gz 5479307 | share of gz 61.97%
+B-L5-u1.json                 snapshot 34003740 gz 10653911 | world.ask 23466478 gz 9630537 | share of gz 90.39%
