@@ -1,0 +1,18 @@
+leg 1 ticks 24392 peakMB 2108 alive u0:1741 u1:1722 collective:1623 lifeticks u0:9289 u1:8708 collective:8545
+leg 2 ticks 18504 peakMB 2452 alive u0:1672 u1:1655 collective:1718 lifeticks u0:16231 u1:14425 collective:13929
+leg 3 ticks 16861 peakMB 2909 alive u0:1784 u1:1718 collective:1534 lifeticks u0:22593 u1:20498 collective:18719
+leg 4 ticks 14756 peakMB 3112 alive u0:1706 u1:1627 collective:1705 lifeticks u0:27474 u1:25887 collective:23464
+leg 5 ticks 13756 peakMB 3451 alive u0:1749 u1:1708 collective:1726 lifeticks u0:31581 u1:31001 collective:28252
+leg 6 ticks 14455 peakMB 3576 alive u0:1679 u1:1698 collective:1642 lifeticks u0:36271 u1:36360 collective:32408
+leg 7 ticks 13950 peakMB 3754 alive u0:1679 u1:1734 collective:1731 lifeticks u0:40716 u1:41478 collective:36842
+leg 8 ticks 13033 peakMB 4268 alive u0:1665 u1:1737 collective:1639 lifeticks u0:45026 u1:46278 collective:40615
+leg 9 ticks 14060 peakMB 4068 floorMB 2751 alive u0:1702 u1:1654 collective:1712 lifeticks u0:50050 u1:51626 collective:44462
+leg 10 ticks 13316 peakMB 4639 floorMB 2848 alive u0:1749 u1:1766 collective:1731 lifeticks u0:54844 u1:56676 collective:48226
+leg 11 ticks 12345 peakMB 4465 floorMB 3001 alive u0:1700 u1:1681 collective:1770 lifeticks u0:59353 u1:61302 collective:51504
+leg 12 ticks 11933 peakMB 4638 floorMB 3109 alive u0:1731 u1:1656 collective:1647 lifeticks u0:63441 u1:65807 collective:54771
+leg 13 ticks 11479 peakMB 4727 floorMB 3257 alive u0:1603 u1:1650 collective:1651 lifeticks u0:67493 u1:70075 collective:57867
+leg 14 ticks 12149 peakMB 5010 floorMB 3304 alive u0:1600 u1:1768 collective:1564 lifeticks u0:71641 u1:74959 collective:60983
+leg 15 ticks 12873 peakMB 5242 floorMB 3485 alive u0:1675 u1:1671 collective:1605 lifeticks u0:76043 u1:79575 collective:64254
+leg 16 ticks 11958 peakMB 5420 floorMB 3535 alive u0:1654 u1:1706 collective:1725 lifeticks u0:80270 u1:84232 collective:67399
+leg 17 ticks 10695 peakMB 5842 floorMB 3622 alive u0:1725 u1:1673 collective:1777 lifeticks u0:83878 u1:88468 collective:70286
+leg 18 ticks 9261 peakMB 5657 floorMB 3813 alive u0:1704 u1:1638 collective:1707 lifeticks u0:86903 u1:91916 collective:72650

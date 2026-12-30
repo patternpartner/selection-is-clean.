@@ -1,0 +1,8 @@
+leg 1 peak 2108 floor 1394
+leg 2 peak 2452 floor 1641
+leg 3 peak 2909 floor 1842
+leg 4 peak 3112 floor 1934
+leg 5 peak 3451 floor 2131
+leg 6 peak 3576 floor 2288
+leg 7 peak 3754 floor 2316
+leg 8 peak 4268 floor 2657
