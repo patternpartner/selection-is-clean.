@@ -1,7 +1,7 @@
 # #765: lines 1-5.  python3 lab/port/out-765/read.py      (written while A ran)
 import json,os
 O='lab/port/out-765/'; R={}
-for a,L in (('A',1),('B',1),('C',1),('C',2)):
+for a,L in (('A',1),('B',1),('C',1),('C',2),('C',3)):
     p=O+'%s-leg%d.jsonl'%(a,L)
     if not os.path.exists(p): continue
     J=[json.loads(l) for l in open(p) if l.startswith('{')]; J=[j for j in J if 'slots' in j]; m=[l.split() for l in open(O+'%s-mem%d.txt'%(a,L)) if len(l.split())>=4]

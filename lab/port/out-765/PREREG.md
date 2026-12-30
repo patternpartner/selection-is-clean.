@@ -14,3 +14,5 @@
 **All hold: the bare link shows it (`#noface` restores).** 1, 2 or 3 fails: B is tried once more with only the collective and two others of the face so; if that fails too, it stays a link (`#face`). 4, 5 or 6 fails: what is wrong is put right and the leg run again.
 
 **B (nine) failed line 3**: page 1.059, ticks 0.862, found underneath 0.836. As written above, once more with the collective and two others (C: the last row of the face), against the same A, on the same lines; the eighteen underneath for line 3 as before. Written before C ran.
+
+**C (three)**: lines 1 to 5 hold (1.009, 0.913, 0.870; 27 of 27 restored; all of the face at 1,600 creatures or more, the three with 33,000 to 43,000 mastered asks). **Line 6 failed at first**: the skill pictures were not there. They are handed out every 100 ticks, and right after a load no kind is known yet, so in a field of 27 the corners stood empty for over a minute. Put right (drawing only, digests the same), looked at again: seen. The leg is run again on the corrected engine, as written above, as leg 3.
