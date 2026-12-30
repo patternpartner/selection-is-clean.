@@ -4,3 +4,9 @@ localStorage selection_* keys: 3  snapshots: 3  fingerprint matches: 3
 collective  snap ticks 178135 genome ticks null match true
 u0          snap ticks 139279 genome ticks null match true
 u1          snap ticks 153556 genome ticks null match true
+== close 2 23:33
+popfail keys: 0
+localStorage selection_* keys: 3  snapshots: 3  fingerprint matches: 3
+collective  snap ticks 181300 genome ticks null match true
+u0          snap ticks 141486 genome ticks null match true
+u1          snap ticks 155837 genome ticks null match true

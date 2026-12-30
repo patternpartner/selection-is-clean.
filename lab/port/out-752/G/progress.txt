@@ -16,3 +16,5 @@ THE COLLECTIVE LOST ITS CIRCUITS AT THE LEG 37 -> 38 RELOAD. At L40: collective 
 LINE 6, reading 4 (L40 against L32): lines >= 2.5%: collective 0 (reset), u0 10, u1 2: holds in 1 of 3, so this reading FAILS (needs 2 of 3). u1's count has fallen 9, 5, 4, 2. kin kBig 9 / 18 / 15, kEff 9.1 / 20.8 / 21.4.
 
 22:45 UTC 30 Dec: G STOPPED after leg 47 (see G/STOPPED.txt). Line 5 FAILS at leg 38 (collective booted from founders: restored null). Positive control for the #770 probe: an encode forced to throw wrote 13 popfail_ keys with stacks in 300 s.
+
+~00:00 UTC 31 Dec: #770 probe, two closes on a copy of G's leg 47 (x768pf.html): popfail 0 and 0, boot 3/3 both, close 3/3 both. The encode did not throw in these two closes; the leg-37 loss stays undiagnosed (G's fpcheck after leg 37's close already read 2/3).
