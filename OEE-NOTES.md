@@ -37308,3 +37308,31 @@ Kinds have no geography: in three universes of a real field a creature's eight n
 | different things done | 309 k | 324 k | 310 k | 316 k |
 | skills a creature | 62.4 k | 59.4 k | 60.0 k | 59.5 k |
 Territories form slowly (births turn the living over three times a leg, and a kind changes hands only at a birth) and nothing else moves. Before the eight legs I had set myself a bar of twice chance; that bar was not written down in the repository beforehand. Not taken to a field.
+
+## #758 (design, circuits alone, nothing shipped): THE SUPPLY OF NOVELTY DOES NOT REST ON MY GRADE (`lab/port/out-758/worth.py`)
+A skill pays its grade, a number I defined, divided by how many do it. Is the grade needed? Gained since the common start, flat pay (every skill worth 1) over today's:
+| | u0, 4 legs | u0, 8 legs | u1, 8 legs |
+|---|---|---|---|
+| new kinds of skill | 1.02 | 1.01 | 1.00 |
+| strict (halves counted by kind) | 1.00 | 1.00 | 0.98 |
+| kinds needing twelve inputs or fewer | 1.15 | 1.13 | 1.09 |
+| skills a creature | 1.00 | 0.99 | 0.98 |
+| mean hardness of what is new (234 = a coin flip) | 17.6 for 21.7 | 17.4 for 21.8 | 17.6 for 22.0 |
+- **As much that is new, a fifth less hard, and neither figure moves between leg 4 and leg 8.** The grade tilts what is found; it does not make finding go on. It stays. The line that refuses noise, and the least grade of 3, still use it in both arms.
+- **Sharing pay inside a kind as well** (`TASK_ASKRARE=1`: the ablest of a kind is the one whose skills few others have): 27 effective kinds for 9 and NO growth (33,500 skills a creature after four legs, 32,800 at the start; today 48,300). As #701 and #706: pay that is shared makes creatures swap, pay that adds up makes them collect. It must be shared between kinds and add up within one.
+- So what sets the pace is supply: how many copies are tried and what each brings, as #733 and #748 found.
+
+## #759 SHIPPED, 30 Dec 2026: A RING OF ITS KIND'S COLOUR ROUND EACH DISC (drawing only, `lab/port/out-755/ring.py`)
+The discs show the ablest organism of each large kind and the river (#755) the kinds' history, and nothing said which was which. The ring is the colour of the kind's band.
+
+## #760 (design, circuits alone, held): NOVELTY IS COPIES TIMES A CONSTANT (`lab/port/out-758/pace.sh`)
+u0, four legs, gained since the start, over today's pace of 16 copies a birth:
+| pace | new kinds | strict | twelve inputs or fewer | skills a creature | mean hardness of the new | circuits, ms a tick |
+|---|---|---|---|---|---|---|
+| 8 | 0.54 | 0.54 | 0.52 | 0.42 | 22.6 | 15 |
+| 16 (today) | 1 | 1 | 1 | 1 | 21.7 | 28-35 |
+| 32 | 1.68 | 1.66 | 1.96 | 1.19 | 21.6 | 50-55 |
+| 32, lists looked at as often as today | 1.53 | 1.51 | 1.91 | 1.00 | 21.8 | 47-50 |
+- With #758: what is paid does not change how much is new, how many are tried does, nearly in proportion, and the hardness of what is new is the same at every pace. So the rate at which a universe finds new kinds of skill is the computing it is given times a constant, and selection says which.
+- At 32 a tick of the whole engine would be about 6% dearer, so perhaps 1.6 times the new kinds an hour. **Held:** a universe would also fill a page's memory that much sooner, and whether the page still climbs is what the day field is measuring on #756. Lifting the pace again is a setting, not a discovery (see what #601 says of allowances).
+- Where the copying time goes (one universe of 300,000 instructions): copies 50% (of it running the last block again 21%, running up to a place whose registers are not kept 11%, looking up what a child does 12%, joining two parents 8%), looks at the lists 46% (making and grading asks 21%). A place to restart from inside the last block would save about a tenth of it: not built.
