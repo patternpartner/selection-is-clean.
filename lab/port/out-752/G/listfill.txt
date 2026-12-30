@@ -1,0 +1,10 @@
+L16-collective "aMast":1483655
+L16-u0 "aMast":1111878
+L16-u1 "aMast":1216273
+L24-collective "aMast":2088226
+L24-u0 "aMast":1537568
+L24-u1 "aMast":1753490
+L32-collective "aMast":2492698
+L32-u0 "aMast":1984158
+L32-u1 "aMast":2195511
+Ceiling 2,097,120 places (#751). Linear between kept saves (aMast after 30 ticks of ask-sim from each save): collective reaches it at about leg 24 (2,088,226 at L24), u1 at about leg 30 (1,753,490 at L24, 2,195,511 at L32), u0 at about leg 34 (1,984,158 at L32, ~56k a leg). If aMast counts every mastered ask ever (dropped ones included) the walls are where the count passes the ceiling, as above; if it counts only those on the list, a value above the ceiling cannot happen, so it is the former.
