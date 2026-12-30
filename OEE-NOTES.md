@@ -37289,3 +37289,22 @@ The day field's page climbs: 2.1 GB at its first leg's peak, 5.4 at its sixteent
 - **The same saves to the byte** in seven worlds (young, old, 27 legs of kinds over four reloads, 12,000 ticks from founders, four regions, a list that fills, the whole engine at 150 ticks), digests 83baa087 and f5092ac7, the same speed (327 ms a tick for 327, 417 for 415).
 - **Every row was read again from its circuit** at every look (`rowchk.js`), and that found what six comparisons had not: founders carry a circuit nobody has evaluated, so they held the shared empty row and the update wrote into it. It showed only where a world starts bare.
 - **In a page**, one grown field on both engines side by side, 21 minutes: mean 2,527 to 2,386 MB, highest 3,068 to 2,820, lowest 2,169 to 2,031. Peaks swing by 250-500 MB between runs of one build, so the size of that is loose; the slope with age is what the day field will show.
+
+## #755 SHIPPED, 30 Dec 2026: A RIVER OF KINDS (drawing, and names that last; `lab/port/out-755/river.py`)
+Since #752 kinds arise, split and die out by themselves, and a viewer saw one number of it. Now the whole life of a universe's kinds runs along its foot, left to right: a band is a kind, as wide as its share of the living; a new kind opens beside the one it came from, in a colour near it; one that dies out pinches shut. Nothing is chosen for the picture: a kind of 1% of the living or more is drawn at every look (about 100 ticks), and at 200 columns every second one goes, so it always holds everything from the first column on.
+- **A kind now keeps its name through a reload** (a creature's row in a save carries it, and the river itself is 1-3 KB more). Kinds are still found afresh after a load exactly as they were; the old names are only used to call them what they were called.
+- **The world is the same**: digests 83baa087 and f5092ac7; four legs of circuits over four reloads give the same saves with the river's own two fields taken out.
+- Looked at on a grown field, twice, the second time after two reloads: lines that hold for the whole hour, a takeover, and kinds that come and go within ten minutes.
+
+## #756 SHIPPED WITH IT: A CIRCUIT'S LIST OF BLOCKS IN SHARED PIECES (same world, `lab/port/out-753/chain.py`)
+What #754 left growing with a circuit's length was its list of blocks: 5,000 places a circuit, written out again for every copy. A list is now pieces of 64 places, and a copy shares every piece before its first change. A grown universe's heap 162 to 93 MB (circuits alone), the same saves to the byte in six worlds and in the whole engine at 150 ticks, the circuits 0-8% cheaper and never dearer.
+
+## #757 (design, circuits alone, not built): KINDS WITH A PLACE (`lab/port/out-757/`)
+Kinds have no geography: in three universes of a real field a creature's eight nearest are of its own kind exactly as often as chance has it (0.17 0.15 0.17 against 0.18 0.15 0.17). `TASK_ASKKN=60`: each of the three creatures a newborn may take its kind from is the nearest to the birthplace of 60 drawn at random. Two universes, eight legs, places held still in the simulator:
+| | u0 as today | near | u1 as today | near |
+|---|---|---|---|---|
+| neighbours of my kind, over chance | 0.93 | 1.7 | 0.9 | 1.7 |
+| kinds, effective | 8.6 | 10.6 | 10.5 | 10.0 |
+| different things done | 309 k | 324 k | 310 k | 316 k |
+| skills a creature | 62.4 k | 59.4 k | 60.0 k | 59.5 k |
+Territories form slowly (births turn the living over three times a leg, and a kind changes hands only at a birth) and nothing else moves. Before the eight legs I had set myself a bar of twice chance; that bar was not written down in the repository beforehand. Not taken to a field.
