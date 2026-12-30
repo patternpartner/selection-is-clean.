@@ -15,3 +15,8 @@ The measuring session's day field (#751's engine, from founders): lowest reading
 - Registers at one block in 32, 64, 128, 256 (u1, 400 ticks, twice): 53.9 54.7 60.4 65.6 ms a tick; buffers 345 321 309 304 MB. Taken: 64.
 - What running throws away (`tick-alloc.js`, the whole engine): 41 MB a tick of the heap (drawing 14, `taskOpN` 8.5, the solo VM 6.6, `askChain` 3.7) and 8-9 of typed arrays (the payment table's rebuild 4, the lifetime set 1.6).
 - What still grows with a circuit's length: lists of blocks (35 MB a universe in a page at 714,000), blocks and their keys and hits (24 and their objects), trunks' rows 18, registers.
+
+# #756: a list of blocks in shared pieces (`chain.py`, 30 Dec)
+- Same saves to the byte against #754's engine: young, old (three legs), four regions, a list that fills, founders over four legs, the whole engine at 150 ticks on two universes.
+- Circuits alone, u1 at 718,000 instructions: heap 162 to 93 MB, buffers 328 both, the process 975 to 835; ms a tick 61.6 to 56.6, 46.4 to 43.5, 37.9 to 35.5, 22.7 to 22.8. Whole engine 325 for 318-349 and 415-419 for 412-421 (level).
+- Anything that reads `p.b[j]` in a tool must read `p.b.at(j)`; a plain array answers `at` too, so tools changed that way read both.
