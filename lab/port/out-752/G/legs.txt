@@ -1,0 +1,1 @@
+leg 1 ticks 27836 peakMB 2181 floorMB 1317 alive u0:1703 u1:1689 collective:1769 lifeticks u0:10238 u1:10417 collective:9366
