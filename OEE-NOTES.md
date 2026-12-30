@@ -37340,3 +37340,15 @@ u0, four legs, gained since the start, over today's pace of 16 copies a birth:
 ## #761-#762 (design, circuits alone, nothing kept): KINDS ARE NOT JUDGED BY HOW THEY VARY; AN ASK KEPT WHILE SOMEBODY MEETS IT
 **#761** (`out-761/two.py`, `MARK=` in `ask-sim.js`). Copying rates carried by each circuit had drifted (#707, #750) because a region descended from one ancestor every few generations. Kinds live for legs (#752), so the null was a question again. The test that must pass first: half the living, whole kinds at a time, keep three new pieces a copy and the other half get one, a rule that made a whole universe 2.5 times poorer in #747. After six legs the better half holds 853 and 1,120 of 1,670 (each half given it once); with no difference the same halves hold 803 and 867 on average. So +9 points in two hours for 2.5 times the supply. Pay shared by all of a kind holds each kind near the size its stock of skills pays for, and a stock of 33,000 is not outgrown in six legs. Smaller differences would be lost in chance: inherited rates stay closed, now with the reason measured.
 **#762** (`yield.py`, `keep.py`). In two legs 170,000 copies: 7.7% better than their parent (by one skill), 12.5% worse, 80% the same. Of the asks, 52,000 were mastered, 63,000 were met by somebody (three times in four by fewer than four) and lost, 46,000 were dropped by the four-look rule (#725) while somebody still met them, 713,000 were met by nobody. Keeping an ask as long as somebody meets it (12 or 60 looks): 1.07, 1.11 and 0.95 of the new kinds over four legs. No direction: what the rule cut would mostly have been lost to chance.
+
+## #764 (30 Dec 2026): NINE TENTHS OF THE "SKILLS" WERE DONE BEFORE THEY WERE ASKED FOR (`lab/port/out-764/fresh.py`)
+Copies better than their parent bring about 6,500 new asked-for things a leg in a universe, and 24,500 asks are mastered. So most must have been done by somebody already when they were asked. Counted at the moment an ask is made (two universes, one leg of 1,530 ticks, the same world):
+| how many of 1,670 already did it when it was asked | mastered, u0 | mastered, u1 |
+|---|---|---|
+| nobody | 2,925 | 2,600 |
+| 1 to 3 | 2,648 | 2,330 |
+| 4 to 41 | 7,986 | 7,066 |
+| 42 or more (it is mastered on the spot) | 11,152 | 12,200 |
+- **An ask is made of two values one circuit holds at one moment, and its relatives have often put out that very thing already.** It is then paid, and counted as learned, though nobody learned it because it was asked.
+- So "skills held" and "asks mastered" (#704 to #760, and the field's line on the page) count mostly what circuits put out anyway and were later paid for. What they were chosen for is about a ninth of it. The measure made in common, asked for or not (`kindsNew`), never claimed more than that; the words "learn" and "skill" did. That the circuits are SELECTED stands (#736: copied from random creatures they gain a quarter of it and hold none), and so does everything read as made in common.
+- It also explains #758: the pay hardly matters to how much is new because most of what is new is a by-product.
