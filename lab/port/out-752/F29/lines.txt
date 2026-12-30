@@ -1,0 +1,6 @@
+{"f":"A-L5-collective.json","past":341720,"alive":1669,"lines":4,"eff":3.99,"sizes":"444 436 426 363","kin":null,"over":0}
+{"f":"B-L5-collective.json","past":348528,"alive":1684,"lines":4,"eff":4.04,"sizes":"472 427 400 382 1 1 1","kin":[5,5.54,"464,385,371,243,174,11,7,4,3,3,3,2"],"over":null}
+{"f":"A-L5-u0.json","past":364687,"alive":1790,"lines":4,"eff":4,"sizes":"466 452 451 421","kin":null,"over":0}
+{"f":"B-L5-u0.json","past":360941,"alive":1660,"lines":5,"eff":4.5,"sizes":"533 438 323 256 110","kin":[7,6.04,"489,432,247,192,125,110,44,4,3,3,3,2"],"over":null}
+{"f":"A-L5-u1.json","past":660951,"alive":1779,"lines":4,"eff":3.98,"sizes":"505 462 420 392","kin":null,"over":0}
+{"f":"B-L5-u1.json","past":658767,"alive":1779,"lines":5,"eff":4.53,"sizes":"478 457 435 311 98","kin":[7,6.54,"435,432,309,213,165,98,98,17,3,2,1,1"],"over":null}

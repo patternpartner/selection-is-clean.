@@ -8,7 +8,7 @@ def r(a,b,n=1):
     global s; assert s.count(a)==n,(s.count(a),a[:110]); s=s.replace(a,b)
 r("ASK_M=Math.min(524256,","ASK_M=Math.min((__tk('__TASK_ASKRG',4)|0)>1?524256:2097120,")
 s=s.replace("0.1*al","ASK_MIN*al")
-r("function askPick(m){ askSec=-1; const b=askPick1(m);","""const ASK_KIN=__tk('__TASK_ASKKIN',0)|0, ASK_KG=__tk('__TASK_ASKKG',24)|0, ASK_KT=__tk('__TASK_ASKKT',3)|0, ASK_KSH=__tk('__TASK_ASKKSH',1)|0, aKd=new Int32Array(ASK_ON?CAP:0); let kdN=0, kdW=[], kdS=[], kdHist=[], kdSh=true;
+r("function askPick(m){ askSec=-1; const b=askPick1(m);","""const ASK_KIN=__tk('__TASK_ASKKIN',0)|0, ASK_KG=__tk('__TASK_ASKKG',24)|0, ASK_KT=__tk('__TASK_ASKKT',3)|0, ASK_KSH=__tk('__TASK_ASKKSH',1)|0, aKd=new Int32Array(ASK_ON?CAP:0), aTg=new Uint8Array(ASK_ON?CAP:0); let kdN=0, kdW=[], kdS=[], kdHist=[], kdSh=true;
 function askIsKin(p,q){ if(p===q)return true; const A=p.b!==undefined?p.b:askChunk(p), B=q.b!==undefined?q.b:askChunk(q), j=Math.min(A.length,B.length)-1-ASK_KG; if(j<0)return true; const z=A[j]; for(let d=-4;d<=4;d++) if(B[j+d]===z)return true; return false; }
 function askKinds(c){ const R=[], S=[], best=[]; for(let i=0;i<N;i++) if(palive[i]&&aProg[i]!==null){ let k=0; while(k<R.length&&!askIsKin(aProg[R[k]],aProg[i]))k++; if(k===R.length){ R.push(i); S.push(0); best.push(i); } S[k]++; aKd[i]=k; if(aSum[i]>aSum[best[k]])best[k]=i; } kdN=R.length; kdS=S; kdW=new Float64Array(kdN);
   const cc=c||(()=>{ const c=new Int32Array(askHi*32), L=[]; for(let i=0;i<N;i++) if(palive[i])L.push(i); askCount(L,c,null); return c; })(); for(let k=0;k<kdN;k++){ const b=best[k]*ASK_FW; let w=0; for(let f=0;f<askHi;f++){ let v=aCan[b+f]|0; while(v!==0){ const t=v&-v, q=f*32+31-Math.clz32(t); w+=askGr[q]/(ASK_KSH>0?cc[q]||1:1); v^=t; } } kdW[k]=w; }
@@ -18,9 +18,9 @@ function askOfKind(m,k,not){ if(kdAt<0)kdLists(); const a=kdA[k], n=kdA[k+1]-a; 
 let askKdOf=-1; function askPickKin(m){ askSec=-1; let k=askKdOf; askKdOf=-1; if(kdN===0)askKinds(null); if(k<0){ let w=-1; for(let q=0;q<ASK_KT;q++){ const i=rAll[(aR()*m)|0]; if(!palive[i])continue; const v=ASK_KT>1?kdW[aKd[i]]:0; if(v>w){ w=v; k=aKd[i]; } } if(k<0)return -1; } const b=askOfKind(m,k,undefined); if(b<0||ASK_MERGE<=0)return b; askSec=askOfKind(m,k,aProg[b]); return b; }
 function askPick(m){ if(ASK_KIN)return askPickKin(m); askSec=-1; const b=askPick1(m);""")
 r("askDonG=ASK_RG>1&&askCut!==null?aRg[i]:-1; const pa=askPick(m);","askDonG=ASK_RG>1&&askCut!==null?aRg[i]:-1; if(ASK_KIN){ if(kdN===0)askKinds(null); askKdOf=aKd[i]; } const pa=askPick(m);")
-r("const q=askKid(pa); aProg[i]=q;","const q=askKid(pa); aProg[i]=q; aKd[i]=aKd[pa];")
-r("const q=askKid(from); aProg[i]=q;","const q=askKid(from); aProg[i]=q; aKd[i]=aKd[from];")
-r("function askMove(w,r){","function askMove(w,r){ aKd[w]=aKd[r]; kdAt=-1;")
+r("const q=askKid(pa); aProg[i]=q;","const q=askKid(pa); aProg[i]=q; aKd[i]=aKd[pa]; aTg[i]=aTg[pa];")
+r("const q=askKid(from); aProg[i]=q;","const q=askKid(from); aProg[i]=q; aKd[i]=aKd[from]; aTg[i]=aTg[from];")
+r("function askMove(w,r){","function askMove(w,r){ aKd[w]=aKd[r]; aTg[w]=aTg[r]; kdAt=-1;")
 r("const E=tEv; E.aMast=askN;","const E=tEv; if(ASK_KIN&&shw)askKinds(null); E.aMast=askN;")
 r("(A.v>=3?A.rg!==ASK_RG:","(A.v>=3?A.rg!==ASK_RG&&!(ASK_RG===1&&A.rg>1):")
 r("askInit=true; askS=A.s|0;","askInit=true; if(ASK_RG===1&&A.rg>1)return askFoldIn(A,ky,am,om); askS=A.s|0;")
