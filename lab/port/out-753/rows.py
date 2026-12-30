@@ -52,6 +52,8 @@ s=s[:i]+r'''    M=askRm, t=++askRt; let m=0, bare=null; const put=w=>{ for(let q
 '''+s[j:]
 r("askHi=0; askAt[0].clear();","askHi=0; askRowsOff(); askAt[0].clear();")
 r("if(askHi>0)for(let i=0;i<CAP;i++)aCan.fill(0,i*ASK_FW,i*ASK_FW+askHi); askHi=0;","askRowsOff(); askHi=0;")
+# registers kept at one block in 64: the same speed and 24 MB less; at one in 128 a tick is a tenth dearer
+r("const askEvery=()=>askOW>=512?31:7;","const askEvery=()=>askOW>=512?63:7;")
 left=[m.start() for m in re.finditer(r"\baCan\b|ASK_FW|askRoom",s)]; print("still named at",[s[x-40:x+60].replace("\n"," ") for x in left])
 if len(sys.argv)>3: r("function askGrow(){","function askRowCheck(){ let bad=0; for(let i=0;i<N;i++) if(palive[i]&&aProg[i]!==null&&!askDirty[aRg[i]]){ const g=aRg[i], p=aProg[i], W=new Uint32Array(askHi); for(const z of p.b)for(const k of (z.v===askVer[g]?z.h:askHits(z,g)))W[k>>5]|=1<<(k&31); const Y=askRowOf(i); let n=0, x=0, y=0; for(let f=0;f<askHi;f++)if(Y[f]!==W[f])n++; for(let k=0;k<askHi*32;k++)if(W[k>>5]>>>(k&31)&1){ x++; y+=askGr[g*ASK_M+k]; } if(n||x!==aN[i]||y!==aSum[i])bad++; } return bad; }\nfunction askGrow(){")
 open(sys.argv[2],'w').write(s)

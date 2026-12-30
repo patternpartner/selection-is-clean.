@@ -11,3 +11,7 @@ The measuring session's day field (#751's engine, from founders): lowest reading
 - 167 MB to 13; a universe's array memory 436 to 278 MB at 718,000 instructions; ms a tick 42.4 for 43.1, 19.0 for 21.3, 29.8 for 30.3, 32.0 for 30.9 (the old four-region world).
 - Same saves to the byte: a young and an old world, 27 legs' offspring over four reloads, founders over eight legs and 12,000 ticks, four regions, a list that fills (4,096 places, 1,961 mastered), both digests.
 - `rows.py in out check` adds a function that reads every living creature's circuit again and compares it with its row; `rowchk.js` runs it at every look. It found the one fault the first comparisons had missed: founders hold a circuit nobody has evaluated and so the shared empty row, and the update wrote into that. Found because the full-list case was run.
+- `page.sh p2` (F29's B, the shipped engine against rows without the sparser registers): mean 2,527 to 2,386 MB, highest 3,068 to 2,820, lowest 2,169 to 2,031.
+- Registers at one block in 32, 64, 128, 256 (u1, 400 ticks, twice): 53.9 54.7 60.4 65.6 ms a tick; buffers 345 321 309 304 MB. Taken: 64.
+- What running throws away (`tick-alloc.js`, the whole engine): 41 MB a tick of the heap (drawing 14, `taskOpN` 8.5, the solo VM 6.6, `askChain` 3.7) and 8-9 of typed arrays (the payment table's rebuild 4, the lifetime set 1.6).
+- What still grows with a circuit's length: lists of blocks (35 MB a universe in a page at 714,000), blocks and their keys and hits (24 and their objects), trunks' rows 18, registers.
