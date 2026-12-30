@@ -1,0 +1,17 @@
+# The day claim, second run (measuring session, DRAFT 31 Dec 2026 ~00:20 UTC; not registered until the engine hash is filled in and this line says REGISTERED)
+
+**Why again.** #752's day field G (`lab/port/out-752/G/`, #847) was refused at leg 38 on its reload line: the collective's save was lost at a close and it booted from founders. #770's guard (a failed save is said, nothing deleted) and #769 (a circuit forgets its first pieces past 400,000 instructions, so a page's memory is bounded) are the engine session's answer. G also taught that a grown save's whole kinds read stops fitting a 30-minute job by leg 24, so lines that cannot be read at their readings are lines that cannot be ruled.
+
+**The run.** One fresh phone field from FOUNDERS (`#long`, three universes) on ONE pinned engine (main's engine.html at #769's ship, sha1 ____________, `run.sh` refuses any other), main's `sim.worker.js` and `index.html` at the same commit, alone on four cores, 1,260 s legs with a reload between, 68 legs (about 24 hours). Nobody touches a setting. A same-world build change (saves equal to the byte, digests unchanged) may be taken only at a leg boundary and is logged here before its first leg; any other change ends the run. A container restart that breaks a leg: the leg is run again from the last whole profile and logged, with `lscpu` and ticks a minute.
+
+**Measured every leg (cheap, fits between legs):** ticks, alive at the leg's end, the page's peak and floor memory, reloads by `field-fpcheck.js` on a copy of the profile, the boot row's `restored` and `popMs` (slot columns 6 and 9: NOT lifetime ticks, #847), the probe counter of failed saves if #770 exposes one.
+**Measured at legs 2, 4, 8, 16, 24, 32, 40, 48, 56, 68** from saves kept by `extract.js`, one universe at a time: mastered asks (`aMast`, ask-sim 30 ticks), mean circuit generation (row 19), lines of descent against the save eight legs earlier (`lines.js`, as #752 line 6). Kinds (`ask-kinds.js`, KEYS written) at every reading whose whole read fits 25 minutes; the rest read after leg 68, detached, before any ruling.
+
+**The claim holds if, in at least two universes of three AND in the three summed (and with the universe that gains most left out):**
+1. NOVELTY GOES ON: asks newly mastered per 10,000 word ticks over legs 48-68 at least 0.6 of legs 8-24's (a full list's turnover is reported beside it); and, where kinds were read, cumulative distinct kinds not splices gained per 10,000 ticks over the last readings at least 0.6 of legs 8-24's.
+2. CHANGE GOES ON: at every pair of readings eight legs apart, the later population's mastered asks include asks no earlier reading's list held (counted, not assumed).
+3. NOTHING COLLAPSES: no universe under 1,000 alive at two legs running; reloads 3 of 3 at every leg (a boot with `restored` null counts as a failed reload whatever lifetime ticks say).
+4. NO LEAK: no leg's page peak above 9,000 MB, and the floor over legs 56-68 rising under 1.5x its rise over legs 8-20 per leg.
+5. ECOLOGY (reported, ruled as #752 line 6): at least three lines of descent of 2.5% or more since the save eight legs earlier, in two universes of three, at five of seven readings 16-68 and at the last.
+Any of 1 or 3 failing: refused at this horizon. 2, 4 or 5 failing: reported as what bent; the claim on 1 and 3 is ruled as written.
+**What it will not show.** That mastered asks are learned skills (#764, #846: mostly already shown when asked for); selection (`#736` covers the circuits; not re-run here); anything past 68 legs.
