@@ -3,3 +3,4 @@ the claim is to be about the shipped world, and #753 (main) changes the one MODE
 Every leg 1-18: reloads 3/3; alive 1,534-1,784 per universe at each leg's end; no collapse. Word ticks a leg 24,392 -> 9,261 (summed).
 Page peak / floor MB rose 2,108/1,394 (leg 1) -> 5,842/3,622 (leg 17), 5,657/3,813 (leg 18).
 Saves kept at legs 2, 4, 8, 16 (/home/user/n752/saves), keys of L8, L16 in /home/user/n752/keys: the comparison for the restarted field's 0.85 line.
+F (#751) comparison for the 0.85 line: kindsNew at L16 762807 + 901227 + 955707 = 2619741 (founders start ~0); word ticks legs 1-16 229820 (summed); 11.40 new kinds a word tick. Reading took 1131 s.
