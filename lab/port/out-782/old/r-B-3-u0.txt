@@ -1,0 +1,2 @@
+{"f":"B-3-u0.json","skills":4,"left out (a start word)":60}
+even 4 skills | behind 3353 | after one pass 78 | left 71 (21-84) most 84

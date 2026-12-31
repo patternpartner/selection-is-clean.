@@ -1,0 +1,6 @@
+g 250 mast 820 (+820) need med 93 p90 294 flip 0.212 | held 483 on list 523 len 3286 | ablest's newest: need 349 deep 49 inputs 16 flip 0.149 | small med 226 (88-294) of 251 (16) bal 0.248 table 0.132
+g 500 mast 1575 (+755) need med 332 p90 530 flip 0.164 | held 928 on list 973 len 6574 | ablest's newest: need 460 deep 73 inputs 16 flip 0.177 | small med 264 (181-345) of 304 (15) bal 0.296 table 0.211
+g 750 mast 2331 (+756) need med 337 p90 556 flip 0.159 | held 1406 on list 1447 len 9890 | ablest's newest: need 369 deep 57 inputs 15 flip 0.156 | small med 311 (158-367) of 308 (16) bal 0.236 table 0.245
+g 1000 mast 3108 (+777) need med 489 p90 819 flip 0.160 | held 1867 on list 1932 len 13035 | ablest's newest: need 617 deep 82 inputs 16 flip 0.158 | small med 485 (264-544) of 521 (15) bal 0.382 table 0.246
+g 1250 mast 3903 (+795) need med 609 p90 930 flip 0.161 | held 2312 on list 2383 len 16163 | ablest's newest: need 716 deep 93 inputs 15 flip 0.141 | small med 213 (113-548) of 422 (16) bal 0.452 table 0.168
+g 1500 mast 4652 (+749) need med 630 p90 1151 flip 0.159 | held 2760 on list 2839 len 19459 | ablest's newest: need 898 deep 105 inputs 16 flip 0.164 | small med 408 (339-656) of 760 (15) bal 0.376 table 0.330

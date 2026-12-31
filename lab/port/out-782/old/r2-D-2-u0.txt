@@ -1,0 +1,3 @@
+{"f":"D-2-u0.json","skills":32,"reach a start word":0}
+newest 16 skills | behind 12067 | after one pass 141 | left 60 (48-71) most 89
+even 16 skills | behind 2543 | after one pass 71 | left 31 (24-58) most 127
