@@ -4,3 +4,6 @@ L2-u1 "aMast":239883
 L4-collective "aMast":493098
 L4-u0 "aMast":454935
 L4-u1 "aMast":490265
+L8-collective "aMast":1023318
+L8-u0 "aMast":990527
+L8-u1 "aMast":1011096
