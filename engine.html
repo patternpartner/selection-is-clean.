@@ -15520,7 +15520,7 @@ function popRestore(){   // at boot, after the genome: the saved population, if 
   fired(typeof r==='number'&&r>0?'pop.restored':'pop.refused');
   return typeof r==='number'?r:0;
 }
-function popPersist(g){ if(!__popHook)return; try{ __popHook(encodePopulation(popHash(g),typeof __inst!=='undefined'&&__inst&&__inst.popCut===true)); fired('pop.saved'); }catch(_){} }
+function popPersist(g){ if(!__popHook)return; try{ __popHook(encodePopulation(popHash(g),typeof __inst!=='undefined'&&__inst&&__inst.popCut===true)); fired('pop.saved'); }catch(_){ try{ __popHook(null,String(_&&_.message||_)); }catch(_2){} } }   /* #770: a save that failed says so; the last one stored stands */
 
 // ═══ GENOME FILE EXPORT/IMPORT — genome travels with you ═══
 function exportGenome(){
