@@ -11,3 +11,4 @@ leg 24 midleg high (no final read) 7503
 leg 25 midleg high (no final read) 8503
 leg 26: peak 8,419 (mid-leg 8,014), floor 5,390
 LINE 4 FAILED at leg 27 (as registered): page peak 9,193 MB > 9,000; the mid-leg high without the final read was 8,961, so the crossing is at field-rate's final read (union + slots read on a grown page). Floor 5,455. Run continues (reloads whole), as agreed with the engine session.
+leg 28: peak 8,623 (mid-leg 8,457), floor 5,561
