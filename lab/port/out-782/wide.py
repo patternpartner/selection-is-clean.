@@ -52,4 +52,8 @@ function askHard(y){""")
 r("let z=askGrade(aTmp); if(z<1||(askM>4&&ASK_NZ*z>=askZN[askM]))z=-1;","let z; if(ASK_FLIP>0){ z=askFlips(aTmp)>ASK_FLIP&&askM>4?-1:askGrade(aTmp); if(z<1)z=-1; } else { z=askGrade(aTmp); if(z<1||(askM>4&&ASK_NZ*z>=askZN[askM]))z=-1; }")
 r("m>12?Math.floor(1.25*askZN[m]/ASK_NZ):0x7FFFFFFF","m>12&&ASK_FLIP<=0?Math.floor(1.25*askZN[m]/ASK_NZ):0x7FFFFFFF"); r("askLim=m>12?1.25*askZN[m]/ASK_NZ:Infinity;","askLim=m>12&&ASK_FLIP<=0?1.25*askZN[m]/ASK_NZ:Infinity;")
 r("const askPq=new Uint16Array(ASK_ON?ASK_POOL*ASK_TAIL*ASK_REG:0)","const askPq=new (ASK_RN>64?Uint32Array:Uint16Array)(ASK_ON?ASK_POOL*ASK_TAIL*ASK_REG:0)"); r("Q=new Uint16Array(ASK_REG);","Q=new (ASK_RN>64?Uint32Array:Uint16Array)(ASK_REG);")
+# grading in C (gl2.c): a leaf half as dear again, the same answers; and with more than 16 words, where nine candidates in ten are refused as noise, a candidate is refused once the first eighth of its table has cost 1.6 times its share of the line
+import re,base64
+b=base64.b64encode(open(os.path.dirname(os.path.abspath(__file__))+'/gl2.wasm','rb').read()).decode(); s,k=re.subn(r"atob\('AGFzbQEAAAABEANgAX8AYAJ[A-Za-z0-9+/=]*'\)",lambda m:"atob('"+b+"')",s); assert k==1
+r("z=askC.x.grade(OW,m>12&&ASK_FLIP<=0?Math.floor(1.25*askZN[m]/ASK_NZ):0x7FFFFFFF);","L=m>12&&ASK_FLIP<=0?Math.floor(1.25*askZN[m]/ASK_NZ):0x7FFFFFFF, z=askC.x.grade(OW,L,ASK_WD&&L<0x7FFFFFFF?L*0.2|0:0x7FFFFFFF);")
 open(out,'w').write(s)

@@ -37,3 +37,10 @@ Cost: the extra time is in grading candidates (deep tables take long to size), n
 From #767's leg 2, legs of 1,500 ticks, today's noise line. R256 and R128 on u0 (TASK_ASKPOOL 64 for room); C on u1 and on the collective; A on both after. Read as before at legs 2-4.
 - u1 and collective at 64 words 3 times A or more, both: it is general, and goes to a field pair. Else it is one universe's, and no field.
 - 128 and 256 above 64's 700 by 1.5 and 2: depth follows memory as far as I can pay for it, and the next design is a world that opens its own words as it opens its own inputs. If not: 64 is enough, and the noise line holds what is left.
+
+**Read at 20:35 UTC.** 64 words in the other universes, legs 1-3: u1 608 900 810; collective 566 712 878. General. (A there is still running.)
+**But what it costs** (`ask-kinds.js` on u0 after leg 3, C over A): new kinds under a quarter of noise 66,935 / 93,877 = 0.71; under an EIGHTH 22,395 / 64,916 = 0.34; held 0.72; mean grade 36.4 / 23.6. The skills went up against the noise line, the drift #652 and #679 undid in the words' world. A function of sixteen inputs needs about 4,000 steps when it is a coin flip, so 700 steps at a fifth of noise and 80 at a tenth are partly one fact. A field pair with a guard on structured kinds would fail, so none is run on C.
+## Written 20:34 UTC: is there depth far from noise?
+C8: 64 words, TASK_ASKNOISE=8. A8: 16 words, TASK_ASKNOISE=8. u0 from leg 2, three legs.
+- C8 three times A's depth or more AND its kinds under an eighth of noise at least A's (64,916): a field pair, C8 against today.
+- Depth but fewer such kinds, or no depth: closed as understood. Words in hand set how deep a new skill can be, and past what sixteen words give, a table of sixteen inputs has no room for depth that is not near noise. TASK_ASKREG stays 16.
