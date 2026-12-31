@@ -36,3 +36,4 @@ leg 46: peak 11,385 (mid-leg 11,139), floor 6,885
 leg 47: peak 11,370 (mid-leg 11,244), floor 7,087
 LINE 6, reading 5 (L48 vs L40): registered lines.js 10/15/11 (holds 3 of 3); lines2.js beside 17/13/15. L48 aMast 4.20M/4.42M/4.40M (L40 3.59/3.83/3.86: +0.61/0.59/0.54M), meanGen 189k/207k/190k. Leg 48 peak 10,396 (mid-leg 10,393), floor 7,250, ticks 6,048.
 leg 49: peak 11,742 (mid-leg 10,492; final read), floor 6,770, ticks 5,743
+leg 50: peak 11,369 (mid-leg 11,358), floor 6,945, ticks 6,061. (31 Dec 21:18: engine session started #784, a second field on the shipped engine for the next claim; horizons in ticks as well as legs.)
