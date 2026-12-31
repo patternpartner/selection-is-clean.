@@ -234,6 +234,7 @@ const BRIDGE =
   // [ticks, minutes since 1970, alive, births, prey events, task income, sun income, payments, functions ever paid, functions
   //  paid for the first time since the last row (#369: both over the universe's life), exp(H) of income since the last row,
   //  carrying predation (155), carrying INPUT, mean age, deathThreshold germline / living mean, lifespanBias germline / living, metabolicCost germline / living]
+  '__inst.api.tree=function(){try{return typeof askTree==="function"?askTree():null;}catch(e){return {err:String(e&&e.message)};}};' +   // #772
   '__inst.api.histRow=function(){try{var L=(typeof __liveness!=="undefined")?__liveness:{},on=(typeof TASKS_ON!=="undefined"&&TASKS_ON);' +
     'var al=0,pr=0,inp=0,ag=0,dt=0,lb=0,mc=0,ng=0;for(var i=0;i<N;i++){if(!palive[i])continue;al++;ag+=page[i];var p=pProg[i];' +
       'if(p)for(var q=0;q<p.length;q++){var o=p[q][0];if(o===155){pr++;break;}}' +
@@ -710,6 +711,13 @@ Universe.prototype.handle = function (d) {
   if (d.type === 'score') {
     let score = null; try { score = api() && api().score ? api().score() : null; } catch (_) {}
     this.post({ type: 'score', rid: d.rid, score });
+    return;
+  }
+
+  // #772: what one skill was made from - read-only, request/reply like stat
+  if (d.type === 'tree') {
+    let tree = null; try { tree = api() && api().tree ? api().tree() : null; } catch (_) {}
+    this.post({ type: 'tree', rid: d.rid, tree });
     return;
   }
 

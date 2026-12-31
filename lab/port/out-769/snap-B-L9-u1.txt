@@ -1,0 +1,24 @@
+buffers 213 heap 119 MB
+snapshot 358 MB
+   25.5        1 #askL
+   22.2     1800 pGenome[].properties
+   21.0        2 askKnown[].b
+   16.8        1 #oLogK
+   16.8        1 #tSet5Old
+   13.9   164315 aProg[].b.c[]
+   12.4      108 #aProg[].k.w
+   11.9    46177 #aProg[].b.c[]
+   11.2       98 #aRr[].w
+    8.4        1 #tRes
+    8.4        1 #tCap
+    8.4        1 #tE
+    8.4        1 #tSet5
+    7.6        1 #askKy
+    5.2        2 askKnown[].a
+    4.9        1 2.__L.shared.script.source
+    4.8   111518 pProg[]
+    4.2        1 #tResAt
+    4.2        1 #tSlots
+    4.2        1 #tKey
+    4.2        1 #oLogZ
+    4.2        1 #oLogM

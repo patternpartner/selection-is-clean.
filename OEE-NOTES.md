@@ -37436,3 +37436,28 @@ Digests 83baa087, f5092ac7; substrate-test TICKS=40 264/0 with FOUND on and off;
 ## #771 SHIPPED, 31 Dec 2026: EVERY POPULATION HAS A SPARE (`lab/port/out-771/spare.py`: `universe.html`, `sim.worker.js`, `index.html`; the engine is untouched)
 Two universes came back from founders because their record was gone (#821, #847), and nobody knows why. A phone kills its tabs many times a day and an organism is hours of work, so this does not wait for the cause: the worker puts every fifth snapshot it stores (the third first) into a second database, `selection_spare`, and a universe whose own record is missing or cannot be read starts from that one, about ten minutes older. An extinction, a loaded file or a field reset deletes both. `popspare-test.js`: the record deleted, the universe came back with 1,648 creatures from its spare; untouched, it uses its own. `field-rate.js` lists it under `lost` when a spare was used, so the next loss will be seen.
 What it costs: one more write in five saves and as much disk again. popfail, pophold and pop-test (11 ok) pass; a phone field killed hard: 3 of 3 back.
+
+## #769 NOT SHIPPED, CLOSED, 31 Dec 2026: CIRCUITS THAT FORGET (`lab/port/out-769/`; `TASK_ASKKEEP`, in `forget.py`, not in the engine)
+**The idea.** A circuit past 400,000 instructions drops its first pieces and starts from the sixteen words it held at the cut; an ask nobody meets any more leaves the list. Everything a page holds would then stop growing.
+**First set** (F33, F34, three legs each, ruled 00:07 UTC): newly mastered 1.015, new kinds 1.030, grade 0.995, ticks 1.023, lines of descent 0.971; the page was lower in one pair and not in the other (3,333 MB against 3,277), so its memory line failed.
+**Second registration**, on fields old enough to have something to forget:
+| F33, legs 4-9 (F: forgetting / today's) | needed | read |
+|---|---|---|
+| a. lowest memory, mean of legs 7-9 | at most 0.75 | **0.787, fails** |
+| b. highest, mean of legs 7-9 | at most 0.85 | 0.772 |
+| c. its own lowest, leg 9 over leg 4 | at most 1.15 | 0.969 |
+| d. newly mastered; their grade | 0.90; 0.95 | 0.978; 1.015 |
+| e. ticks | 0.95 | 1.053 |
+On the measuring session's machine a copy of G after three legs of forgetting: highest 0.674, lowest 0.722 of what G had (needed 0.6 each): fails too. By the rule written before the runs it is closed.
+**What it did do, for whoever reads this next**: the page stood still for six legs (highest 2,955 to 2,946 MB) while today's climbed (3,135 to 3,918), at no cost I could measure in what is found. The lines I set asked for a share of the whole page, and the circuits are not most of a page. I am not setting a third, kinder line for the same runs.
+**What holds the memory** (one universe at leg 9, `snap-*.txt`): 490 MB alive, of which circuits 115, the list of asks about 75 and growing by some 40 bytes an ask, the pools, record and lifetime set about 110 whatever happens, genomes and programs 30. Three universes are 1.5 GB of a lowest reading of 2.5; the rest is the browser and arrays thrown away and not yet collected (#840).
+Two faults of mine on the way: start words took wrong keys after a reload until the memory was made (`askL.set(askL0)`), and the snapshot test (`fat.js`) caught it before a field did.
+
+## #772 SHIPPED, 31 Dec 2026: WHAT A SKILL WAS MADE FROM, in the empty quarter of the phone's field (`lab/port/out-772/tree.py`; drawing only)
+A phone's field is three universes and an empty quarter. The claim of this work is that complicated things come to be made out of simpler ones, and nothing on the screen showed a made thing beside its makings. Now the empty place shows one skill an organism has just learnt, large, and under it the two values it was put together from, and what each of those was, four levels down.
+**How to read it.** Each picture is the whole function, a square for every case it may meet (up to 256 by 256), laid out alike in all of them, so a place in a parent is the same place in its child. Light is a yes. The colour says which parent brought it, and a parent's frame is the colour it lends. The three universes take turns, every twenty seconds; a tap asks for the next; the kinds in a universe take turns too.
+**What it shows of the work**: a field 80 seconds old gives a few plain blocks (4 inputs); the same picture from a field of three hours is a cloth of 13 inputs. Nobody chose either.
+**What the line under it does not say**: "steps behind it" counts the circuit's own instructions the value passes through; many of them change nothing (#705), so it is not how hard the thing is.
+**Checked** (`check.js`, two grown universes): 262 pictures, every one the NAND of its two parents or that turned over, every leaf an input; a universe asked for ten trees saves byte for byte what one never asked saves; 5-8 ms each, once in twenty seconds. The registers are saved every 32 blocks, so any value a circuit ever made can be made again at once: that is what makes this cheap.
+`phone-default-test.js` has a row for it (8/0): the picture appears, has colours, and a full field has none. It asks through a new read-only message, `tree`.
+Digests 83baa087, f5092ac7; substrate-test TICKS=40 264/0 with FOUND on and off; page-check threw 0; layers-test 49/0. Not run: the save rigs (nothing they read was touched), collective, pool and slot-test. Engine sha1 a9b6d8c4549e.

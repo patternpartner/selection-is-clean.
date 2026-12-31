@@ -1,0 +1,24 @@
+buffers 351 heap 131 MB
+snapshot 507 MB
+   58.2   220292 #aProg[].b.c[]
+   56.4   723303 aProg[].b.c[]
+   25.5        1 #askAll
+   21.2     1715 pGenome[].properties
+   16.8        1 #oLogK
+   16.8        1 #tSet5Old
+   16.8        1 #askAt[].V
+   14.9        1 #askKy
+    9.0    35046 #askSeed[].b.c[]
+    8.6   112550 askSeed[].b.c[]
+    8.4        1 #tSet5
+    8.4        1 #tE
+    8.4        1 #tRes
+    8.4        1 #tCap
+    7.5        1 #askBorn
+    7.5        1 #askMast
+    6.3        1 #askCb
+    5.7       29 #aRr[].w
+    4.9        1 2.__swbState.shared.script.source
+    4.6   106234 pProg[]
+    4.2        1 #oLogM
+    4.2        1 #oLogZ
