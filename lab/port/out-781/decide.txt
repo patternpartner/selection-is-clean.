@@ -1,0 +1,7 @@
+collective S new 125442 grade 21.0 | held 49269.3 > 45614.5 | kinds 542265 > 511718 | skills 480585 > 453334 | variety 1678 | mastered 1137038
+collective R new 11031 grade 19.6 | held 49269.3 > 49240 | kinds 542265 > 508337 | skills 480585 > 440500 | variety 1676 | mastered 1006007
+u0 S new 124289 grade 20.4 | held 34639.9 > 33923.3 | kinds 255051 > 265958 | skills 220576 > 223014 | variety 1642 | mastered 1187841
+u0 R new 13390 grade 18.9 | held 34639.9 > 32182.3 | kinds 255051 > 263911 | skills 220576 > 219911 | variety 1636 | mastered 1069675
+u1 S new 97937 grade 20.8 | held 39917.9 > 38499.2 | kinds 326355 > 347447 | skills 279188 > 292018 | variety 1714 | mastered 2104845
+u1 R new 13991 grade 19.1 | held 39917.9 > 40237.5 | kinds 326355 > 321676 | skills 279188 > 265102 | variety 1706 | mastered 1995331
+RULE new kinds, R over S  0.110 {'S': 347668, 'R': 38412} grade R/S 0.925

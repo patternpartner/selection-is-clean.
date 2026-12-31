@@ -1,0 +1,9 @@
+B-L3 holds 334841 | come since the reading before 119045 | of them seen at an earlier one 0 0.0000 | left 168587
+B-L9 holds 426786 | come since the reading before 265012 | of them seen at an earlier one 154 0.0006 | left 173067
+L13 holds 430887 | come since the reading before 156081 | of them seen at an earlier one 159 0.0010 | left 151980
+L17 holds 255051 | come since the reading before 150818 | of them seen at an earlier one 231 0.0015 | left 326654
+S1 holds 300248 | come since the reading before 45342 | of them seen at an earlier one 143 0.0032 | left 145
+S2 holds 220872 | come since the reading before 64909 | of them seen at an earlier one 146 0.0022 | left 144285
+S3 holds 265958 | come since the reading before 48883 | of them seen at an earlier one 134 0.0027 | left 3797
+S1 came 45342 of those gone by S3 3221 | seen at S1 or S2, not at L17 or S3 6947
+coarse (S3 against L17 and before) 366 of 152147 | fine: of what S3 has over S2, seen before 134 of 48883
