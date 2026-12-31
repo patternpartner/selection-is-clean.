@@ -16,3 +16,16 @@ First reading (h767's leg-2 u0 save, 3 x 2,100 ticks of circuits alone, one seed
 
 'spread' includes skills from before the change. Distinct functions among the steps ('stones') 300, 235 at 64 against 44, 155 at 16; at 64 the steps are to a larger part repeats of one function.
 Whether the skills are harder: ask-kinds, running. A tick is 2x and 4x dearer; the register copies are the suspect.
+
+ask-kinds on the same end states (made in common; grades as a share of a coin flip's times 234):
+
+| | start | 16 words | 32 | 64 |
+|---|---|---|---|---|
+| kinds not splices, strict | 42,726 | 132,445 | 126,470 | 98,854 |
+| summed grade of the new kinds, millions | 1.21 | 3.30 | 4.59 | 3.75 |
+| mean grade of kinds that need all 16 inputs | 19.9 | 18.4 | 37.2 | 40.2 |
+| kinds asked for and made in common | 36,706 | 108,557 | 73,843 | 59,586 |
+
+So longer memory makes what is new HARDER at one width (twice), about as many kinds at 32 words, fewer of them asked for; 97% of what is new at 32 needs 13 inputs or more.
+
+- `TASK_ASKSLOW` (wide.py): sixteen fast words as today and slow ones after them, each overwritten 2^(1/n) times more seldom. Costs what today's world costs (slow words rarely change). `TASK_ASKRN`: how many words are named. arm.sh runs one arm with both readings.
