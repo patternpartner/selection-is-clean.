@@ -1,3 +1,4 @@
+// #781: UNDERCOUNTS where circuits differ in length (one of six large lines found, against tags). Use out-769/lines2.js.
 // #752: DO LINES LAST?  Code run inside the circuits' section, like ask-kinds.js, for saves of either world:
 //   EARLY=earlier.json LEGS=1 TICKS=0 RELOAD=0 OUT=/tmp/x- PATCH=lab/port/out-752/lines.js [the world's knobs] node lab/port/ask-sim.js x.html later.json
 // Two of the later save's living are of ONE LINE when their nearest common ancestor lived after the earlier save. A circuit is added to at its end, so two that have parted share nothing written since: we ask whether they share a piece (32 instructions, cut where the content says so)
