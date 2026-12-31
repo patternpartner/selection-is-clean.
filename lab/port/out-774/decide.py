@@ -1,8 +1,8 @@
 # #774: the registered lines, over whichever pairs have been read.  python3 lab/port/out-774/decide.py     (written while F34 ran its first leg)
-import json,math,glob,re,os
+import sys,json,math,glob,re,os
 from collections import Counter
 D='lab/port/out-774/'; U=['collective','u0','u1']; geo=lambda v:math.exp(sum(math.log(max(.01,x)) for x in v)/len(v)); W=lambda t:' '.join('%.2f'%x for x in t)
-P=[F for F in ('F34','F35') if len(glob.glob(D+F+'/r-*.json'))==9]; q={k:[] for k in 'new hard tick big start size uh uk steps asked quarter eighth'.split()}; tell={}; ok6=True; bigB=[]; mem=[]
+P=[F for F in (sys.argv[1:] or ('F36','F37')) if len(glob.glob(D+F+'/r-*.json'))==9]; q={k:[] for k in 'new hard tick big start size uh uk steps asked quarter eighth'.split()}; tell={}; ok6=True; bigB=[]; mem=[]
 sc=lambda x:x['held'] if isinstance(x,dict) else x
 for F in P:
     r={os.path.basename(f)[2:-5]:json.loads(open(f).read().strip().splitlines()[-1]) for f in glob.glob(D+F+'/r-*.json')}; z=dict(l.split() for l in open(D+F+'/size.txt'))
