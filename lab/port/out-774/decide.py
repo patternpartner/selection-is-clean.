@@ -2,13 +2,14 @@
 import json,math,glob,re,os
 from collections import Counter
 D='lab/port/out-774/'; U=['collective','u0','u1']; geo=lambda v:math.exp(sum(math.log(max(.01,x)) for x in v)/len(v)); W=lambda t:' '.join('%.2f'%x for x in t)
-P=[F for F in ('F34','F35') if len(glob.glob(D+F+'/r-*.json'))==9]; q={k:[] for k in 'new hard tick big start size uh uk steps'.split()}; tell={}; ok6=True; bigB=[]; mem=[]
+P=[F for F in ('F34','F35') if len(glob.glob(D+F+'/r-*.json'))==9]; q={k:[] for k in 'new hard tick big start size uh uk steps asked quarter eighth'.split()}; tell={}; ok6=True; bigB=[]; mem=[]
 sc=lambda x:x['held'] if isinstance(x,dict) else x
 for F in P:
     r={os.path.basename(f)[2:-5]:json.loads(open(f).read().strip().splitlines()[-1]) for f in glob.glob(D+F+'/r-*.json')}; z=dict(l.split() for l in open(D+F+'/size.txt'))
     for u in U:
         s,a,b=r['S-L0-'+u],r['A-L3-'+u],r['B-L3-'+u]
         q['new'].append((b['strict']-s['strict'])/(a['strict']-s['strict'])); q['hard'].append(((b['sum']-s['sum'])/(b['kindsNew']-s['kindsNew']))/((a['sum']-s['sum'])/(a['kindsNew']-s['kindsNew'])))
+        q['asked'].append((b['sKinds']-s['sKinds'])/(a['sKinds']-s['sKinds'])); q['quarter'].append((b['kindsNew']-s['kindsNew'])/(a['kindsNew']-s['kindsNew'])); q['eighth'].append((b['eighth']-s['eighth'])/(a['eighth']-s['eighth'])); print(F,u,'new kinds between an eighth and a quarter of noise: A %.2f B %.2f of all'%tuple(1-(v['eighth']-s['eighth'])/(v['kindsNew']-s['kindsNew']) for v in (a,b)))
         q['start'].append(sc(b['start'])/sc(a['start'])); q['uh'].append(sc(b['uHeld'])/sc(a['uHeld'])); q['uk'].append(b['uKinds']/a['uKinds']); q['size'].append(int(z['B-L3-'+u])/int(z['A-L3-'+u]))
         for k in ('kindsNew','new12','sKinds','held','sum','common'): tell.setdefault(k,[]).append((b[k]-s[k])/max(1,a[k]-s[k]))
         n={}
@@ -37,7 +38,7 @@ for F in P:
         if len(v)==4 and v[0].isdigit(): m[v[1]]=max(m.get(v[1],0),int(v[3]))
     a,b=m.get('0,1',0),m.get('2,3',0); mem.append((a,b)); print(F,'page peak in leg 3: A',a,'B',b,'(leg 3: A on cores 0,1)')
 def line(n,k,need,extra=''): print('line %-44s B/A %s  pooled %.3f  needs %.2f  %s %s'%(n,W(q[k]),geo(q[k]),need,'holds' if geo(q[k])>=need else 'FAILS',extra))
-line('1 new kinds gained (strict)','new',1.30,'above 1 in %d of %d'%(sum(x>1 for x in q['new']),len(q['new']))); line('2 their mean grade','hard',1.30); line('3 ticks','tick',.85); line('4 kinds of organism','big',.70,"B's %s, 3 or more in %d"%(bigB,sum(x>=3 for x in bigB)))
+line('1 new kinds gained (strict)','new',1.30,'above 1 in %d of %d'%(sum(x>1 for x in q['new']),len(q['new']))); line('2 their mean grade','hard',1.30); line('1b asked for and made in common, gained','asked',.95); line('2a new kinds under a quarter of noise','quarter',1.00); line('2b new kinds under an eighth of noise','eighth',1.00); line('3 ticks','tick',.85); line('4 kinds of organism','big',.70,"B's %s, 3 or more in %d"%(bigB,sum(x>=3 for x in bigB)))
 d=sum(b-a for a,b in mem)/len(mem); print('line 5 page peak B less A, mean %d MB (under 600), highest %d (5000 at most)  %s'%(d,max(max(m) for m in mem),'holds' if d<600 and max(max(m) for m in mem)<=5000 else 'FAILS')); print('line 6 alive and nothing thrown',ok6)
 line("7 the start's list still done",'start',.90); print('line 8 gzipped save',W(q['size']),'pooled %.3f needs <= 1.5'%geo(q['size']))
 if q['steps']: line('9 steps a new skill rests on','steps',2.0,'above 1 in %d of %d read'%(sum(x>1 for x in q['steps']),len(q['steps'])))
