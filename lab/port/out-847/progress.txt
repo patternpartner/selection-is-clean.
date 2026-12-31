@@ -42,3 +42,4 @@ leg 52: peak 11,042 (mid-leg 10,974), floor 6,738, ticks 5,598
 leg 53: peak 10,572 (mid-leg 10,458), floor 6,746, ticks 5,164
 leg 54: peak 11,486 (mid-leg 11,324), floor 7,474, ticks 6,777
 leg 55: peak 11,222 (mid-leg 10,890), floor 7,433, ticks 7,156
+LINE 6, reading 6 (L56 vs L48): registered lines.js 9/9/12 (holds 3 of 3); lines2.js beside 15/11/(u1 at next boundary). L56 aMast 4.69M/4.87M/4.93M (L48 4.20/4.42/4.40: +0.49/0.45/0.53M), meanGen 206k/225k/208k. Leg 56 peak 11,490 (mid-leg 11,256), floor 7,534, ticks 7,155.
