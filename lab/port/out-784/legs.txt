@@ -1,0 +1,1 @@
+leg 1 ticks 16627 peakMB 1641 floorMB 1205 start u0:1732 u1:1657 collective:1730 end u0:1732:4968 u1:1657:7995 collective:1730:4969 threw 0
