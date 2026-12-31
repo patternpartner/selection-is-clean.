@@ -14,3 +14,12 @@ So two CAPACITIES: what a circuit can keep in hand, and how finely the world tel
 K1 64 words, 16 inputs. K2 64 words, 64 inputs, parents at random (SHUF=1). K3 as K2 but selected. K4 32 words, 16 inputs. Read: steps left after the minimiser, mean of the last two lines.
 - K1 at 400 or more: the engine can have it with the tables it has: 64 words and a noise line that counts turned-over inputs go into the circuits' simulator next. K1 under 200: it needs more inputs than a table can hold, and the simulator must change what a word is.
 - K2 at under half of K3: the depth rests on selection. Otherwise it comes by itself with length, and the claim it could carry is weaker: said so.
+
+**K runs, looked at when at generation 450 (18:36 UTC; the registered reading, at 900, follows)**: K1 677 steps, K4 368, K3 809, K2 (random parents) 25 at generation 900. Both lines met: the engine may have it with whole tables of sixteen inputs, and the depth is selected.
+**Where the engine stands** (`dump.js` writes the steps behind an organism's skills, `small.c` makes them few): #767's u0 at leg 2: 17,832 steps behind a newest skill, 85 left (middle half 74-99); at leg 8: 64,404 behind, 85 left (65-122). Flat, as #773 said of the ones that matter.
+`wide.py`: TASK_ASKREG up to 64 (instructions of 22 bits) and TASK_ASKFLIP, the noise line by turned-over inputs. At the defaults the same saves bit for bit, from L2-u0 and from a world that has forgotten (f780 L10-u0), two legs of 200 ticks with a reload.
+## Written 18:37 UTC, before the engine's circuits run alone (ask-sim.js, from #767's L2-u0, 3 legs of 1,500 ticks with reloads)
+A today. B TASK_ASKREG=64 TASK_ASKFLIP=20. C only 64 words. D only the flip line. Read `small.c` on the newest skills of the two largest kinds after each leg.
+- B at 1.5 times A or more after leg 3 and rising from leg 1: longer runs, three universes, then a registered field pair, with cost and memory first.
+- B under that: say which of what the model leaves out holds it, or close it.
+- C and D say whether both are needed; the one that is not is left out.
