@@ -14,3 +14,6 @@ readL2 L40 vs L32 469 s
 readL2 L16 vs L8 232 s
 readL2 L24 vs L16 347 s
 readL2 L32 vs L24 412 s
+read L48 292 s
+readL L48 vs L40  363 s
+readL2 L48 vs L40 546 s
