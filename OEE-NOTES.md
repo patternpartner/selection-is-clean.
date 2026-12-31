@@ -37488,3 +37488,10 @@ Now a copy writes down only those a look would keep; from one new block to the n
 **The same world**: saves equal to the byte on four grown universes (50, 80, 80 and 300 ticks), and with 26 words; a reload is THE SAME; digests 83baa087, f5092ac7; substrate-test TICKS=40 264/0, FOUND on and off.
 **One old slip mended on the way**: a circuit whose first changed block had been emptied by its edits was run on from the wrong registers. 0 in 48,322 blocks on a grown universe, so no reading rests on it.
 `lab/port/out-774/thin.py`, `peak.js` (what a universe holds, tick by tick, and the hash of its save).
+
+## #776 — the reader of skills had been handing itself the wrong registers, one table in 800, since #748 (31 Dec 2026)
+**Found by a check registered for #774**: one save read by two engines must read the same, and `ask-kinds.js` did not (strict 362,664 against 362,500).
+`askAtB` had come to give a list of register objects where it gave one flat array (#748), and the reader still wrote it with `aReg.set(e)`: after a jump between circuits it went on from whatever stood there. Skills held, the starting lists, and what is asked for on the lists do not pass through that and were right.
+**How much**: 1,756 tables wrong of 1,448,272; new kinds off by 0.04%, gains by about 0.15%. No ruling since #748 lay that near its line (the nearest, N18's 1.237 against 1.25, is 1% away and rested on more lines than one).
+**Now**: `askPutR(askAtB(B,k))`, and every table is hashed as it is read and held against the key it was filed under; the count of those that disagree is printed (`wrong`, 0 of 1.4 million on both engines, which now agree in every figure). **A reader that lives inside an engine it does not own breaks silently when the engine changes: let it check its own answer.**
+Also faster on grown saves with the same answers (inputs a function does not use are looked for once; skills counted with stamps, not a set a creature).
