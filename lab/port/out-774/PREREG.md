@@ -18,3 +18,7 @@ B has ten more words, the first written half as often as a fast one, each next h
 
 **All hold: B ships** (`TASK_ASKREG=16` restores). **Any fails: it does not on these fields**, and what failed is the next question. Told beside, not ruled on: summed grade, skills held, new kinds of twelve inputs or fewer, skills made in common, circuits' share of a tick.
 **What it would not show.** Even if line 9 holds, that late skills need some old step is partly by construction: half of what is read is slow. It would show that evolution builds something harder and more varied with that at hand, not that it accumulates without limit: the slowest word is a window too, a longer one.
+
+## Amended 31 Dec 2026, 05:49 UTC, during leg 1 of F34, before any reading
+**Line 10, both arms on ONE list.** More words at hand are more pairs to put together, so `strict` might rise for that alone, and each arm's own list grows toward what it does. So both arms are scored against the asks of BOTH arms' lists at leg 3 together (`ask-kinds.js` ULIST, as #747): skills held on the union, B over A, 1.20 pooled and above 1 in five of six; kinds asked for on the union and made in common (`uKinds`), 1.00 pooled. In circuits alone the own-list `sKinds` were level (1.08, 0.92), so this line can fail.
+**Line 9** is read with KN=1, M=16, at most 25 minutes a save; a save not finished by then is reported as not read, and the line is ruled on the universes where both arms were read (at least four, else it is "not read" and B does not ship on it).
