@@ -9,3 +9,4 @@ leg 22 midleg high (no final read) 7533
 leg 23 midleg high (no final read) 7047
 leg 24 midleg high (no final read) 7503
 leg 25 midleg high (no final read) 8503
+leg 26: peak 8,419 (mid-leg 8,014), floor 5,390
