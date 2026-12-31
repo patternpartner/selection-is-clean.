@@ -30,3 +30,4 @@ leg 41: peak 9,803 (mid-leg 9,683), floor 6,350, ticks 8,097. L16 lines2 beside:
 leg 42: peak 10,659 (mid-leg 10,123), floor 6,474. L24 lines2 beside: 11/13/16 (registered 13/12/13).
 leg 43: peak 10,048 (mid-leg 9,856), floor 6,046. L32 lines2 beside: 13/15/16 (registered 8/12/14).
 LINE 6 TABLE (collective/u0/u1), registered lines.js | lines2.js SHARE 3: L16 13/13/11 | 12/11/9; L24 13/12/13 | 11/13/16; L32 8/12/14 | 13/15/16; L40 11/10/12 | 17/10/16.
+leg 44: peak 11,181 (mid-leg 11,131), floor 7,024
