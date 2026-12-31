@@ -48,3 +48,5 @@ The narrow new kinds go (0.10x), as when sixteen inputs came (#734): slow words 
 asked for and made in common 92,011 against 100,051 (0.92x); new kinds of 12 inputs or fewer 2,566 against 15,356 (0.17x); mean grade of kinds needing all 16 inputs 30.5 against 18.5 (all of them, the old ones included). Kinds of organism of a fortieth or more: 4 against 8 (first universe 5 against 6).
 In the whole engine from a leg-8 save the circuits take 31% of a tick in both at the start. A reload of a wide save is THE SAME (45,732 skills), from a real field save; the first such check had started from founders and was void (a simulator's save has no genome).
 needs.js on the slow-word saves had not finished in 10 minutes: what stands behind a skill there is a large part of the circuit. Take M=16, KN=1.
+
+**F34 (31 Dec, 05:44-06:48 UTC): line 5 FAILS.** Page peak in leg 3 6,772 MB in B against 3,988 in A (+2,784; 600 allowed, 5,000 at most). Ticks 18,945 against 17,526 (0.925). Nobody under 1,593 alive, every reload whole, nothing thrown. By the rule F35 is not run on this build. The rest of the reading is taken to know whether the memory is worth removing.
