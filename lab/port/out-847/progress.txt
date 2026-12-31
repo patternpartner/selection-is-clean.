@@ -16,3 +16,4 @@ leg 29: peak 8,957 (mid-leg 8,831), floor 5,395
 leg 30: peak 9,004 (over 9,000 at the final read again; mid-leg 8,504), floor 5,576; ticks 6,251
 leg 31: ticks corrected 117,499 -> 7,057 (first sample saw U=2: a universe still booting at minute 1; run775.sh now counts K only from samples with U==3). Peak 9,266 (mid-leg 9,248: the page itself over 9,000 this time), floor 5,586. Restored 3/3.
 LINE 6, reading 3 (L32 vs L24): lines >= 2.5%: collective 8, u0 12, u1 14 (holds 3 of 3; G 7/7/4); eff 64.0/57.3/30.1; kin kBig 19/17/17 kEff 20.3/21.5/19.2. L32 aMast 3.05M/3.26M/3.30M, meanGen 153k/160k/153k. Leg 32 peak 8,792 (mid-leg 8,720), floor 5,990.
+leg 33: peak 8,952 (mid-leg 8,881), floor 5,733
