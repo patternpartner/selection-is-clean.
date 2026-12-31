@@ -9,7 +9,7 @@ rm -rf $H/fp; cp -a $H/prof $H/fp; rm -f $H/fp/Singleton*; echo "== leg $L $(PRO
 case " 2 4 8 16 24 32 40 48 56 68 " in *" $L "*) rm -rf $H/xprof; cp -a $H/prof $H/xprof; rm -f $H/xprof/Singleton*; PROFILE=$H/xprof PORT=8971 OUT=$H/saves/L$L unshare -n python3 lab/port/own-net.py node lab/port/out-681/extract.js > $T/x$L.log 2>&1; rm -rf $H/xprof;; esac
 python3 - $T/leg$L.jsonl $T/mem$L.txt $L >> $O/legs.txt <<'P'
 import json,sys
-J=[json.loads(l) for l in open(sys.argv[1]) if l.startswith('{')]; K=[j['K'] for j in J if 'K' in j]
+J=[json.loads(l) for l in open(sys.argv[1]) if l.startswith('{')]; K=[j['K'] for j in J if 'K' in j and j.get('U')==3]
 R=[l.split() for l in open(sys.argv[2]) if len(l.split())==4]; m=[int(v[3]) for v in R]; fl=min([int(v[2]) for v in R if float(v[0])>240] or [0])
 S=[j for j in J if 'slots' in j]; last=S[-1]['slots'] if S else []; first=S[0]['slots'] if S else []
 print('leg',sys.argv[3],'ticks',(K[-1]-K[0]) if K else 0,'peakMB',max(m) if m else 0,'floorMB',fl,'threw',max([j.get('threw',0) or 0 for j in J] or [0]),'lost',(S[0].get('lost') if S else None),'restored',' '.join('%s:%s'%(x[0],x[6]) for x in first),'alive',' '.join('%s:%s'%(x[0],x[2]) for x in last),'lifeticks',' '.join('%s:%s'%(x[0],x[1]) for x in last))
