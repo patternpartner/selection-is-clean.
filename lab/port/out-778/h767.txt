@@ -1,0 +1,15 @@
+L2-collective      alive 1616 names 37 kinds 4 shannon 3.1 simpson 2.0 commonest 0.68 
+L4-collective      alive 1682 names 33 kinds 7 shannon 8.2 simpson 6.3 commonest 0.26 also in the last 3
+L8-collective      alive 1642 names 34 kinds 8 shannon 9.7 simpson 7.9 commonest 0.18 also in the last 2
+S-L0-collective    alive 1638 names 58 kinds 11 shannon 14.5 simpson 10.7 commonest 0.17 also in the last 5
+A-L3-collective    alive 1781 names 44 kinds 12 shannon 14.0 simpson 10.3 commonest 0.16 also in the last 5
+L2-u0              alive 1639 names 107 kinds 2 shannon 3.8 simpson 1.9 commonest 0.71 
+L4-u0              alive 1652 names 38 kinds 3 shannon 3.0 simpson 1.9 commonest 0.69 also in the last 2
+L8-u0              alive 1710 names 49 kinds 6 shannon 5.9 simpson 3.6 commonest 0.47 also in the last 3
+S-L0-u0            alive 1606 names 35 kinds 8 shannon 7.1 simpson 4.5 commonest 0.42 also in the last 6
+A-L3-u0            alive 1671 names 30 kinds 9 shannon 9.1 simpson 6.9 commonest 0.29 also in the last 8
+L2-u1              alive 1617 names 39 kinds 4 shannon 5.2 simpson 3.4 commonest 0.45 
+L4-u1              alive 1645 names 39 kinds 9 shannon 11.0 simpson 9.2 commonest 0.17 also in the last 4
+L8-u1              alive 1614 names 30 kinds 15 shannon 16.4 simpson 15.0 commonest 0.10 also in the last 8
+S-L0-u1            alive 1583 names 33 kinds 15 shannon 17.5 simpson 15.3 commonest 0.11 also in the last 15
+A-L3-u1            alive 1659 names 36 kinds 16 shannon 18.3 simpson 16.6 commonest 0.08 also in the last 11
