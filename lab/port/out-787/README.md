@@ -5,3 +5,7 @@ A FALL: held at one reading under 0.8 of the reading before.
 - GOES ON (to a design in the engine's own circuits): no fall in any of the four, AND over readings 5 to 10 held and functions under a quarter of noise both 0.95 or more of BUY=0's in the four summed.
 - No fall but dearer than that: dependence can be made safe and has a price; closed, written as that.
 - Falls: closed.
+
+## Ruling, 23:12 UTC
+No fall in any of the four; over readings 5-10 held 1.036 of BUY=0's, functions under a quarter of noise **0.904** (0.95 needed). **No fall but dearer: closed as registered.**
+Control, started after that and unable to change it (c1.txt): the same seeds with BUY=1 and no such pay. It decides one sentence only: two falls or more in the four, and the pay is what kept the others standing; one or none, and nothing is shown about the pay.
