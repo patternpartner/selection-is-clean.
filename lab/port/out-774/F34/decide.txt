@@ -1,0 +1,35 @@
+F34 collective new kinds between an eighth and a quarter of noise: A 0.22 B 0.48 of all
+F34 A collective alive 1781 kinds 12 held 108571.7 by inputs 0 0 0 7 0 4 135 1504 5275 12254 22296 35588 54595 81036 116662 134731
+F34 B collective alive 1690 kinds 8 held 110587.2 by inputs 0 0 0 7 0 4 138 1565 5265 12201 21932 35170 54124 85175 138666 230479
+F34 u0 new kinds between an eighth and a quarter of noise: A 0.23 B 0.56 of all
+F34 A u0 alive 1671 kinds 9 held 113542.7 by inputs 0 0 0 5 0 2 124 1553 5294 11848 20157 31702 46794 68534 94530 104914
+F34 B u0 alive 1623 kinds 7 held 142551.8 by inputs 0 0 0 5 0 2 110 1345 4472 9907 16710 26396 39296 61249 99496 175264
+F34 u1 new kinds between an eighth and a quarter of noise: A 0.24 B 0.44 of all
+F34 A u1 alive 1659 kinds 16 held 179755.7 by inputs 0 0 0 8 0 3 280 3470 13690 32027 57223 96334 153068 236262 349647 404030
+F34 B u1 alive 1743 kinds 15 held 180806.3 by inputs 0 0 0 6 0 3 249 2852 11248 25973 46591 78212 126116 206331 349041 596009
+F34 A leg 1 ticks 6267 start 1727 1624 1602 end 1727 1624 1602
+F34 A leg 2 ticks 6539 start 1726 1601 1620 end 1726 1601 1620
+F34 A leg 3 ticks 6139 start 1633 1725 1653 end 1633 1725 1653
+F34 B leg 1 ticks 5954 start 1747 1783 1684 end 1747 1783 1684
+F34 B leg 2 ticks 6027 start 1656 1653 1618 end 1656 1653 1618
+F34 B leg 3 ticks 5545 start 1593 1698 1774 end 1593 1698 1774
+F34 page peak in leg 3: A 3988 B 6772 (leg 3: A on cores 0,1)
+line 1 new kinds gained (strict)                  B/A 2.79 1.53 1.26  pooled 1.754  needs 1.30  holds above 1 in 3 of 3
+line 2 their mean grade                           B/A 1.42 1.54 1.31  pooled 1.420  needs 1.30  holds 
+line 1b asked for and made in common, gained      B/A 1.99 0.85 0.80  pooled 1.106  needs 0.95  holds 
+line 2a new kinds under a quarter of noise        B/A 2.72 1.46 1.21  pooled 1.690  needs 1.00  holds 
+line 2b new kinds under an eighth of noise        B/A 1.80 0.85 0.89  pooled 1.108  needs 1.00  holds 
+line 3 ticks                                      B/A 0.93  pooled 0.925  needs 0.85  holds 
+line 4 kinds of organism                          B/A 0.67 0.78 0.94  pooled 0.786  needs 0.70  holds B's [8, 7, 15], 3 or more in 3
+line 5 page peak B less A, mean 2784 MB (under 600), highest 6772 (5000 at most)  FAILS
+line 6 alive and nothing thrown True
+line 7 the start's list still done                B/A 1.00 1.13 1.02  pooled 1.049  needs 0.90  holds 
+line 8 gzipped save 0.92 1.07 0.95 pooled 0.978 needs <= 1.5
+line 10a held, on both arms' lists together       B/A 1.02 1.26 1.01  pooled 1.088  needs 1.20  FAILS above 1 in 3
+line 10b kinds asked for, on both lists           B/A 1.13 0.96 0.93  pooled 1.003  needs 1.00  holds 
+told: gained kindsNew 2.72 1.46 1.21 pooled 1.690
+told: gained new12 0.91 0.34 0.44 pooled 0.512
+told: gained sKinds 1.99 0.85 0.80 pooled 1.106
+told: gained held 1.17 3.05 1.08 pooled 1.568
+told: gained sum 3.85 2.25 1.59 pooled 2.399
+told: gained common 2.27 1.17 0.99 pooled 1.381
