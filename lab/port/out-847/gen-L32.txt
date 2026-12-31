@@ -1,0 +1,3 @@
+L32-collective alive 1672 meanGen 152685.8
+L32-u0 alive 1678 meanGen 160499.5
+L32-u1 alive 1581 meanGen 153481.7
