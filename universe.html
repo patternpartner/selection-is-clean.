@@ -382,6 +382,7 @@
     pace:  function(ms){ try { worker.postMessage({ type:'pace', ms:+ms||0 }); } catch(e){} },
     // The sim's own receive-side counters. Arrivals, not sends.
     stat:  function(){ return ask('stat', null); },
+    tree:  function(){ return ask('tree', null); },   // #772: what one skill was made from, for the field's empty quarter
     heapForTest: function(){ return ask('heap', null); },
     gcForTest:   function(){ return ask('gc', null); },
     censusForTest: function(){ return ask('census', null); },
@@ -433,6 +434,7 @@
     if (d.type === 'stat'){ settle(d.rid, d.stat || null); return; }
     if (d.type === 'score'){ settle(d.rid, d.score || null); return; }
     if (d.type === 'hist'){ settle(d.rid, d.row || null); return; }
+    if (d.type === 'tree'){ settle(d.rid, d.tree || null); return; }   // #772
     if (d.type === 'heap-result'){ settle(d.rid, d.heap || null); return; }
     if (d.type === 'gc-result'){ settle(d.rid, !!d.ran); return; }
     if (d.type === 'census-result'){ settle(d.rid, d.census || null); return; }
