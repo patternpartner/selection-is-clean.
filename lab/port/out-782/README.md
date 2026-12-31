@@ -44,3 +44,9 @@ From #767's leg 2, legs of 1,500 ticks, today's noise line. R256 and R128 on u0 
 C8: 64 words, TASK_ASKNOISE=8. A8: 16 words, TASK_ASKNOISE=8. u0 from leg 2, three legs.
 - C8 three times A's depth or more AND its kinds under an eighth of noise at least A's (64,916): a field pair, C8 against today.
 - Depth but fewer such kinds, or no depth: closed as understood. Words in hand set how deep a new skill can be, and past what sixteen words give, a table of sixteen inputs has no room for depth that is not near noise. TASK_ASKREG stays 16.
+
+## Ruled 31 Dec 2026, 20:50 UTC: CLOSED AS UNDERSTOOD
+C8 on u0, legs 1-3: 263, 184, 256 steps (A8 19, 46, 50; A 40, 63, 96). Its new kinds under a quarter of noise 93,035 (A 93,877), under an eighth 30,998 (A 64,916; A8 75,991). Depth, but half as many kinds far from noise: the second line. TASK_ASKREG stays 16.
+A line of an eighth did not keep what is made under an eighth: the line is read on an ask as it stands, and a function that is near noise only where some input says yes has half its share. The reader takes such gates off first.
+A on u1: 44, 31, 55; on the collective 53, 87, 25. Kinds on u1 after three legs, C over A: 0.66 under a quarter, 0.40 under an eighth.
+128 words, leg 1: 436; past that, and at 256, the minimiser did not finish in 150 s a save: not known.

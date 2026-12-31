@@ -8,7 +8,7 @@
 #define SW 128
 #endif
 typedef uint64_t u64; typedef struct{ u64 w[SW]; } R; 
-#define NI 96
+#define NI 288
 static R X[NI]; static int nl=0; static R *v,*o,*sv; static int *fa,*fb; static char*lv;
 #define GET(s,q) ((s)>=0?v[(s)>>1].w[q]^((s)&1?~0ull:0):(s)==-1?0ull:(s)==-2?~0ull:X[(-(s)-10)>>1].w[q]^(((-(s)-10)&1)?~0ull:0))
 static int cnt(int ns){ memset(lv,0,ns); lv[ns-1]=1; for(int k=ns-1;k>=0;k--) if(lv[k]){ if(fa[k]>=0)lv[fa[k]>>1]=1; if(fb[k]>=0)lv[fb[k]>>1]=1; } u64*z=malloc(8*(ns+1)); int nz=0; for(int k=0;k<ns;k++) if(lv[k]&&fa[k]!=fb[k]){ u64 f=v[k].w[0]&1?~0ull:0,h=1; for(int q=0;q<SW;q++){ h=(h^v[k].w[q]^f)*0xBF58476D1CE4E5B9ull; h^=h>>29; } int d=0; for(int y=0;y<nz&&!d;y++)d=z[y]==h; if(!d)z[nz++]=h; } free(z); return nz; }
