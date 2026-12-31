@@ -1,0 +1,5 @@
+#!/bin/bash
+# #773 objection 2 (engine session's ask): are the DEEP steps behind L40 skills already computed by somebody at L8/16/24/32? bash old.sh dump | bash old.sh scan L u [R]
+cd /home/user/selection-is-clean. || exit 1; O=lab/port/out-773m; T=/tmp/claude-0/s/960616844022/scratchpad; export TASKS=1 TASK_N0=8 TASK_NMAX=8 M=60 KN=2 LEGS=1 TICKS=0 RELOAD=0; t0=$(date +%s)
+if [ "$1" = dump ]; then for u in u0 u1; do [ -s $O/want-$u.json ] && continue; MODE=dump SK=10 DUMPF=$O/want-$u.json OUT=$T/od- PATCH=$O/old.js timeout 1500 node --max-old-space-size=8000 lab/port/ask-sim.js lab/port/out-752/x768.html /home/user/n753/saves/L40-$u.json > /dev/null 2>$O/dump-$u.err; rm -f $T/od-*; done; echo "dump $(( $(date +%s)-t0 )) s" >> $O/timing.txt
+else L=$2; u=$3; MODE=scan R=${4:-0} DUMPF=$O/want-$u.json OUT=$T/os- PATCH=$O/old.js timeout 1700 node --max-old-space-size=8000 lab/port/ask-sim.js lab/port/out-752/x768.html /home/user/n753/saves/L$L-$u.json 2>$O/scan-L$L-$u.err | grep '^{"f"' > $O/scan-L$L-$u-R${4:-0}.json; rm -f $T/os-*; echo "scan L$L $u R${4:-0} $(( $(date +%s)-t0 )) s" >> $O/timing.txt; cut -c1-300 $O/scan-L$L-$u-R${4:-0}.json; fi
