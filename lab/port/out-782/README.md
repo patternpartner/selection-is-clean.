@@ -23,3 +23,9 @@ A today. B TASK_ASKREG=64 TASK_ASKFLIP=20. C only 64 words. D only the flip line
 - B at 1.5 times A or more after leg 3 and rising from leg 1: longer runs, three universes, then a registered field pair, with cost and memory first.
 - B under that: say which of what the model leaves out holds it, or close it.
 - C and D say whether both are needed; the one that is not is left out.
+
+**The four arms** (newest skills, steps nobody can take away, after legs 1, 2, 3; `small.c` now counts a forgetful circuit's start words as given): A 40, 63, 96. B 1,550, 1,832, 1,357. C 592, 1,198, 604. D 76, 60, 43. So the 16 words were what held depth, the noise line only on top of that. B is 14 times A but does NOT rise after leg 1: the second half of its line fails. It is a level that memory sets, as far as three legs show.
+Not noise (`noise.js`: size over that of a random table of the same span and share of yes): A .09, B .33-.44, C .19-.23 (today's line kept). Cost, circuits alone: twice the time a tick, and 0.8 of the asks mastered.
+## Written 19:33 UTC: is it level, and is the table the ceiling?
+1. B and C on for four more legs from their third, read on six kinds, four skills each. Level if legs 6-7 are within 1.3 of legs 1-3.
+2. The model, 16,384 situations, 64 words, P=200 CAP=15000, to 3,000 generations: 16 inputs against 64. If 16 levels off and 64 goes on (last third over middle third 1.3 or more against under 1.15), the table is the ceiling, and the engine's circuits should know a function by sampled situations (#732 again, with memory). If both level off, depth has a ceiling I have not found.

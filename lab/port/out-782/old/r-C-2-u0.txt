@@ -1,0 +1,2 @@
+{"f":"C-2-u0.json","skills":22,"left out (a start word)":42}
+even 22 skills | behind 8875 | after one pass 80 | left 34 (10-70) most 1927
