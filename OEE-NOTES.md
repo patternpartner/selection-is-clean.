@@ -37461,3 +37461,19 @@ A phone's field is three universes and an empty quarter. The claim of this work 
 **Checked** (`check.js`, two grown universes): 262 pictures, every one the NAND of its two parents or that turned over, every leaf an input; a universe asked for ten trees saves byte for byte what one never asked saves; 5-8 ms each, once in twenty seconds. The registers are saved every 32 blocks, so any value a circuit ever made can be made again at once: that is what makes this cheap.
 `phone-default-test.js` has a row for it (8/0): the picture appears, has colours, and a full field has none. It asks through a new read-only message, `tree`.
 Digests 83baa087, f5092ac7; substrate-test TICKS=40 264/0 with FOUND on and off; page-check threw 0; layers-test 49/0. Not run: the save rigs (nothing they read was touched), collective, pool and slot-test. Engine sha1 a9b6d8c4549e.
+
+## #773 A READING, 31 Dec 2026: A NEW SKILL DOES NOT REST ON THE OLD ONES (`lab/port/out-773/needs.js`)
+**The question.** Circuits grow without a bend, and a skill has tens of thousands of its circuit's steps behind it. Does what is learnt at hour ten stand on what was learnt at hour five? A complexity read off the program rises by drift (#705), so a step counts here only if the skill would change without it: the circuit is run on 1,024 situations, each step behind a skill is turned over for real and the skill made again; what is left is counted once for each different function.
+**The answer is no.** Median of the skills drawn evenly from the ablest organism's whole circuit (two commonest kinds, 60 skills each):
+| field | circuit | steps behind a skill | steps that matter | of them skills themselves | longest path | how far back the oldest that matters lies |
+|---|---|---|---|---|---|---|
+| #767 leg 2 (42 minutes), u0 | 300,000; 192,000 | 6,265; 6,575 | 134; 114 | 88; 70 | 70; 54 | 0.9%; 1.2% of the circuit |
+| the same, u1 | 479,000; 423,000 | 8,391; 21,659 | 138; 148 | 100; 97 | 69; 72 | 0.6%; 0.6% |
+| #767 leg 4 (84 minutes), u0 | 445,000; 270,000 | 7,322; 10,951 | 157; 131 | 95; 76 | 73; 63 | 0.6%; 0.9% |
+| F33's start, u0 | 507,000; 499,000 | 17,897; 19,727 | 264; 247 | 219; 196 | 124; 126 | 1.1%; 1.1% |
+| F33 leg 9 (three hours on), u0 | 732,000; 751,000 | 16,399; 16,787 | 225; 203 | 168; 168 | 101; 108 | 0.7%; 0.5% |
+The newest skills: 46 to 295, no higher in the older fields. In F33 the circuit grew by half and the number did not move.
+**So**: a skill is a real construction, some hundreds of steps of which most are skills in their own right, 50 to 130 deep; and that is as far as it goes. The foundation is always the last few thousand instructions. What lies before them is a collection the organism keeps and is paid for, not a base it builds upon. It is why forgetting cost nothing (#769), and it is #742's ceiling seen from inside: at a fixed number of inputs things get more numerous, not deeper.
+**How far to trust it.** 256 words of situations in place of 32 find a fifth more steps and the same reach (1.03% to 1.07%); steps that matter in fewer than one situation in some thousands are missed. A step that matters is not a step that is needed: a shorter way may exist. Two lineages of fields, up to a few hours; the measuring session's fifteen-hour saves are asked for. Circuits copied from random parents master nothing new, so they give no reading.
+**In the picture** (#772): the line under it said how many steps lie behind the skill; it now says how many it rests on (`matter.py`; askNeed gives the same measure; up to 0.1 s, once a minute a universe).
+Shipped with it: engine sha1 8ec78409a488, drawing only; digests 83baa087, f5092ac7; substrate-test TICKS=40 264/0; page-check threw 0; phone-default 8/0; two grown universes save the same as before.
