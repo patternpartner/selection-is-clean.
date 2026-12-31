@@ -34,3 +34,4 @@ leg 33 ticks 7022 peakMB 8952 floorMB 5733 threw 0 lost None restored u0:1678 u1
 leg 34 ticks 7156 peakMB 8855 floorMB 5471 threw 0 lost None restored u0:1680 u1:1628 collective:1739 alive u0:1613 u1:1612 collective:1634 lifeticks u0:120404 u1:116169 collective:112401
 leg 35 ticks 6918 peakMB 9220 floorMB 5457 threw 0 lost None restored u0:1733 u1:1703 collective:1558 alive u0:1603 u1:1676 collective:1757 lifeticks u0:123081 u1:118323 collective:114300
 leg 36 ticks 6883 peakMB 9331 floorMB 5674 threw 0 lost None restored u0:1765 u1:1703 collective:1610 alive u0:1725 u1:1637 collective:1707 lifeticks u0:125671 u1:120493 collective:116180
+leg 37 ticks 6587 peakMB 10346 floorMB 5715 threw 0 lost None restored u0:1659 u1:1759 collective:1624 alive u0:1605 u1:1658 collective:1608 lifeticks u0:127763 u1:122750 collective:118061

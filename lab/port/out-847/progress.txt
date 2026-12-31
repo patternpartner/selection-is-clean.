@@ -20,3 +20,4 @@ leg 33: peak 8,952 (mid-leg 8,881), floor 5,733
 leg 34: peak 8,855 (mid-leg 8,725), floor 5,471
 leg 35: peak 9,220 (mid-leg 9,074), floor 5,457
 leg 36: peak 9,331 (mid-leg 9,312), floor 5,674
+leg 37: peak 10,346 (mid-leg 10,056), floor 5,715; +1,015 in one leg
