@@ -185,8 +185,18 @@
     if (typeof Blob === 'undefined' || !(v instanceof Blob) || typeof DecompressionStream === 'undefined') return Promise.resolve(null);
     return new Response(v.stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
   var popOpened = false, POP_READ_MS = 120000;   // #494
-  function popGet(){
-    return popDB().then(function(db){ popOpened = true; return new Promise(function(res){
+  // #771: THE SPARE. Twice a universe came back from founders after hours because its record was gone at the close (#821, #847), and the
+  // cause is not known. So the worker puts every fifth snapshot it stores into a second database as well (selection_spare, the same key),
+  // and a universe whose own record is missing or cannot be read starts from that one: some minutes older, not hours. An extinction or a
+  // loaded file deletes both.
+  var popSpareUsed = false;
+  function spareDB(){ return new Promise(function(res, rej){ try { var r = indexedDB.open('selection_spare', 1);
+    r.onupgradeneeded = function(){ try { r.result.createObjectStore('pop'); } catch(e){} };
+    r.onsuccess = function(){ var db = r.result; db.onversionchange = function(){ try { db.close(); } catch(e){} }; res(db); };
+    r.onerror = function(){ rej(r.error); }; r.onblocked = function(){ rej(new Error('blocked')); }; } catch(e){ rej(e); } }); }
+  function popGet(){ return popRead(popDB).then(function(v){ if (v) return v; return popRead(spareDB).then(function(w){ popSpareUsed = !!w; return w; }); }); }
+  function popRead(from){
+    return from().then(function(db){ popOpened = true; return new Promise(function(res){
       try { var q = db.transaction('pop', 'readonly').objectStore('pop').get(PKEY); q.onsuccess = function(){ res(q.result || null); }; q.onerror = function(){ res(null); }; }
       catch(e){ res(null); } }); })
       .then(function(v){ if (!v) return null;
@@ -195,7 +205,8 @@
         return popUnzip(paired ? v.b : v).then(function(t){ return t ? { text:t, g: (paired && typeof v.g === 'string') ? v.g : null, rec: (paired && v.rk) ? { k:v.rk, z:v.rz, m:v.rm } : null } : null; }); })
       .catch(function(){ return null; });
   }
-  function popDel(){ try { popDB().then(function(db){ try { db.transaction('pop', 'readwrite').objectStore('pop').delete(PKEY); } catch(e){} }).catch(function(){}); } catch(e){} }
+  function popDel(){ try { popDB().then(function(db){ try { db.transaction('pop', 'readwrite').objectStore('pop').delete(PKEY); } catch(e){} }).catch(function(){}); } catch(e){}
+    try { spareDB().then(function(db){ try { var tx = db.transaction('pop', 'readwrite'); tx.objectStore('pop').delete(PKEY); tx.oncomplete = function(){ db.close(); }; } catch(e){} }).catch(function(){}); } catch(e){} }   // #771: and its spare
   // #409: THE GENOME WAITS FOR ITS POPULATION. An autosave wrote the genome to localStorage at once and the snapshot to IndexedDB
   // afterwards (megabytes, gzipped, asynchronous). A tab killed in between left a genome NEWER than its snapshot, the engine
   // refused the stale snapshot, and the universe came back from founders, its ground gone too (#406: 3 of 155 reloads). Now an
@@ -375,7 +386,7 @@
     gcForTest:   function(){ return ask('gc', null); },
     censusForTest: function(){ return ask('census', null); },
     // #383: test-only - this universe's lifetime paid-for bitmap and the economy switches, for a field-throughput rig
-    seenForTest: function(from, cap){ return ask('seen', (from || cap) ? { from: from | 0, cap: cap | 0 } : null).then(function(r){ if (r && TOURNEY) r.tour = tourStat(); if (r) r.popMs = popMs; return r; }); },   // #494: and how long the boot read took   // #424: and the tournament's counts
+    seenForTest: function(from, cap){ return ask('seen', (from || cap) ? { from: from | 0, cap: cap | 0 } : null).then(function(r){ if (r && TOURNEY) r.tour = tourStat(); if (r) r.popMs = popMs; if (r && popSpareUsed) r.spare = 1; return r; }); },   // #494: and how long the boot read took   // #424: and the tournament's counts
     phaseForTest: function(){ return ask('phase', null); },
     livenessForTest: function(){ return ask('liveness', null); },   // #435: this universe's liveness counters since boot   // #396: where this universe's time goes (installs timers on first call)
     // #158: test-only. Lets collective-test.js drive the evolved-silence case directly.

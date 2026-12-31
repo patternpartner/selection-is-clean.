@@ -172,7 +172,7 @@ const readField = (page, ms, from, cap) => page.evaluate(async ([ms, from, cap])
       // #407: a field built with #arms tells each universe's arm; each arm keeps its own union (what ITS universes found) and depth
       let AK = null; if (r.arm && Object.keys(r.arm).length === 1) { /* #430: one knob is an arm; a factorial's sets go in slot [8] */ const key = Object.entries(r.arm).map(([k, v]) => k + '=' + v).join(','); AK = armSets[key] || (armSets[key] = { set: BITS ? new Bits32() : new U32Set(22), sz: [] });   /* #609: a JS Set stops at 2^24 keys, and #long's arms=TASK_NMAX:8 put every universe of a phone field in one arm: it broke at 10 minutes */
         const T = tally[key] || (tally[key] = { U: 0, K: 0, A: 0, ground: {} }); T.U++; T.K += r.totalTicks | 0; T.A += r.alive | 0; T.ground[r.ground] = (T.ground[r.ground] || 0) + 1; if (r.chk) { const c = JSON.stringify(r.chk); T.chk = T.chk || {}; T.chk[c] = (T.chk[c] || 0) + 1; } }
-      if (r.pop && r.pop.restored === 0 && r.pop.why) lost.push(s + ':' + r.pop.why);
+      if (r.pop && r.pop.restored === 0 && r.pop.why) lost.push(s + ':' + r.pop.why); if (r.spare) lost.push(s + ':from its spare');   /* #771 */
       if (INCR && r.open && r.open.total !== undefined) { const bt = r.bootT === undefined ? null : r.bootT;
         const upto = r.open.to !== undefined ? r.open.to : r.open.total;
         const sh = r.open.shift | 0;   /* #629: entries the engine has shifted off its record (seen5Rotate); 0 from an engine before #629 */
