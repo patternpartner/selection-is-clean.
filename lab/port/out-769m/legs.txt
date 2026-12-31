@@ -1,2 +1,3 @@
 leg 1 ticks 9564 peakMB 6138 floorMB 3401 threw 0 restored u0:1761 u1:1629 collective:1794 alive u0:1757 u1:1660 collective:1743 lifeticks u0:139932 u1:154036 collective:178642
 leg 2 ticks 9643 peakMB 4884 floorMB 3213 threw 0 restored u0:1613 u1:1669 collective:1615 alive u0:1612 u1:1587 collective:1792 lifeticks u0:142880 u1:156770 collective:182593
+leg 3 ticks 10060 peakMB 4913 floorMB 3153 threw 0 restored u0:1675 u1:1664 collective:1742 alive u0:1603 u1:1723 collective:1768 lifeticks u0:145853 u1:159731 collective:186618

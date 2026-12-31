@@ -11,3 +11,13 @@ My attacks, none changing a line: (1) the reference is a different run (G itself
 nearest thing to an A arm on the copy. (2) The bars are 2.9 GB under the reference, far beyond one leg's 500 MB swing, so one leg
 can carry them. (3) M2 says nothing about invention: newly mastered and new kinds are reported for the copy legs (aMast, lines2.js)
 but not ruled. (4) A load that silently fails to restore would lower the memory: the "all back" line is read from `restored`, not K.
+
+## RULED 31 Dec ~01:45 UTC: M2 FAILS on both memory lines
+| leg | ticks | highest MB | floor MB | restored | threw |
+|---|---|---|---|---|---|
+| 1 | 9,564 | 6,138 | 3,401 | 3/3 | 0 |
+| 2 | 9,643 | 4,884 | 3,213 | 3/3 | 0 |
+| 3 | 10,060 | 4,913 | 3,153 | 3/3 | 0 |
+Leg 3 against G's legs 45-47 (7,294 / 4,370): highest 0.674 (bar 0.6), floor 0.722 (bar 0.6). All back at every load, fpcheck 3/3
+after each close, nothing thrown, alive 1,587-1,792. Ticks 1.15x G's 45-47. The peak fell once (leg 1 -> 2) and then stood; the floor
+fell 250 then 60 MB. By the registration: #769 is not shipped until what held G's memory is known.
