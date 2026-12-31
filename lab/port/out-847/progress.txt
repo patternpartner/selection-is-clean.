@@ -19,3 +19,4 @@ LINE 6, reading 3 (L32 vs L24): lines >= 2.5%: collective 8, u0 12, u1 14 (holds
 leg 33: peak 8,952 (mid-leg 8,881), floor 5,733
 leg 34: peak 8,855 (mid-leg 8,725), floor 5,471
 leg 35: peak 9,220 (mid-leg 9,074), floor 5,457
+leg 36: peak 9,331 (mid-leg 9,312), floor 5,674
