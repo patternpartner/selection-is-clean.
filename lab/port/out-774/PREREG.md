@@ -29,3 +29,13 @@ B has ten more words, the first written half as often as a fast one, each next h
 **9 is partly true by construction, so it does not carry the claim.** It stays as a line for shipping. What would show that late skills come to rest on EARLY WORK is `old.js` (theirs): of the deep steps behind skills new since the start, the share somebody already computed at the start; 2.7% and 4.3% in G. B over A 1.5 or more, pooled over the universes read: "rests on older work" may be written. Less: line 9 is only a longer read path, and is to be called that.
 **Kinds and grades are computed by one engine (xB) on both arms' saves**, checked once against xA on an A save.
 Not taken: their per-universe form of line 4 (0.70 of A's in five of six). With 4 to 8 large kinds in a universe one kind more or less is 0.7-0.8, and "3 or more in five of six" already refuses an impoverished universe; the six ratios are printed.
+
+---
+# Second registration: the same thing on a build that does not waste memory. 31 Dec 2026, 08:33 UTC, before either field has run
+**F34 failed line 5** (page peak in leg 3: B 6,772 MB, A 3,988). B is not shipped on it, F35 as first registered is not run, and F34 counts toward nothing below. The cause was not the 26 words but registers written down and never read (#775, now in main; a slow-word universe holds 250 MB on average where it held 506).
+**Seen of F34 when this was written** (four universes of six; its largest two were still being read), gained, B over A: strict 2.72 and 1.49; asked for and made in common 1.94 and 0.82; under an eighth of noise 1.61 and 0.75; held on both lists 1.02 and 1.26; ticks 0.925. So lines 1b, 2b and 10a can each fail.
+**Arms.** A: xD.html = main's engine.html (sha1 8e0e2aa4b0ea). B: xC.html = the same with 26 words (`wide.py` and `thin.py`; TASK_ASKREG 32, TASK_ASKRN 26, TASK_ASKSLOW 1).
+**Fields.** F36 from F31's B and F37 from F32's B, both saved after their leg 3 on 30 Dec, neither ever run or simulated with slow words. Three legs of 21 minutes, both arms side by side, cores swapped each leg. One reading, after leg 3 of each.
+**Lines: every one of the first registration as amended, with the same thresholds**, over these six universes. Line 5 also speaks alone after F36's leg 3: if B's peak is over 5,000 MB or 600 above A's, F37 is not run.
+**They are run only if F34's last two universes leave its pooled line 1 at 1.30 or more and 1b at 0.95 or more.** Otherwise the idea stops here.
+**Decision.** All lines hold: 26 words ship in the phone world. Any fails: not shipped, and slow words are closed in this form; no third registration of the same build.

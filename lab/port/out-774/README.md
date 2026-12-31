@@ -50,3 +50,8 @@ In the whole engine from a leg-8 save the circuits take 31% of a tick in both at
 needs.js on the slow-word saves had not finished in 10 minutes: what stands behind a skill there is a large part of the circuit. Take M=16, KN=1.
 
 **F34 (31 Dec, 05:44-06:48 UTC): line 5 FAILS.** Page peak in leg 3 6,772 MB in B against 3,988 in A (+2,784; 600 allowed, 5,000 at most). Ticks 18,945 against 17,526 (0.925). Nobody under 1,593 alive, every reload whole, nothing thrown. By the rule F35 is not run on this build. The rest of the reading is taken to know whether the memory is worth removing.
+
+**F34 read in full, and the idea closed (31 Dec, 10:15 UTC).** `F34/decide.txt`. Fails: line 5 (memory, since repaired) and 10a (held on one list 1.088, 1.20 needed). Holds, thinly: 1b 1.11, 2b 1.11, 10b 1.003.
+`old.js`, deep steps behind new skills that somebody computed at the start: with 2-4 new skills a save A 3.0% and 1.4%, B 50% and 13%; **with 26-40 a save A 4.4% and 5.9%, B 2.5% and 2.1%.** The first was two skills. Nothing rests on older work.
+F36 and F37 are NOT run. The gate (line 1 at 1.30, 1b at 0.95) was met, but it said "only if"; 10a failed by a tenth on the same build, and what the pair was for is refuted by the reading above.
+The simulator had said the same once scored on one list: under an eighth of noise 0.95 and 1.02, kinds asked for 1.14 and 0.98, where it had said 2.06 and 1.74 on `strict`.

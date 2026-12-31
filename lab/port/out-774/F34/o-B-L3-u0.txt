@@ -1,0 +1,1 @@
+{"f":"F34/S-L0-u0.json","circuits":200,"newSkills":40,"newShownAll":0.093,"newShownDeep":0.021,"newShownDeepByDepth":0.027,"want":36297,"found":30303,"shownAll":0.841,"shownDeep":0.825,"shownDeepByDepth":0.826}
