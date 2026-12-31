@@ -8,4 +8,5 @@ def ed(p,q,L):
 ed(sys.argv[1],sys.argv[2],[("fired('pop.saved'); }catch(_){} }","fired('pop.saved'); }catch(_){ try{ __popHook(null,String(_&&_.message||_)); }catch(_2){} } }   /* #770: a save that failed says so; the last one stored stands */")])
 ed(sys.argv[3],sys.argv[4],[
  ("'try{__popHook=function(s){if(__inst.halted)return;try{if(__inst.popEnc)","'try{__popHook=function(s,e){if(__inst.halted)return;if(s===null){__inst.popFail=(__inst.popFail|0)+1;__inst.popErr=String(e).slice(0,120);__inst.recOut=null;__inst.genomeFlush(true);return;}try{if(__inst.popEnc)"),
+ ("busy:__inst.popBusy?1:0,","busy:__inst.popBusy?1:0,fail:__inst.popFail|0,ferr:__inst.popErr,"),
 ])
