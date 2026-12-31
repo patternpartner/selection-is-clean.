@@ -10,3 +10,6 @@ L8-u1 "aMast":1011096
 L16-collective "aMast":1853144
 L16-u0 "aMast":1862542
 L16-u1 "aMast":1887650
+L24-collective "aMast":2504613
+L24-u0 "aMast":2635713
+L24-u1 "aMast":2613830
