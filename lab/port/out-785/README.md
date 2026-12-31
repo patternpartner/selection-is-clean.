@@ -13,3 +13,18 @@ New in `asks2.c`: an ask made of what a circuit holds sees the shelves it reads;
 ## Written 21:31 UTC: the engine's line (NZL=4), seeds 5 and 6, arms none, others', own
 - WORTH BUILDING: at readings 5 to 10, both seeds, BUY=1 over BUY=0 0.9 or more both in functions under a quarter of noise (those of few inputs in it) and in skills held. Else closed.
 - Beside it: what a shelf's loss drags along (skills lost in one look, the largest), whether BUY=2 does as well.
+21:40 UTC: the first start of this ran at the old line (NZL was compiled in and not set); stopped at seed 5, kept as `c2-line2-by-mistake.txt` (it says what seeds 3 and 4 said: seed 5 with others' things held 795 against 2,504 or more). Seeds 5 and 6 have been seen at that line only. Started again with NZL=4.
+
+## Ruled 22:00 UTC, 31 Dec 2026: CLOSED
+At the engine's noise line, others' things over none, readings 5 to 10:
+| | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|
+| seed 5 under a quarter of noise | 0.92 | 0.93 | 0.95 | 0.93 | 0.94 | **0.33** |
+| seed 5 held | 0.91 | 0.93 | 0.95 | 0.91 | 0.92 | **0.13** |
+| seed 6 under a quarter | **0.79** | 0.80 | 0.80 | 0.80 | 0.81 | 0.82 |
+| seed 6 held | 0.88 | 0.92 | 0.94 | 0.95 | 0.96 | 0.98 |
+- The kinds do come to need each other, for nearly all they do (the shelves shut: 45-94 skills left of 1,300-2,800), and it costs them 5 to 20 in a hundred of what they would do alone.
+- **And it falls over.** In six of the nine runs with others' things or things as hard (seeds 2, 4, 5 and 5 again; 3 and 4 of the scrambled sort) a universe lost a third to nine tenths of its skills between two readings. Shelves are emptied when their makers stop making the thing; I take it that thousands of skills rested on some old easy one, worth next to nothing to those who make it, but I did not look which. Where the run went on, it climbed again at about the old pace (seed 4, both: past its old highest within 1,500 steps).
+- **What looked like the gain was not the others.** Things as hard that nobody made (inputs dealt again, BUY=3) gave the same harder functions as the others' own.
+- Seed 6 never got past easy functions with or without; seed 5 did only with. Two seeds are not a direction, and here they are two different worlds.
+Not to be tried again without a way for those who need a thing to keep its makers at it.
