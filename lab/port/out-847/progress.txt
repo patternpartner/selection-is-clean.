@@ -1,0 +1,1 @@
+L8 reading: lines>=2.5% since L4 collective 11 (eff 10.3), u0 9 (eff 12.6), u1 pending; kin kBig 16/13 kEff 18.8/14.5; collective kindsNew 948168 held 143513 common 1711844. u0 kinds read passed 1,700 s (killed): kinds for u0/u1 deferred by the claim's rule.
