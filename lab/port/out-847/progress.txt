@@ -33,3 +33,4 @@ LINE 6 TABLE (collective/u0/u1), registered lines.js | lines2.js SHARE 3: L16 13
 leg 44: peak 11,181 (mid-leg 11,131), floor 7,024
 leg 45: peak 11,278 (mid-leg 11,152), floor 6,797
 leg 46: peak 11,385 (mid-leg 11,139), floor 6,885
+leg 47: peak 11,370 (mid-leg 11,244), floor 7,087
