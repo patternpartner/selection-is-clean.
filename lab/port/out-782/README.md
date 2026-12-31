@@ -29,3 +29,11 @@ Not noise (`noise.js`: size over that of a random table of the same span and sha
 ## Written 19:33 UTC: is it level, and is the table the ceiling?
 1. B and C on for four more legs from their third, read on six kinds, four skills each. Level if legs 6-7 are within 1.3 of legs 1-3.
 2. The model, 16,384 situations, 64 words, P=200 CAP=15000, to 3,000 generations: 16 inputs against 64. If 16 levels off and 64 goes on (last third over middle third 1.3 or more against under 1.15), the table is the ceiling, and the engine's circuits should know a function by sampled situations (#732 again, with memory). If both level off, depth has a ceiling I have not found.
+
+**Answer (20:05 UTC)**: LEVEL, both, and not the table. B on: 1,498 1,475 1,511 1,145; C on: 842 701 650 782 (legs 4-7, 24 skills of six kinds; every line's middle one). C's older skills deepen too (even: 63 48 114 / 169 616 405 244). The model to generation 1,800: 16 inputs 450 962 1,366 1,709 1,495 1,518; 64 inputs 484 1,041 1,600 2,080 1,889 1,895. **How many steps a new skill can rest on is a level, and words in hand set it**: 4 words 5, 16 about 100, 64 about 1,500 (700 under today's strict noise line).
+The flip line is left out from here: 64 words under today's line (C) already do it, and what they make is 0.19-0.23 of noise against B's 0.33-0.44.
+Cost: the extra time is in grading candidates (deep tables take long to size), not in running circuits.
+## Written 20:04 UTC: does more memory go on raising it, and is it so in the other universes?
+From #767's leg 2, legs of 1,500 ticks, today's noise line. R256 and R128 on u0 (TASK_ASKPOOL 64 for room); C on u1 and on the collective; A on both after. Read as before at legs 2-4.
+- u1 and collective at 64 words 3 times A or more, both: it is general, and goes to a field pair. Else it is one universe's, and no field.
+- 128 and 256 above 64's 700 by 1.5 and 2: depth follows memory as far as I can pay for it, and the next design is a world that opens its own words as it opens its own inputs. If not: 64 is enough, and the noise line holds what is left.

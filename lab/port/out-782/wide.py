@@ -4,9 +4,9 @@ R=os.path.dirname(os.path.abspath(__file__))+'/../../../'; out=sys.argv[1] if le
 def r(a,b,n=1):
     global s; c=s.count(a); assert c==n,(c,a[:110]); s=s.replace(a,b)
 i=s.index("const aProg=ASK_ON?new Array(CAP).fill(null):null,"); 
-s=s[:i]+"""/* #782: TASK_ASKREG=n - words in hand, 4 to 64. Past 16 an instruction is 22 bits (op | d<<4 | s<<10 | t<<16) in place of 16 (op | d<<4 | s<<8 | t<<12); a save made with 16 or fewer is read into the wider form */
-const ASK_RN=Math.max(4,Math.min(64,__tk('__TASK_ASKREG',16)|0)), ASK_WD=ASK_RN>16, ASK_RW=ASK_WD?ASK_RN:16, ASK_IM=ASK_WD?63:15, ASK_SA=ASK_WD?10:8, ASK_SB=ASK_WD?16:12, ASK_SH=[0,4,ASK_SA,ASK_SB], AskI=ASK_WD?Uint32Array:Uint16Array, ASK_HX=ASK_WD?6:4; let askRd=4;   /* askRd: hex digits an instruction in the save being read */
-function askCv(x){ return ASK_WD&&askRd===4?(x&0xFF)|((x>>8)&15)<<ASK_SA|((x>>12)&15)<<ASK_SB:x; }
+s=s[:i]+"""/* #782: TASK_ASKREG=n - words in hand, 4 to 256 (a power of two). An instruction is op | d<<4 | s<<ASK_SA | t<<ASK_SB: 16 bits up to 16 words, 22 up to 64, 28 past that; a save made with fewer is read into the wider form */
+const ASK_RN=Math.max(4,Math.min(256,__tk('__TASK_ASKREG',16)|0)), ASK_WD=ASK_RN>16, ASK_RW=ASK_WD?ASK_RN:16, ASK_FB=ASK_WD?(ASK_RN>64?8:6):4, ASK_IM=(1<<ASK_FB)-1, ASK_SA=4+ASK_FB, ASK_SB=4+2*ASK_FB, ASK_SH=[0,4,ASK_SA,ASK_SB], AskI=ASK_WD?Uint32Array:Uint16Array, askHxOf=n=>n>64?7:n>16?6:4, ASK_HX=askHxOf(ASK_RN); let askRd=4;   /* askRd: hex digits an instruction in the save being read */
+function askCv(x){ if(askRd===ASK_HX)return x; const b=askRd===7?8:askRd===6?6:4, m=(1<<b)-1; return (x&15)|((x>>4)&m)<<4|((x>>(4+b))&m)<<ASK_SA|((x>>(4+2*b))&m)<<ASK_SB; }
 """+s[i:]
 r("new Uint32Array(8*Math.max(4,Math.min(16,__tk('__TASK_ASKREG',16)|0)))","new Uint32Array(8*ASK_RN)")
 r("const ASK_REG=Math.max(4,Math.min(16,__tk('__TASK_ASKREG',16)|0)), ARM","const ASK_REG=ASK_RN, ARM")
@@ -31,7 +31,7 @@ r("function askOh(v){ if(askOp+4>askO.length)askOm(4); const o=askO; for(let k=1
 r("function askUnhex(s){ const a=new Uint16Array(s.length>>2); for(let q=0;q<a.length;q++)a[q]=parseInt(s.slice(q*4,q*4+4),16); return a; }","function askUnhex(s){ const H=askRd, a=new AskI((s.length/H)|0); for(let q=0;q<a.length;q++)a[q]=askCv(parseInt(s.slice(q*H,q*H+H),16)); return a; }")
 r("Math.ceil((k.length-1)/4)","Math.ceil((k.length-1)/askRd)"); r("const a=new Uint16Array(l); for(const k of K)","const H=askRd, a=new AskI(l); for(const k of K)"); r("for(let q=0;q<x.length;q+=4)a[w++]=parseInt(x.slice(q,q+4),16);","for(let q=0;q<x.length;q+=H)a[w++]=askCv(parseInt(x.slice(q,q+H),16));")
 r("(A.rn||4)-1>=ARM&&A.t.length>0","(A.rn||4)-1>=Math.min(15,ARM)&&A.t.length>0")
-r("function askFold(A){ ","function askFold(A){ askRd=(A.rn||4)>16?6:4; "); r("p.raw===null))return; try{ let r=null;","p.raw===null))return; askRd=(A.rn||4)>16?6:4; try{ let r=null;"); r("function askOpen1(A){ ","function askOpen1(A){ askRd=(A.rn||4)>16?6:4; "); r("askU(t,Uint16Array)","AskI.from(askU(t,Uint16Array),askCv)")
+r("function askFold(A){ ","function askFold(A){ askRd=askHxOf(A.rn||4); "); r("p.raw===null))return; try{ let r=null;","p.raw===null))return; askRd=askHxOf(A.rn||4); try{ let r=null;"); r("function askOpen1(A){ ","function askOpen1(A){ askRd=askHxOf(A.rn||4); "); r("askU(t,Uint16Array)","AskI.from(askU(t,Uint16Array),askCv)")
 r("{ const m=(A.rn||4)-1; if(m<ARM){","{ const m=(A.rn||4)-1; if(m<Math.min(15,ARM)){"); r("d=x&(m<<4), a=x&(m<<8), b=x&(m<<12); u[q]=o===1?o|d|a|b:o===0?(x&0xF0F)|d","d=x&(m<<4), a=x&(m<<ASK_SA), b=x&(m<<ASK_SB); u[q]=o===1?o|d|a|b:o===0?(x&(15|ASK_IM<<ASK_SA))|d")
 r("a0=new Uint16Array(65536), a1=new Uint16Array(65536)","a0=new AskI(65536), a1=new AskI(65536)"); r("a0=new Uint16Array(n*2); a1=new Uint16Array(n*2);","a0=new AskI(n*2); a1=new AskI(n*2);"); r("h.length<p.length*4","h.length<p.length*ASK_HX")
 # the words a circuit starts from (#780), sixteen in an older save: the rest are empty, and the number of the state is made again
@@ -41,6 +41,8 @@ r("leaf:((x>>8)&15)%askNI}:{j,q,r,a:(x>>8)&ARM,b:(x>>12)&ARM}","leaf:((x>>ASK_SA
 r("up((x>>8)&ARM,h+1); up((x>>12)&ARM,h+1); } else if(op===2)up((x>>8)&ARM,h);","up((x>>ASK_SA)&ARM,h+1); up((x>>ASK_SB)&ARM,h+1); } else if(op===2)up((x>>ASK_SA)&ARM,h);")
 r("-1-((x>>8)&15)%askNI;","-1-((x>>ASK_SA)&ASK_IM)%askNI;"); r("if(op===2){ const r=(x>>8)&ARM;","if(op===2){ const r=(x>>ASK_SA)&ARM;"); r("wait[(x>>8)&ARM].push([A,y]); wait[(x>>12)&ARM].push([C,y]);","wait[(x>>ASK_SA)&ARM].push([A,y]); wait[(x>>ASK_SB)&ARM].push([C,y]);")
 r("s=(x>>8)&ARM, t=(x>>12)&ARM, c=(q/S)|0;","s=(x>>ASK_SA)&ARM, t=(x>>ASK_SB)&ARM, c=(q/S)|0;")
+# a register's key is known from where it was written down (askPutR) until it is written again; asking for 64 of them a circuit was most of what 64 words cost
+r("function askPool(d,W){ const y=aKey(aReg,d,W); let c","function askPool(d,W){ const D=(d/W)|0; if(askLs[D]===0)askSee(D); const y=(askLh[D]>>>0)*2097152+askLg[D]; let c")
 # the noise line
 r("function askHard(y){","""/* TASK_ASKFLIP=f - WHAT IS NOISE: an ask is refused when turning over one of the inputs it needs changes the answer more than f times in a hundred, over all situations and all those inputs (a coin flip: 50; one of four inputs or fewer is never refused). It has nothing to say of the size of a table: a deep function's table looks
    like noise long before the function is, and under a quarter of a coin flip's grade nothing of more than about a hundred steps was let in (out-782). 0: that line, TASK_ASKNOISE */
@@ -49,4 +51,5 @@ function askFlips(w){ const n=askLeast(w,0,askOW), V=5+(31-Math.clz32(n)); let t
 function askHard(y){""")
 r("let z=askGrade(aTmp); if(z<1||(askM>4&&ASK_NZ*z>=askZN[askM]))z=-1;","let z; if(ASK_FLIP>0){ z=askFlips(aTmp)>ASK_FLIP&&askM>4?-1:askGrade(aTmp); if(z<1)z=-1; } else { z=askGrade(aTmp); if(z<1||(askM>4&&ASK_NZ*z>=askZN[askM]))z=-1; }")
 r("m>12?Math.floor(1.25*askZN[m]/ASK_NZ):0x7FFFFFFF","m>12&&ASK_FLIP<=0?Math.floor(1.25*askZN[m]/ASK_NZ):0x7FFFFFFF"); r("askLim=m>12?1.25*askZN[m]/ASK_NZ:Infinity;","askLim=m>12&&ASK_FLIP<=0?1.25*askZN[m]/ASK_NZ:Infinity;")
+r("const askPq=new Uint16Array(ASK_ON?ASK_POOL*ASK_TAIL*ASK_REG:0)","const askPq=new (ASK_RN>64?Uint32Array:Uint16Array)(ASK_ON?ASK_POOL*ASK_TAIL*ASK_REG:0)"); r("Q=new Uint16Array(ASK_REG);","Q=new (ASK_RN>64?Uint32Array:Uint16Array)(ASK_REG);")
 open(out,'w').write(s)

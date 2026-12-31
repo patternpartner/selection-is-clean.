@@ -1,0 +1,3 @@
+{"f":"Cb-4-u0.json","skills":48,"reach a start word":40}
+newest 24 skills | behind 13247 | after one pass 2370 | left 782 (597-894) most 1170
+even 24 skills | behind 2029 | after one pass 1054 | left 244 (22-643) most 1042
