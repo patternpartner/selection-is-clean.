@@ -43,3 +43,8 @@ So longer memory makes what is new HARDER at one width (twice), about as many ki
 | ms a tick over the three legs | 48 | 85 | 129 |
 
 The narrow new kinds go (0.10x), as when sixteen inputs came (#734): slow words soon depend on every input. One save, one seed.
+
+**Second universe** (L2-u1, seed 2; gained over the start, slow words against today): kinds not splices, strict 222,512 against 127,763 (1.74x); summed grade 7.36 against 2.90 million (2.5x); skills held 53,200 against 19,300 (2.75x);
+asked for and made in common 92,011 against 100,051 (0.92x); new kinds of 12 inputs or fewer 2,566 against 15,356 (0.17x); mean grade of kinds needing all 16 inputs 30.5 against 18.5 (all of them, the old ones included). Kinds of organism of a fortieth or more: 4 against 8 (first universe 5 against 6).
+In the whole engine from a leg-8 save the circuits take 31% of a tick in both at the start. A reload of a wide save is THE SAME (45,732 skills), from a real field save; the first such check had started from founders and was void (a simulator's save has no genome).
+needs.js on the slow-word saves had not finished in 10 minutes: what stands behind a skill there is a large part of the circuit. Take M=16, KN=1.
