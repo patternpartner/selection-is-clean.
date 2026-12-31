@@ -32,7 +32,9 @@ function askUnhex(s){ const D=askRdH, a=new (D===4?Uint16Array:Uint32Array)(s.le
 /* #774: a circuit saved with four-bit names (sixteen words or fewer) in a world whose names have six bits; m the most its world could name */
 function askSix(u,m){ const a=new Uint32Array(u.length); for(let q=0;q<a.length;q++){ const x=u[q], o=x&15, d=((x>>4)&m)<<4, s=(x>>8)&15, t=(x>>12)&m; a[q]=o===0?o|d|s<<10:o===1?o|d|(s&m)<<10|t<<16:o===2?o|d|(s&m)<<10:o===3?o|d:o; } return a; }""")
 r("l+=k[0]==='H'?Math.ceil((k.length-1)/4):","l+=k[0]==='H'?Math.ceil((k.length-1)/askRdH):"); r("const a=new Uint16Array(l); for(const k of K)","const D=askRdH, a=new (D===4?Uint16Array:Uint32Array)(l); for(const k of K)"); r("for(let q=0;q<x.length;q+=4)a[w++]=parseInt(x.slice(q,q+4),16);","for(let q=0;q<x.length;q+=D)a[w++]=parseInt(x.slice(q,q+D),16);")
-r("A.v===4&&A.hx===2&&(A.rn||4)-1>=ARM","A.v===4&&A.hx===2&&(A.rn||4)-1>=ARM&&(A.rn>16)===ASK_WIDE")
+r("A.v===4&&A.hx===2&&(A.rn||4)-1>=ARM","A.v===4&&A.hx===2&&((A.rn||4)-1>=ARM||(ASK_WIDE&&A.rn===16))&&(ASK_WIDE||!(A.rn>16))")
+r("function askFold(A){ let r=null, c0=null;","function askFold(A){ let r=null, c0=null; const six=ASK_WIDE&&!(A.rn>16); askRdH=A.rn>16?6:4;"); r("p.raw=r; p.length=r.length; askChunk(p); const c=p.b.c;","p.raw=six?askSix(r,15):r; p.length=r.length; askChunk(p); const c=p.b.c;")
+r("try{ let r=null; for(let q=0;q<A.t.length;q++){ const t=A.t[q], p=A.d[q]; r=t[0]==='='?askPatch(t,r):askUnhex(t); if(p.b===undefined&&p.raw===null){ p.raw=r;","try{ let r=null; const six=ASK_WIDE&&!(A.rn>16); askRdH=A.rn>16?6:4; for(let q=0;q<A.t.length;q++){ const t=A.t[q], p=A.d[q]; r=t[0]==='='?askPatch(t,r):askUnhex(t); if(p.b===undefined&&p.raw===null){ p.raw=six?askSix(r,15):r;")
 r("function askOpen(A){ ","function askOpen(A){ const nar=!((A.rn||4)>16), six=nar&&ASK_WIDE; askRdH=nar?4:6; ")
 r("d.push(r===null?null:askMk(r)); } A.d=d; }","d.push(r===null?null:askMk(six?askSix(r,(A.rn||4)-1):r)); } A.d=d; }")
 r("a0=new Uint16Array(65536), a1=new Uint16Array(65536)","a0=new ASK_TT(65536), a1=new ASK_TT(65536)"); r("a0=new Uint16Array(n*2); a1=new Uint16Array(n*2);","a0=new ASK_TT(n*2); a1=new ASK_TT(n*2);")
