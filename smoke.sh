@@ -22,7 +22,7 @@ RIGS=(oee-meter-test.js verb-test.js attention-test.js draw-attn-test.js worldsi
       harness-atrophy-probe.js harness-coupling.js harness-coupling-asym.js
       harness-alien-ablate.js harness-ablate-reflex.js harness-reflex-leaf.js
       harness-bridge.js harness-attractor.js harness-strata.js harness-orphans.js
-      harness-variance.js bench-pairs.js harness-opexec.js vm-equiv.js harness-novelty.js harness-openup.js harness-sweep.js harness-variant.js harness-nfdsat.js harness-lawedge.js harness-lawtrial.js lab/port/pophold-test.js lab/port/open-save-test.js lab/port/mindswitch-test.js)
+      harness-variance.js bench-pairs.js harness-opexec.js vm-equiv.js harness-novelty.js harness-openup.js harness-sweep.js harness-variant.js harness-nfdsat.js harness-lawedge.js harness-lawtrial.js lab/port/pophold-test.js lab/port/popfail-test.js lab/port/open-save-test.js lab/port/mindswitch-test.js)
 
 # Most rigs take their budget from TICKS. A few define their own names and ignore it — pass those
 # too, or the rig runs its real workload and the smoke pass just times out. (harness-coupling-asym
@@ -105,6 +105,7 @@ timeout_for() {
     # the suite. 300s is that measurement plus margin, for this rig only.
     layers-test.js) echo 300 ;;
     lab/port/pophold-test.js) echo 240 ;;
+    lab/port/popfail-test.js) echo 180 ;;
     lab/port/open-save-test.js) echo 900 ;;   # 6,000 ticks of its own, to pass an opening
     *) echo 180 ;;
   esac

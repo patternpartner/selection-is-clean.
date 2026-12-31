@@ -1,0 +1,15 @@
+F33 collective forgot | A {'gain': 78002, 'grade': 17.33024794236045, 'kinds': 86348, 'alive': 1701, 'big': 10, 'held': 105316.4, 'asks': 519993, 'back': True} | B {'gain': 86850, 'grade': 16.314991364421417, 'kinds': 105166, 'alive': 1656, 'big': 10, 'held': 71628.3, 'asks': 379220, 'back': True}
+F33 u0 forgot | A {'gain': 115313, 'grade': 17.520244898667105, 'kinds': 131511, 'alive': 1598, 'big': 10, 'held': 116533, 'asks': 586875, 'back': True} | B {'gain': 101852, 'grade': 16.999635536205044, 'kinds': 122266, 'alive': 1713, 'big': 10, 'held': 52792.4, 'asks': 325543, 'back': True}
+F33 u1 forgot | A {'gain': 192207, 'grade': 17.01128470867346, 'kinds': 219193, 'alive': 1688, 'big': 12, 'held': 200403.3, 'asks': 1044100, 'back': True} | B {'gain': 195265, 'grade': 16.84854445722738, 'kinds': 218109, 'alive': 1721, 'big': 10, 'held': 53939.8, 'asks': 432396, 'back': True}
+F33 line 4 page in leg 3 (highest, floor) A (3135, 2079) B (2955, 1834) holds
+F34 collective forgot | A {'gain': 168669, 'grade': 16.494163124225555, 'kinds': 203968, 'alive': 1606, 'big': 13, 'held': 64374, 'asks': 417149, 'back': True} | B {'gain': 174736, 'grade': 16.937397403372632, 'kinds': 199403, 'alive': 1574, 'big': 11, 'held': 52625.1, 'asks': 393072, 'back': True}
+F34 u0 forgot | A {'gain': 207041, 'grade': 16.808211900058442, 'kinds': 215761, 'alive': 1760, 'big': 12, 'held': 68967.4, 'asks': 509873, 'back': True} | B {'gain': 186473, 'grade': 16.56698359213195, 'kinds': 229094, 'alive': 1693, 'big': 13, 'held': 53907.9, 'asks': 457020, 'back': True}
+F34 u1 forgot | A {'gain': 360745, 'grade': 16.886961704250925, 'kinds': 418135, 'alive': 1472, 'big': 13, 'held': 101080.6, 'asks': 856677, 'back': True} | B {'gain': 393654, 'grade': 17.000173953229947, 'kinds': 439467, 'alive': 1736, 'big': 14, 'held': 45404.6, 'asks': 568122, 'back': True}
+F34 line 4 page in leg 3 (highest, floor) A (3277, 2010) B (3333, 1852) FAILS
+universes that forgot 6 (four needed over both pairs)
+line 1 newly mastered                 1.015 needs 0.90  holds
+line 2 kinds not at the start         1.030 needs 0.90  holds
+line 3 grade of the newly mastered    0.995 needs 0.95  holds
+line 5 ticks                          1.023 needs 0.95  holds
+line 6 lines of descent               0.971 needs 0.70  holds
+line 1 lowest universe 0.88 needs 0.70 | line 6 back, alive, nothing thrown True
