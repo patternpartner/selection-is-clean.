@@ -8,3 +8,5 @@ read L24 187 s
 readL L24 vs L16  265 s
 read L32 201 s
 readL L32 vs L24  287 s
+read L40 232 s
+readL L40 vs L32  304 s

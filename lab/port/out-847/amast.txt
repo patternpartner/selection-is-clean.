@@ -16,3 +16,6 @@ L24-u1 "aMast":2613830
 L32-collective "aMast":3045423
 L32-u0 "aMast":3260152
 L32-u1 "aMast":3302843
+L40-collective "aMast":3590369
+L40-u0 "aMast":3834133
+L40-u1 "aMast":3858242

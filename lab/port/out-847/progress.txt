@@ -24,3 +24,4 @@ leg 37: peak 10,346 (mid-leg 10,056), floor 5,715; +1,015 in one leg
 31 Dec ~16:00: engine session shipped #780 (circuit size cap; main f07b9211, engine 3addc9c94602) and suggested stopping this run at 48. NOT taken: by CLAIM.md line 4 failing does not refuse; line 1 is ruled on legs 48-68 vs 8-24, so the run goes to 68 unless the box runs out or a reload is not whole. Pins kept (x775 + #771 pages).
 leg 38: peak 10,150 (mid-leg 9,384), floor 5,840
 leg 39: peak 9,744 (mid-leg 9,637), floor 6,070
+LINE 6, reading 4 (L40 vs L32, registered lines.js): collective 11, u0 10, u1 12 (holds 3 of 3; G 0/10/2). L40 aMast 3.59M/3.83M/3.86M, meanGen 170k/184k/171k. Leg 40 peak 10,685 (mid-leg 9,929), floor 6,375, ticks 6,302.
