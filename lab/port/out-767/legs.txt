@@ -4,3 +4,4 @@ leg 3 ticks 8880 peakMB 1962 floorMB 1457 start u0:1666 u1:1689 collective:1750 
 leg 4 ticks 9360 peakMB 2336 floorMB 1594 start u0:1664 u1:1620 collective:1663 end u0:1664:10633 u1:1620:20971 collective:1663:11232 threw 0
 leg 5 ticks 9765 peakMB 2500 floorMB 1699 start u0:1654 u1:1672 collective:1706 end u0:1654:12828 u1:1672:25683 collective:1706:13910 threw 0
 leg 6 ticks 8436 peakMB 2593 floorMB 1759 start u0:1725 u1:1644 collective:1796 end u0:1725:14543 u1:1644:30312 collective:1796:15912 threw 0
+leg 7 ticks 8161 peakMB 2872 floorMB 1866 start u0:1593 u1:1727 collective:1749 end u0:1593:16191 u1:1727:34326 collective:1749:18450 threw 0
