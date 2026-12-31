@@ -1,0 +1,5 @@
+#!/bin/bash
+# #780: kinds of every reading with their keys, two at a time, resumable: run again until it says ALL.   bash lab/port/out-780/readall.sh
+cd /home/user/selection-is-clean. || exit 1; O=lab/port/out-780; R=/home/user/f780/read; mkdir -p $R $O/r; export O R TASKS=1 TASK_N0=8 TASK_NMAX=8; F=/home/user/f769/F33; for u in collective u0 u1; do for q in "S-L0 $F/S-L0" "B-L3 $F/B-L3" "B-L9 $F/B-L9" "L13 /home/user/f780/saves/L13" "L17 /home/user/f780/saves/L17"; do set -- $q; ln -sf $2-$u.json $R/$1-$u.json; done; done
+rd(){ [ -s $O/r/$1.json ] && exit 0; [ -s $R/$1.json ] || exit 0; TASK_ASKKEEP=0 KEYS=$R/keys-$1.txt LEGS=1 TICKS=0 RELOAD=0 OUT=$R/k- PATCH=lab/port/ask-kinds.js node --max-old-space-size=7000 lab/port/ask-sim.js $O/x780.html $R/$1.json 2>$R/$1.err | grep '^{' > $O/r/$1.tmp; [ -s $O/r/$1.tmp ] && mv $O/r/$1.tmp $O/r/$1.json; rm -f $R/k-*$1*; echo "$1 $(date -u +%T)"; }; export -f rd
+ls $R/*.json | grep -v '/k-' | xargs -n1 basename | sed 's/.json//' | xargs -P${PAR:-2} -I{} bash -c 'rd {}'; [ $(ls $O/r/*.json | wc -l) = 15 ] && echo ALL
