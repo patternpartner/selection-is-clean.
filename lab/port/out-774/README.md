@@ -29,3 +29,17 @@ ask-kinds on the same end states (made in common; grades as a share of a coin fl
 So longer memory makes what is new HARDER at one width (twice), about as many kinds at 32 words, fewer of them asked for; 97% of what is new at 32 needs 13 inputs or more.
 
 - `TASK_ASKSLOW` (wide.py): sixteen fast words as today and slow ones after them, each overwritten 2^(1/n) times more seldom. Costs what today's world costs (slow words rarely change). `TASK_ASKRN`: how many words are named. arm.sh runs one arm with both readings.
+
+**Slow words, first design run (same save and seed; gained in 3 x 2,100 ticks over the start; made in common unless said):**
+
+| | today | 16 fast + 10 slow, each half as often (`TASK_ASKREG=32 TASK_ASKRN=26 TASK_ASKSLOW=1`) | 16 + 16, each 0.71 as often |
+|---|---|---|---|
+| kinds not splices, strict | 89,719 | 184,451 (2.06x) | 119,125 (1.33x) |
+| summed grade of new kinds, millions | 2.09 | 7.16 (3.4x) | 5.29 (2.5x) |
+| kinds asked for and made in common | 71,851 | 77,520 (1.08x) | 53,610 (0.75x) |
+| skills held a creature | 25,200 | 66,400 (2.6x) | 59,200 (2.3x) |
+| mean grade, kinds needing all 16 inputs | 18.4 | 37.4 | 42.1 |
+| new kinds needing 12 inputs or fewer | 12,540 | 1,230 (0.10x) | 808 |
+| ms a tick over the three legs | 48 | 85 | 129 |
+
+The narrow new kinds go (0.10x), as when sixteen inputs came (#734): slow words soon depend on every input. One save, one seed.
