@@ -22,3 +22,4 @@ leg 35: peak 9,220 (mid-leg 9,074), floor 5,457
 leg 36: peak 9,331 (mid-leg 9,312), floor 5,674
 leg 37: peak 10,346 (mid-leg 10,056), floor 5,715; +1,015 in one leg
 31 Dec ~16:00: engine session shipped #780 (circuit size cap; main f07b9211, engine 3addc9c94602) and suggested stopping this run at 48. NOT taken: by CLAIM.md line 4 failing does not refuse; line 1 is ruled on legs 48-68 vs 8-24, so the run goes to 68 unless the box runs out or a reload is not whole. Pins kept (x775 + #771 pages).
+leg 38: peak 10,150 (mid-leg 9,384), floor 5,840
