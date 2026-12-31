@@ -36,7 +36,7 @@ function askForgetOld(){ let P=null; for(let i=0;i<N;i++) if(palive[i]&&aProg[i]
   for(let i=0;i<N;i++)aProg[i]=palive[i]?cut(aProg[i]):null; for(let g=0;g<ASK_RG;g++)askSeed[g]=cut(askSeed[g]); askTab=null; for(let i=0;i<N;i++) if(palive[i])askEval(i); askSweep=true; askPcs+=d; tEv.aCut=(tEv.aCut|0)+1; }
 function askSwept(B,E,c,g){ let n=0; for(let k=0;k<E;k++) if(askOn[B+k]&&askMast[B+k]!==0&&c[k]===0){ const y=askKy[B+k]; askGoneN.push(k); askOn[B+k]=0; askMast[B+k]=0; if(k<askLow[g])askLow[g]=k; askAt[g].delete(y); askKnown[g].add(y); n++; } if(n>0)askDirty[g]=true; tEv.aGone=(tEv.aGone|0)+n; }
 function askGrow(){""")
-r("  askLook++; let H=0, L=0, S=0, D=0,","  if(ASK_KEEP>0)askForgetOld(); askLook++; const sweep=askSweep; askSweep=false; let H=0, L=0, S=0, D=0,")
+r("  askLook++; let H=0, L=0, S=0, D=0,","  if(ASK_KEEP>0)askForgetOld(); tEv.aKeep=ASK_KEEP; askLook++; const sweep=askSweep; askSweep=false; let H=0, L=0, S=0, D=0,")
 r("askCount(near,c,shw?null:W);","askCount(near,c,shw||sweep?null:W);")
 r("askFull=false; askClean=!askDirty[g];","askFull=false; if(sweep)askSwept(Bk,E,c,g); askClean=!askDirty[g];")
 r("askGoneC.length=askGoneZ.length=0; for(let qf=0;","askGoneC.length=askGoneZ.length=0; if(sweep)made=true; for(let qf=0;")

@@ -467,6 +467,7 @@ Universe.prototype.boot = async function (d) {
   if (d.genome) this.lsStore['selection_genome'] = d.genome;
   if (d.mind) this.lsStore['selection_mind'] = d.mind;   // #296: this universe's saved mind, read by the engine when its mind is born
   if (d.pop) this.lsStore['selection_pop'] = d.pop;     // #368: this universe's saved population, read once by the engine's init()
+  if (+d.mem > 0) globalThis.__DEVMEM = +d.mem;   // #780
   const env = this.buildEnv(d.hash, d.dpr);
   try {
     const src = await engineSource(d.src);

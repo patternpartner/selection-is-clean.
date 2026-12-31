@@ -15,3 +15,15 @@
 - b, c or d fails: **the finding was the filling.** That is the more important answer of the two: it goes into the claim's wording at once, nothing ships, and what a full world lacks is the next work.
 - e fails: a fault, found first.
 **What it cannot show.** One field, one size, six hours. c is a lower bound: a thing made and lost between two readings is not seen (the world itself remembers the last one to two million things mastered and does not ask for them).
+
+## Ruled 31 Dec 2026, 14:44 UTC, by `decide.py` (`decide.txt`): ALL HOLD
+| | read | needed |
+|---|---|---|
+| a | highest 1.061, lowest 1.031 | at most 1.10 each |
+| b | 1.011 (456,763 new kinds in 20,047 ticks; 464,889 in 20,190) | at least 0.80 |
+| c | 957 of 570,800 = 0.0017 | at most 0.10 |
+| d | 0.996 | at least 0.95 |
+| e | threw 0 in eight legs, 3 of 3 back at each, fewest alive 1,604 | all |
+Fifteen saves read by one reader, its own check wrong 0 in each. One save (L17 collective) was read twice at once by a slip of mine and then again alone: the same figures. Leg 16's neighbour field stopped at 13:24 and the readings ran on its two cores instead.
+b swings with where a universe is in its cycle (u0 had just dropped a fifth at leg 17 and holds 255,051 kinds where it held 430,887); by universe, per tick, it is 0.87, 0.95 and 1.15.
+**What is built in** (`budget.py`): 400,000 instructions a circuit where 4 GB or less, or nothing, is reported, 100,000 more for each GB above that. Only the first of these has been run in a field.

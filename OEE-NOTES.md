@@ -37514,3 +37514,19 @@ Since #752 took the walls down the number of kinds of organism in a universe ris
 
 ## #779 (31 Dec 2026, model only, not built): ORGANISMS THAT PLAY EACH OTHER (`lab/port/bench/play.c`, `out-779/`)
 A challenge that comes from other organisms cannot run out, in principle. Circuits that see a 7 by 7 Hex board, scored only by beating each other, in two forms (winner copied; or a kept list of challenges as in the asking world). Twelve runs: later beats earlier, circuits grow four- to sixfold, and strength against a fixed player stands still after the first tenth or two. The third time (#694, #739). Not built. Design sweep, no registered rule.
+
+## #780 SHIPPED, 31 Dec 2026: A WORLD OF FIXED SIZE GOES ON FINDING NEW THINGS (`lab/port/out-780/`; `TASK_ASKKEEP`, by what the device holds)
+**The question.** Everything circuits have grown by since #724 was room: longer lists, longer circuits. The measuring session's day field passed 9 GB at its leg 27 and failed the claim's memory line. A phone has less than that altogether. So was the finding only the filling of a room? #769 had tried forgetting as a way to save memory and was closed on its memory lines; that ruling stands. This was a new question with rules written before its first leg.
+**The run.** F33's arm B, which had been forgetting for nine legs, carried on for eight more at one size: when the longest circuit is over 400,000 instructions every circuit drops its oldest pieces, down to four fifths, and what nobody does any more leaves the list. Fifteen saves read by one reader.
+| | read | needed |
+|---|---|---|
+| page, legs 15-17 over 10-12: highest; lowest | 1.061; 1.031 | 1.10 |
+| kinds of skill no earlier reading held, per tick, legs 14-17 over 10-13 | **1.011** | 0.80 |
+| of what came since leg 13, already seen before it | **957 of 570,800 (0.17%)** | 10% |
+| grade of the new, as a share of noise | 0.996 | 0.95 |
+| threw; back at each load; fewest alive | 0; 3 of 3; 1,604 | |
+**No: the finding is not the filling.** At one size the world makes new kinds at the rate it did, as hard, and hardly ever one it had dropped. It fits #773: a skill rests on the last few thousand instructions, so what is dropped was not holding anything up.
+**What this does not say.** An organism's number of skills stops rising once it is at its size: "organisms go on growing" is now true up to a size and no further. One field, one size, seventeen legs in all (six hours with forgetting). 0.17% is a lower bound: what is made and lost between two readings is not seen. By universe the rate per tick is 0.87, 0.95 and 1.15, and it swings with where each is in its cycle.
+**What changed.** `TASK_ASKKEEP`: 400,000 instructions where the device reports 4 GB or less, or nothing; 100,000 more for each GB over that, to 32 (only 400,000 has been run in a field). The page tells the worker what `navigator.deviceMemory` says. The world is the same until a circuit reaches the size: in #767's fields one to two hours from founders (circuits of 445,000 and 479,000 at legs 2 to 4, #773). A save from a larger device is cut at its first look on a smaller one. `TASK_ASKKEEP=0`: never, the world before (saves equal to the byte from a grown universe).
+**Checked.** Digests 83baa087, f5092ac7, 9bc727cb; substrate-test TICKS=40 264/0 with FOUND on and off; noerror; a reload is THE SAME in three grown universes, forgotten and not; the pictures of #772 right in 112 of 112 after forgetting; page-check threw 0, and says how much a circuit may hold (400,000 at 4 GB, 800,000 at 8).
+**A check that checked nothing**: `page-check.js` reported 4 GB whatever it was told, so my run "at 8 GB" was a run at 4. It takes DEVMEM now and prints what the engine made of it.

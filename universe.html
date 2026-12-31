@@ -250,7 +250,7 @@
     var gBoot = (stored && stored.length > 10) ? stored : null, pop = rec ? rec.text : null;
     if (rec && typeof rec.g === 'string' && rec.g.length > 10 && rec.g !== gBoot){ gBoot = rec.g; genomeWrite(rec.g); }
     worker.postMessage({
-      type:'init', canvas:off, w:bufW(), h:bufH(), dpr:1, knobs:KNOBS,
+      type:'init', canvas:off, w:bufW(), h:bufH(), dpr:1, knobs:KNOBS, mem:+navigator.deviceMemory||0,   /* #780: how long a circuit may grow goes by what the device can hold */
       genome: gBoot,
       mind: (storedMind && storedMind.length>10) ? storedMind : null,
       pop: (typeof pop === 'string' && pop.length > 10) ? pop : null,   // #368
