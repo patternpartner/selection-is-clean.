@@ -1,0 +1,3 @@
+L24-collective alive 1646 meanGen 104148.5
+L24-u0 alive 1649 meanGen 89734.6
+L24-u1 alive 1640 meanGen 103046.6
