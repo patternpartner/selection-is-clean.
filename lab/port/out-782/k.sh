@@ -1,0 +1,2 @@
+cd /home/user/selection-is-clean./lab/port/out-782; R="PAY=0 SEED=5 TH=20 CAP=60000 GENS=900 REP=150"
+(timeout 1690 taskset -c 0 ../bench/bench-deep-w64 $R NI=16 > k1.txt)& (timeout 1690 taskset -c 1 ../bench/bench-deep-w64 $R NI=64 SHUF=1 > k2.txt)& (timeout 1690 taskset -c 2 ../bench/bench-deep-w64 $R NI=64 > k3.txt)& (timeout 1690 taskset -c 3 ../bench/bench-deep-w32 $R NI=16 > k4.txt)& wait; date -u
