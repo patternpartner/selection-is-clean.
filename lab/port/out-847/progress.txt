@@ -39,3 +39,4 @@ leg 49: peak 11,742 (mid-leg 10,492; final read), floor 6,770, ticks 5,743
 leg 50: peak 11,369 (mid-leg 11,358), floor 6,945, ticks 6,061. (31 Dec 21:18: engine session started #784, a second field on the shipped engine for the next claim; horizons in ticks as well as legs.)
 leg 51: peak 12,472 (mid-leg 12,357), floor 6,777; ~3 GB headroom on the 16 GB box
 leg 52: peak 11,042 (mid-leg 10,974), floor 6,738, ticks 5,598
+leg 53: peak 10,572 (mid-leg 10,458), floor 6,746, ticks 5,164
