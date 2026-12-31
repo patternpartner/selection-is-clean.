@@ -404,7 +404,7 @@
 
   worker.onmessage = function(e){
     var d = e.data || {};
-    if (d.type === 'status'){ genEl.textContent = d.text; return; }
+    if (d.type === 'status'){ genEl.textContent = / ticks inherited/.test(d.text) && /cleanart/.test(location.hash) ? '' : d.text; return; }   /* #786: in a field that line ran under the badge and out of the picture, and stood for minutes until the first readout wiped it */
     if (d.type === 'ready'){
       isReady=true;
       // #153: clear the placeholder. In clean mode (#cleanart, which is every frame of a field) the
