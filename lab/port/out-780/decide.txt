@@ -1,0 +1,15 @@
+a highest legs 15-17 / 10-12  1.061 (<=1.10) [2792, 2815, 2823, 3029, 2949, 3117, 2941, 2883]
+a lowest legs 15-17 / 10-12  1.031 (<=1.10) [1825, 1839, 1836, 1965, 1864, 1865, 1905, 1898]
+   collective leg 13 new 138330 grade 21.2
+   collective leg 17 new 121247 grade 21.2
+   collective of 149700 come since 13, seen before 13: 144 | held [350434, 366352, 457946, 531440, 542265]
+   u0 leg 13 new 127163 grade 20.9
+   u0 leg 17 new 121262 grade 21.0
+   u0 of 150818 come since 13, seen before 13: 231 | held [384383, 334841, 426786, 430887, 255051]
+   u1 leg 13 new 191270 grade 20.5
+   u1 leg 17 new 222380 grade 20.4
+   u1 of 270282 come since 13, seen before 13: 582 | held [692129, 447822, 271503, 268628, 326355]
+b new a tick, 14-17 over 10-13  1.011 (>=0.80) {13: 456763, 17: 464889} {13: 20047, 17: 20190}
+c come round again  0.0017 (<=0.10)
+d grade  0.996 (>=0.95)
+e threw [0, 0, 0, 0, 0, 0, 0, 0] fewest alive 1604 back [3, 3, 3, 3, 3, 3, 3, 3]
