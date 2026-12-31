@@ -6,6 +6,6 @@ if [ $L = 1 ] && [ ! -d $H/A/prof ]; then SRC=/home/user/f763/F31/B/prof; [ $F =
 [ $((L%2)) = 1 ] && CA=0,1 CB=2,3 || CA=2,3 CB=0,1
 for a in A B; do eval C=\$C$a; P=$H/$a
   taskset -c $C unshare -n python3 lab/port/own-net.py env ENGINE=$X/x$a.html UNION=bits PORT=8971 PROFILE=$P/prof HASH='#long' DEVMEM=4 JANK=1 SECS=${SECS:-1260} EVERY=60 OUT=$T/$a-leg$L.jsonl timeout 1600 node lab/port/field-rate.js > $T/$a-leg$L.log 2>&1 &
-done; [ $L = 3 ] && { bash lab/port/out-734/mem2.sh $O/mem.txt 1200 & }; wait
-[ $L = 3 ] && for a in A B; do pull $H/$a/prof $a-L3; done
+done; { [ $L = 3 ] && M=$O/mem.txt || M=$O/mem$L.txt; [ $L -ge 3 ] && { bash lab/port/out-734/mem2.sh $M 1200 & }; }; wait
+{ [ $L = 3 ] || [ $L = 9 ]; } && for a in A B; do pull $H/$a/prof $a-L$L; done
 cp $T/?-leg$L.jsonl $T/?-leg$L.log $O/; echo done > $O/leg$L.done; for a in A B; do tail -1 $O/$a-leg$L.jsonl | cut -c1-300; done
