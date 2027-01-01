@@ -22,10 +22,10 @@ const server=http.createServer((q,r)=>{ r.writeHead(200,{'Content-Type':'text/ht
       const slot=k.replace(/^pop_/,''), gk=slot==='genome'?'selection_genome':'selection_'+slot, g=localStorage.getItem(gk);
       let gt=null; try{ gt=g?JSON.parse(g).totalTicks:null; }catch(e){}
       const recMatch=recG!==null&&fp===popHash(recG);   // #426: the shell boots from the record's own genome when localStorage's differs
-      let gx=null,gm=null; { const src=recG!==null?recG:g; try{ let o; try{ o=JSON.parse(src); }catch(e){ o=JSON.parse(atob(src)); } gx=o.x; gm=Array.isArray(o.m)?o.m[0]:o.mutationRate; }catch(e){} }
-      rows.push({gx,gm,slot, snapFp:fp, snapTicks:ticks, genome:g?g.length:0, genomeTicks:gt, genomeFp:g?popHash(g):null, lsMatch:!!g&&fp===popHash(g), recMatch, match:(!!g&&fp===popHash(g))||recMatch}); }
+      let gx=null,gm=null,gt5=null; { const src=recG!==null?recG:g; try{ let o; try{ o=JSON.parse(src); }catch(e){ o=JSON.parse(atob(src)); } gx=o.x; gm=Array.isArray(o.m)?o.m[0]:o.mutationRate; gt5=Array.isArray(o.m)?o.m[5]:null; }catch(e){} }
+      rows.push({gx,gm,gt5,slot, snapFp:fp, snapTicks:ticks, genome:g?g.length:0, genomeTicks:gt, genomeFp:g?popHash(g):null, lsMatch:!!g&&fp===popHash(g), recMatch, match:(!!g&&fp===popHash(g))||recMatch}); }
     const ls=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/^selection_/.test(k)) ls.push(k); }
     return {rows, lsGenomeKeys:ls.length}; });
   console.log('localStorage selection_* keys:',out.lsGenomeKeys,' snapshots:',out.rows.length,' fingerprint matches:',out.rows.filter(r=>r.match).length);
-  for(const r of out.rows) console.log(r.slot.padEnd(11),'snap ticks',String(r.snapTicks).padStart(5),'genome',r.genome?('ticks '+r.genomeTicks):'NONE','match',r.match,'x',r.gx,'m0',r.gm);
+  for(const r of out.rows) console.log(r.slot.padEnd(11),'snap ticks',String(r.snapTicks).padStart(5),'genome',r.genome?('ticks '+r.genomeTicks):'NONE','match',r.match,'x',r.gx,'m0',r.gm,'eT',r.gt5);
   await ctx.close(); server.close(); })().catch(e=>{ console.error(e); process.exit(1); });
