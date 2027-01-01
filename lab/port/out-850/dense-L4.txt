@@ -1,0 +1,3 @@
+{"f":"L4-collective","alive":1741,"len":209749,"longest":334000,"held":35457,"grade":595038,"heldK":169,"gradeK":2837,"perSkill":16.78,"keep":400000,"errs":0}
+{"f":"L4-u0","alive":1739,"len":252100,"longest":333615,"held":43665,"grade":724558,"heldK":173.2,"gradeK":2874,"perSkill":16.59,"keep":400000,"errs":0}
+{"f":"L4-u1","alive":1616,"len":289992,"longest":398360,"held":51239,"grade":872139,"heldK":176.7,"gradeK":3007,"perSkill":17.02,"keep":400000,"errs":0}
