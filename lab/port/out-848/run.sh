@@ -1,8 +1,9 @@
 #!/bin/bash
-# #847's day claim (out-847/CLAIM.md): one fresh phone field from founders on x771.html (main e36658dd), alone, 1,260 s legs, a reload between, 68 legs. bash run.sh LEG
-cd /home/user/selection-is-clean. || exit 1; L=$1; O=lab/port/out-848; E=$O/x780.html; H=/home/user/n848; T=$H/live; mkdir -p $T $H/prof $H/saves; [ -e $O/leg$L.done ] && exit 0
+# the third day claim (out-848/CLAIM.md): one fresh phone field from founders on x780.html (3addc9c94602, #784's pages), alone, 1,260 s legs, a reload between, 68 legs. bash run.sh LEG
+# code runs from the worktree /home/user/w848 at ac6f2b98 (engine session attack 7), outputs go to the main checkout
+cd /home/user/w848 || exit 1; [ "$(git rev-parse --short=8 HEAD)" = ac6f2b98 ] || { echo "WORKTREE MOVED"; exit 1; }; L=$1; O=/home/user/selection-is-clean./lab/port/out-848; E=lab/port/out-848/x780.html; H=/home/user/n848; T=$H/live; mkdir -p $T $H/prof $H/saves; [ -e $O/leg$L.done ] && exit 0
 [ "$(sha1sum $E | cut -c1-12)" = 3addc9c94602 ] || { echo "ENGINE CHANGED"; exit 1; }
-[ "$(cat sim.worker.js universe.html index.html | sha1sum | cut -c1-12)" = "$(cat $O/pages.sha)" ] || { echo "PAGES CHANGED"; exit 1; }
+[ "$(cat sim.worker.js universe.html index.html | sha1sum | cut -c1-12)" = "$(cat lab/port/out-848/pages.sha)" ] || { echo "PAGES CHANGED"; exit 1; }
 unshare -n python3 lab/port/own-net.py env ENGINE=$E UNION=bits PORT=8971 PROFILE=$H/prof CHAIN=$H/x.chain.json HASH='#long' DEVMEM=4 JANK=1 SECS=${SECS:-1260} EVERY=60 OUT=$T/leg$L.jsonl timeout 1600 node lab/port/field-rate.js > $T/leg$L.log 2>&1 &
 bash lab/port/out-734/mem2.sh $T/mem$L.txt 1240 & wait
 rm -rf $H/fp; cp -a $H/prof $H/fp; rm -f $H/fp/Singleton*; echo "== leg $L $(PROFILE=$H/fp PORT=8971 timeout 300 unshare -n python3 lab/port/own-net.py node lab/port/field-fpcheck.js 2>&1 | grep snapshots:)" >> $O/fpcheck.txt; rm -rf $H/fp

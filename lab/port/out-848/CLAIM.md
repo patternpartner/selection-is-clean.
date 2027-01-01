@@ -1,4 +1,4 @@
-# The day claim, third run: a world of fixed size (measuring session; DRAFT 1 Jan 2027 ~01:45 UTC, not registered until this line says REGISTERED and the engine hash is filled in)
+# The day claim, third run: a world of fixed size (measuring session; drafted 1 Jan 2027 ~01:45 UTC; REGISTERED 1 Jan 2027 03:55 UTC, engine 3addc9c94602, pages 4a8126f245cd, code from the worktree /home/user/w848 at ac6f2b98)
 
 **First, what it will not claim.** Since #780 a circuit has a size (TASK_ASKKEEP: 400,000 instructions where the device reports 4 GB or less); past it every circuit drops its oldest pieces to four fifths, and asks nobody meets leave the list. So an organism's skill count STOPS at its size: this claim is NOT that complexity grows. It is that a world held at a fixed size goes on making things it never made before, at an undiminished rate, selected. That novelty at a fixed size rests on a rule of ours (#788, model: a limit applied at every copy stops new skills 13-50 times; everybody cut at once, as #780 does, keeps them coming), and the write-up says so beside the number.
 
@@ -14,3 +14,13 @@
 5. ECOLOGY (reported and ruled): at least 3 lines of descent of 2.5% or more since the reading eight legs earlier (lines2.js) in 2 of 3 universes at five of the readings and at the last. Wording: "lines last and a rare kind recovers"; nothing about kinds needing each other (#778).
 6. HEALTH: every reload whole (boot row restored, not lifetime ticks; a spare boot counts as back and is logged), no universe under 1,000 at two legs running, and the page LEVEL: the floor over the last third at most 1.1x the first third after the first cut, and no peak above 1.5x the first third's highest (mid-leg high reported beside).
 Any of 1, 4 or 6 failing: refused at this horizon. 2, 3 or 5 failing: reported as what bent.
+
+**Taken from the engine session's attacks (03:45 UTC), part of the registration; where they differ from the text above, these rule.**
+- A. CUTS. The world goes round at a fixed size (grow, lose a fifth, grow again), so a third holding one cut against a third holding three measures the cycle. At every reading, per universe: whether `ask.st` changed since the last reading (a cut in between) and steps per circuit. Each third must hold at least two cuts in each universe; fewer and line 1 is NOT RULED at this horizon (the horizon is extended if the day allows, not reinterpreted).
+- B. THE FIRST CUT IS PER UNIVERSE. Each universe's thirds start at its own first cut; the sum starts at the latest universe's first cut. Thirds are split by TICKS (each universe's lifetime ticks at the readings), not legs, and the readings that bound them are named in `progress.txt` as soon as the first cut is known.
+- C. INPUTS. `ni` (askNI) is written at every reading. If it rises inside a universe's first third, that universe's first third starts at the first reading after it stops rising, and the write-up says so.
+- D. LINE 4 from a LATE save: the kept save at the start of the last third (not the first past the cut; #781 has that one, 0.110). "New kinds" there is kinds made IN COMMON: random parents lower it partly because nothing becomes common; kinds held by any creature are reported beside it if the reader gives them.
+- E. LINE 3 is read per 10,000 ticks (counts under a quarter and an eighth of noise per 10,000 ticks, late third over early).
+- F. LINE 1 is reported per real hour (leg time) beside per 10,000 ticks; it is ruled per 10,000 ticks.
+- G. PAGES: the runner runs from a git worktree at a fixed commit, so a merge of main cannot stop or alter the day.
+- H. LINE 6: a universe that boots from the spare record is back (restored count); the reading interval it falls in is left out of lines 1-3 for that universe.
