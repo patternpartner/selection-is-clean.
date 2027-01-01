@@ -37708,3 +37708,7 @@ Replays were used (22 of 116 instructions that matter, 1,100 gates when run out 
 **Why, as far as I can see (not tested): a guess that is nearly right is paid nearly as much, and the whole rule on new words is a step of several changes that pays only when complete.**
 
 Also looked at: what a visitor on a small phone sees in the first nine minutes (`out-905/first.js`): discs, the river, the tree of a skill and kinds are all there within a minute. Chrome's 8 GB line for a 64-bit build: a search today found nothing later than the 2021 reports.
+
+## Two thirds of an old organism is in use, 1 Jan 2027 (reading, `lab/port/out-907/slack.js`; nothing built)
+#900 left open whether an organism of fixed size could hold more by dropping the steps that do nothing when everybody is cut at once (#788 and #789 forbid it at each copy). Field B's leg 28, three universes, the ablest, the upper-quarter and the median creature; of the instructions older than the last 3,000, the share the skills it is paid for still need: 0.67-0.69 with every showing of a skill kept, 0.54-0.55 with each shown once,
+0.69-0.70 if each shared block is cleared by itself, which is what the engine could do without undoing what relatives share. So at most 1.4 times the skills in the same room, once. A level and not a slope, for a change in the one place where a mistake breaks every circuit at once: not built.
