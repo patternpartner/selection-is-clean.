@@ -10670,7 +10670,7 @@ function sunStep(season){
   for(let y=0;y<FIELD_H;y++)for(let x=0;x<FIELD_W;x++){ const c=y*FIELD_W+x, v=sunField[c];
     sunScratch[c]=v*(1-4*D)+D*((x>0?sunField[c-1]:v)+(x<FIELD_W-1?sunField[c+1]:v)+(y>0?sunField[c-FIELD_W]:v)+(y<FIELD_H-1?sunField[c+FIELD_W]:v)); }
   sunField.set(sunScratch);
-  sunCnt.fill(0); sunHead.fill(-1); for(let i=0;i<N;i++) if(palive[i]){ const c=sunCell(i); sunCnt[c]++; sunNext[i]=sunHead[c]; sunHead[c]=i; }
+  _pkT=-1; sunCnt.fill(0); sunHead.fill(-1); for(let i=0;i<N;i++) if(palive[i]){ const c=sunCell(i); sunCnt[c]++; sunNext[i]=sunHead[c]; sunHead[c]=i; }
   for(let c=0;c<C;c++){ const n=sunCnt[c]; if(!n)continue; const t=sunField[c]*Math.min(1,SUN_TAKE*n); sunScratch[c]=t/n; sunField[c]-=t; }
   let dem=0, paid=0, tot=0;
   for(let i=0;i<N;i++){ if(!palive[i])continue; const c=sunCell(i); let e=pE[i]+sunScratch[c]; if(TASKS_ON)tEv.sun+=sunScratch[c];
@@ -11008,7 +11008,16 @@ const TNB_PRUNE=(__tk('__TNB_PRUNE',1)|0)!==0, TNB_RM=[0x1F,0xFF,0xF1], TNB_CM=[
    before the solo pass; a loop asks it up to 4x a tick). The answer per sector is kept for that creature in that tick (byte-identical:
    same digests). TNB_MEMO=0 asks every time. */
 const TNB_MEMO=(__tk('__TNB_MEMO',1)|0)!==0; let _tnbI=-1, _tnbT=-1, _tnbM=0; const _tnbV=new Int32Array(8);
-function tnbMemo(i,s){ if(!TNB_MEMO)return taskNeighbour(i,s); if(_tnbI!==i||_tnbT!==tick){ _tnbI=i; _tnbT=tick; _tnbM=0; } if((_tnbM>>s)&1)return _tnbV[s]; const a=taskNeighbour(i,s); _tnbV[s]=a; _tnbM|=1<<s; return a; }
+/* #798: THE EIGHT ANSWERS IN ONE LOOK (#631's idea again, world-identical). A loop turns its READ one sector a pass, so nearly every creature asks all eight; the nine cells were walked once for each.
+   Those standing in the cells are laid side by side once a tick, in the order of sunStep's lists (so a tie falls as before; a creature is its own distance nought), and the first question answers all. #631 was refused on two
+   noisy field pairs; the same world is timed under node (#766). TNB_ALL=0 walks as before, 2 does both and counts where they differ (tEv.tnbBad). */
+const TNB_ALL=__tk('__TNB_ALL',1)|0, _pkS=new Int32Array(FIELD_W*FIELD_H+1), _pkI=new Int32Array(CAP), _pkX=new Float64Array(CAP), _pkY=new Float64Array(CAP), _pkB=new Float64Array(8); let _pkT=-1;
+function tnbPack(){ let n=0; const C=FIELD_W*FIELD_H; for(let c=0;c<C;c++){ _pkS[c]=n; for(let j=sunHead[c];j>=0;j=sunNext[j]){ _pkI[n]=j; _pkX[n]=px[j]; _pkY[n++]=py[j]; } } _pkS[C]=n; _pkT=tick; }
+function tnbAll(i){ if(_pkT!==tick)tnbPack(); const X=px[i], Y=py[i], cx=__cl(Math.floor(X/(W/FIELD_W)),0,FIELD_W-1), cy=__cl(Math.floor(Y/(H/FIELD_H)),0,FIELD_H-1), x0=cx>0?cx-1:0, x1=cx<FIELD_W-1?cx+1:cx, y1=cy<FIELD_H-1?cy+1:cy, R=CELL*CELL; _pkB.fill(R); _tnbV.fill(-1);
+  for(let y=cy>0?cy-1:0;y<=y1;y++)for(let q=_pkS[y*FIELD_W+x0], e=_pkS[y*FIELD_W+x1+1];q<e;q++){ const ex=_pkX[q]-X, ey=_pkY[q]-Y, d2=ex*ex+ey*ey; if(d2>=R||d2===0)continue;
+    const ax=ex<0?-ex:ex, ay=ey<0?-ey:ey, t=1e-9*(ax+ay), d=ax-ay; let s; if(ax>t&&ay>t&&(d>t||-d>t))s=ey<0?(ex<0?(d>0?0:1):(d>0?3:2)):(ex>0?(d>0?4:5):(d>0?7:6)); else s=taskSect(ex,ey);
+    if(d2<_pkB[s]){ const j=_pkI[q]; if(j<N&&palive[j]){ _pkB[s]=d2; _tnbV[s]=j; } } } }
+function tnbMemo(i,s){ if(TNB_ALL>0&&TNB_MEMO){ if(_tnbI!==i||_tnbT!==tick){ _tnbI=i; _tnbT=tick; tnbAll(i); } if(TNB_ALL===2){ tEv.tnbN=(tEv.tnbN|0)+1; if(taskNeighbour(i,s)!==_tnbV[s])tEv.tnbBad=(tEv.tnbBad|0)+1; } return _tnbV[s]; } if(!TNB_MEMO)return taskNeighbour(i,s); if(_tnbI!==i||_tnbT!==tick){ _tnbI=i; _tnbT=tick; _tnbM=0; } if((_tnbM>>s)&1)return _tnbV[s]; const a=taskNeighbour(i,s); _tnbV[s]=a; _tnbM|=1<<s; return a; }
 function taskNeighbour(i,s){ const fw=W/FIELD_W, fh=H/FIELD_H, cx=__cl(Math.floor(px[i]/fw),0,FIELD_W-1), cy=__cl(Math.floor(py[i]/fh),0,FIELD_H-1); let best=-1, bd=CELL*CELL;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){ const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=FIELD_W||y>=FIELD_H)continue; if(TNB_PRUNE&&!(((TNB_RM[dy+1]&TNB_CM[dx+1])>>s)&1))continue;
     for(let j=sunHead[y*FIELD_W+x];j>=0;j=sunNext[j]){ if(j===i||j>=N||!palive[j])continue; const ex=px[j]-px[i], ey=py[j]-py[i], d2=ex*ex+ey*ey; if(d2>=bd||d2===0)continue;
