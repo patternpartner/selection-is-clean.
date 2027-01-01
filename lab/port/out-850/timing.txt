@@ -2,3 +2,8 @@ read L4 23 s
 L4-collective 125 s
 L4-u0 162 s
 L4-u1 239 s
+read L8 30 s
+L8-collective 211 s
+L8-u0 252 s
+L8-u1 274 s
+reading L8 total 804 s

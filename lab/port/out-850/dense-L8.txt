@@ -1,0 +1,3 @@
+{"f":"L8-collective","alive":1718,"len":242645,"longest":347234,"held":43096,"grade":701402,"heldK":177.6,"gradeK":2891,"perSkill":16.28,"keep":400000,"errs":0}
+{"f":"L8-u0","alive":1743,"len":257856,"longest":330730,"held":44801,"grade":736959,"heldK":173.7,"gradeK":2858,"perSkill":16.45,"keep":400000,"errs":0}
+{"f":"L8-u1","alive":1753,"len":303267,"longest":389451,"held":52346,"grade":856871,"heldK":172.6,"gradeK":2825,"perSkill":16.37,"keep":400000,"errs":0}
