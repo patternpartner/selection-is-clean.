@@ -71,7 +71,7 @@ const server=http.createServer((req,res)=>{
   const shape = await page.evaluate(() => ({
     cells: document.querySelectorAll('.cell').length,
     collectives: document.querySelectorAll('.cell.collective').length,
-    lastIsCollective: !!document.querySelector('.cell:last-child.collective'),
+    lastIsCollective: (c=>c.length>0&&c[c.length-1].classList.contains('collective'))(document.querySelectorAll('.cell'))   /* the last CELL: since #772 a picture stands behind the cells */,
   }));
 
   // ── 1. the controls: absent in the grid, present and WORKING in an opened universe ───────────
