@@ -9,3 +9,6 @@ Registered 09:40 UTC,  1 Jan 2027, before leg 11.
 **What follows.** All three: the claim may add "and the organisms' own part of it has been followed for N ticks, about two days of a phone, at a small size, without running out or repeating". Line 1 or 2 fails: novelty has an end or a circle in sight, which the day fields could not show; say it at the top of the claim, and the next work is finding what ran out. Line 3 alone fails: written beside line 1, no claim on hardness.
 **Limits known now.** Small organisms, no world of words, two universes of one field. What is made and lost between two readings is not seen, so returns are a lower bound.
 A run that is stopped short is read at the last complete reading with early and late as the first and last six after R2, and said to be so.
+
+## Read 15:44 UTC, 25 of 25 readings in both (reading.txt)
+u0 / collective: never seen, late over early 0.882 / 1.043 (0.8 needed); come back 0.02% / 0.02% (under 10%); grade 1.000 / 1.007 (0.9). **All three lines hold in both.**
