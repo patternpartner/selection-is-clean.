@@ -7,3 +7,6 @@ L8-u1 "aMast":945809
 L12-collective "aMast":1532329
 L12-u0 "aMast":1267809
 L12-u1 "aMast":1293065
+L16-collective "aMast":1934847
+L16-u0 "aMast":1619217
+L16-u1 "aMast":1672113
