@@ -41,3 +41,4 @@ LINE 5 (lines2) L24 vs L16: 11 / 11 / 12 lines >= 2.5%.
 LINE 2 at L24: in an earlier reading 46.3 / 50.8 / 43.0%; came back (earlier, not L20) 45 / 37 / 6,747 (u1 1.19%, the same dip-and-rise shape as u0 at L20: u1's L20 census 594,348 then 565,719 at L24).
   checked: of u1's 6,747 come-back kinds at L24, 6,717 were in L16 (gone at L20, back at L24): a one-reading dip, as u0's at L20.
 2027-01-01T16:58:30Z leg 26: u0's stored mutation rate 0.021 -> 0.0076, the nearest to zero yet; if it reaches zero #796 renews it (rule J notes it). Watched.
+2027-01-01T17:41:20Z CUTS L24->L28: new start ids in every universe (12, 14, 13). ni 16. Reading L28 (lines2 vs L20) running before leg 29.
