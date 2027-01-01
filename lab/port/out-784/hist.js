@@ -1,0 +1,5 @@
+// the shell's history rows of every universe in a saved profile (a COPY):  PROFILE=dir PORT=8984 unshare -n python3 lab/port/own-net.py node lab/port/out-784/hist.js > rows.json
+const { chromium } = (function(){ try{ return require('playwright-core'); }catch(e){ return require('playwright'); } })(); const http=require('http');
+const server=http.createServer((q,r)=>{ r.writeHead(200,{'Content-Type':'text/html'}); r.end('<!doctype html><title>p</title>'); });
+(async()=>{ await new Promise(r=>server.listen(+process.env.PORT,'127.0.0.1',r)); const ctx=await chromium.launchPersistentContext(process.env.PROFILE,{executablePath:'/opt/pw-browsers/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
+  const page=ctx.pages()[0]||await ctx.newPage(); await page.goto('http://127.0.0.1:'+process.env.PORT+'/probe.html'); const o=await page.evaluate(()=>{ const o={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/hist/.test(k))o[k]=localStorage.getItem(k); } return o; }); console.log(JSON.stringify(o)); await ctx.close(); server.close(); })();

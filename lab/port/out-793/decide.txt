@@ -1,0 +1,9 @@
+seed 21 fresh/cut laws 2-18 1.48, 10-18 1.05 | shuffled/cut 1.18 | given up cut 6 fresh 8 shuffled 6
+seed 22 fresh/cut laws 2-18 1.89, 10-18 1.77 | shuffled/cut 1.24 | given up cut 4 fresh 8 shuffled 3
+seed 23 fresh/cut laws 2-18 1.61, 10-18 1.50 | shuffled/cut 1.59 | given up cut 5 fresh 6 shuffled 11
+seed 24 fresh/cut laws 2-18 1.41, 10-18 1.81 | shuffled/cut 1.04 | given up cut 7 fresh 8 shuffled 7
+seed 25 fresh/cut laws 2-18 1.99, 10-18 1.57 | shuffled/cut 1.44 | given up cut 5 fresh 7 shuffled 6
+seed 26 fresh/cut laws 2-18 1.98, 10-18 1.71 | shuffled/cut 1.32 | given up cut 4 fresh 5 shuffled 3
+seed 27 fresh/cut laws 2-18 2.15, 10-18 2.47 | shuffled/cut 1.21 | given up cut 3 fresh 6 shuffled 5
+seed 28 fresh/cut laws 2-18 1.75, 10-18 1.59 | shuffled/cut 1.49 | given up cut 5 fresh 7 shuffled 6
+closed 8 7 4

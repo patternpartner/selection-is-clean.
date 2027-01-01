@@ -1,0 +1,7 @@
+seed 11 fresh/carried 1.37 shuffled/carried 1.96 | laws 2-9 1.88 laws 10-18 1.03 | given up: carried 5 fresh 5 shuffled 9
+seed 12 fresh/carried 1.29 shuffled/carried 1.91 | laws 2-9 1.70 laws 10-18 1.01 | given up: carried 5 fresh 6 shuffled 10
+seed 13 fresh/carried 1.23 shuffled/carried 1.58 | laws 2-9 1.31 laws 10-18 1.16 | given up: carried 5 fresh 4 shuffled 8
+seed 14 fresh/carried 0.96 shuffled/carried 1.72 | laws 2-9 1.62 laws 10-18 0.61 | given up: carried 8 fresh 6 shuffled 11
+seed 15 fresh/carried 2.92 shuffled/carried 3.63 | laws 2-9 2.46 laws 10-18 3.40 | given up: carried 4 fresh 6 shuffled 8
+seed 16 fresh/carried 1.62 shuffled/carried 2.62 | laws 2-9 1.99 laws 10-18 1.34 | given up: carried 5 fresh 7 shuffled 11
+no transfer 3 6 | does not grow by the rule 1

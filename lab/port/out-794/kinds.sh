@@ -1,0 +1,2 @@
+# bash kinds.sh NAME SAVE CORE [knobs]
+cd /home/user/selection-is-clean.; n=$1; s=$2; c=$3; shift 3; T=/home/user/a782; [ -s lab/port/out-794/kinds-$n.json ] && exit 0; env TASKS=1 TASK_N0=8 TASK_NMAX=8 TASK_ASKKEEP=0 "$@" LEGS=1 TICKS=0 RELOAD=0 OUT=$T/k4-$n- PATCH=lab/port/out-794/kinds-shared.js timeout 1600 taskset -c $c node --max-old-space-size=7000 lab/port/ask-sim.js lab/port/out-782/x4.html $s 2>$T/k4-$n.err | grep '^{' > $T/k4-$n.tmp; [ -s $T/k4-$n.tmp ] && cp $T/k4-$n.tmp lab/port/out-794/kinds-$n.json
