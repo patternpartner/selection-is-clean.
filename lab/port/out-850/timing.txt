@@ -23,3 +23,5 @@ read L20 39 s
 L20-collective 465 s
 L20-u0 456 s
 L20-u1 450 s
+readL2 L20 vs L12 70 s
+reading L20 total 1527 s
