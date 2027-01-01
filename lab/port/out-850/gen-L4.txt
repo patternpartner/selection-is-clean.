@@ -1,0 +1,3 @@
+L4-collective alive 1645 meanGen 62339.6
+L4-u0 alive 1624 meanGen 56289.4
+L4-u1 alive 1657 meanGen 52439.2
