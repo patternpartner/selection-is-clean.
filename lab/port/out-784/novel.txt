@@ -1,0 +1,12 @@
+u0         leg  4 ticks  13032 kinds  179025 new  179025 a 10k ticks   137373 kept       0 come back     0 under an eighth 0.73 variety 1733
+u0         leg  8 ticks  21930 kinds  248564 new  189404 a 10k ticks   212861 kept   59160 come back     0 under an eighth 0.76 variety 1656
+u0         leg 12 ticks  28704 kinds  260668 new  172989 a 10k ticks   255372 kept   87678 come back     1 under an eighth 0.76 variety 1780
+u0         leg 16 ticks  35201 kinds  278498 new  158953 a 10k ticks   244656 kept  119530 come back    15 under an eighth 0.75 variety 1769
+collective leg  4 ticks  12968 kinds   97774 new   97774 a 10k ticks    75396 kept       0 come back     0 under an eighth 0.70 variety 1566
+collective leg  8 ticks  20678 kinds  172423 new  143646 a 10k ticks   186311 kept   28777 come back     0 under an eighth 0.75 variety 1657
+collective leg 12 ticks  28035 kinds  221251 new  156529 a 10k ticks   212762 kept   64720 come back     2 under an eighth 0.75 variety 1581
+collective leg 16 ticks  35071 kinds  305795 new  173210 a 10k ticks   246177 kept  132581 come back     4 under an eighth 0.75 variety 1488
+u1         leg  4 ticks  21180 kinds  164585 new  164585 a 10k ticks    77708 kept       0 come back     0 under an eighth 0.74 variety 1591
+u1         leg  8 ticks  37853 kinds  193287 new  193276 a 10k ticks   115922 kept      11 come back     0 under an eighth 0.75 variety 1708
+u1         leg 12 ticks  56689 kinds  129191 new  129178 a 10k ticks    68580 kept       6 come back     7 under an eighth 0.73 variety 1743
+u1         leg 16 ticks  71601 kinds  332628 new  327807 a 10k ticks   219828 kept    4796 come back    25 under an eighth 0.76 variety 1630
