@@ -43,3 +43,9 @@ L32-u0 472 s
 L32-u1 414 s
 readL2 L32 vs L24 72 s
 reading L32 total 1357 s
+read L36 42 s
+L36-collective 594 s
+L36-u0 585 s
+L36-u1 348 s
+readL2 L36 vs L28 66 s
+reading L36 total 1685 s
