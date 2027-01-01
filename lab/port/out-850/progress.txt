@@ -56,3 +56,4 @@ READING L36 (wrong 0): aMast coll 3,876,759 / u0 3,118,300 / u1 3,287,252; kinds
 LINE 1 tally L32->L36 per 10k own ticks: coll 314,848, u0 315,826, u1 279,369: the highest interval yet in the collective and u0.
 LINE 5 (lines2) L36 vs L28: 10 / 14 / 11.
 LINE 2 at L36: in an earlier reading 47.0 / 63.8 / 46.1%; came back 116 / 67 / 88 (0.009-0.018%).
+2027-01-01T22:30:52Z leg 38: u0's stored mutation rate 0.0076 -> 0.0493, inside #796's renewal range (0.01-0.06). Possibly a renewal (J) or a mutation; the rig's samples carry no 'renewed' event. To be checked in the L40 save's event log (obj.eventLog).
