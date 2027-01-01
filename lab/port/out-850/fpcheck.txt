@@ -1,0 +1,1 @@
+== leg 1 localStorage selection_* keys: 3  snapshots: 3  fingerprint matches: 3 collective  snap ticks  8392 genome ticks null match true x 0 m0 0.06 eT 4 u0          snap ticks  9000 genome ticks null match true x 0 m0 0.06 eT 4 u1          snap ticks  8265 genome ticks null match true x 0 m0 0.0848 eT 5 
