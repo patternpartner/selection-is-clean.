@@ -896,6 +896,7 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   `#904` (model): #782's 64 words with #789's hardening question: no slope either (1.33x, and a seed stuck on the second rung). Depth by foresight is closed.
   **`#905`: A PHONE'S PAGE HOLDS A QUARTER TO A THIRD LESS, SHIPPED for small touch screens** (they count as 2 GB, as 4 where they report 8: circuits 100,000 instructions, payment table 2^18, lists a quarter; `#mem=4` restores). Their browser is probably a 32-bit process, which no run of ours can show. Same ticks and finds in one matched run (1.4 against 2.1 GB in the mean); organisms hold a quarter of the skills (#901).
   **Rigs have no touch screen: `DEVMEM=2` is the user's phone world now, `DEVMEM=4` the older one.**
+  `#906` (model, `bench/proc.c`): an instruction that replays a piece of the circuit on new words: used as patches, never as the rule applied again; no rung higher. Closed: reuse of values (five ways) and of procedures alike.
   **`#903`: 68 MB a grown universe let go, the same world**: a cache whose entries die when the lists change was never emptied (`askStale()`). Read what a world holds 250 ticks after a load, not 30; ask of every cache when its entries die.
   **`#723`: a page that stalled 250 ms inside a save deleted the stored population; fixed, on `popstall-test.js`. A timeout may decide to go on, never to destroy.** **`#721`: a change that shone in worlds grown from founders did nothing in a grown one: design in a grown world (`SWAT` in `asks2.c`).**
 

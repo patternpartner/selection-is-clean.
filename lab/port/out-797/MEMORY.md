@@ -12,3 +12,4 @@ Leg 22 (5,813 ticks) ran beside #903's tests, a page check among them: its ticks
 Ticks a leg, 8,149 at leg 8 and 6,243 at leg 28: one universe (u0) profiled under node at both, 249 and 284 ms a tick. +12 taskOpN, +11 oSzB (the grade), +9 oSlot, +5 taskRebuild5, +3 seen5Add: the creatures' programs make more words a tick and more of them have to be graded and kept. The circuits cost what they did. Nothing to mend.
 
 Leg 32 was cut at about ten minutes by a container restart at 17:05 UTC; it was started again from the stored field (a page that lost its browser, #426), so leg 32 as read begins some ticks after leg 31 ended, and its lifetime ticks count both.
+Leg 32's file holds both runs, so its 10,842 ticks in legs.txt count the cut one too; the whole leg ran 7,757 (241,955 to 249,712), all three restored at its start.
