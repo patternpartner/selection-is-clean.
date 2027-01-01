@@ -1,0 +1,5 @@
+# #795: THE KINDS SING
+The sound (#363) played the words' layer only; the organisms had no voice. A skill is a table of 65,536 yeses and noes, so it is a score: read along its inputs, the ones that matter most change fastest (the figure), the ones that matter least slowest (how the figure varies, over bars and over an hour).
+Each of the four largest kinds of a universe that is open is a voice. It plays the three skills woven into its disc (#743): one says when it sounds, the other two which of four notes. The largest kind is the lowest and slowest. Its colour in the river sets where in the scale it stands; where its disc hangs, left or right; its share of the living, how loud. When a new skill enters the disc it enters the tune.
+Read-only: `askSong()` in the engine, `score` in the worker, the player in `universe.html`. A universe without circuits plays as before. Nothing in it is selected: like the colours, the translation is mine.
+(Also here: `share.js`, where a grown phone universe's tick goes. u0 of #780's field: 331 ms, 50 of them circuits; TASK_STEPX 2 for 8: 166 ms, circuits' finds an hour 1.9x, the words' half. Settings, not taken up.)

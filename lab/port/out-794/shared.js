@@ -1,0 +1,12 @@
+// #794 PATCH for ask-sim.js: every function weighed for an ask is also weighed by a ruler that counts a repeated part ONCE (nodes of its shared decision diagram, a part and its opposite being one), beside the engine's grade, which counts it every time it appears.
+// Prints at the end a table: rows the engine's grade as a share of a coin flip's, columns the shared size as a share of a coin flip's.
+const shG=new Map(); function shSize(w,bits){ // bits: how many inputs the table has; the count of distinct parts
+  let n=0, L=new Int32Array(Math.max(1,1<<(bits-4))); const S=new Set(); for(let q=0;q<L.length;q++){ let v=(w[q>>1]>>>((q&1)*16))&65535; let c=0; if(v&1){ v^=65535; c=1; } S.add(v); L[q]=v*2+c; }
+  for(let h=8;h>=1;h>>=1){ const A=[...S]; if(h===8){ S.clear(); } const B=new Set(), M=(1<<h)-1; for(const v of A){ let a=v&M, b=(v>>>h)&M; if(a!==b)n++; if(a&1)a^=M; if(b&1)b^=M; B.add(a); B.add(b); } S.clear(); for(const x of B)S.add(x); }
+  let id=1<<16; for(let m=L.length;m>1;m>>=1){ const M=new Map(), K=new Int32Array(m>>1); for(let q=0;q<m;q+=2){ let a=L[q], b=L[q+1]; if(a===b){ K[q>>1]=a; continue; } const c=a&1; if(c){ a^=1; b^=1; } const k=a*4294967296+b; let e=M.get(k); if(e===undefined){ e=id++; M.set(k,e); n++; } K[q>>1]=e*2+c; } L=K; }
+  return n; }
+const shRand=[]; for(let m=5;m<=16;m++){ let s=0; for(let t=0;t<4;t++){ const w=new Uint32Array(Math.max(1,1<<(m-5))); for(let q=0;q<w.length;q++)w[q]=(Math.random()*4294967296)>>>0; s+=shSize(w,m); } shRand[m]=s/4; }
+const shH=Array.from({length:9},()=>new Float64Array(9)), shB=[0,1/64,1/32,1/16,1/8,3/16,1/4,1/2,3/4], shI=x=>{ let k=0; while(k<8&&x>=shB[k+1])k++; return k; }; let shN=0, shD=0;
+askHard=function(y){ const l=y%2097152, q=(l^((y-l)/2097152))&65535; if(askGk[q]===y){ askM=askGm[q]; return askGv[q]; } let z=askGrade(aTmp); const raw=z; if(z<1||(askM>4&&ASK_NZ*z>=askZN[askM]))z=-1; askGk[q]=y; askGv[q]=z; askGm[q]=askM;
+  if(raw>0&&askM>=9&&(shN++%(+process_.env.EACH||7))===0){ shD++; const OW=askOW; let bits=5; while((1<<(bits-5))<OW)bits++; const s=shSize(aTmp,bits); shH[shI(raw/askZN[askM])][shI(s/shRand[askM])]++; } return z; };
+process_.on('exit',()=>{ const F=v=>String(v).padStart(7); process_.stderr.write('random shared sizes '+shRand.slice(5).map(x=>x.toFixed(0)).join(' ')+'\nweighed '+shD+' of nine inputs or more; rows engine grade / coin flip, columns shared size / coin flip, from:\n         '+shB.map(x=>F(x.toFixed(3))).join('')+'\n'+shH.map((r,k)=>shB[k].toFixed(3).padStart(8)+' '+[...r].map(F).join('')).join('\n')+'\n'); });
