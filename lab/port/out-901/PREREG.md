@@ -8,3 +8,6 @@ Registered 07:15 UTC,  1 Jan 2027. Seen before: a timing run (two legs at 50,000
 - Either slope under 0.5 in either universe: the ceiling is the world's and not the machine's. The claim says complexity is bounded, full stop, and sizes above 400,000 are taken out of the engine (they cost memory and buy little).
 - Between: the slopes are written down, no change.
 **Beside, decides nothing here:** slope of asks newly mastered a leg (does the finding of new things need room at all?); mean grade of a held skill by size (does room make skills HARDER, or only more?).
+
+## Read 09:04 UTC, all 128 legs in (read.py)
+Slopes, u0 / collective: held 1.128 / 1.134, summed grade 1.146 / 1.175: **first line met in both.** 800,000 counts (first cut at legs 15 and 14). Beside: length 1.077 / 1.092; newly mastered a leg 0.063 / 0.018; mean grade of a held skill 15.5 to 16.3 / 14.9 to 16.5 over sixteen times the room.
