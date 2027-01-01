@@ -31,3 +31,9 @@ L24-u0 437 s
 L24-u1 477 s
 readL2 L24 vs L16 71 s
 reading L24 total 1573 s
+read L28 40 s
+L28-collective 380 s
+L28-u0 493 s
+L28-u1 397 s
+readL2 L28 vs L20 66 s
+reading L28 total 1420 s

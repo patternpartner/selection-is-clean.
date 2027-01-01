@@ -1,0 +1,3 @@
+L28-collective alive 1661 meanGen 185553.3
+L28-u0 alive 1636 meanGen 150357.4
+L28-u1 alive 1639 meanGen 151444.7

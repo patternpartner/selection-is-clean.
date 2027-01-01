@@ -1,0 +1,3 @@
+{"f":"L28-collective","alive":1615,"len":316785,"longest":366157,"held":56682,"grade":911182,"heldK":178.9,"gradeK":2876,"perSkill":16.08,"keep":400000,"errs":0}
+{"f":"L28-u0","alive":1604,"len":313216,"longest":373677,"held":54735,"grade":882502,"heldK":174.7,"gradeK":2818,"perSkill":16.12,"keep":400000,"errs":0}
+{"f":"L28-u1","alive":1743,"len":324958,"longest":398235,"held":57215,"grade":928681,"heldK":176.1,"gradeK":2858,"perSkill":16.23,"keep":400000,"errs":0}
