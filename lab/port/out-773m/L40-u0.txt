@@ -1,0 +1,5 @@
+{"f":"saves/L40-u0.json","kind":155,"len":1471889,"skills":303378,"set":"new","steps":[281,294,316],"stones":[186.3,192,208],"deep":[133,139,152],"stair":[83.1,88,93],"all":5938,"reach":0.0019}
+{"f":"saves/L40-u0.json","kind":155,"len":1471889,"skills":303378,"set":"even","steps":[209.1,212,330],"stones":[151.4,151,247],"deep":[103.2,108,159],"stair":[63.9,63,103],"all":24126,"reach":0.0028}
+{"f":"saves/L40-u0.json","kind":144,"len":1167762,"skills":260918,"set":"new","steps":[280.7,277,339],"stones":[189.2,183,236],"deep":[115.8,118,130],"stair":[74.2,76,86],"all":37903,"reach":0.0049}
+{"f":"saves/L40-u0.json","kind":144,"len":1167762,"skills":260918,"set":"even","steps":[197.5,208,337],"stones":[142,142,253],"deep":[96.3,100,157],"stair":[60,62,107],"all":36564,"reach":0.0032}
+/tmp/claude-0/s/960616844022/scratchpad/nx-1-u0 {"kBorn":203,"kDead":181,"kinds":34,"kEff":20.8,"kBig":18,"kSizes":"155,144,122,106,101,97,94,90,90,90,86,85"} NaN ms a tick 50 s

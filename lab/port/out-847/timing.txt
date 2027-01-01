@@ -1,0 +1,22 @@
+read L2 31 s
+read L4 44 s
+read L8 74 s
+readL L8 vs L4  33 s
+read L16 121 s
+readL L16 vs L8  163 s
+read L24 187 s
+readL L24 vs L16  265 s
+read L32 201 s
+readL L32 vs L24  287 s
+read L40 232 s
+readL L40 vs L32  304 s
+readL2 L40 vs L32 469 s
+readL2 L16 vs L8 232 s
+readL2 L24 vs L16 347 s
+readL2 L32 vs L24 412 s
+read L48 292 s
+readL L48 vs L40  363 s
+readL2 L48 vs L40 546 s
+read L56 249 s
+readL L56 vs L48  365 s
+readL2 L56 vs L48 191 s

@@ -1,0 +1,60 @@
+== G collective
+Traceback (most recent call last):
+  File "/home/user/selection-is-clean./lab/port/out-778m/kindcount.py", line 8, in <module>
+    c=Counter(w[20] for w in json.loads(json.load(open(f))['p'])['rows']); n=sum(c.values()); p=[v/n for v in c.values()]; big={k for k,v in c.items() if v>=.025*n}
+  File "/usr/local/lib/python3.13/collections/__init__.py", line 614, in __init__
+    self.update(iterable, **kwds)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/collections/__init__.py", line 706, in update
+    _count_elements(self, iterable)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/selection-is-clean./lab/port/out-778m/kindcount.py", line 8, in <genexpr>
+    c=Counter(w[20] for w in json.loads(json.load(open(f))['p'])['rows']); n=sum(c.values()); p=[v/n for v in c.values()]; big={k for k,v in c.items() if v>=.025*n}
+              ~^^^^
+IndexError: list index out of range
+== G u0
+Traceback (most recent call last):
+  File "/home/user/selection-is-clean./lab/port/out-778m/kindcount.py", line 8, in <module>
+    c=Counter(w[20] for w in json.loads(json.load(open(f))['p'])['rows']); n=sum(c.values()); p=[v/n for v in c.values()]; big={k for k,v in c.items() if v>=.025*n}
+  File "/usr/local/lib/python3.13/collections/__init__.py", line 614, in __init__
+    self.update(iterable, **kwds)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/collections/__init__.py", line 706, in update
+    _count_elements(self, iterable)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/selection-is-clean./lab/port/out-778m/kindcount.py", line 8, in <genexpr>
+    c=Counter(w[20] for w in json.loads(json.load(open(f))['p'])['rows']); n=sum(c.values()); p=[v/n for v in c.values()]; big={k for k,v in c.items() if v>=.025*n}
+              ~^^^^
+IndexError: list index out of range
+== G u1
+Traceback (most recent call last):
+  File "/home/user/selection-is-clean./lab/port/out-778m/kindcount.py", line 8, in <module>
+    c=Counter(w[20] for w in json.loads(json.load(open(f))['p'])['rows']); n=sum(c.values()); p=[v/n for v in c.values()]; big={k for k,v in c.items() if v>=.025*n}
+  File "/usr/local/lib/python3.13/collections/__init__.py", line 614, in __init__
+    self.update(iterable, **kwds)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/collections/__init__.py", line 706, in update
+    _count_elements(self, iterable)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/selection-is-clean./lab/port/out-778m/kindcount.py", line 8, in <genexpr>
+    c=Counter(w[20] for w in json.loads(json.load(open(f))['p'])['rows']); n=sum(c.values()); p=[v/n for v in c.values()]; big={k for k,v in c.items() if v>=.025*n}
+              ~^^^^
+IndexError: list index out of range
+== C collective
+L2-collective      alive 1541 names 37 kinds 6 shannon 7.4 simpson 5.0 commonest 0.36 
+L4-collective      alive 1627 names 38 kinds 9 shannon 11.0 simpson 8.7 commonest 0.20 also in the last 4
+L8-collective      alive 1660 names 40 kinds 16 shannon 19.3 simpson 16.8 commonest 0.09 also in the last 4
+L16-collective     alive 1714 names 42 kinds 13 shannon 16.9 simpson 13.9 commonest 0.12 also in the last 4
+L24-collective     alive 1597 names 40 kinds 15 shannon 17.8 simpson 15.1 commonest 0.12 also in the last 5
+== C u0
+L2-u0              alive 1709 names 41 kinds 5 shannon 5.7 simpson 4.4 commonest 0.37 
+L4-u0              alive 1632 names 30 kinds 12 shannon 12.8 simpson 11.3 commonest 0.13 also in the last 5
+L8-u0              alive 1723 names 37 kinds 13 shannon 14.9 simpson 12.9 commonest 0.13 also in the last 7
+L16-u0             alive 1626 names 39 kinds 18 shannon 20.7 simpson 18.6 commonest 0.08 also in the last 10
+L24-u0             alive 1588 names 41 kinds 16 shannon 20.7 simpson 17.3 commonest 0.09 also in the last 5
+== C u1
+L2-u1              alive 1726 names 39 kinds 8 shannon 9.0 simpson 7.3 commonest 0.23 
+L4-u1              alive 1609 names 32 kinds 10 shannon 12.1 simpson 10.0 commonest 0.16 also in the last 7
+L8-u1              alive 1675 names 35 kinds 13 shannon 15.0 simpson 12.5 commonest 0.14 also in the last 9
+L16-u1             alive 1638 names 36 kinds 16 shannon 20.4 simpson 18.2 commonest 0.09 also in the last 6
+L24-u1             alive 1659 names 40 kinds 17 shannon 21.6 simpson 19.1 commonest 0.08 also in the last 10

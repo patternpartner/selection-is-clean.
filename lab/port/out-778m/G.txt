@@ -1,0 +1,26 @@
+== G collective
+L2-collective (no kind column: before #755)
+L4-collective (no kind column: before #755)
+L8-collective (no kind column: before #755)
+L16-collective     alive 1720 names 26 kinds 13 shannon 13.7 simpson 12.5 commonest 0.10 
+L24-collective     alive 1646 names 34 kinds 16 shannon 17.2 simpson 15.8 commonest 0.08 
+L32-collective     alive 1687 names 30 kinds 16 shannon 16.6 simpson 15.4 commonest 0.10 
+L40-collective     alive 1676 names 30 kinds 9 shannon 9.4 simpson 8.3 commonest 0.18 
+== G u0
+L2-u0 (no kind column: before #755)
+L4-u0 (no kind column: before #755)
+L8-u0 (no kind column: before #755)
+L16-u0             alive 1751 names 30 kinds 11 shannon 11.9 simpson 9.2 commonest 0.19 
+L24-u0             alive 1649 names 35 kinds 15 shannon 18.2 simpson 15.1 commonest 0.11 
+L32-u0             alive 1727 names 30 kinds 15 shannon 18.1 simpson 15.1 commonest 0.13 
+L37-u0             alive 1636 names 46 kinds 18 shannon 23.4 simpson 19.1 commonest 0.11 
+L40-u0             alive 1755 names 34 kinds 18 shannon 20.9 simpson 18.6 commonest 0.09 
+== G u1
+L2-u1 (no kind column: before #755)
+L4-u1 (no kind column: before #755)
+L8-u1 (no kind column: before #755)
+L16-u1             alive 1666 names 41 kinds 14 shannon 16.3 simpson 13.1 commonest 0.11 
+L24-u1             alive 1640 names 45 kinds 13 shannon 20.3 simpson 16.8 commonest 0.08 
+L32-u1             alive 1656 names 33 kinds 15 shannon 18.0 simpson 15.9 commonest 0.09 
+L37-u1             alive 1656 names 43 kinds 15 shannon 24.6 simpson 20.6 commonest 0.07 
+L40-u1             alive 1718 names 52 kinds 16 shannon 22.6 simpson 18.8 commonest 0.08 

@@ -1,0 +1,47 @@
+L8 reading: lines>=2.5% since L4 collective 11 (eff 10.3), u0 9 (eff 12.6), u1 pending; kin kBig 16/13 kEff 18.8/14.5; collective kindsNew 948168 held 143513 common 1711844. u0 kinds read passed 1,700 s (killed): kinds for u0/u1 deferred by the claim's rule.
+L8 u1 lines since L4: 10 (eff 10.1), kin kBig 13 kEff 14.9
+LINE 6, reading 1 (L16 vs L8): lines >= 2.5%: collective 13, u0 13, u1 11 (holds 3 of 3; G 12/6/9); eff 12.3/12.9/10.8; kin kBig 13/18/16 kEff 15.7/20.1/20.2. L16 aMast 1.85M/1.86M/1.89M, meanGen 105k/110k/105k. Leg 17 on x775.
+31 Dec ~09:00: ask-kinds.js fault (#776, engine session): kinds readings off by up to ~0.04% (gains ~0.15%) since #748. This run's only kinds read so far (collective L8) will be read again: ALL kinds readings of this claim are made after leg 68 with the #776 reader (prints 'wrong', must be 0), none mixed.
+#775's page effect (legs 13-16 on x771 vs 17-20 on x775): peak 5517,5969,6312,6676 (+386/leg) vs 6736,6779,7259,6923 (+62/leg); floor +185/leg vs +100/leg; mean ticks 9,417 vs 9,605.
+leg 22: peak 8,229 MB (+1,077), reached at ~1,195 s = the rig's final read (JANK=1), as at G's lost save; mid-leg high ~7.0 GB; floor 4,773.
+LINE 6, reading 2 (L24 vs L16): lines >= 2.5%: collective 13, u0 12, u1 13 (holds 3 of 3; G 12/8/5); eff 12.5/32.4/33.4; kin kBig 15/16/17 kEff 17.2/20.2/21.2. L24 aMast 2.50M/2.64M/2.61M, meanGen 133k/139k/131k. Leg 24 ticks 6,947 (leg 23 6,946: confirmed fall, same host).
+leg 22 midleg high (no final read) 7533
+leg 23 midleg high (no final read) 7047
+leg 24 midleg high (no final read) 7503
+leg 25 midleg high (no final read) 8503
+leg 26: peak 8,419 (mid-leg 8,014), floor 5,390
+LINE 4 FAILED at leg 27 (as registered): page peak 9,193 MB > 9,000; the mid-leg high without the final read was 8,961, so the crossing is at field-rate's final read (union + slots read on a grown page). Floor 5,455. Run continues (reloads whole), as agreed with the engine session.
+leg 28: peak 8,623 (mid-leg 8,457), floor 5,561
+leg 29: peak 8,957 (mid-leg 8,831), floor 5,395
+leg 30: peak 9,004 (over 9,000 at the final read again; mid-leg 8,504), floor 5,576; ticks 6,251
+leg 31: ticks corrected 117,499 -> 7,057 (first sample saw U=2: a universe still booting at minute 1; run775.sh now counts K only from samples with U==3). Peak 9,266 (mid-leg 9,248: the page itself over 9,000 this time), floor 5,586. Restored 3/3.
+LINE 6, reading 3 (L32 vs L24): lines >= 2.5%: collective 8, u0 12, u1 14 (holds 3 of 3; G 7/7/4); eff 64.0/57.3/30.1; kin kBig 19/17/17 kEff 20.3/21.5/19.2. L32 aMast 3.05M/3.26M/3.30M, meanGen 153k/160k/153k. Leg 32 peak 8,792 (mid-leg 8,720), floor 5,990.
+leg 33: peak 8,952 (mid-leg 8,881), floor 5,733
+leg 34: peak 8,855 (mid-leg 8,725), floor 5,471
+leg 35: peak 9,220 (mid-leg 9,074), floor 5,457
+leg 36: peak 9,331 (mid-leg 9,312), floor 5,674
+leg 37: peak 10,346 (mid-leg 10,056), floor 5,715; +1,015 in one leg
+31 Dec ~16:00: engine session shipped #780 (circuit size cap; main f07b9211, engine 3addc9c94602) and suggested stopping this run at 48. NOT taken: by CLAIM.md line 4 failing does not refuse; line 1 is ruled on legs 48-68 vs 8-24, so the run goes to 68 unless the box runs out or a reload is not whole. Pins kept (x775 + #771 pages).
+leg 38: peak 10,150 (mid-leg 9,384), floor 5,840
+leg 39: peak 9,744 (mid-leg 9,637), floor 6,070
+LINE 6, reading 4 (L40 vs L32, registered lines.js): collective 11, u0 10, u1 12 (holds 3 of 3; G 0/10/2). L40 aMast 3.59M/3.83M/3.86M, meanGen 170k/184k/171k. Leg 40 peak 10,685 (mid-leg 9,929), floor 6,375, ticks 6,302.
+L40 lines2.js (#781, SHARE 3, beside the registered reading): collective 17, u0 10, u1 16 (registered lines.js 11/10/12); 469 s for three universes. Leg 41 running.
+leg 41: peak 9,803 (mid-leg 9,683), floor 6,350, ticks 8,097. L16 lines2 beside: 12/11/9 (registered 13/13/11).
+leg 42: peak 10,659 (mid-leg 10,123), floor 6,474. L24 lines2 beside: 11/13/16 (registered 13/12/13).
+leg 43: peak 10,048 (mid-leg 9,856), floor 6,046. L32 lines2 beside: 13/15/16 (registered 8/12/14).
+LINE 6 TABLE (collective/u0/u1), registered lines.js | lines2.js SHARE 3: L16 13/13/11 | 12/11/9; L24 13/12/13 | 11/13/16; L32 8/12/14 | 13/15/16; L40 11/10/12 | 17/10/16.
+leg 44: peak 11,181 (mid-leg 11,131), floor 7,024
+leg 45: peak 11,278 (mid-leg 11,152), floor 6,797
+leg 46: peak 11,385 (mid-leg 11,139), floor 6,885
+leg 47: peak 11,370 (mid-leg 11,244), floor 7,087
+LINE 6, reading 5 (L48 vs L40): registered lines.js 10/15/11 (holds 3 of 3); lines2.js beside 17/13/15. L48 aMast 4.20M/4.42M/4.40M (L40 3.59/3.83/3.86: +0.61/0.59/0.54M), meanGen 189k/207k/190k. Leg 48 peak 10,396 (mid-leg 10,393), floor 7,250, ticks 6,048.
+leg 49: peak 11,742 (mid-leg 10,492; final read), floor 6,770, ticks 5,743
+leg 50: peak 11,369 (mid-leg 11,358), floor 6,945, ticks 6,061. (31 Dec 21:18: engine session started #784, a second field on the shipped engine for the next claim; horizons in ticks as well as legs.)
+leg 51: peak 12,472 (mid-leg 12,357), floor 6,777; ~3 GB headroom on the 16 GB box
+leg 52: peak 11,042 (mid-leg 10,974), floor 6,738, ticks 5,598
+leg 53: peak 10,572 (mid-leg 10,458), floor 6,746, ticks 5,164
+leg 54: peak 11,486 (mid-leg 11,324), floor 7,474, ticks 6,777
+leg 55: peak 11,222 (mid-leg 10,890), floor 7,433, ticks 7,156
+LINE 6, reading 6 (L56 vs L48): registered lines.js 9/9/12 (holds 3 of 3); lines2.js beside 15/11/(u1 at next boundary). L56 aMast 4.69M/4.87M/4.93M (L48 4.20/4.42/4.40: +0.49/0.45/0.53M), meanGen 206k/225k/208k. Leg 56 peak 11,490 (mid-leg 11,256), floor 7,534, ticks 7,155.
+leg 57: peak 11,543 (mid-leg 11,435), floor 7,360. L56 lines2 u1: 14 (so lines2 at L56: 15/11/14). (engine session 23:35: #786 display-only on main, not taken; #788 model: novelty at a fixed size rests on cutting everyone at once; next claim: horizon also from the first cut, tEv.aCut.)
+leg 58: PAGE CRASHED at ~1,104 s (12,729 MB); stored field whole (fpcheck 3/3). RUN STOPPED (see STOPPED.txt).

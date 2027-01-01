@@ -1,0 +1,12 @@
+L8-u0 24 s
+L8-u1 25 s
+L24-u0 37 s
+L24-u1 43 s
+L40-u0 50 s
+L40-u1 56 s
+dump 101 s
+scan L8 u0 R20 19 s
+dump 98 s
+scan L8 u0 R20 19 s
+scan L8 u0 R200 48 s
+scan L8 u1 R200 55 s

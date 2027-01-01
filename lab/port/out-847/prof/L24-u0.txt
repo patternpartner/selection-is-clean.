@@ -1,0 +1,26 @@
+total ms 79082
+ 15.8%  wasm-function[0]:0
+ 13.1%  askChunk:11240
+ 12.5%  taskOpN:11634
+ 12.3%  askEval:11250
+  6.1%  wasm-function[2]:0
+  2.6%  oSzB:11512
+  2.6%  askTrunk:11248
+  2.1%  taskRebuild5:10949
+  2.1%  oSlot:11521
+  1.7%  taskNeighbour:10991
+  1.7%  askPatch:11377
+  1.6%  executeSoloVM0:26960
+  1.5%  (garbage collector):-1
+  1.5%  askRank:11393
+  1.4%  trunk:11346
+  1.2%  vmStep:25922
+  1.2%  askGo:11229
+  1.2%  askRdf:11142
+  1.0%  of:11345
+  1.0%  seen5Add:10940
+  0.9%  wasm-function[1]:0
+  0.9%  askSee:11192
+  0.8%  askLoad0:11401
+  0.8%  askBlock:11218
+  0.8%  askRowSet:11144

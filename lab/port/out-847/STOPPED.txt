@@ -1,0 +1,5 @@
+#847b stopped after leg 58 (1 Jan 2027 ~00:42 UTC), 10 legs short of 68.
+Leg 58's page CRASHED at ~1,104 s at 12,729 MB ("page.waitForTimeout: Page crashed", field-rate.js:213) on the 16 GB box: the box ran out,
+the stop condition agreed with the engine session (31 Dec). The stored field is whole: field-fpcheck after the crash reads 3 snapshots,
+3 fingerprint matches (the last autosaves landed before the crash). Legs 1-57 restored 3/3 at every load, no universe under 1,000.
+Profile kept at /home/user/n847/prof-lastwhole (copy made after the crash, before anything else ran); saves at L2,4,8,16,24,32,40,48,56.
