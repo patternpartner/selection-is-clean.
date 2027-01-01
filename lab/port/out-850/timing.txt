@@ -25,3 +25,4 @@ L20-u0 456 s
 L20-u1 450 s
 readL2 L20 vs L12 70 s
 reading L20 total 1527 s
+read L24 47 s
