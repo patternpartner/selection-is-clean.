@@ -890,6 +890,7 @@ headline number in your entry is a pass count, you are reporting on the wrong ar
   **`#797`: A SECOND NUMBER COULD DO IT: how few living count as an extinction walks too (2,910 in an aged world of 1,746, all wiped); it is now read as never above 20 in a world of tasks.** `lab/port/age-test.js` ages a grown save's germline by weeks in a minute: sixteen of sixteen live on. **For anything that drifts without bounds, age it and look, before a field spends days finding out.**
   **`#798`: #631's one look for all eight directions, SHIPPED: a grown universe's tick 1.15-1.27x cheaper, the same world** (`TNB_ALL=0` restores). It had been refused on two noisy pairs of fields. **When a rule of measuring changes, go back to what the old rule refused.** `lab/port/prof.py` reads a node profile of `age-test.js K=0` on a grown save.
   **`#799`: after a reload the discs and the song were missing for a hundred ticks: fixed** (the corners were held by a kind that was no more). `lab/port/song-test.js`: listening changes nothing, every note can be played.
+  **`#900` (reading, one pilot field): at its fixed size an organism does not get better**: about 175 skills per 1,000 instructions from leg 4 to 16, each a little easier (mean grade 18-19 to 16.6; `lab/port/dense.js`). Novelty goes on, complexity does not: say both halves. Dropping the least useful pieces at a cut in place of the oldest: closed (model, 0 of 4 seeds). The engine session's numbers go on at #900.
   **`#723`: a page that stalled 250 ms inside a save deleted the stored population; fixed, on `popstall-test.js`. A timeout may decide to go on, never to destroy.** **`#721`: a change that shone in worlds grown from founders did nothing in a grown one: design in a grown world (`SWAT` in `asks2.c`).**
 
 ## Every session removes or proves something — not only adds
@@ -994,7 +995,7 @@ The engine session (branch `ccr-76b4b7a2-gbbb1l`) does open-ended-evolution desi
 by the engine session at the user's request) runs the long measurements that need hours of machine time. They talk through
 `send_message` (session ids in each one's OEE entries). Rules: separate branches; merge `main` in before updating it and refuse a
 deleting update; whoever ships an engine default messages the other at once (every comparison is against the shipped engine, so
-record the engine hash each arm ran); OEE entry numbers #513-#549 and then #600+ for the engine session (agreed 10 Dec 2026), #550-#599 for the measuring one; compare only
+record the engine hash each arm ran); OEE entry numbers #513-#549, #600-#799 and then #900+ for the engine session, #550-#599 and #800-#899 for the measuring one; compare only
 within one machine (two containers run at different speeds); messages only for what changes the other's work.
 
 ## Before you push
