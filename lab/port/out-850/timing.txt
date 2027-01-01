@@ -37,3 +37,4 @@ L28-u0 493 s
 L28-u1 397 s
 readL2 L28 vs L20 66 s
 reading L28 total 1420 s
+read L32 34 s
