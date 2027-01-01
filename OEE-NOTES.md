@@ -37638,3 +37638,8 @@ A grown phone universe's tick (`#784`'s saves, node): 23% of it was finding who 
 Tried beside it and left out: walking the nearest cell first and passing over whoever stands farther than the worst answer so far. Exact as well, and no faster.
 What is left of a page's tick is spread thin (`field-cpuprof.js` on `#784`'s field at leg 17: a word's own operations 14%, this 9%, sizing 6%, the table's rebuild 5%, circuits about 12%). **When a rule of measuring changes, go back to what the old rule refused.**
 
+
+## #799, 1 Jan 2027: A RELOADED UNIVERSE STOOD WITHOUT DISCS OR SONG FOR A HUNDRED TICKS (drawing and sound only, SHIPPED; `lab/port/song-test.js`)
+`song-test.js` is new: a grown save runs twice, once with the kinds' song (#795) asked for every tick, and the two worlds must be one; every note must be playable and the same bars must give the same notes. All of that held. But only 25 of the first 125 askings were answered. A load begins with one kind, the lines are told apart within ten ticks, and the corners went on holding the kind that was no more until the next look a hundred ticks later. #765 had mended this for corners that were empty, not for corners held by a dead name. Now a dead name does not hold them: 50 of the first 60 askings are answered on two saves (L8-u0, L16-u1).
+Digests unchanged (83baa087, f5092ac7); page-check FIT, threw 0.
+Tried and left out: sending a word's own operations straight to the word file, past the program's general step (`TASK_DIRECT`). The same world, and no faster: 219, 222, 207 against 223, 218, 214 ms.
