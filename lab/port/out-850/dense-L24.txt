@@ -1,0 +1,3 @@
+{"f":"L24-collective","alive":1645,"len":308971,"longest":362588,"held":55167,"grade":885205,"heldK":178.5,"gradeK":2865,"perSkill":16.05,"keep":400000,"errs":0}
+{"f":"L24-u0","alive":1598,"len":273603,"longest":335790,"held":47874,"grade":775794,"heldK":175,"gradeK":2835,"perSkill":16.2,"keep":400000,"errs":0}
+{"f":"L24-u1","alive":1635,"len":267172,"longest":338371,"held":47027,"grade":749055,"heldK":176,"gradeK":2804,"perSkill":15.93,"keep":400000,"errs":0}

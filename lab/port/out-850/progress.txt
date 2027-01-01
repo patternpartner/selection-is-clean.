@@ -35,3 +35,7 @@ LINE 2 at L20: in an earlier reading coll 45.6% / u0 45.8% / u1 48.2%; came back
 2027-01-01T15:27:26Z leg 23: collective's stored mutation rate 0.0192 -> 0.0436 between legs 22 and 23. Not a renewal by J's reading (the rate was not at zero; #796 renews only at or under zero): a germline mutation. Logged.
 2027-01-01T15:45:15Z NOTE (engine session, #902, circuits alone at 50,000 instructions, 367,000 ticks): never-seen kinds late/early 0.882 / 1.043, seen at an earlier reading 0.02%, grade 1.00; a steady state, not growth. Field B 28 legs, 3/3 every reload, peaks 3,049-3,317 MB over legs 21-28.
 2027-01-01T15:49:04Z CUTS L20->L24: new start ids in every universe (15, 15, 18). ni 16. Reading L24 (lines2 vs L16) running before leg 25.
+READING L24 (1,573 s; wrong 0): aMast coll 2,666,598 / u0 2,195,642 / u1 2,343,604; kindsNew 623,031 / 570,767 / 565,719; eighth 479,365 / 434,005 / 435,861; held 55,075 / 47,971 / 47,042; ni 16. dense u1 15.93 per skill.
+LINE 1 tally L20->L24 per 10k own ticks: coll 274,215, u0 298,302, u1 296,629 (L4-8: 149,836 / 220,025 / 214,886).
+LINE 5 (lines2) L24 vs L16: 11 / 11 / 12 lines >= 2.5%.
+LINE 2 at L24: in an earlier reading 46.3 / 50.8 / 43.0%; came back (earlier, not L20) 45 / 37 / 6,747 (u1 1.19%, the same dip-and-rise shape as u0 at L20: u1's L20 census 594,348 then 565,719 at L24).
