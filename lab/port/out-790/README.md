@@ -1,0 +1,4 @@
+# #790: a creature is drawn in the colour of its kind (drawing only)
+Each creature had a colour of its own and everything was added as light: a crowd came out grey, then white, and the grown field lay under a brown veil. Taken apart one layer at a time (threads, bonds, bodies, bloom off), none of the lines was the cause: bodies added to white, and the veil was the ground (#401), which glows by the depth of what each place holds; in a grown world every place is deep, so every place glowed.
+Now: the colour is the kind's, the one its band has in the river below; the core is laid over, not added; the ground glows only where it is deeper than its own average; threads at 0.6.
+Cost (`field-phase.js`, one grown field, 120 s each): renderArt 0.013 of the loop against 0.016, 327 ticks both. Digests 83baa087 and f5092ac7, unchanged. `ART_KIN=0` (`globalThis.__ART_KIN`) draws as before. `patch.py` needs `k1.html` (kept local); engine.html is the result.
