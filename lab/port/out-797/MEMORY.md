@@ -1,0 +1,4 @@
+# Field B's page memory, a forecast written 11:06 UTC,  1 Jan 2027 at leg 16
+Peaks by leg rose 2,474 (leg 8) to 2,842 MB (leg 15). Looked at u1's saves only for what it holds (`out-766/snap.js`, 30 ticks in, INDEX the #799 engine), nothing of the claim's readings.
+Leg 4 to leg 12: array buffers 204 MB both, heap 87 to 117 MB. Of the 30 MB, 18 are `askKnown`, the skills mastered once and gone from the list, which are not to be asked for again (the save's `ask.pk`: 0.2, 1.3, 4.3, 7.3 MB at legs 2, 4, 8, 12). It is bounded: two generations of 1,048,576 keys, 38 MB a million, so at most about 60 MB a universe more than at leg 12. The saves' other parts level off.
+**Forecast:** leg peaks stay under 3,400 MB to leg 68. Over that in two legs running: something else grows, and it is looked for the same way at the next saved leg.
