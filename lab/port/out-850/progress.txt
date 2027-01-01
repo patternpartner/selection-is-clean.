@@ -25,3 +25,4 @@ LINE 5 (lines2) L16 vs L8: 8 / 8 / 10 lines >= 2.5%.
   LINE 2 collective L16: in an earlier reading 41.3%; held from L12 41.3%; came back (earlier, not L12) 16 = 0.003%
   LINE 2 u0 L16: in an earlier reading 33.1%; held from L12 33.1%; came back (earlier, not L12) 21 = 0.005%
   LINE 2 u1 L16: in an earlier reading 43.3%; held from L12 43.3%; came back (earlier, not L12) 32 = 0.005%
+2027-01-01T12:57:47Z NOTE (engine session, memory CORRECTED): askKnown is the smaller part; at L12 -> L20 (250 ticks after a load) one universe grew ~70 MB, mostly the who-does-what rows and an ask list ~60% longer, as kinds draw apart. Expected to level as kinds do: an expectation, not a bound in the code. Field B leg 20 peak 3,173 / floor 2,067. A's memory line is ruled as registered.
