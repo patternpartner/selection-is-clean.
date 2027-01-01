@@ -1,0 +1,16 @@
+L4-collective 31 {"cycles":8000,"renewed":9,"threw":0,"from":1740,"alive":1600,"low":1481,"ms":272,"mastered":9785,"seen":358570042,"x":0,"errs":0,"genomeKB":50}
+L2-u0 21 {"cycles":8000,"renewed":6,"threw":0,"from":1651,"alive":1747,"low":1458,"ms":205,"mastered":10151,"seen":77990058,"x":0,"errs":0,"genomeKB":957}
+L4-u1 41 {"cycles":8000,"renewed":12,"threw":0,"from":1726,"alive":1792,"low":1493,"ms":283,"mastered":12410,"seen":488026317,"x":0,"errs":0,"genomeKB":59}
+L8-u0 51 {"cycles":8000,"renewed":2,"threw":0,"from":1729,"alive":1612,"low":1516,"ms":332,"mastered":15301,"seen":407036378,"x":0,"errs":0,"genomeKB":67}
+L4-collective 32 {"cycles":8000,"renewed":3,"threw":0,"from":1755,"alive":1723,"low":1547,"ms":181,"mastered":10312,"seen":351016163,"x":0,"errs":0,"genomeKB":58}
+L2-u0 22 {"cycles":8000,"renewed":14,"threw":0,"from":1641,"alive":1715,"low":1478,"ms":198,"mastered":10056,"seen":79000092,"x":0,"errs":0,"genomeKB":335}
+L4-u1 42 {"cycles":8000,"renewed":5,"threw":0,"from":1727,"alive":1599,"low":1480,"ms":217,"mastered":12879,"seen":479177919,"x":0,"errs":0,"genomeKB":81}
+L8-u0 52 {"cycles":8000,"renewed":4,"threw":0,"from":1611,"alive":1727,"low":1557,"ms":196,"mastered":14150,"seen":399322101,"x":0,"errs":0,"genomeKB":39}
+L4-collective 33 {"cycles":8000,"renewed":1,"threw":0,"from":1758,"alive":1763,"low":1474,"ms":153,"mastered":9961,"seen":348353432,"x":0,"errs":0,"genomeKB":42}
+L2-u0 23 {"cycles":8000,"renewed":1,"threw":0,"from":1667,"alive":1755,"low":1505,"ms":159,"mastered":10874,"seen":80468555,"x":0,"errs":0,"genomeKB":168}
+L4-u1 43 {"cycles":8000,"renewed":8,"threw":0,"from":1723,"alive":1689,"low":1481,"ms":193,"mastered":12824,"seen":483187047,"x":0,"errs":0,"genomeKB":48}
+L2-u0 24 {"cycles":8000,"renewed":2,"threw":0,"from":1650,"alive":1691,"low":1504,"ms":167,"mastered":10427,"seen":79988551,"x":0,"errs":0,"genomeKB":43}
+L4-collective 34 {"cycles":8000,"renewed":8,"threw":0,"from":1738,"alive":1721,"low":1529,"ms":223,"mastered":9787,"seen":364946901,"x":0,"errs":0,"genomeKB":45}
+L8-u0 53 {"cycles":8000,"renewed":0,"threw":0,"from":1604,"alive":1611,"low":1451,"ms":282,"mastered":14739,"seen":399966247,"x":0,"errs":0,"genomeKB":217}
+L4-u1 44 {"cycles":8000,"renewed":61,"threw":0,"from":1733,"alive":1766,"low":1490,"ms":193,"mastered":12534,"seen":481980142,"x":0,"errs":0,"genomeKB":371}
+L8-u0 54 {"cycles":8000,"renewed":0,"threw":0,"from":1606,"alive":1657,"low":1592,"ms":209,"mastered":14518,"seen":403244314,"x":0,"errs":0,"genomeKB":52}
