@@ -15,3 +15,7 @@ readL2 L12 vs L4 58 s
 reading L12 total 1193 s
 read L16 36 s
 L16-collective 459 s
+L16-u0 285 s
+L16-u1 477 s
+readL2 L16 vs L8 62 s
+reading L16 total 1361 s

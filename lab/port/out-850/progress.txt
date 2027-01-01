@@ -19,3 +19,9 @@ LINE 2 at L12 AS REGISTERED (in any earlier reading): coll 22.5%, u0 31.4%, u1 3
 LINE 5 (lines2.js, SHARE 3) L12 vs L4: lines >= 2.5% coll 7 / u0 8 / u1 8 (effective 7.52 / 6.86 / 7.75): 3 of 3 over 3 at the first of the registered readings.
 2027-01-01T11:07:11Z NOTE (engine session, memory): field B's page also creeps (2.5 -> 2.8 GB, legs 8-15); one universe's heap 87 -> 117 MB L4 -> L12, 18 of the 30 MB askKnown (ask.pk: skills mastered and dropped), bounded at 2M keys (~80 MB a universe), so ~180 MB a page more and then flat; its forecast for B peaks under 3,400 MB to leg 68 (out-797/MEMORY.md). A's memory line stands as registered.
 2027-01-01T12:08:37Z CUTS L12->L16: new start ids in every universe (14, 15, 14). ni 16. Reading L16 (lines2 vs L8) running before leg 17.
+READING L16 (1,361 s; wrong 0): aMast coll 1,934,847 / u0 1,619,217 / u1 1,672,113; kindsNew 630,642 / 396,236 / 647,274; eighth 483,372 / 301,118 / 496,565; held 58,007 / 46,072 / 55,277; ni 16. dense: 16.02-16.3 per skill (see dense-L16.txt).
+LINE 1 tally L12->L16 per 10k own ticks: coll 272,304, u0 219,085, u1 286,703 (L4-8: 149,836 / 220,025 / 214,886).
+LINE 5 (lines2) L16 vs L8: 8 / 8 / 10 lines >= 2.5%.
+  LINE 2 collective L16: in an earlier reading 41.3%; held from L12 41.3%; came back (earlier, not L12) 16 = 0.003%
+  LINE 2 u0 L16: in an earlier reading 33.1%; held from L12 33.1%; came back (earlier, not L12) 21 = 0.005%
+  LINE 2 u1 L16: in an earlier reading 43.3%; held from L12 43.3%; came back (earlier, not L12) 32 = 0.005%

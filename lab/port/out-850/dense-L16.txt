@@ -1,0 +1,3 @@
+{"f":"L16-collective","alive":1688,"len":323084,"longest":384239,"held":58409,"grade":941900,"heldK":180.8,"gradeK":2915,"perSkill":16.13,"keep":400000,"errs":0}
+{"f":"L16-u0","alive":1607,"len":266458,"longest":336743,"held":46102,"grade":749484,"heldK":173,"gradeK":2813,"perSkill":16.26,"keep":400000,"errs":0}
+{"f":"L16-u1","alive":1598,"len":316864,"longest":392676,"held":55307,"grade":885795,"heldK":174.5,"gradeK":2796,"perSkill":16.02,"keep":400000,"errs":0}
