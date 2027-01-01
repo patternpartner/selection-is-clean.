@@ -8,3 +8,7 @@ CAP=8000 for all arms, SEQ=18 AHEAD=2 TO=600. For each seed the geometric mean o
 - TRANSFER: fresh over carried at least 1.3 in five seeds of six, AND shuffled over carried at least 1.3 in five of six.
 - GROWS: fresh over carried over laws 10-18 greater than over laws 2-9 in five of six.
 What follows: TRANSFER, then a design for the engine is written (a universe that sets its organisms laws of their own making to foresee) and tried in circuits alone. No TRANSFER: closed, nothing built. GROWS decides only what may be said: without it, "what was learned helps", never "they get better and better at learning".
+
+## Ruling, 03:27 UTC, 01 Jan 2027: NO TRANSFER (3 of 6; 5 needed), does not grow (1 of 6)
+Fresh over carried 1.37 1.29 1.23 0.96 2.92 1.62; shuffled over carried 1.6-3.6 in all six. Laws 2-9: 1.88 1.70 1.31 1.62 2.46 1.99, all six above 1.3. Laws 10-18: 1.03 1.01 1.16 0.61 3.40 1.34. What was learned helps for the first eight laws and then mostly stops helping, as the circuits grow to thousands of steps.
+One follow-up, a new experiment (#793): at every new law all circuits are cut to their last KEEP steps at once, as #780 cuts a universe's. Designed on seeds 3-5.
