@@ -1,0 +1,8 @@
+# #908: a function's numbers side by side; the same world, 6-10% cheaper a tick
+The phone world of #907 ran 12,480 ticks in its second leg and 7,601 in its tenth. Not because anything in it got heavier: its creatures came to be paid 127,000 times a tick, from 37,000, and `taskOpN` went from 28 ms of a 161 ms tick to 62 of 247 (`age-test.js K=0`, 600 ticks, saves L2 and L10 of u0).
+A payment touches a dozen numbers of one function, at a random place of a table of 262,144 (a million on a computer), and three more for each of up to four words it was built on. They were a dozen arrays: a cache miss each.
+- One record of 48 bytes a function (`tRec`), as many as the arrays took. The old names are views on it: `tRes[T*6]`, `tCap`, `tE`; `tN[T*12]`, `tResAt`, `tLastPaid`, `tBW`; `tNW[T*24]`, `tGen`; `TASK_SZ[T*48]`, `oC`, `oM`, `tSeen`. Keys stay apart (`tKey[T]`): they are what a search walks.
+- `tGen`: this function is in the current generation of the lifetime set; a payment for it asks the set nothing (two more misses).
+- An output's function was searched for twice; the second search now starts where the first ended.
+`pack.py` made it from the engine before (`python3 pack.py OLD NEW`), `packw.py` the worker. The same digests in six worlds: 83baa087, f5092ac7, 9bc727cb, and 12 inputs, `TASK_IN=4`, `TASK_OPEN=0` against the engine before.
+Time (`time.sh`: both at once from one save, cores swapped): u0 of leg 10, phone settings, 212 ms against 234 (4 of 4 new under every old), collective of leg 10 another 3.6% from the second search; field B's collective of leg 36 with the big table 334 against 355.

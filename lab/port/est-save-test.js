@@ -10,12 +10,12 @@ if(process.env.PHASE){
   const Module=require('module'); const m=new Module('/tmp/est-save-sim.js'); m.filename='/tmp/est-save-sim.js'; m.paths=Module._nodeModulePaths('/tmp');
   m._compile(code+`
 ;globalThis.__run=function(n){ for(let t=1;t<=n;t++){ globalThis.__detMs+=5; try{loop();}catch(e){} } };
-globalThis.__p1=function(S,f){ __run(S); const w={}; oSave(w); const L=[]; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T]>0&&tN[T]>=EST_SAVEMIN)L.push([tKey[T],oM[T],tBW[T],tNW[T]]); }
-  let tracked=0; for(let n=0;n<tSlotN;n++)if(tBW[tSlots[n]]>0)tracked++;
+globalThis.__p1=function(S,f){ __run(S); const w={}; oSave(w); const L=[]; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T*12]>0&&tN[T*12]>=EST_SAVEMIN)L.push([tKey[T],oM[T*48],tBW[T*12],tNW[T*24]]); }
+  let tracked=0; for(let n=0;n<tSlotN;n++)if(tBW[tSlots[n]*12]>0)tracked++;
   require('fs').writeFileSync(f,JSON.stringify({open:w.open,L,tick,est:tEv.est|0,tracked})); };
 globalThis.__p2=function(f){ __run(1); const D=JSON.parse(require('fs').readFileSync(f,'utf8')); const t0=tick; oLoad(D.open);
   const pend=estPend?estPK.length:-1; const w2={}; oSave(w2); const resaved=w2.open.et?atob(w2.open.et).length/12:-1; let ok=0, bad=0, ex=[]; const wNow=Math.floor((tick+estBase)/1000);
-  for(const [k,mm,b,nw] of D.L){ const T=oSlot(k>>>0,mm); if(T<0){ bad++; continue; } const nwOk=(wNow===Math.floor(D.open.eb/1000))?nw:0; if(tBW[T]===b&&tNW[T]===nwOk)ok++; else { bad++; if(ex.length<3)ex.push([k,b,tBW[T],nw,tNW[T]]); } }
+  for(const [k,mm,b,nw] of D.L){ const T=oSlot(k>>>0,mm); if(T<0){ bad++; continue; } const nwOk=(wNow===Math.floor(D.open.eb/1000))?nw:0; if(tBW[T*12]===b&&tNW[T*24]===nwOk)ok++; else { bad++; if(ex.length<3)ex.push([k,b,tBW[T*12],nw,tNW[T*24]]); } }
   return {savedTick:D.tick, loadTick:t0, estBase, absOk:estBase+t0===D.tick, savedTracked:D.tracked, saved:D.L.length, pend, restored:ok, bad, ex, pendLeft:estPend?estPB.filter(x=>x>0).length:-1, resaved}; };`, '/tmp/est-save-sim.js');
   if(process.env.PHASE==='1')globalThis.__p1(S,TMP); else console.log(JSON.stringify(globalThis.__p2(TMP)));
 } else {

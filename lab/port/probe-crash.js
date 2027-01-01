@@ -15,14 +15,14 @@ const code=fs.readFileSync(process.env.INDEX||path.join(ROOT,'engine.html'),'utf
 const Module=require('module'); const m=new Module('/tmp/crash-sim.js'); m.filename='/tmp/crash-sim.js'; m.paths=Module._nodeModulePaths('/tmp');
 m._compile(code+`
 ;globalThis.__C=function(ticks,ROW,out){ const FROM=+(process.env.FROM||0), DIAG=!!process.env.DIAG, PAR=['deathThreshold','lifespanBias','metabolicCost','entropyBaseline','entropyK','vmMaxInstructions','mutationRate','creationCost','simCost']; let lvPrev=null; const lv=()=>(typeof __liveness!=='undefined')?__liveness:{}; let lb=0, lp=0, li=0, ls=0, lpd=0, errs=0, capSum=0;
-  for(let T=0;T<TASK_NF;T++)capSum+=tCap[T];
+  for(let T=0;T<TASK_NF;T++)capSum+=tCap[T*6];
   for(let t=1;t<=ticks;t++){ globalThis.__detMs+=5; try{loop();}catch(e){ if(errs++<3)console.error(String(e&&e.stack||e).slice(0,300)); }
     if(t<FROM?(t%5000):(t%ROW)) continue;
     let alive=0, eSum=0, ageSum=0, grace=0, inp=0, rd=0, outp=0, pred=0, badAmp=0; const lin=new Map();
     for(let i=0;i<N;i++){ if(!palive[i])continue; alive++; eSum+=pE[i]; ageSum+=page[i]; if(!Number.isFinite(amp[i]))badAmp++;
       if(typeof specInGrace==='function'&&specInGrace(pLin[i]))grace++; lin.set(pLin[i],(lin.get(pLin[i])||0)+1);
       const p=pProg[i]||[]; let a=0,b=0,c=0,d=0; for(const x of p){ const o=x[0]; if(o===TASK_OP0)a=1; else if(o===TASK_OP0+3)b=1; else if(o===TASK_OP0+4)c=1; else if(o===155)d=1; } inp+=a; rd+=b; outp+=c; pred+=d; }
-    let big=0; for(const v of lin.values()) if(v>big)big=v; let res=0; for(let T=0;T<TASK_NF;T++)res+=tRes[T];
+    let big=0; for(const v of lin.values()) if(v>big)big=v; let res=0; for(let T=0;T<TASK_NF;T++)res+=tRes[T*6];
     let badField=0, fmax=0; for(let k=0;k<field.length;k++){ const f=field[k]; if(!Number.isFinite(f))badField++; else if(f>fmax)fmax=f; }
     const L=lv(), b=L['repl.birth']|0, pr=L['repl.prey']|0;
     let dmin=9, dmax=-9, dsum=0, dn=0, dover=0, dnull=0; for(let i=0;i<N;i++){ if(!palive[i])continue; const g=pGenome[i]; if(!g){ dnull++; continue; } const d=+g.velocityDamping; if(!Number.isFinite(d))continue; dn++; dsum+=d; if(d<dmin)dmin=d; if(d>dmax)dmax=d; if(d>=1)dover++; }

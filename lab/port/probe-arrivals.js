@@ -21,7 +21,7 @@ m._compile(code+`
   let mx=0, mn=1e9, arr=0, act=new Uint8Array(TASK_NF), aliveSum=0, aliveN=0, lastInc=0, lastSun=0, errs=0, cum=0, lastPrey=0;   /* #366: prey events per block, from the engine's own counter */
   for(let t=1;t<=ticks;t++){ globalThis.__detMs+=5; try{loop();}catch(e){ if(errs++<3)console.error(String(e&&e.stack||e).slice(0,300)); }
     if(t%WIN===0){ let a=0; for(let i=0;i<N;i++) if(palive[i])a++; aliveSum+=a; aliveN++; if(a>mx)mx=a; if(a<mn)mn=a;
-      for(let T=0;T<TASK_NF;T++){ const d=tE[T]-prev[T]; if(d>0){ blk[T]+=d; prev[T]=tE[T]; if(d>=ARRIVE){ act[T]=1; if(first[T]<0){ first[T]=t; arr++; cum++; } } } } }
+      for(let T=0;T<TASK_NF;T++){ const d=tE[T*6]-prev[T]; if(d>0){ blk[T]+=d; prev[T]=tE[T*6]; if(d>=ARRIVE){ act[T]=1; if(first[T]<0){ first[T]=t; arr++; cum++; } } } } }
     if(t%BLOCK===0||t===ticks||Date.now()-t0>wallMs){ let tot=0, H=0, ms=0, na=0; for(let T=0;T<TASK_NF;T++)tot+=blk[T];
       for(let T=0;T<TASK_NF;T++){ const x=blk[T]; if(x>0){ const q=x/tot; H-=q*Math.log(q); ms+=q*TASK_SZ4[T]; } if(act[T])na++; }
       const row={tick:t, arrivals:arr, cumArrived:cum, active:na, expH:+Math.exp(H).toFixed(2), meanSz:+ms.toFixed(3), taskIncome:+(tEv.income-lastInc).toFixed(3), sunIncome:+(tEv.sun-lastSun).toFixed(3), alive:aliveN?Math.round(aliveSum/aliveN):0, maxAlive:mx, minAlive:mn===1e9?0:mn, wallMin:+((Date.now()-t0)/60000).toFixed(1), prey:((typeof __liveness!=='undefined'&&__liveness['repl.prey'])|0)-lastPrey};
