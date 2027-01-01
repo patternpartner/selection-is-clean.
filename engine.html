@@ -22267,8 +22267,11 @@ function checkExtinction(){
      the whole world was wiped to renew it. That was right when nothing could change any more without it. In a world of tasks creatures go on
      changing by their own copying errors, and #784's u1 lost 1,632 living creatures and hours of their skills in one tick to it (#711 and
      #811 had asked why such worlds died). The rate is renewed as before and the living live. PHOENIX_KILL=1 restores. */
-  if(evoDead&&alive>=genome.extinctionThresh&&TASKS_ON&&(__tk('__PHOENIX_KILL',0)|0)===0){ const was=genome.mutationRate; genome.mutationRate=0.01+Math.random()*0.05; recordEvent('renewed',{alive,was:+was.toFixed(4),mut:+genome.mutationRate.toFixed(3)}); fired('phoenix.renewed'); return false; }
-  if((alive<genome.extinctionThresh||evoDead)&&tick>500){
+  /* #797: AND OF THE OTHER NUMBER. How few living count as an extinction is a gene too, and it walks like the rest: aged by weeks (lab/port/age-test.js) it stood at 2,910 in one world of eight, and a full world of 1,746 was called extinct
+     and wiped. Where creatures do tasks it is read as never above 20, the most it was ever meant to be; the gene itself goes where it likes. PHOENIX_KILL=1 restores this too. */
+  const mercy=TASKS_ON&&(__tk('__PHOENIX_KILL',0)|0)===0, few=mercy?Math.min(genome.extinctionThresh,20):genome.extinctionThresh;
+  if(evoDead&&alive>=few&&mercy){ const was=genome.mutationRate; genome.mutationRate=0.01+Math.random()*0.05; recordEvent('renewed',{alive,was:+was.toFixed(4),mut:+genome.mutationRate.toFixed(3)}); fired('phoenix.renewed'); return false; }
+  if((alive<few||evoDead)&&tick>500){
     genome.extinctions++;
     extinctionCount++;
     lastExtinctionTick=genome.totalTicks;
