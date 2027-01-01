@@ -5,3 +5,4 @@ Written 21:18 UTC, 31 Dec 2026, before leg 1.
 **What it is for**: the measuring session is to write the lines of a day claim for a world of fixed size. The same lines are read here. A claim that holds in one field and is refused in the other is refused. If the claim's lines come out differently from what a two-core field can reach (ticks), the horizon here is counted in ticks, not legs.
 **Until those lines are written nothing is read here but legs.txt** (ticks, alive, memory, reloads, threw).
 Pages changed before leg 4 (#786, display only): 388ffe28f1aa c27f0c11c6ad 
+Before leg 12 (01:50 UTC, 1 Jan 2027) sim.worker.js changed (#791: a message finishes a half-done tick; the pinned engine has no such ticks, so nothing changes for it).
