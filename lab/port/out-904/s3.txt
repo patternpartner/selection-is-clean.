@@ -1,0 +1,11 @@
+ahead 2 SEED=3 RULE=110 MODE=0 K=3 R=64 | gen 1000 tells 0.6727 unseen 0.6767 length 1454 steps that matter 6 (then 0.6767)
+ahead 2 SEED=3 RULE=110 MODE=0 K=3 R=64 | gen 2000 tells 0.7810 unseen 0.7830 length 2784 steps that matter 16 (then 0.7830)
+ahead 2 SEED=3 RULE=110 MODE=0 K=3 R=64 | gen 3000 tells 0.7810 unseen 0.7830 length 3972 steps that matter 16 (then 0.7830)
+ahead 2 SEED=3 RULE=110 MODE=0 K=3 R=64 | gen 4000 tells 0.7810 unseen 0.7830 length 5149 steps that matter 16 (then 0.7830)
+ahead 2 SEED=3 RULE=110 MODE=0 K=3 R=64 | gen 5000 tells 0.7810 unseen 0.7830 length 6605 steps that matter 16 (then 0.7830)
+ahead 2 SEED=3 RULE=110 MODE=0 K=3 R=64 | gen 6000 tells 0.7810 unseen 0.7830 length 7797 steps that matter 16 (then 0.7830)
+ahead 2 SEED=3 RULE=110 MODE=0 K=3 R=64 | gen 7000 tells 0.7810 unseen 0.7830 length 9234 steps that matter 16 (then 0.7830)
+ahead 2 SEED=3 RULE=110 MODE=0 K=3 R=64 | gen 8000 tells 0.7810 unseen 0.7830 length 10325 steps that matter 19 (then 0.7830)
+ahead 2 SEED=3 RULE=110 MODE=0 K=3 R=64 | gen 9000 tells 0.7810 unseen 0.7830 length 11645 steps that matter 19 (then 0.7830)
+ahead 2 SEED=3 RULE=110 MODE=0 K=3 R=64 | gen 10000 tells 0.7810 unseen 0.7830 length 12000 steps that matter 19 (then 0.7830)
+0

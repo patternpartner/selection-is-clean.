@@ -271,7 +271,7 @@
       try{ sessionStorage.setItem('fieldLoadedMsg','loaded '+_put+' universes'); }catch(_x){}
     }
   }catch(_x){}
-  var OPT = '(n=\\d+|pool=\\d+|nopool|bgpace=\\d+|layers=\\d+|deeppace=\\d+|turn=\\d+|foundcap=\\d+|world=\\d+|arms=[A-Z_0-9:/|]+|armoff=\\d+|nofound|clean|cleanart|hud|solo|reset|prune|collearn|nocollearn|glow|light|dilate(?:=\\d+)?|relativity|tourney|tourp=\\d+|tourv=\\d|factorial=\\d+|core|face|noface|mind|nomind|mind=\\d+|mindmode=learn|mindmode=frozen|mindmode=uniform|mindmode=draw|notasks)';
+  var OPT = '(n=\\d+|pool=\\d+|nopool|bgpace=\\d+|layers=\\d+|deeppace=\\d+|turn=\\d+|foundcap=\\d+|world=\\d+|mem=\\d+|arms=[A-Z_0-9:/|]+|armoff=\\d+|nofound|clean|cleanart|hud|solo|reset|prune|collearn|nocollearn|glow|light|dilate(?:=\\d+)?|relativity|tourney|tourp=\\d+|tourv=\\d|factorial=\\d+|core|face|noface|mind|nomind|mind=\\d+|mindmode=learn|mindmode=frozen|mindmode=uniform|mindmode=draw|notasks)';
   var isOptions = raw==='' || new RegExp('^'+OPT+'(,'+OPT+')*$').test(raw);
   if(isOptions && /(^|,)reset(,|$)/.test(raw)){
     // #170: every universe has its own slot now, so a reset that only cleared two keys would leave
@@ -381,7 +381,7 @@
   // minutes of actually looking at something that is nothing; it would matter if a cell were left
   // open for hours, and that is the case to watch.
   // #396: every universe gets a world of at least K thousand square pixels whatever its frame's size (universe.html). #world=0: off.
-  var WORLDQ = (function(){ var m=raw.match(/(?:^|,)world=(\d+)/); var v=m?parseInt(m[1],10):920; return v>0?('&world='+v):''; })();   // SHIPPED default 920 (PREREG-world.md: 8 of 8 pairs, median 1.71x by 25 minutes); #world=0 is the old 1:1 world
+  var WORLDQ = (function(){ var m=raw.match(/(?:^|,)world=(\d+)/); var v=m?parseInt(m[1],10):920; var k=raw.match(/(?:^|,)mem=(\d+)/); return (v>0?('&world='+v):'')+(k?('&mem='+k[1]):''); })();   /* #905: #mem=4 gives a phone the larger settings, #mem=2 a computer the small ones (universe.html, devMem) */ // SHIPPED default 920 (PREREG-world.md: 8 of 8 pairs, median 1.71x by 25 minutes); #world=0 is the old 1:1 world
   // #407: ARMS INSIDE ONE FIELD. #arms=TASK_GROUND:1/0 gives each universe ONE value of one engine knob, round robin over every
   // universe the field builds, so a single field is a balanced experiment: same machine, same minutes, 15 universes an arm. Unset: none.
   // Two spellings: #arms=NAME:v1/v2/v3 (one knob, several values) and #arms=A:1|B:0|C:0 (a different knob in each arm; a name the
