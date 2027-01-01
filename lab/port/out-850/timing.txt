@@ -49,3 +49,4 @@ L36-u0 585 s
 L36-u1 348 s
 readL2 L36 vs L28 66 s
 reading L36 total 1685 s
+read L40 38 s
