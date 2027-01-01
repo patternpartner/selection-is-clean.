@@ -39,3 +39,4 @@ READING L24 (1,573 s; wrong 0): aMast coll 2,666,598 / u0 2,195,642 / u1 2,343,6
 LINE 1 tally L20->L24 per 10k own ticks: coll 274,215, u0 298,302, u1 296,629 (L4-8: 149,836 / 220,025 / 214,886).
 LINE 5 (lines2) L24 vs L16: 11 / 11 / 12 lines >= 2.5%.
 LINE 2 at L24: in an earlier reading 46.3 / 50.8 / 43.0%; came back (earlier, not L20) 45 / 37 / 6,747 (u1 1.19%, the same dip-and-rise shape as u0 at L20: u1's L20 census 594,348 then 565,719 at L24).
+  checked: of u1's 6,747 come-back kinds at L24, 6,717 were in L16 (gone at L20, back at L24): a one-reading dip, as u0's at L20.
