@@ -117,6 +117,7 @@ const BRIDGE =
   '__inst.api.tourneySet=function(v){try{if(!v||typeof v!=="object")return null;for(var q=0;q<MECH_DECLARED.length;q++){var nm=MECH_DECLARED[q];if(v[nm]===0||v[nm]===1)mechSet(nm,v[nm]);}return mechState().values;}catch(e){return {err:String(e&&e.message)};}};' +
   // #435: every liveness counter this universe has kept since its boot, read and copied, drawing nothing (field-liveness.js)
   '__inst.api.liveness=function(){try{var o={};if(typeof __liveness!=="undefined")for(var k in __liveness)o[k]=__liveness[k]|0;return {tick:tick,totalTicks:genome.totalTicks|0,c:o};}catch(e){return {err:String(e&&e.message)};}};' +
+  '__inst.api.finish=function(){try{if(typeof loopFinish==="function")loopFinish();}catch(e){}};' +   // #791
   '__inst.api.mindMode=function(m){try{return (typeof mindSetMode==="function")?mindSetMode(m):null;}catch(e){return null;}};' +   // #448
   '__inst.api.seen=function(from,cap){try{if(typeof TASKS_ON==="undefined"||!TASKS_ON||!tSeen)return {off:true,tick:tick};' +
     'var al=0;for(var i=0;i<N;i++)if(palive[i])al++;var b="",in5=(typeof TASK_IN!=="undefined"&&TASK_IN===5);' +
@@ -558,6 +559,9 @@ Universe.prototype.popDrain = async function () {
 Universe.prototype.handle = function (d) {
   const inst = this;
   const api = () => inst.api;
+  // #791: a tick may be standing half done (the engine lets go in the middle of it so that its picture can be shown). Whatever is
+  // asked of the universe is asked between two ticks, as before: the rest of the tick runs now. A pointer moving needs no such care.
+  if (d.type !== 'input' && this.api && this.api.finish) this.api.finish();
 
   if (d.type === 'init') { this.boot(d); return; }
   if (d.type === 'halt') {
