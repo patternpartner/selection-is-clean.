@@ -7,3 +7,9 @@ L8-collective 211 s
 L8-u0 252 s
 L8-u1 274 s
 reading L8 total 804 s
+read L12 36 s
+L12-collective 360 s
+L12-u0 297 s
+L12-u1 401 s
+readL2 L12 vs L4 58 s
+reading L12 total 1193 s
