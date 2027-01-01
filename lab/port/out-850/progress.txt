@@ -51,3 +51,4 @@ READING L32 (wrong 0): aMast coll 3,499,036 / u0 2,837,172 / u1 3,015,702; kinds
 LINE 1 tally L28->L32 per 10k own ticks: coll 249,257, u0 299,673, u1 228,177.
 LINE 5 (lines2) L32 vs L24: 8 / 12 / 11.
 LINE 2 at L32: in an earlier reading 19.2 / 50.7 / 50.4%; came back 84 / 60 / 75 (0.009-0.018%). The collective's share fell from 41% to 19% with its longest circuit at 318,204 (just under 4/5 of 400,000): a cut just before the save dropped most held kinds; its held per creature fell 56,642 -> 46,064.
+2027-01-01T21:19:36Z CUTS L32->L36: new start ids in every universe (14, 15, 14). ni 16. Reading L36 (lines2 vs L28) running before leg 37.
