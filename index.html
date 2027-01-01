@@ -106,6 +106,10 @@
      with no layout reports innerWidth 0 and the engine would size its world to a single pixel — so
      they are given a real cell's dimensions and moved off-screen, not display:none. They draw
      nothing anyway (#dark), so the only thing left off-screen is a canvas nobody writes to. */
+  #loom{position:relative;min-width:0;min-height:0;background:#08090d;overflow:hidden}  #loom canvas{position:absolute;left:0;top:0;width:100%;height:100%}   /* #772 */
+  #grid.open #loom{display:none}
+  /* #786: on a phone the field's line lay across the tops of two universes and their first skills; where a quarter of the screen is free it stands at the head of that, in words that say what is there */
+  #minds.head{position:absolute;left:0;right:0;top:0;max-width:none;box-sizing:border-box;padding:8px 2px 0;background:none;text-align:center;font-size:9px;line-height:1.5;letter-spacing:0;color:#8b95a8}
   #below{position:fixed;left:-20000px;top:0;width:1px;height:1px;overflow:hidden;pointer-events:none}
   #below .deep{position:absolute;top:0}
   /* #201 — A GROWN UNIVERSE IS NOT A LAYER FRAME, and it needs its own class to say so. It was
@@ -507,6 +511,28 @@
     if(isColl) collectiveCell=cell;
   }
   grid.appendChild(frag);
+  /* #772: WHAT A SKILL WAS MADE FROM. A field of three leaves a quarter of the screen empty, and what this work claims is that complicated things come to be made out of simpler ones, which nothing on the screen showed. So the empty place shows one skill an organism has just learnt, large, and
+     under it the two things it was put together from, and what each of those was, four levels down. A picture is the whole function: a square for every case it may meet, laid out alike in all of them, so a place in a parent is the same place in its child. A square is light where the answer is yes; its
+     colour says which parent brought it (one parent's colour, the other's, or pale where neither said yes), and the frame round a parent is the colour it lends. The universes take turns every twenty seconds; a tap asks for the next. */
+  if(cols*Math.ceil(total/cols)>total) (function(){
+    var box=document.createElement('div'), cv=document.createElement('canvas'); box.id='loom'; box.appendChild(cv); grid.appendChild(box); (function(){ var m=document.getElementById('minds'); if(m){ m.className='head'; box.appendChild(m); } })(); var turn=0, busy=false, now=null;
+    function ink(h,s,l){ var a=s*Math.min(l,1-l), f=function(n){ var k=(n+h/30)%12; return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))); }; return [f(0),f(8),f(4)]; }
+    function pop(v){ v-=(v>>>1)&0x55555555; v=(v&0x33333333)+((v>>>2)&0x33333333); return Math.imul((v+(v>>>4))&0x0F0F0F0F,0x01010101)>>>24; }
+    function axes(S){ var W=S[0].t.length, ni=Math.round(Math.log2(W*32)), M=[0x55555555,0x33333333,0x0F0F0F0F,0x00FF00FF,0x0000FFFF], inf=[], k, y, c, g; for(k=0;k<ni;k++)inf.push(0);
+      S.slice(0,3).forEach(function(e,q){ var t=e.t; for(k=0;k<ni;k++){ c=0; if(k<5)for(y=0;y<W;y++)c+=pop((t[y]^(t[y]>>>(1<<k)))&M[k]); else for(y=0,g=1<<(k-5);y<W;y++) if((y&g)===0)c+=pop(t[y]^t[y|g]); inf[k]+=c*(q?0.3:1); } });
+      var by=inf.map(function(_,i){ return i; }).filter(function(i){ return inf[i]>0; }).sort(function(a,b){ return inf[b]-inf[a]||a-b; }); while(by.length<4)for(k=0;k<ni&&by.length<4;k++) if(by.indexOf(k)<0)by.push(k); var m=by.length, nu=(m+1)>>1, nv=m>>1, mk=function(n,o){ var a=new Uint32Array(1<<n); for(var u=0;u<a.length;u++){ var c=u^(u>>1); for(var y=0;y<n;y++) if((c>>(n-1-y))&1)a[u]|=1<<by[2*y+o]; } return a; }; return {U:mk(nu,0),V:mk(nv,1),m:m}; }
+    function pic(S,i,A,hue){ var e=S[i], w=A.U.length, h=A.V.length, c=document.createElement('canvas'); c.width=w; c.height=h; var g=c.getContext('2d'), I=g.createImageData(w,h), D=I.data, t=e.t, a=e.k?S[e.k[0]].t:null, b=e.k?S[e.k[1]].t:null;
+      var L=e.k?[ink(45,0.45,0.90),ink(hue[1],0.78,0.60),ink(hue[2],0.78,0.60),ink(45,0.6,0.95)]:[ink(hue[0],0.35,0.80)], K=e.k?[ink(230,0.35,0.07),ink(hue[1],0.6,0.17),ink(hue[2],0.6,0.17),ink(230,0.30,0.09)]:[ink(230,0.3,0.10)];
+      for(var y=0,o=0;y<h;y++)for(var x=0;x<w;x++,o+=4){ var n=(A.U[x]|A.V[y])>>>0, W=n>>>5, z=n&31, q=a?((a[W]>>>z)&1)+2*((b[W]>>>z)&1):0, p=((t[W]>>>z)&1?L:K)[q]; D[o]=p[0]; D[o+1]=p[1]; D[o+2]=p[2]; D[o+3]=255; } g.putImageData(I,0,0); return c; }
+    function show(T,who){ var r=box.getBoundingClientRect(), dp=Math.min(3,window.devicePixelRatio||1), CW=Math.round(r.width*dp), CH=Math.round(r.height*dp); if(CW<60||CH<60)return; now=[T,who]; var S=T.s, A=axes(S), nw=document.createElement('canvas'); nw.width=CW; nw.height=CH; var X=nw.getContext('2d'); X.fillStyle='#08090d'; X.fillRect(0,0,CW,CH);
+      var gap=5*dp, hd=50*dp, ft=34*dp, side=Math.min(CW-14*dp,(CH-hd-ft-64*dp)/2.0), top=hd+(CH-hd-ft-side*1.875-4*18*dp-14*dp)/2; if(top<hd)top=hd;   /* hd: the field's line stands above; ft: the buttons below */ var P=[], hu=[]; (function lay(i,lv,sl,h){ var z=side/(1<<lv), cw=side/(1<<lv), y=top; for(var q=0;q<lv;q++)y+=side/(1<<q)+18*dp/(q?1.4:1); P.push([i,(CW-side)/2+sl*cw+cw/2,y,z-(lv?gap:0),h,lv]); var d=lv===0?[ (h+150)%360,(h+285)%360 ]:[(h+40)%360,(h+320)%360]; hu[i]=[h,d[0],d[1]]; if(S[i].k){ lay(S[i].k[0],lv+1,sl*2,d[0]); lay(S[i].k[1],lv+1,sl*2+1,d[1]); } })(0,0,0,T.hue);
+      X.lineCap='round'; P.forEach(function(p){ var e=S[p[0]]; if(e.k)e.k.forEach(function(j){ var c=P.find(function(v){ return v[0]===j; }); X.strokeStyle='hsla('+c[4]+',70%,62%,0.75)'; X.lineWidth=1.3*dp; X.beginPath(); X.moveTo(c[1],c[2]); X.bezierCurveTo(c[1],c[2]-7*dp,p[1]+(c[1]-p[1])*0.5,p[2]+p[3]+7*dp,p[1]+(c[1]-p[1])*0.5,p[2]+p[3]); X.stroke(); }); });
+      P.forEach(function(p){ var c=pic(S,p[0],A,hu[p[0]]), z=p[3]; X.imageSmoothingEnabled=c.width>z||c.height>z; X.imageSmoothingQuality='high'; X.drawImage(c,p[1]-z/2,p[2],z,z); X.strokeStyle='hsl('+p[4]+',70%,62%)'; X.lineWidth=(p[5]?1.4:1.8)*dp; X.strokeRect(p[1]-z/2,p[2],z,z); });
+      var low=P.reduce(function(m,p){ return Math.max(m,p[2]+p[3]); },0), fs=Math.max(8.5*dp,Math.min(12*dp,CW/27)); X.font=fs+'px ui-monospace,Menlo,Consolas,monospace'; X.textAlign='center'; X.fillStyle='#aab4c4'; var f=function(n){ return n>=1e4?Math.round(n/1e3)+'k':String(n); }, ly=Math.min(CH-ft-fs*1.6,low+fs*1.7); X.fillText('one skill, and what it is made of',CW/2,ly); X.fillStyle='#7d8799'; X.fillText('made in '+f(T.need||T.n)+' steps from '+A.m+' inputs',CW/2,ly+fs*1.45);   /* #773: the steps that change it, not all that lie behind it. 'Made in', not 'rests on': #782 found most of them can be stood in for by something simpler */
+      var old=document.createElement('canvas'), g=cv.getContext('2d'); old.width=cv.width; old.height=cv.height; if(cv.width>0&&cv.height>0)old.getContext('2d').drawImage(cv,0,0); var same=cv.width===CW&&cv.height===CH; cv.width=CW; cv.height=CH; var t0=0; (function step(t){ if(!t0)t0=t; var a=same?Math.min(1,(t-t0)/900):1; if(a<1){ g.globalAlpha=1; g.drawImage(old,0,0); } g.globalAlpha=a; g.drawImage(nw,0,0); g.globalAlpha=1; if(a<1)requestAnimationFrame(step); })(performance.now()); }
+    function next(){ if(busy||document.hidden)return; var f=cells[turn++%cells.length].firstChild, a=null; try{ a=f.contentWindow&&f.contentWindow.__field; }catch(e){} if(!a||!a.tree)return; busy=true; var w=setTimeout(function(){ busy=false; },15000); a.tree().then(function(T){ clearTimeout(w); busy=false; if(T&&T.s&&T.s.length>2){ box.dataset.shown=(+box.dataset.shown||0)+1; show(T,f.title); } else if(T&&T.err)box.dataset.err=T.err; },function(){ clearTimeout(w); busy=false; }); }
+    box.addEventListener('click',next); window.addEventListener('resize',function(){ if(now)show(now[0],now[1]); }); setTimeout(next,6000); setInterval(function(){ if(!now)next(); },5000); setInterval(next,20000);
+  })();
   var individuals=cells.slice(0, wantCollective?cells.length-1:cells.length);
 
   // ── build the layers underneath ───────────────────────────────────────────────────────────────
@@ -907,6 +933,8 @@
       for(var q=0;q<ms.length;q++){ var st=ms[q]; if(!st)continue; if(st.ask)kd+=+st.ask[3]||0; fn+=+st.fn||0; if(st.nin){ if(st.nin<lo)lo=st.nin; if(st.nin>hi)hi=st.nin; } if(st.ask){ an++; ah+=+st.ask[0]||0; au+=+st.ask[1]||0; if(st.ask[2]>ai)ai=st.ask[2]; } var m=(st.mind&&st.mind.mode!=='off')?st.mind:null; if(!m)continue; n++; if(m.mode==='learn')nl++; seen+=+m.seen||0; wrote+=+m.uses||0;
         if(m.born){ b0+=+m.born[0]||0; b1+=+m.born[1]||0; } if(m.kids){ k0+=+m.kids[0]||0; k1+=+m.kids[1]||0; } }
       var found=fn?('<b>'+k(fn)+'</b> functions found'+(hi?' · inputs <b>'+(lo===hi?lo:lo+'\u2013'+hi)+'</b>':'')):''; if(an&&au>0)found+=(found?' · ':'')+'an organism does <b>'+k(Math.round(ah/an))+'</b> things, <b>'+k(au)+'</b> different in all, on up to <b>'+ai+'</b> inputs'+(kd?', in <b>'+kd+'</b> kinds':'');
+      if(el.className==='head'&&!(an&&au>0)){ el.innerHTML='<b>'+k(fn)+'</b> functions found'; el.style.display=fn?'block':'none'; return; }
+      if(el.className==='head'&&an&&au>0){ el.innerHTML='<b>'+k(fn)+'</b> functions found<br>each does <b>'+k(Math.round(ah/an))+'</b> things, together <b>'+k(au)+'</b><br><b>'+kd+'</b> kinds of organism'+(nl?', <b>'+nl+'</b> mind'+(nl===1?'':'s')+' learning':''); el.style.display='block'; return; }   /* #786: a drawn mind learns nothing and is not news */
       if(!n){ if(found){ el.innerHTML=found; el.style.display='block'; } else el.style.display='none'; return; }
       var sc=(b0>=50&&b1>=20&&k0>0)?(k1/b1)/(k0/b0):null;
       // #431: under TASKS a mind draws its writes and does not learn, and the line says so
@@ -921,10 +949,10 @@
   (function(){
     var lb=document.getElementById('fload'), nb=document.getElementById('fnew'), fi=document.getElementById('floadfile');
     if(!lb||!nb||!fi)return;
-    var place=function(){ var x=8+harvestEl.offsetWidth+6; lb.style.left=x+'px'; nb.style.left=(x+lb.offsetWidth+6)+'px'; };
+    var place=function(){ var lm=document.getElementById('loom'), x0=8; if(lm){ var q=lm.getBoundingClientRect(), wd=harvestEl.offsetWidth+lb.offsetWidth+nb.offsetWidth+12; if(q.width>wd)x0=Math.round(q.left+(q.width-wd)/2); }   /* #786: where a quarter is free they stand at its foot and not on a universe's river */ harvestEl.style.left=x0+'px'; var x=x0+harvestEl.offsetWidth+6; lb.style.left=x+'px'; nb.style.left=(x+lb.offsetWidth+6)+'px'; };
     lb.style.display='block'; nb.style.display='block';
     if(total<=1){ harvestEl.style.display='none'; }
-    place(); setTimeout(place,300);
+    place(); setTimeout(place,300); window.addEventListener('resize',place);
     try{ var _msg=sessionStorage.getItem('fieldLoadedMsg'); if(_msg){ sessionStorage.removeItem('fieldLoadedMsg'); lb.textContent=_msg; setTimeout(function(){ lb.textContent='load'; place(); },6000); place(); } }catch(e){}
     lb.addEventListener('click',function(e){ e.stopPropagation(); fi.value=''; fi.click(); });
     fi.addEventListener('change',function(){

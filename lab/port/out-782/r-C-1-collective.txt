@@ -1,0 +1,3 @@
+{"f":"C-1-collective.json","skills":48,"reach a start word":32}
+newest 24 skills | behind 15725 | after one pass 10939 | left 566 (257-767) most 9279
+even 24 skills | behind 3383 | after one pass 58 | left 23 (10-35) most 670

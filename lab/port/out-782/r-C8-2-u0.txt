@@ -1,0 +1,3 @@
+{"f":"C8-2-u0.json","skills":48,"reach a start word":31}
+newest 24 skills | behind 23151 | after one pass 21994 | left 184 (125-387) most 647
+even 24 skills | behind 3640 | after one pass 125 | left 47 (28-78) most 341

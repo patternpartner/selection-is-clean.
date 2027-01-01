@@ -1,0 +1,1 @@
+cd /home/user/selection-is-clean./lab/port/out-782; i=0; for n in 16 64 256; do (timeout 1650 taskset -c $i ../bench/bench-deep-w$n PAY=0 NI=64 SEED=3 TH=20 CAP=60000 GENS=3000 REP=300 > j-w$n.txt) & i=$((i+1)); done; (timeout 1650 taskset -c 3 ../bench/bench-deep-r64 PAY=0 NI=64 SEED=3 TH=20 CAP=60000 GENS=3000 REP=300 > j-r64.txt) & wait; date -u

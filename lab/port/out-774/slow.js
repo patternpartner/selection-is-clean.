@@ -1,0 +1,2 @@
+// #774 (design): MEMORY WITH MANY TIME SCALES. A new instruction writes word r with chance in proportion to 2^(-r*SLOW/15): word 0 most, word 15 least (SLOW=10: a thousand times less). Reads stay even. PATCH for ask-sim.js
+{ const S=+(process_.env.SLOW||0); if(S>0){ const c=[]; let t=0; for(let r=0;r<16;r++){ t+=Math.pow(2,-r*S/15); c.push(t); } const was=aIns; aIns=function(){ const x=was(), y=aR()*t; let r=0; while(r<15&&y>=c[r])r++; return (x&~0xF0)|(r<<4); }; } }

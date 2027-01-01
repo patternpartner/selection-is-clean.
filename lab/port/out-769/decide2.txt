@@ -1,0 +1,28 @@
+highest, floor by leg 3-9:
+ A [(3135, 2079), (3414, 2126), (3553, 2323), (3749, 2384), (3656, 2421), (3983, 2482), (3918, 2481)] 
+ B [(2955, 1834), (2838, 1954), (2878, 1961), (2893, 1875), (3067, 2035), (2911, 1884), (2946, 1894)]
+A leg 4 ticks 5421 low or not restored []
+A leg 5 ticks 5346 low or not restored []
+A leg 6 ticks 4951 low or not restored []
+A leg 7 ticks 4582 low or not restored []
+A leg 8 ticks 5232 low or not restored []
+A leg 9 ticks 4969 low or not restored []
+B leg 4 ticks 5594 low or not restored []
+B leg 5 ticks 5324 low or not restored []
+B leg 6 ticks 5263 low or not restored []
+B leg 7 ticks 4956 low or not restored []
+B leg 8 ticks 5442 low or not restored []
+B leg 9 ticks 5524 low or not restored []
+collective A mastered over legs 4-9 203984 grade 17.05 asks listed 723977
+collective B mastered over legs 4-9 207798 grade 17.27 asks listed 432117
+u0 A mastered over legs 4-9 225829 grade 16.64 asks listed 812704
+u0 B mastered over legs 4-9 229270 grade 16.98 asks listed 386513
+u1 A mastered over legs 4-9 452119 grade 16.78 asks listed 1496219
+u1 B mastered over legs 4-9 425575 grade 17.0 asks listed 281041
+line a mean floor legs 7-9          0.787 needs <= 0.75  FAILS
+line b mean highest legs 7-9        0.772 needs <= 0.85  holds
+line c B's floor leg 9 over leg 4   0.969 needs <= 1.15  holds
+line d newly mastered               0.978 needs >= 0.90  holds
+line d their grade                  1.015 needs >= 0.95  holds
+line e ticks                        1.053 needs >= 0.95  holds
+line f nothing thrown True (low or not restored: see the legs)

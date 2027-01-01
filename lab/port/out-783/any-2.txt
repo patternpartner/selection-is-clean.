@@ -1,0 +1,24 @@
+line 0 tenth 1: takes a tick 22.196, a life 41, kinds 9.8 (12 of 2%), gates 171, used 30
+line 0 tenth 2: takes a tick 15.938, a life 56, kinds 16.2 (10 of 2%), gates 261, used 43
+line 0 tenth 3: takes a tick 12.992, a life 69, kinds 23.1 (14 of 2%), gates 298, used 41
+line 0 tenth 4: takes a tick 17.333, a life 52, kinds 18.1 (11 of 2%), gates 298, used 43
+line 0 tenth 5: takes a tick 19.638, a life 46, kinds 17.1 (13 of 2%), gates 297, used 40
+line 0 tenth 6: takes a tick 20.144, a life 45, kinds 20.2 (15 of 2%), gates 298, used 42
+line 0 tenth 7: takes a tick 20.339, a life 44, kinds 16.5 (12 of 2%), gates 298, used 45
+line 0 tenth 8: takes a tick 19.337, a life 47, kinds 9.5 (7 of 2%), gates 298, used 48
+line 0 tenth 9: takes a tick 19.014, a life 47, kinds 19.3 (14 of 2%), gates 297, used 40
+line 0 tenth 10: takes a tick 19.528, a life 46, kinds 20.7 (16 of 2%), gates 297, used 36
+line 1 tenth 1: takes a tick 17.454, a life 52, kinds 12.3 (8 of 2%), gates 154, used 28
+line 1 tenth 2: takes a tick 14.410, a life 62, kinds 16.4 (12 of 2%), gates 280, used 42
+line 1 tenth 3: takes a tick 14.491, a life 62, kinds 20.0 (13 of 2%), gates 297, used 44
+line 1 tenth 4: takes a tick 14.516, a life 62, kinds 18.1 (15 of 2%), gates 298, used 40
+line 1 tenth 5: takes a tick 14.472, a life 62, kinds 12.4 (13 of 2%), gates 298, used 46
+line 1 tenth 6: takes a tick 14.500, a life 62, kinds 20.7 (15 of 2%), gates 298, used 34
+line 1 tenth 7: takes a tick 14.202, a life 63, kinds 9.7 (9 of 2%), gates 298, used 40
+line 1 tenth 8: takes a tick 14.322, a life 63, kinds 18.1 (12 of 2%), gates 297, used 40
+line 1 tenth 9: takes a tick 14.420, a life 62, kinds 12.5 (9 of 2%), gates 298, used 39
+line 1 tenth 10: takes a tick 14.488, a life 62, kinds 24.8 (17 of 2%), gates 298, used 48
+the last against each earlier tenth: 1.41 1.15 1.04 1.00 0.99 0.87 0.95 0.98 1.03
+each against the tenth before it: 1.20 1.11 1.01 1.01 1.13 0.95 0.92 0.97 0.98
+each tenth against the strangers' middle one: 0.76 0.90 1.05 1.07 1.07 1.20 1.15 1.08 1.09 1.07
+strangers' each against line 0's middle one: 0.93 1.01 0.94 0.88 0.92 0.97 0.90 1.00 0.94 0.99

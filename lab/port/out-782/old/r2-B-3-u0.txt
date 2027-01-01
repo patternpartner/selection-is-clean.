@@ -1,0 +1,3 @@
+{"f":"B-3-u0.json","skills":32,"reach a start word":32}
+newest 16 skills | behind 37972 | after one pass 3609 | left 1357 (961-1517) most 1764
+even 16 skills | behind 8069 | after one pass 2413 | left 84 (37-712) most 3055
