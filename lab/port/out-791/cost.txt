@@ -1,0 +1,4 @@
+base.1 K 1241 over 360 60 by universe {'u0': 293, 'u1': 694, 'collective': 254} alive [1755, 1706, 1622] threw 0
+f2.1 K 1321 over 360 60 by universe {'u0': 426, 'u1': 646, 'collective': 249} alive [1695, 1708, 1617] threw 0
+f2.2 K 1329 over 360 60 by universe {'u0': 430, 'u1': 648, 'collective': 251} alive [1672, 1697, 1599] threw 0
+base.2 K 1283 over 360 60 by universe {'u0': 253, 'u1': 728, 'collective': 302} alive [1738, 1739, 1707] threw 0

@@ -1182,7 +1182,7 @@ function handleNetworkMessage(raw){
 }
 try{
   bc=new BroadcastChannel(NETWORK_CHANNEL);
-  bc.onmessage=function(ev){handleNetworkMessage(ev.data)};
+  bc.onmessage=function(ev){ if(__tickG!==null){ __bcQ.push(ev.data); return; } handleNetworkMessage(ev.data); };   /* #791: what comes in the middle of a tick is heard at its end, as it always was */
   networkSend('hello');
 }catch(e){console.log('BroadcastChannel unavailable:',e.message);}
 
@@ -26987,8 +26987,9 @@ function replRankPass(){ const n=replReq.length; if(n===0)return; if(N>=CAP){ re
   for(let q=0;q<m;q++){ if(N>=CAP)break; const i=rOrd[q]; if(!palive[i]||pE[i]<birthPrice())continue; const g0=genome; genome=pGenome[i]||genome; if(ASK_ON){ if(ASK_RG>1&&askCut!==null)askDonG=askRgAt(px[i],py[i]); askDon=askPick(m0); } const n0=ASK_ON?__askB:0; try{ replBirth(i); }finally{ genome=g0; askDon=-1; askDonG=-1; } if(ASK_ON&&__askB>n0)askNb+=__askB-n0; } if(ASK_ON&&askNb>0){ const b=askNb; askNb=0; askTeach(b,m0); }
   replReq.length=0; }
 function executeSoloVM(){ try{ executeSoloVM0(); }finally{ if(REPL_RANK)replRankPass(); } }
-function executeSoloVM0(){
-  for(let i=0;i<N;i++){
+function executeSoloVM0(from,until){   /* #791: from creature `from` on, and with until>0 no later than that moment; returns where it stopped */
+  for(let i=from|0;i<N;i++){
+    if(until>0&&(i&7)===0&&i>from&&performance.now()>=until)return i;
     if(!palive[i])continue;
     if(__STIME&&!particleActive(i)){ __tickSkips++; continue; }   // #192: between beats, a particle does not run its program alone either
     const _selfG=genome;genome=pGenome[i]||genome; try{ // UNLOCKED #9 FULL + FIX (review): install the lineage's FULL genome BEFORE sizing the solo VM — otherwise nInst/soloInfluence used the global baseline, so a lineage that evolved its own vmMaxInstructions / vmInfluence / ruleScale never ran solo under its own parameters
@@ -27046,6 +27047,7 @@ function executeSoloVM0(){
                                           // the same honesty op227/op231 already use in solo context.
     }finally{genome=_selfG;}
   }
+  return N;
 }
 
 // #386: PER-TICK CACHE OF TWO PER-CREATURE READS the pair loop below made once per CANDIDATE PAIR: reachOf(j) and
@@ -27560,7 +27562,7 @@ function askDrawG(G){ const P=askPic[G]; if(P.at<0||tick-P.at>=100||tick<P.at){ 
       const col=['rgba(120,200,170,0.75)','rgba(120,160,235,0.75)','rgba(150,130,190,0.5)','rgba(150,110,80,0.5)']; for(let o=0;o<4;o++){ g.fillStyle=col[o]; g.beginPath(); for(let c=0;c<M;c++){ let m=-1; for(let y=0;y<4;y++) if(kind[c*4+y]>0&&(m<0||kind[c*4+y]>kind[c*4+m]))m=y; if(m===o){ const a=xy(c); g.moveTo(a[0]+u*0.26,a[1]); g.arc(a[0],a[1],u*0.26,0,6.283); } } g.fill(); }
       if(S===1){ g.fillStyle='rgba(255,205,120,0.95)'; g.beginPath(); for(let c=0;c<M;c++) if(hits[c]>0){ const a=xy(c); g.moveTo(a[0]+u*0.42,a[1]); g.arc(a[0],a[1],u*0.42,0,6.283); } g.fill(); }
       else for(let c=0;c<M;c++) if(hits[c]>0){ const a=xy(c), m=wide[c]/hits[c]/askNI, rr=u*Math.min(0.95,0.25+0.9*Math.sqrt(hits[c]/S)); g.fillStyle='hsla('+Math.round(200-165*Math.pow(m,1.5))+',85%,'+Math.round(48+24*m)+'%,0.92)'; g.beginPath(); g.arc(a[0],a[1],rr,0,6.283); g.fill(); } } } }
-  if(P.c!==null&&P.c.width>0){ X.globalCompositeOperation='source-over'; X.globalAlpha=P.v?0.88:0.6; const m=Math.min(W,H)*0.015; if(ASK_KIN){ const wide=W>=H, y=(G>>1)+0.5, a=(wide?W:H*0.94)/4*y, far=(G&1)===1, w=P.c.width; const x0=wide?a-w/2:far?W-w-m:m, y0=wide?(far?H-w-H*0.06:H*0.1):H*0.03+a-w/2; X.drawImage(P.c,x0,y0); const u=kdHu.get(P.id); if(u!==undefined){ X.globalAlpha=0.95; X.strokeStyle=kdCol(P.id,u); X.lineWidth=Math.max(1.5,w*0.022); X.beginPath(); X.arc(x0+w/2,y0+w/2,w/2+X.lineWidth*0.4,0,6.2832); X.stroke(); } } else X.drawImage(P.c,ASK_RG>1&&G<2?m:W-P.c.width-m,ASK_RG>1&&(G&1)?H-P.c.height-H*0.06:H*0.125); X.globalAlpha=1; } }
+  if(P.c!==null&&P.c.width>0){ X.globalCompositeOperation='source-over'; X.globalAlpha=P.v?0.88:0.6; const m=Math.min(W,H)*0.015; if(ASK_KIN){ const wide=W>=H, y=(G>>1)+0.5, a=(wide?W:H*0.94)/4*y, far=(G&1)===1, w=P.c.width; const x0=wide?a-w/2:far?W-w-m:m, y0=wide?(far?H-w-H*0.06:H*0.1):H*0.03+a-w/2; X.drawImage(P.c,x0,y0); P.x=x0+w/2; P.y=y0+w/2; P.w=w*0.53; const u=kdHu.get(P.id); if(u!==undefined){ X.globalAlpha=0.95; X.strokeStyle=kdCol(P.id,u); X.lineWidth=Math.max(1.5,w*0.022); X.beginPath(); X.arc(x0+w/2,y0+w/2,w/2+X.lineWidth*0.4,0,6.2832); X.stroke(); } } else X.drawImage(P.c,ASK_RG>1&&G<2?m:W-P.c.width-m,ASK_RG>1&&(G&1)?H-P.c.height-H*0.06:H*0.125); X.globalAlpha=1; } }
 // #708 - THE PICTURE FRAMES THE CREATURES. A third of the phone's universes come to live on one to three per cent of their ground, 1,700
 // creatures inside a square of 40 units, and the picture of the most inventive world was a white dot. The view now closes in on the box
 // that holds 84% of the living, slowly, when they fill less than about two thirds of it either way; a spread world is drawn as before.
@@ -28627,7 +28629,27 @@ function axisStats(d){ if(d<0||d>=DIMS)d=DIMS-1; const B=4; const cnt=new Int32A
   return {d, ent:+ent.toFixed(3), Vtot:+Vtot.toFixed(4), R:+R.toFixed(3), lineages:lsum.size, n:gn}; }
 
 const FIELD_UPD=(()=>{ const v=__tk('__FIELD_UPD',2)|0; return v===0||v===1?v:2; })(); let __fieldUpdN=0;
-function loop(){
+/* #791: WORDS ON THEIR WAY. A grown universe ticks once or twice a second and is drawn every fourth tick, so what a viewer had was a still. Creatures hardly move (0.4 of a unit a tick); what moves is what they say: novelty here is creatures hearing each other (#673).
+   So a spark runs down every thread from who said it to who heard it, in the thread's colour, several times a second, WHILE the universe works. A worker's picture is shown only when the worker lets go, so the long pass over the creatures' own programs lets go between two creatures (flowGap ms apart) and goes on.
+   Only where creatures carry circuits (the phone's universes and three of the cube's): a kept picture is 3.7 MB. The world is the one it would have been: nothing else of this universe runs in between (a message finishes the tick first: loopFinish; the wire is kept for its end), and where nothing is drawn (node, a dark universe, a hidden page) a tick is never cut. ART_FLOW=0: as before */
+const ART_FLOW=(__tk('__ART_FLOW',1)|0)!==0; let __tickG=null, __sliceOff=false, flowGap=70, flowB=null, flowN=0, flowL=null, flowCost=3; const __bcQ=[];
+function flowWanted(){ return ART_FLOW&&!__sliceOff&&flowN>0&&flowB!==null&&!DARK&&tabVisible&&TURBO===1&&soloMs>150&&!__schedHalted()&&!(typeof __inst!=='undefined'&&__inst&&__inst.ph); }
+/* after a whole picture: keep it, and where each thread runs in it; a thread under a disc or the river is left out */
+function flowSnap(){ if(!ART_FLOW||!ASK_ON||soloMs<=150){ flowN=0; return; } if(flowB===null||flowB.width!==c.width||flowB.height!==c.height)flowB=__artCanvas(c.width,c.height); const g=flowB.getContext('2d'); g.globalCompositeOperation='copy'; g.drawImage(c,0,0);
+  if(flowL===null)flowL=new Float32Array(CAP*5); let n=0; const D=ASK_ON?askPic.filter(P=>P.w>0&&P.c!==null):[], foot=ASK_ON&&ASK_KIN?H*0.94:H, v=__vz, vx=v===1?0:__vx, vy=v===1?0:__vy, hid=(x,y)=>{ if(y>foot)return true; for(const P of D){ const dx=x-P.x, dy=y-P.y; if(dx*dx+dy*dy<P.w*P.w)return true; } return false; };
+  for(let i=0;i<N;i++){ if(!palive[i]||tRE[i]!==tEpoch)continue; const ax=(tRx[i]-vx)*v, ay=(tRy[i]-vy)*v, bx=(px[i]-vx)*v, by=(py[i]-vy)*v, ex=ax-bx, ey=ay-by, d=Math.sqrt(ex*ex+ey*ey); if(d<4||d>CELL*2*v||hid(ax,ay)||hid(bx,by))continue; const T=tRT[i], o=n*5; flowL[o]=ax; flowL[o+1]=ay; flowL[o+2]=bx; flowL[o+3]=by; flowL[o+4]=T>=0?((Math.imul(T,2654435761)>>>0)%24):24; n++; } flowN=n; }
+function flowDraw(){ const t0=performance.now(); X.globalCompositeOperation='copy'; X.globalAlpha=1; X.drawImage(flowB,0,0); X.globalCompositeOperation='lighter'; const go=t0*0.05, z=1.5;
+  for(let b=0;b<=24;b++){ let any=false; X.beginPath(); for(let k=0;k<flowN;k++){ const o=k*5; if(flowL[o+4]!==b)continue; const x0=flowL[o], y0=flowL[o+1], ex=flowL[o+2]-x0, ey=flowL[o+3]-y0, d=Math.sqrt(ex*ex+ey*ey), at=(go+k*61.8)%(d+90); if(at>d+6)continue;
+      for(let q=0;q<3;q++){ const f=(at-q*3)/d; if(f<0||f>1)continue; const w=z-q*0.4; X.rect(x0+ex*f-w,y0+ey*f-w,2*w,2*w); } any=true; } if(any){ X.fillStyle=b<24?'hsla('+(b*15)+',90%,72%,0.85)':'rgba(190,190,190,0.5)'; X.fill(); } }
+  X.globalCompositeOperation='source-over'; flowCost+=(performance.now()-t0-flowCost)*0.1; flowGap=Math.max(70,flowCost*14); }
+function flowBack(){ if(flowN>0&&flowB!==null&&flowB.width===c.width&&flowB.height===c.height){ X.globalCompositeOperation='copy'; X.globalAlpha=1; X.drawImage(flowB,0,0); X.globalCompositeOperation='source-over'; } }
+function loop(){ if(__tickG!==null){ loopFinish(); return; } const g=loopG(); if(g.next().done)return; __tickG=g; __schedKeep(setTimeout(__tickStep,0),false); }
+function __tickStep(){ const g=__tickG; if(g===null)return; if(g.next().done)__tickEnd(); else __schedKeep(setTimeout(__tickStep,0),false); }
+function __tickEnd(){ __tickG=null; while(__bcQ.length>0)handleNetworkMessage(__bcQ.shift()); }
+/* the rest of a tick at once: for whoever needs the universe between two ticks */
+function loopFinish(){ const g=__tickG; if(g===null)return; __sliceOff=true; try{ while(!g.next().done); }finally{ __sliceOff=false; __tickEnd(); } }
+let soloMs=0;
+function* loopG(){
   if(__schedHalted())return;  // #240: paced/watchdog timers can outlive a single __schedTimer cancel
   if(!__lawDefaults)lawDefaultsSnap();   // #227: no save was restored -> the declarations are the defaults
   lastLoopTime=performance.now();
@@ -28828,7 +28850,7 @@ function loop(){
   gravity();
   if(TASKS_ON)taskTick();   // #350: the epoch's inputs, and the pools regrow
   if(TASKS_ON&&TASK_TRICKLE>0&&tick%TASK_TRICKLE===0&&N<CAP){ const e=Math.random()*4|0; let x,y; if(e===0){x=-5;y=Math.random()*H}else if(e===1){x=W+5;y=Math.random()*H}else if(e===2){x=Math.random()*W;y=-5}else{x=Math.random()*W;y=H+5} addParticle(x,y,randomTendency(),false); fired('task.trickle'); }   // #361: TASK_TRICKLE
-  executeSoloVM();
+  if(!flowWanted()){ const t0=performance.now(); executeSoloVM(); soloMs=performance.now()-t0; } else { let at=0, t1=performance.now(), ms=0; try{ while((at=executeSoloVM0(at,__sliceOff?0:t1+flowGap))<N){ ms+=performance.now()-t1; flowDraw(); lastLoopTime=performance.now(); yield; t1=performance.now(); } soloMs=ms+performance.now()-t1; }finally{ if(REPL_RANK)replRankPass(); } }
 
   networkBroadcast();
   networkReceive();
@@ -31161,7 +31183,7 @@ function loop(){
   // world nobody is watching. That is what the layers underneath are made of.
   // The sim is byte-identical either way; only the canvas goes unused.
   if(!DARK&&tabVisible&&__turboLeft===0&&tick%renderEvery===0){
-    if(__artWanted()){ try{ renderArt(); }catch(e){ __artBroken=true; render(); } } else render();
+    if(__artWanted()){ try{ flowBack(); renderArt(); flowSnap(); }catch(e){ __artBroken=true; render(); } } else render();
     if(!__cleanArt())renderDashboard();   // #144: cleanart means the art, not the art plus the readouts
   }
   replenish();

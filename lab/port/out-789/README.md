@@ -16,3 +16,5 @@ The ladder on seeds 2, 3, 4: HS=1 WD=31 STR=1 FLIP=0 LAD=.9 AHEAD=1 GENS=10000 C
 Steps that matter, readings 9-10 over 4-5: seed 2 309 / 254 = 1.22; seed 3 307 / 138 = 2.22; seed 4 387 / 311 = 1.25. None reached 400. Not a slope (1.5 and 400 on all three), not a level (under 1.2 on two): **between, nothing is built.** Seed 1's 440 was the best of four.
 Within a rung depth bends; a new rung lifts it; each rung takes longer than the last (the fifth was not finished on any seed in 10,000 generations).
 I thought the dead steps were the brake (9,600 in a program, 320 that matter) and had copies leave them out: seed 1, 6,000 generations, 440 steps as it was, 180 with one copy in fifty cleared, 86 with every copy cleared. Refuted: unread steps are what new answers are made from (one seed; #788 says the same of another model).
+
+Longer runs: not made. The rule asked for them before anything is built, but whichever way they came out nothing would be built: the reason is the table of sixteen inputs, not the slope. A run whose every outcome leads to one decision is not run.
