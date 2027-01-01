@@ -1359,7 +1359,7 @@ const LIVENESS_DECLARED=[
   // Refused reading zero is a world that has made children free; paid reading zero is one that has
   // stopped having them. Both are reachable now that the four constants are laws.
   'mind.see','mind.propose','mind.train',   // #296: the mind in the real engine (off unless MIND / #mind)
-  'repl.birth','repl.prey','repl.gift','repl.scavenge','repl.atomNew','repl.atomStep','repl.sex','repl.headRestored','task.trickle','birth.paid','birth.refused','birth.rationed','birth.unprovisioned',   // RATION: refused by the fair lottery, before the pool is read
+  'phoenix.renewed','repl.birth','repl.prey','repl.gift','repl.scavenge','repl.atomNew','repl.atomStep','repl.sex','repl.headRestored','task.trickle','birth.paid','birth.refused','birth.rationed','birth.unprovisioned',   // RATION: refused by the fair lottery, before the pool is read
   // #212: clusterGenomes was the one carry-forward store that never let go -- ~1,000 entries against
   // 6-11 live clusters, and a measured working set exactly one detection cycle deep. This fires when
   // an entry ages past the horizon. Reading zero on a long run means either the horizon never binds
@@ -22263,6 +22263,11 @@ function checkExtinction(){
   // longer change. Treat that as a death that triggers rebirth, so the lineage outlives the
   // frozen world instead of being stranded in it. Mortality kept; the line made continuous.
   const evoDead=genome.mutationRate<=0;
+  /* #796: NOBODY DIES OF A NUMBER. The germline's mutation rate is a gene without bounds (#148, and it stays so); when its walk touched zero
+     the whole world was wiped to renew it. That was right when nothing could change any more without it. In a world of tasks creatures go on
+     changing by their own copying errors, and #784's u1 lost 1,632 living creatures and hours of their skills in one tick to it (#711 and
+     #811 had asked why such worlds died). The rate is renewed as before and the living live. PHOENIX_KILL=1 restores. */
+  if(evoDead&&alive>=genome.extinctionThresh&&TASKS_ON&&(__tk('__PHOENIX_KILL',0)|0)===0){ const was=genome.mutationRate; genome.mutationRate=0.01+Math.random()*0.05; recordEvent('renewed',{alive,was:+was.toFixed(4),mut:+genome.mutationRate.toFixed(3)}); fired('phoenix.renewed'); return false; }
   if((alive<genome.extinctionThresh||evoDead)&&tick>500){
     genome.extinctions++;
     extinctionCount++;
@@ -22365,6 +22370,9 @@ function checkExtinction(){
     genomeArchive.length=0;
     genome.currentStableStreak=0;
     saveGenome();
+    /* #796: and the reborn world is stored with what came through (its record, its ground, its organisms' germline) in the same turn, in place of the genome written above: that one stood alone, so the page
+       deleted the stored world and its spare, and it still held the rate that had killed (a reload died of it again 500 ticks later) */
+    try{persistOnly();}catch(e){}
     return true;
   }
   return false;
