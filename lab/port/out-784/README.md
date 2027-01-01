@@ -6,3 +6,5 @@ Written 21:18 UTC, 31 Dec 2026, before leg 1.
 **Until those lines are written nothing is read here but legs.txt** (ticks, alive, memory, reloads, threw).
 Pages changed before leg 4 (#786, display only): 388ffe28f1aa c27f0c11c6ad 
 Before leg 12 (01:50 UTC, 1 Jan 2027) sim.worker.js changed (#791: a message finishes a half-done tick; the pinned engine has no such ticks, so nothing changes for it).
+
+**STOPPED at leg 17, 1 Jan 2027 (#796):** u1 was wiped in leg 9 by the rule that kills a world whose mutation rate reaches zero, and came back from founders at leg 10 (restored null, popMs -1). The claim it was the second field of is refused on its health line. The engine is fixed; the field starts again in `out-796/`.
