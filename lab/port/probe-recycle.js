@@ -13,7 +13,7 @@ m._compile(code+`
   for(let t=1;t<=ticks;t++){ globalThis.__detMs+=5; try{loop();}catch(e){ if(errs++<3)console.error(String(e&&e.stack||e).slice(0,400)); }
     if(tSet5Old!==null&&!wasOld){ wasOld=true; } 
     if(tick%1000===1){ let wf=0, wr=0;
-      for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T]>=0)continue; const k=tKey[T]; if(done.has(k))continue; done.add(k);
-        const bw=-tBW[T]-1, f=first.get(k); const isRe=f!==undefined&&f<bw*1000; if(isRe){ re++; wr++; if(TASK_SZ[T]>8)reD++; } else { fresh++; wf++; if(TASK_SZ[T]>8)freshD++; } }
+      for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T*12]>=0)continue; const k=tKey[T]; if(done.has(k))continue; done.add(k);
+        const bw=-tBW[T*12]-1, f=first.get(k); const isRe=f!==undefined&&f<bw*1000; if(isRe){ re++; wr++; if(TASK_SZ[T*48]>8)reD++; } else { fresh++; wf++; if(TASK_SZ[T*48]>8)freshD++; } }
       console.log(JSON.stringify({t:tick,est:tEv.est|0,fresh,re,freshD,reD,winFresh:wf,winRe:wr,seen:tSeenN,rotated:tSet5Old!==null,shadow:first.size,errs})); } } };`, '/tmp/probe-recycle-sim.js');
 globalThis.__P(parseInt(process.env.TICKS||'8000',10));

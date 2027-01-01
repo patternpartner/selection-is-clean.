@@ -24,7 +24,7 @@ m._compile(code+`
   for(let t=1;t<=ticks;t++){ globalThis.__detMs+=5; try{loop();}catch(e){ if(errs++<3)console.error(String(e&&e.stack||e).slice(0,300)); }
     if(t%500===0){ let a=0; for(let i=0;i<N;i++) if(palive[i])a++; aliveSum+=a; aliveN++; }
     const wall=Date.now()-t0>wallMs;
-    if(t%BLOCK===0||t===ticks||wall){ let empty=0, low=0; for(let T=0;T<TASK_NF;T++){ if(!(tCap[T]>0))continue; if(tRes[T]<1e-6)empty++; if(tRes[T]<0.01*tCap[T])low++; }
+    if(t%BLOCK===0||t===ticks||wall){ let empty=0, low=0; for(let T=0;T<TASK_NF;T++){ if(!(tCap[T*6]>0))continue; if(tRes[T*6]<1e-6)empty++; if(tRes[T*6]<0.01*tCap[T*6])low++; }
       const di=tEv.income-inc0, dt=tEv.troph-tr0; inc0=tEv.income; tr0=tEv.troph;
       out(JSON.stringify({tick:t, alive:aliveN?Math.round(aliveSum/aliveN):0, firstPaid:B.n, meanDepth:B.n?+(B.dsum/B.n).toFixed(3):null, maxDepth:B.dmax, withRead:B.n?+(B.withRead/B.n).toFixed(3):null, allEarlier:B.n?+(B.allEarlier/B.n).toFixed(3):null, unpaidKey:B.unpaidKey, repertoire:cum, poolsEmpty:empty, poolsUnder1pct:low, drainShare:di>0?+(dt/di).toFixed(3):null, taskIncome:+di.toFixed(2), wallMin:+((Date.now()-t0)/60000).toFixed(1)}));
       B={n:0,dsum:0,dmax:0,withRead:0,allEarlier:0,unpaidKey:0}; aliveSum=0; aliveN=0;

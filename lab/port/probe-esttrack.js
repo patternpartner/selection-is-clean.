@@ -9,8 +9,8 @@ const Module=require('module'); const m=new Module('/tmp/probe-esttrack-sim.js')
 m._compile(code+`
 ;globalThis.__P=function(ticks,snap){ let errs=0; const snapN=new Map(); let est0=0;
   for(let t=1;t<=ticks;t++){ globalThis.__detMs+=5; try{loop();}catch(e){ if(errs++<3)console.error(String(e&&e.stack||e).slice(0,400)); }
-    if(t===snap){ let tr=0; const h={}; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T]>0){ tr++; snapN.set(tKey[T],tN[T]); const b=tN[T]>=8?'8+':String(tN[T]); h[b]=(h[b]||0)+1; } }
+    if(t===snap){ let tr=0; const h={}; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T*12]>0){ tr++; snapN.set(tKey[T],tN[T*12]); const b=tN[T*12]>=8?'8+':String(tN[T*12]); h[b]=(h[b]||0)+1; } }
       est0=tEv.est|0; console.log(JSON.stringify({t,slots:tSlotN,tracked:tr,byPaid:h,est:est0})); }
-    if(t===ticks){ const h={}; let later=0, unseen=0; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T]<0){ const s=snapN.get(tKey[T]); if(s===undefined){ unseen++; continue; } later++; const b=s>=8?'8+':String(s); h[b]=(h[b]||0)+1; } }
+    if(t===ticks){ const h={}; let later=0, unseen=0; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T*12]<0){ const s=snapN.get(tKey[T]); if(s===undefined){ unseen++; continue; } later++; const b=s>=8?'8+':String(s); h[b]=(h[b]||0)+1; } }
       console.log(JSON.stringify({t,estSinceSnap:(tEv.est|0)-est0,establishedTrackedAtSnap:later,bornAfterOrUntracked:unseen,snapPaidOfEstablished:h,errs})); } } };`, '/tmp/probe-esttrack-sim.js');
 globalThis.__P(parseInt(process.env.TICKS||'5000',10), parseInt(process.env.SNAP||'2500',10));

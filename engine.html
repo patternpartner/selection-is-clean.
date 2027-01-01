@@ -10868,7 +10868,11 @@ let oZ0Key=0, oZ0V=0, oZ0W=1; const TASK_ZSAMP=Math.max(1,__tk('__TASK_ZSAMP',64
 /* #663 (tested, removed): TASK_ZMAX 4095 under #584's refusal (nothing at half of noise or above is paid): node, 3 seeds, 6,000 ticks:
    count 0.99-1.01x, deep structured 0.95-1.00x, per CPU-second 0.95-0.98x, the paid grade's running mean up (62 -> 71, 189 -> 254). With
    noise refused a higher ceiling no longer drives what is new toward noise (#627), and it buys nothing either. The ceiling stays 255. */
-const TASK_SZ=(TASK_IN===5)?new Uint8Array(TASK_NF):TASK_SZ4;   // #392: the grade per function index (per SLOT at five inputs)
+/* #908: WHAT IS KNOWN OF A FUNCTION LIES SIDE BY SIDE. A payment reads and writes a dozen numbers of one function at a random place of the table; as a dozen arrays that was a dozen cache misses,
+   and up to three more for each of the four words it was built on. One record of 48 bytes a function (as many as the arrays took): three doubles, four words, one half, four bytes, and tGen.
+   The names are views on one buffer: a field of function T is tRes[T*6], tN[T*12], tNW[T*24], TASK_SZ[T*48]. NEVER fill() one of them: they share their bytes (tRec is the whole). */
+const tRecB=new ArrayBuffer(TASKS_ON?TASK_NF*48:0), tRec=new Uint8Array(tRecB);
+const TASK_SZ=TASKS_ON?new Uint8Array(tRecB,42):null;   // #392: the grade per function index (per SLOT at five inputs)
 const tKey=(TASK_IN===5)?new Uint32Array(TASK_NF):null, tSlots=(TASK_IN===5)?new Int32Array(TASK_NF):null; let tSlotN=0;   // #392: slot -> canonical truth table (0 = empty); the slots in use
 const tWin=new Uint32Array(TASK_IN===5?5:4);
 const tW=TASKS_ON?new Uint32Array(CAP*4):null, tJ=TASKS_ON?new Uint32Array(CAP*4):null, tDm=TASKS_ON?new Uint32Array(CAP*4):null;
@@ -10889,32 +10893,33 @@ const REPL_RANK=(__tkG('__REPL_RANK',TASKS_ON?1:0)|0)!==0,   /* #530 SHIPPED und
    on 0.73-0.84x the ticks: more per tick, fewer ticks, behind per hour. Removed (stopped at four of six once shipping was out of reach). */
 const replReq=[], rInc=new Float64Array(CAP), rIncT=new Int32Array(CAP);   /* #530: see replRankPass */   /* #529: per creature, its life: outputs, copies refused, trivial, paid, offspring (instrument only; no draws) */
 const tRd=TASKS_ON?new Uint32Array(CAP*4):null, tRdE=TASKS_ON?new Int32Array(CAP*4).fill(-1):null, tRdI=TASKS_ON?new Uint8Array(CAP):null;
-const tCap=TASKS_ON?new Float64Array(TASK_NF):null, tRes=TASKS_ON?new Float64Array(TASK_NF):null;
+const tCap=TASKS_ON?new Float64Array(tRecB,8):null, tRes=TASKS_ON?new Float64Array(tRecB,0):null;
 // #524: TASK_LAZYR=1 - a pool regrows in closed form when it is touched (cap - (cap-res)*(1-rate)^ticks) instead of a step every tick
 // over every live slot, which is what made #523's 4x table tick 0.88x. The same curve in exact arithmetic; rounding differs, so it is
 // a world change. #524 SHIPPED (default 1, with TASK_NFL 19): TASK_NFL=17 TASK_LAZYR=0 restores the world before, byte-identical.
-const TASK_LAZYR=TASKS_ON&&(__tk('__TASK_LAZYR',1)|0)!==0, tResAt=TASK_LAZYR?new Int32Array(TASK_NF):null; let tRefillN=0;
+const TASK_LAZYR=TASKS_ON&&(__tk('__TASK_LAZYR',1)|0)!==0, tResAt=TASK_LAZYR?new Int32Array(tRecB,24):null; let tRefillN=0;
 const tPow=Float64Array.from({length:4096},(_,d)=>Math.pow(1-TASK_RATE,d));   /* #737 */
-function tResUp(T){ const d=tRefillN-tResAt[T]; if(d>0){ tRes[T]=tCap[T]-(tCap[T]-tRes[T])*(d<4096?tPow[d]:Math.pow(1-TASK_RATE,d)); tResAt[T]=tRefillN; } }
-const tE=TASKS_ON?new Float64Array(TASK_NF):null, tN=TASKS_ON?new Uint32Array(TASK_NF):null;   // income and payments per function, cumulative
+function tResUp(T){ const d=tRefillN-tResAt[T*12]; if(d>0){ tRes[T*6]=tCap[T*6]-(tCap[T*6]-tRes[T*6])*(d<4096?tPow[d]:Math.pow(1-TASK_RATE,d)); tResAt[T*12]=tRefillN; } }
+const tE=TASKS_ON?new Float64Array(tRecB,16):null, tN=TASKS_ON?new Uint32Array(tRecB,28):null;   // income and payments per function, cumulative
 // #369: every function this UNIVERSE has ever been paid for, across reloads (tN is this session's only). Carried in the population
 // snapshot (#368) and restored with it, so the history's "new functions" are new to the universe and not re-findings after a reload.
 // A readout: the world never reads it, and marking it draws nothing.
-const tSeen=TASKS_ON?new Uint8Array(TASK_NF):null; let tSeenN=0, tSeenBoot=0;   // tSeenBoot: how many a boot restored
+const tSeen=TASKS_ON?new Uint8Array(tRecB,45):null, tGen=TASKS_ON?new Uint16Array(tRecB,46):null; let seenGen=1;   /* #908: tGen[T*24]===seenGen: this function is in the lifetime set's current generation, so asking again changes nothing */
+ let tSeenN=0, tSeenBoot=0;   // tSeenBoot: how many a boot restored
 const tEv={runs:0,steps:0,capped:0,reads:0,readHits:0,outs:0,paid:0,dirty:0,refused:0,trivial:0,spent:0,income:0,overflow:0,troph:0,sun:0};
 /* #537: ESTABLISHMENT IN THE FIELD (instrument only; no draws, nothing reads it). #510's question, read by the engine: a function born (first ever paid in
    this universe) in 1,000-tick window w is ESTABLISHED when it is paid 50+ times in one later window. Per pool: tBW the birth window + 1 (0: not tracked, a pool
    for a function this universe had already found, as after a reload; negated once established), tNW payments this window.
    tEv.est counts establishments, split by age in windows (estA1: the next window, estA2: 2-3 later, estA4: 4 or more). */
-const tBW=(TASKS_ON&&TASK_IN===5)?new Int32Array(TASK_NF):null, tNW=(TASKS_ON&&TASK_IN===5)?new Uint16Array(TASK_NF):null;
+const tBW=(TASKS_ON&&TASK_IN===5)?new Int32Array(tRecB,36):null, tNW=(TASKS_ON&&TASK_IN===5)?new Uint16Array(tRecB,40):null;
 /* #601c: establishment survives a reload. tick restarts at 0 on every page load and the pools are not saved, so a function could establish only
    inside one load of at least 2,000 ticks, and a late chained leg runs about 1,000 (the measuring session found it: #565's late zeros were this).
    Windows are now counted on tick+estBase (saved), and the functions still being tracked are saved with their birth window and this window's
    count (estPend), restored when the function's pool is re-created by its next payment. Counters only: a running world is byte-identical. */
 let estBase=0, estPend=null, estPendW=-1, estPK=null, estPB=null, estPN=null;   /* pending: keys sorted (Uint32), birth windows (Int32, 0 once restored), counts (Uint16): 10 bytes an entry, not a Map (a Map of arrays cost ~100 bytes an entry and a mature field's page crashed at the first restoring load, #566 A1 leg 2) */
 let estPX=null, estPXof=null; function estPendFind(key){ if(estPXof!==estPK){ estPXof=estPK; estPX=new Int32Array(65537); for(let i=0;i<estPK.length;i++)estPX[(estPK[i]>>>16)+1]++; for(let b=0;b<65536;b++)estPX[b+1]+=estPX[b]; } const b=(key>>>16)&65535; let lo=estPX[b], hi=estPX[b+1]-1; while(lo<=hi){ const mid=(lo+hi)>>>1, k=estPK[mid]; if(k===key)return mid; if(k<key)lo=mid+1; else hi=mid-1; } return -1; } const EST_SAVEMIN=Math.max(1,__tk('__EST_SAVEMIN',8)|0);   /* #601e: paid at least 8 times: 9-14 thousand functions a 12-input node universe; misses 16-25% of later establishments (probe-esttrack.js), the same in every arm. At 3 (60-95 thousand) a mature field's page crashed in two of two chains (#566 A1, legs 2 and 3); the field without the table fitted. */
-function estRoll(){ const w=Math.floor((tick+estBase)/1000)-1; for(let n=0;n<tSlotN;n++){ const T=tSlots[n], b=tBW[T]; if(b>0&&b-1<w&&tNW[T]>=50){ const a=w-(b-1); tBW[T]=-b; tEv.est=(tEv.est|0)+1; if(TASK_SZ[T]>8)tEv.estD=(tEv.estD|0)+1; if(a<=1)tEv.estA1=(tEv.estA1|0)+1; else if(a<=3)tEv.estA2=(tEv.estA2|0)+1; else tEv.estA4=(tEv.estA4|0)+1; } tNW[T]=0; } }   // counters only, never read by the world
-if(TASKS_ON&&TASK_IN!==5){ for(let T=0;T<TASK_NF;T++)tCap[T]=TASK_CAP*TASK_SZ4[T]; tRes.set(tCap); }
+function estRoll(){ const w=Math.floor((tick+estBase)/1000)-1; for(let n=0;n<tSlotN;n++){ const T=tSlots[n], b=tBW[T*12]; if(b>0&&b-1<w&&tNW[T*24]>=50){ const a=w-(b-1); tBW[T*12]=-b; tEv.est=(tEv.est|0)+1; if(TASK_SZ[T*48]>8)tEv.estD=(tEv.estD|0)+1; if(a<=1)tEv.estA1=(tEv.estA1|0)+1; else if(a<=3)tEv.estA2=(tEv.estA2|0)+1; else tEv.estA4=(tEv.estA4|0)+1; } tNW[T*24]=0; } }   // counters only, never read by the world
+if(TASKS_ON&&TASK_IN!==5){ for(let T=0;T<TASK_NF;T++){ TASK_SZ[T*48]=TASK_SZ4[T]; tCap[T*6]=TASK_CAP*TASK_SZ4[T]; tRes[T*6]=tCap[T*6]; } }
 let tEpoch=-1;
 let __taskOnPay=null;
 // #357: what the renderer draws of the layer - for each particle, where the neighbour it last read (on a hit) stood, the epoch of that
@@ -10938,7 +10943,7 @@ function taskSz5Raw(F){ let best=255; for(let v=0;v<5;v++){ const p=4-v;
     if(z<best)best=z; } return best; }
 function taskSlot5(F){ if(F===0||F===0xFFFFFFFF)return -1; let h=Math.imul(F,2654435761)>>>TASK_NFS;
   for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===F)return h; if(k===0){ if(tSlotN>=TASK_NF*0.9){ tEv.full=(tEv.full|0)+1; return -1; }
-      tKey[h]=F; TASK_SZ[h]=taskSz5(F); tCap[h]=TASK_CAP*TASK_SZ[h]; tRes[h]=tCap[h]; if(TASK_LAZYR)tResAt[h]=tRefillN; tSlots[tSlotN++]=h; return h; } } return -1; }
+      tKey[h]=F; TASK_SZ[h*48]=taskSz5(F); tCap[h*6]=TASK_CAP*TASK_SZ[h*48]; tRes[h*6]=tCap[h*6]; if(TASK_LAZYR)tResAt[h*12]=tRefillN; tSlots[tSlotN++]=h; return h; } } return -1; }
 const TASK_TRIV5=[0xFFFF0000,0xFF00FF00,0xF0F0F0F0,0xCCCCCCCC,0xAAAAAAAA];   // the five bare inputs, canonical
 // a PUBLISHED word only looks its function up: a slot is taken when a function is first PAID (and its pool starts full then, as every
 // pool does at four inputs). Measured: allocating on publish took 21,424 slots in 1,500 ticks for 4,300 functions ever paid.
@@ -10957,7 +10962,7 @@ let tSet5=(TASK_IN===5)?new Uint32Array(1<<16):null, tSet5N=0;
 // until a universe has found SEENMAX/2 functions: no node run and no 20-minute field gets there; the busiest field universes do in about
 // an hour. Past it a function last met more than a generation ago can count as new again (a re-find in a space of 2^256 and up is rare).
 const TASK_SEENMAX=Math.max(0,__tk('__TASK_SEENMAX',MEM_SMALL?1000000:4000000)|0); let tSet5Old=null, oLogCut=0, oLogShift=0;   /* #629: oLogShift counts every record entry ever shifted off, for a reader's position */
-function seen5Rotate(){ tSet5Old=tSet5; tSet5=new Uint32Array(1<<16); tSet5N=0;
+function seen5Rotate(){ seenGen=seenGen>=65535?1:seenGen+1; tSet5Old=tSet5; tSet5=new Uint32Array(1<<16); tSet5N=0;
   if(oLogCut>0&&oLogK){ const n=oLogN-oLogCut; oLogK.copyWithin(0,oLogCut,oLogN); oLogZ.copyWithin(0,oLogCut,oLogN); oLogM.copyWithin(0,oLogCut,oLogN); oLogN=n; oLogShift+=oLogCut; }
   oLogCut=oLogN; }
 function seen5Add(F){ if(tSet5Old!==null&&seen5HasIn(tSet5Old,F)){ if(!seen5HasIn(tSet5,F))seen5Put(F); return false; }
@@ -10966,19 +10971,20 @@ function seen5Add(F){ if(tSet5Old!==null&&seen5HasIn(tSet5Old,F)){ if(!seen5HasI
 function seen5HasIn(T,F){ const M=T.length-1; let h=(Math.imul(F,2654435761)>>>0)&M; while(true){ const k=T[h]; if(k===F)return true; if(k===0)return false; h=(h+1)&M; } }
 function seen5Put(F){ if(tSet5N*2>=tSet5.length){ const o=tSet5; tSet5=new Uint32Array(o.length*2); tSet5N=0; for(let q=0;q<o.length;q++) if(o[q])seen5Put(o[q]); }
   const M=tSet5.length-1; let h=(Math.imul(F,2654435761)>>>0)&M; while(true){ const k=tSet5[h]; if(k===F)return false; if(k===0){ tSet5[h]=F; tSet5N++; return true; } h=(h+1)&M; } }
-const tLastPaid=(TASK_IN===5)?new Int32Array(TASK_NF):null;
+const tLastPaid=(TASK_IN===5)?new Int32Array(tRecB,32):null;
 function tLastW(i){ if(!oCanOn)return tLast[i]>>>0; const b=i*OWM; let v=0; for(let q=0;q<32;q++){ const k=oRow[q]; v|=((oL[b+(k>>>5)]>>>(k&31))&1)<<q; } return v>>>0; }   /* #737: the first 32 rows of what creature i last showed, for the sound */
-function taskKeep(){ const C=new Int32Array(1001); let m=0; for(let n=0;n<tSlotN;n++){ const a=tick-tLastPaid[tSlots[n]]; if(a<0)return null; if(a<1000){ C[a+1]++; m++; } } for(let a=0;a<1000;a++)C[a+1]+=C[a]; const K=new Int32Array(m); for(let n=0;n<tSlotN;n++){ const T=tSlots[n], a=tick-tLastPaid[T]; if(a<1000)K[C[a]++]=T; } return K; }   /* #737: those paid within 1,000 ticks, the latest first, ties as they stood: counted, not compared */
-function taskRebuild5(){ let keep=taskKeep(); if(keep===null){ keep=[]; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tick-tLastPaid[T]<1000)keep.push(T); } keep.sort((a,b)=>tLastPaid[b]-tLastPaid[a]); }
+function taskKeep(){ const C=new Int32Array(1001); let m=0; for(let n=0;n<tSlotN;n++){ const a=tick-tLastPaid[tSlots[n]*12]; if(a<0)return null; if(a<1000){ C[a+1]++; m++; } } for(let a=0;a<1000;a++)C[a+1]+=C[a]; const K=new Int32Array(m); for(let n=0;n<tSlotN;n++){ const T=tSlots[n], a=tick-tLastPaid[T*12]; if(a<1000)K[C[a]++]=T; } return K; }   /* #737: those paid within 1,000 ticks, the latest first, ties as they stood: counted, not compared */
+function taskRebuild5(){ let keep=taskKeep(); if(keep===null){ keep=[]; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tick-tLastPaid[T*12]<1000)keep.push(T); } keep.sort((a,b)=>tLastPaid[b*12]-tLastPaid[a*12]); }
   if(keep.length>(TASK_NF>>TASK_KEEPSH))keep=keep.slice(0,TASK_NF>>TASK_KEEPSH);
   if(TASK_LAZYR)for(const T of keep)tResUp(T);
   /* #605: the kept pools are staged in typed columns of their own types, not one small array each (up to half a million); the same values */
   const n=keep.length, kK=new Uint32Array(n), kZ=new Uint8Array(n), kC=new Float64Array(n), kR=new Float64Array(n), kE=new Float64Array(n), kN=new Uint32Array(n), kS=new Uint8Array(n), kL=new Int32Array(n), kM=new Uint8Array(n), kO=new Uint8Array(n), kB=new Int32Array(n), kW=new Uint16Array(n);
-  for(let q=0;q<n;q++){ const T=keep[q]; kK[q]=tKey[T]; kZ[q]=TASK_SZ[T]; kC[q]=tCap[T]; kR[q]=tRes[T]; kE[q]=tE[T]; kN[q]=tN[T]; kS[q]=tSeen[T]; kL[q]=tLastPaid[T]; if(TASK_OPEN){ kM[q]=oM[T]; kO[q]=oC[T]; } kB[q]=tBW[T]; kW[q]=tNW[T]; }
-  tBW.fill(0); tNW.fill(0); tKey.fill(0); TASK_SZ.fill(0); tCap.fill(0); tRes.fill(0); tE.fill(0); tN.fill(0); tSeen.fill(0); tLastPaid.fill(0); tSlotN=0; if(TASK_OPEN){ oM.fill(0); oC.fill(0); }
-  for(let q=0;q<n;q++){ const key=kK[q]; let h=Math.imul(key,2654435761)>>>TASK_NFS; while(tKey[h]!==0)h=(h+1)&(TASK_NF-1); tKey[h]=key; TASK_SZ[h]=kZ[q]; tCap[h]=kC[q]; tRes[h]=kR[q]; if(TASK_LAZYR)tResAt[h]=tRefillN; tE[h]=kE[q]; tN[h]=kN[q]; tSeen[h]=kS[q]; tLastPaid[h]=kL[q]; if(TASK_OPEN){ oM[h]=kM[q]; oC[h]=kO[q]; } tBW[h]=kB[q]; tNW[h]=kW[q]; tSlots[tSlotN++]=h; }
+  for(let q=0;q<n;q++){ const T=keep[q]; kK[q]=tKey[T]; kZ[q]=TASK_SZ[T*48]; kC[q]=tCap[T*6]; kR[q]=tRes[T*6]; kE[q]=tE[T*6]; kN[q]=tN[T*12]; kS[q]=tSeen[T*48]; kL[q]=tLastPaid[T*12]; if(TASK_OPEN){ kM[q]=oM[T*48]; kO[q]=oC[T*48]; } kB[q]=tBW[T*12]; kW[q]=tNW[T*24]; }
+  tRec.fill(0); tKey.fill(0); tSlotN=0;
+  for(let q=0;q<n;q++){ const key=kK[q]; let h=Math.imul(key,2654435761)>>>TASK_NFS; while(tKey[h]!==0)h=(h+1)&(TASK_NF-1); tKey[h]=key; TASK_SZ[h*48]=kZ[q]; tCap[h*6]=kC[q]; tRes[h*6]=kR[q]; if(TASK_LAZYR)tResAt[h*12]=tRefillN; tE[h*6]=kE[q]; tN[h*12]=kN[q]; tSeen[h*48]=kS[q]; tLastPaid[h*12]=kL[q]; if(TASK_OPEN){ oM[h*48]=kM[q]; oC[h*48]=kO[q]; } tBW[h*12]=kB[q]; tNW[h*24]=kW[q]; tSlots[tSlotN++]=h; }
   tLastK.fill(-1); tRT.fill(-1); tEv.rebuilds=(tEv.rebuilds|0)+1; }
-function taskFind5(F){ if(F===0||F===0xFFFFFFFF)return -1; let h=Math.imul(F,2654435761)>>>TASK_NFS; for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===F)return h; if(k===0)return -1; } return -1; }
+let tFE=-1;   /* #908: where the last search that found nothing ended (an empty place), so that putting the function in does not search again */
+function taskFind5(F){ tFE=-1; if(F===0||F===0xFFFFFFFF)return -1; let h=Math.imul(F,2654435761)>>>TASK_NFS; for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===F)return h; if(k===0){ tFE=h; return -1; } } return -1; }
 function taskDrawInputs(){ if(TASK_IN===5)return taskDrawInputs5(); const rows=new Uint8Array(32); for(let q=0;q<32;q++)rows[q]=q&15;
   for(const h of [0,16]) for(let q=15;q>0;q--){ const j=(Math.random()*(q+1))|0, t=rows[h+q]; rows[h+q]=rows[h+j]; rows[h+j]=t; }
   for(let k=0;k<4;k++){ let w=0; for(let q=0;q<32;q++) if((rows[q]>>(3-k))&1)w|=1<<q; tWin[k]=w>>>0; } }
@@ -10989,8 +10995,8 @@ function taskTick(){   // once per tick, before the solo programs run: the epoch
   const e=Math.floor(tick/TASK_EPOCH);
   if(e!==tEpoch){ tEpoch=e; if(TASK_IN===5&&tSlotN>=TASK_NF*0.85)taskRebuild5(); if(TASK_OPEN)oEpoch(); else { taskDrawInputs(); for(let q=0;q<CAP*4;q++){ tJ[q]=(tJ[q]|tDm[q])>>>0; tDm[q]=0; } } tK.fill(-1); }   // last epoch's input bits are junk now; read keys do not outlive it
   if(TASK_IN===5&&tick+estBase>0&&(tick+estBase)%1000===0)estRoll();
-  if(TASK_IN===5){ if(TASK_LAZYR)tRefillN++; else for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); } if(TASK_GAME&&oRowInv)gameTick(); return; }   // #513
-  for(let T=0;T<TASK_NF;T++)tRes[T]+=TASK_RATE*(tCap[T]-tRes[T]); }
+  if(TASK_IN===5){ if(TASK_LAZYR)tRefillN++; else for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; tRes[T*6]+=TASK_RATE*(tCap[T*6]-tRes[T*6]); } if(TASK_GAME&&oRowInv)gameTick(); return; }   // #513
+  for(let T=0;T<TASK_NF;T++)tRes[T*6]+=TASK_RATE*(tCap[T*6]-tRes[T*6]); }
 function taskBirth(i){ const o=i*4; tW.fill(0,o,o+4); tJ.fill(0,o,o+4); tDm.fill(0,o,o+4); tK.fill(-1,o*4,o*4+16); tLast[i]=0; tLastE[i]=-1; tLastHv[i]=0; tLastJ[i]=0xFFFFFFFF; tLastDm[i]=0; tLastK[i]=-1;
   tIc[i]=0; tPE[i]=-1; tRdE.fill(-1,o,o+4); tRdI[i]=0; tRE[i]=-1; if(TASK_OPEN)oBirth(i); if(TASK_GAME){ gHist[i]=0; gStrat[i]=0xFFFF; } }
 function taskMove(w,r){ const a=w*4, b=r*4; if(ASK_ON)askMove(w,r); for(let q=0;q<4;q++){ tW[a+q]=tW[b+q]; tJ[a+q]=tJ[b+q]; tDm[a+q]=tDm[b+q]; tRd[a+q]=tRd[b+q]; tRdE[a+q]=tRdE[b+q]; } for(let q=0;q<16;q++)tK[a*4+q]=tK[b*4+q];
@@ -11070,8 +11076,8 @@ function taskOp(t,src,dst,i){ if(TASK_OPEN)return taskOpN(t,src,dst,i); const d=
   else { T=taskFn(v); if(T<0||T===0||T===0xFFFF||T===0xFF00||T===0xF0F0||T===0xCCCC||T===0xAAAA){ tEv.trivial++; return; } if(tPE[i]===e)return; }
   tPE[i]=e;   // one payment per epoch
   if(TASK_IN===5)tLastK[i]=T;   // #392: the slot this payment may just have taken
-  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; if(TASK_IN===5){ tLastPaid[T]=tick; tSeen[T]=1; if(seen5Add(tKey[T]))tSeenN++; } else if(!tSeen[T]){ tSeen[T]=1; tSeenN++; } tEv.paid++; if(tG!==null){ const c=sunCell(i); tG[c]=tKey[T]; tGZ[c]=TASK_SZ[T]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; } if(__taskOnPay!==null)__taskOnPay(i,T,D);   /* #356: a rig's read-only hook; the word's read keys are tK[D*4..D*4+3] */  tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; if(REPL_RANK)rPay(P,g); const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
-  if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let m=0; for(let q=0;q<4;q++) if(tK[D*4+q]>=0)m++; if(m){ const tx=TASK_TROPH*g/m; for(let q=0;q<4;q++){ const k=tK[D*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
+  if(TASK_LAZYR)tResUp(T); const g=tRes[T*6]*TASK_F; tRes[T*6]-=g; tE[T*6]+=g; tN[T*12]++; if(TASK_IN===5){ tLastPaid[T*12]=tick; tSeen[T*48]=1; if(seen5Add(tKey[T]))tSeenN++; } else if(!tSeen[T*48]){ tSeen[T*48]=1; tSeenN++; } tEv.paid++; if(tG!==null){ const c=sunCell(i); tG[c]=tKey[T]; tGZ[c]=TASK_SZ[T*48]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; } if(__taskOnPay!==null)__taskOnPay(i,T,D);   /* #356: a rig's read-only hook; the word's read keys are tK[D*4..D*4+3] */  tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; if(REPL_RANK)rPay(P,g); const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
+  if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let m=0; for(let q=0;q<4;q++) if(tK[D*4+q]>=0)m++; if(m){ const tx=TASK_TROPH*g/m; for(let q=0;q<4;q++){ const k=tK[D*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k*6],tx); tRes[k*6]-=y; tEv.troph+=y; } } } }
 // #376: TASK_SHUFFLE=1 - the CONTROL for "selected": every payment's energy goes to a uniformly random living creature instead of the one
 // that computed the function. Pools, the drain, one-payment-per-epoch and every counter are unchanged; only the link between
 // computing a function and being fed for it is cut. Off (default) this is never called and draws nothing.
@@ -11125,12 +11131,12 @@ let oIn=TASK_OPEN?new Uint32Array(TASK_NMAX*OWM):null, oRow=TASK_OPEN?new Uint16
 function oWiden(M){ if(M<=OWM)return; const m0=OWM, wide=(a,n)=>{ const b=new Uint32Array(n*M); for(let q=0;q<n;q++) for(let x=0;x<M;x++)b[q*M+x]=a[q*m0+(x&(m0-1))]; return b; };
   oW=wide(oW,CAP*4); oJ=wide(oJ,CAP*4); oD=wide(oD,CAP*4); oL=wide(oL,CAP); oLJ=wide(oLJ,CAP); oLD=wide(oLD,CAP); oG=wide(oG,FIELD_W*FIELD_H);
   oIn=new Uint32Array(TASK_NMAX*M); oRow=new Uint16Array(32*M); oRowI=new Uint16Array(32*M); oRowIW=0; oF=new Uint32Array(M); OWM=M; if(TASK_GLOW===2)lightAlloc(); }
-const oC=TASK_OPEN?new Uint8Array(TASK_NF):null;   // per pool: how many inputs its function depends on
+const oC=TASK_OPEN?new Uint8Array(tRecB,43):null;   // per pool: how many inputs its function depends on
 const OMASK=[0x55555555,0x33333333,0x0F0F0F0F,0x00FF00FF,0x0000FFFF];
 // how many of its first m inputs the function in oF depends on
 function oDeps(m){ const w=1<<(m-5); let c=0; for(let p=0;p<5;p++){ const sh=1<<p, mk=OMASK[p]; for(let x=0;x<w;x++){ const v=oF[x]; if(((v^(v>>>sh))&mk)!==0){ c++; break; } } }
   for(let p=5;p<m;p++){ const st=1<<(p-5); for(let x=0;x<w;x++){ if(!(x&st)&&oF[x]!==oF[x|st]){ c++; break; } } } return c; }
-const oM=TASK_OPEN?new Uint8Array(TASK_NF):null;   // per pool: how many inputs its function spans (the highest it depends on, plus one)
+const oM=TASK_OPEN?new Uint8Array(tRecB,44):null;   // per pool: how many inputs its function spans (the highest it depends on, plus one)
 let oLogK=TASK_OPEN?new Uint32Array(1<<14):null, oLogZ=TASK_OPEN?new Uint8Array(1<<14):null, oLogM=TASK_OPEN?new Uint8Array(1<<14):null, oLogN=0;   // the lifetime record in order of first payment: key, grade, inputs depended on
 // Two laws of the open world, both from #438's first node worlds (ten inputs by tick 10,000, populations at the array's ceiling):
 // - THE WINDOW DOUBLES with each input (TASK_OPENW ticks for the sixth, twice that for the seventh, ...), because the word doubles:
@@ -11561,10 +11567,10 @@ function oSzB(off,m,neg,cap){ if(m===5){ let x=oF[off]; if(neg)x=~x; x>>>=0; ret
   if(a===-1){ if(cb!==0)return 0; return cap-4<1?cap:4+oSzB(off+h,m-1,neg,cap-4); }
   if(cb===-1)return a+5; if(cb===-2)return cap-2<1?cap:2+oSzB(off,m-1,!neg,cap-2);
   const r=cap-a-4; if(r<1)return cap; return a+4+oSzB(off+h,m-1,neg,r); }
-function oSlot(key,m){ let h=Math.imul(key,2654435761)>>>TASK_NFS;
+function oSlot(key,m,h0=-1){ let h=h0>=0?h0:Math.imul(key,2654435761)>>>TASK_NFS;
   for(let n=0;n<TASK_NF;n++,h=(h+1)&(TASK_NF-1)){ const k=tKey[h]; if(k===key)return h; if(k===0){ oFNeed(); if(tSlotN>=TASK_NF*0.9){ if(TASK_RBFULL){ taskRebuild5(); tK.fill(-1); tEv.rbFull=(tEv.rbFull|0)+1; return oSlot(key,m); } tEv.full=(tEv.full|0)+1; return -1; }
       let z, z0; if(m===5){ z0=taskSz5(key); z=z0; oZ0Key=key; oZ0V=z0; oZ0W=1; } else { const zc=255; if(TASK_ZREFUSE>0){ const thr=Math.max(1,Math.floor(TASK_ZREFUSE*ZNOISE[m]/100)), g=oSzB(0,m,false,Math.max(zc,thr)); if(g>=thr){ tEv.zRef=(tEv.zRef|0)+1; return -1; } z=Math.max(1,Math.min(zc,g)); if(TASK_ZTENT){ oG0Key=key; oG0V=z; const q=thr/2; if(g>q)z=Math.max(1,Math.round(z*(thr-g)/(thr-q))); } } else z=Math.max(1,Math.min(zc,oSzB(0,m,false,zc)));   /* #603: the world's grade stops at 255; the uncapped one (zSum only) for 1 key in TASK_ZSAMP, weighted */
-        if(TASK_ZSAMP<=1||((key>>>0)%TASK_ZSAMP)===0){ z0=oSz(0,m,false); oZ0Key=key; oZ0V=z0; oZ0W=TASK_ZSAMP>1?TASK_ZSAMP:1; } } tKey[h]=key; TASK_SZ[h]=z; oM[h]=m; oC[h]=oDeps(m); tCap[h]=TASK_CAP*z*(oZE>TASK_ZREF?TASK_ZREF/oZE:1); tRes[h]=tCap[h]; if(TASK_LAZYR)tResAt[h]=tRefillN; tSlots[tSlotN++]=h; if(estPend!==null){ const i=estPendFind(key); if(i>=0&&estPB[i]>0){ tBW[h]=estPB[i]; tNW[h]=Math.floor((tick+estBase)/1000)===estPendW?estPN[i]:0; estPB[i]=0; } } return h; } } return -1; }
+        if(TASK_ZSAMP<=1||((key>>>0)%TASK_ZSAMP)===0){ z0=oSz(0,m,false); oZ0Key=key; oZ0V=z0; oZ0W=TASK_ZSAMP>1?TASK_ZSAMP:1; } } tKey[h]=key; TASK_SZ[h*48]=z; oM[h*48]=m; oC[h*48]=oDeps(m); tCap[h*6]=TASK_CAP*z*(oZE>TASK_ZREF?TASK_ZREF/oZE:1); tRes[h*6]=tCap[h*6]; if(TASK_LAZYR)tResAt[h*12]=tRefillN; tSlots[tSlotN++]=h; if(estPend!==null){ const i=estPendFind(key); if(i>=0&&estPB[i]>0){ tBW[h*12]=estPB[i]; tNW[h*24]=Math.floor((tick+estBase)/1000)===estPendW?estPN[i]:0; estPB[i]=0; } } return h; } } return -1; }
 function oHash(arr,off,neg){ let h=2166136261; for(let x=0;x<oWD;x++){ const v=neg?~arr[off+x]:arr[off+x]; h=Math.imul(h^v,16777619); h^=h>>>13; } return h>>>0; }
 /* #601 TASK_SWAP (an input replaced at the 12-input ceiling) was REMOVED by #602 after #566's field set: 0.685x the establishments (needed 3x). */
 function oEpoch(){   // at an epoch boundary: perhaps open an input, then draw the rows, and last epoch's input bits become junk
@@ -11694,19 +11700,19 @@ function taskOpN(t,src,dst,i){ const d=Math.abs(dst|0)&3, s=Math.abs(src|0)&3, o
   // T_OUTPUT: published first, then judged
   if(TASK_PUB!==0&&tNin>TASK_PUBN){ taskOutPub(i,kD,D,e,WD,o); return; }
   tEv.outs++; iOut[i]++; let dirty=0; { const b=i*OWM; if(oLeanOn){ oCpy(oL,b,oW,D,WD); } else if(WD>=32){ oCpy(oL,b,oW,D,WD); oCpy(oLJ,b,oJ,D,WD); oCpy(oLD,b,oD,D,WD); for(let x=0;x<WD;x++) if(oJ[D+x]!==0){ dirty=1; break; } } else for(let x=0;x<WD;x++){ oL[b+x]=oW[D+x]; oLJ[b+x]=oJ[D+x]; oLD[b+x]=oD[D+x]; dirty|=oJ[D+x]; } } tLastE[i]=e; tLastHv[i]=0; if(!oCanOn)tLast[i]=oW[D]; if(TASK_GLOW===2)lightEmit(i,D,WD,tLastK[i]);   // #737: tLast is for the sound only and is made when somebody listens (tLastW)
-  let m=0, key=0; oFLz=-1; if(dirty===0){ m=oCanon(oW,D); key=(m===5&&(oF[0]===0||oF[0]===0xFFFFFFFF))?0:oKey(m); } tLastK[i]=key!==0?taskFind5(key):-1;
+  let m=0, key=0; oFLz=-1; if(dirty===0){ m=oCanon(oW,D); key=(m===5&&(oF[0]===0||oF[0]===0xFFFFFFFF))?0:oKey(m); } const _f=key!==0?taskFind5(key):-1, _fe=tFE; tLastK[i]=_f;
   { let rd=false; for(let q=o;q<o+4;q++) if(tRdE[q]===e){ rd=true; break; }   /* #603: the two hashes only when a word was read this epoch, in one pass (oHash's arithmetic) */
     if(rd){ let hv=2166136261, hn=2166136261; for(let x=0;x<WD;x++){ const v=oW[D+x]; hv=Math.imul(hv^v,16777619); hv^=hv>>>13; hn=Math.imul(hn^~v,16777619); hn^=hn>>>13; } hv>>>=0; hn>>>=0; tLastH[i]=hv; tLastHv[i]=1;
       for(let q=o;q<o+4;q++){ if(tRdE[q]!==e)continue; const w=tRd[q]; if(hv===w||hn===w){ tEv.refused++; iRef[i]++; return; } } } }   // a copy or a complement of a word read this epoch
   if(dirty!==0){ tEv.dirty++; return; }
   if(key===0||(m===5&&TASK_TRIV5.indexOf(key)>=0)){ tEv.trivial++; iTriv[i]++; return; }
   if(m>5){ const h=1<<(m-6); let lo=0, hi=0xFFFFFFFF; for(let x=0;x<h;x++){ lo|=oF[x]; hi&=oF[h+x]; } if(lo===0&&hi===0xFFFFFFFF){ tEv.trivial++; iTriv[i]++; return; } }   // a bare input past the fifth
-  if(tPE[i]===e&&(TASK_PAYS===1||tPN[i]>=TASK_PAYS)){ if(TASK_GNEW&&tG!==null&&!seen5Has(key))groundNew(i,key,m,WD,e); return; } const T=oSlot(key,m); if(T<0)return; const _gl=oGl!==null&&oGl[kD]===1;
-  if(tPE[i]!==e){ tPE[i]=e; tPN[i]=1; } else tPN[i]++; tLastK[i]=T; oZE+=(TASK_SZ[T]-oZE)/500; oWin.paid++; if(oC[T]===tNin)oWin.top++;
-  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,gradeOf(key,T),oC[T]); if(TASK_BPROBE)bProbe(key,gradeOf(key,T)); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; { const zr=m>=5?ZNOISE[m]:1; if(oZ0V<0.5*zr)tEv.zLo=(tEv.zLo|0)+oZ0W; if(oZ0V<0.25*zr)tEv.zQ=(tEv.zQ|0)+oZ0W; if(oZ0V<0.125*zr)tEv.z8=(tEv.z8|0)+oZ0W; if(TASK_WPROBE)wProbe(kD,oZ0V<0.25*zr,oZ0W); } } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
-  if(tG!==null){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=TASK_SZ[T]; if(OWM===WD)oCpy(oG,b,oF,0,WD); else for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; }
+  if(tPE[i]===e&&(TASK_PAYS===1||tPN[i]>=TASK_PAYS)){ if(TASK_GNEW&&tG!==null&&!seen5Has(key))groundNew(i,key,m,WD,e); return; } const T=_f>=0?_f:oSlot(key,m,_fe); if(T<0)return; const _gl=oGl!==null&&oGl[kD]===1;
+  if(tPE[i]!==e){ tPE[i]=e; tPN[i]=1; } else tPN[i]++; tLastK[i]=T; oZE+=(TASK_SZ[T*48]-oZE)/500; oWin.paid++; if(oC[T*48]===tNin)oWin.top++;
+  if(TASK_LAZYR)tResUp(T); const g=tRes[T*6]*TASK_F; tRes[T*6]-=g; tE[T*6]+=g; tN[T*12]++; tLastPaid[T*12]=tick; tSeen[T*48]=1; if(tNW[T*24]<65535)tNW[T*24]++; if(tGen[T*24]!==seenGen&&seen5Add(key)){ tGen[T*24]=seenGen; if(tBW[T*12]===0)tBW[T*12]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,gradeOf(key,T),oC[T*48]); if(TASK_BPROBE)bProbe(key,gradeOf(key,T)); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; { const zr=m>=5?ZNOISE[m]:1; if(oZ0V<0.5*zr)tEv.zLo=(tEv.zLo|0)+oZ0W; if(oZ0V<0.25*zr)tEv.zQ=(tEv.zQ|0)+oZ0W; if(oZ0V<0.125*zr)tEv.z8=(tEv.z8|0)+oZ0W; if(TASK_WPROBE)wProbe(kD,oZ0V<0.25*zr,oZ0W); } } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tGen[T*24]=seenGen; tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
+  if(tG!==null){ const c=sunCell(i), b=c*OWM; tG[c]=key; tGZ[c]=TASK_SZ[T*48]; if(OWM===WD)oCpy(oG,b,oF,0,WD); else for(let x=0;x<OWM;x++)oG[b+x]=oF[x&(WD-1)]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; }
   if(__taskOnPay!==null)__taskOnPay(i,T,kD); tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; if(REPL_RANK)rPay(P,g); const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
-  if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let n=0; for(let q=0;q<4;q++) if(tK[kD*4+q]>=0)n++; if(n){ const tx=TASK_TROPH*g/n; for(let q=0;q<4;q++){ const k=tK[kD*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
+  if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let n=0; for(let q=0;q<4;q++) if(tK[kD*4+q]>=0)n++; if(n){ const tx=TASK_TROPH*g/n; for(let q=0;q<4;q++){ const k=tK[kD*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k*6],tx); tRes[k*6]-=y; tEv.troph+=y; } } } }
 function taskOutPub(i,kD,D,e,WD,o){   /* #639: TASK_PUB's output: judged first, published only if it passes (see TASK_PUB) */
   tEv.outs++; iOut[i]++; let dirty=0; if(!oLeanOn){ for(let x=0;x<WD;x++) if(oJ[D+x]!==0){ dirty=1; break; } }
   let m=0, key=0, hv=0, hvOk=0; oFLz=-1; if(dirty===0){ if(oCanOn){ m=oCanonAt(oW,D); const f0=oW[D]; key=(m===5&&(f0===0||f0===0xFFFFFFFF))?0:oKeyAt(oW,D,m); oFLz=D; } else { m=oCanon(oW,D); key=(m===5&&(oF[0]===0||oF[0]===0xFFFFFFFF))?0:oKey(m); } }
@@ -11720,11 +11726,11 @@ function taskOutPub(i,kD,D,e,WD,o){   /* #639: TASK_PUB's output: judged first, 
   if(TASK_PUB===1||!seen5Has(key)){ const bb=i*OWM; oCpy(oL,bb,oW,D,WD); if(!oLeanOn){ oCpy(oLJ,bb,oJ,D,WD); oCpy(oLD,bb,oD,D,WD); } tLastE[i]=e; tLastHv[i]=hvOk; if(hvOk)tLastH[i]=hv;
     if(!oCanOn)tLast[i]=oW[D]; tLastK[i]=T; }
   const _gl=oGl!==null&&oGl[kD]===1;
-  if(tPE[i]!==e){ tPE[i]=e; tPN[i]=1; } else tPN[i]++; oZE+=(TASK_SZ[T]-oZE)/500; oWin.paid++; if(oC[T]===tNin)oWin.top++;
-  if(TASK_LAZYR)tResUp(T); const g=tRes[T]*TASK_F; tRes[T]-=g; tE[T]+=g; tN[T]++; tLastPaid[T]=tick; tSeen[T]=1; if(tNW[T]<65535)tNW[T]++; if(seen5Add(key)){ if(tBW[T]===0)tBW[T]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,gradeOf(key,T),oC[T]); if(TASK_BPROBE)bProbe(key,gradeOf(key,T)); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; { const zr=m>=5?ZNOISE[m]:1; if(oZ0V<0.5*zr)tEv.zLo=(tEv.zLo|0)+oZ0W; if(oZ0V<0.25*zr)tEv.zQ=(tEv.zQ|0)+oZ0W; if(oZ0V<0.125*zr)tEv.z8=(tEv.z8|0)+oZ0W; if(TASK_WPROBE)wProbe(kD,oZ0V<0.25*zr,oZ0W); } } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
-  if(tG!==null){ const c=sunCell(i), b=c*OWM, sA=oFLz>=0?oW:oF, so=oFLz>=0?oFLz:0; tG[c]=key; tGZ[c]=TASK_SZ[T]; if(OWM===WD)oCpy(oG,b,sA,so,WD); else for(let x=0;x<OWM;x++)oG[b+x]=sA[so+(x&(WD-1))]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; }
+  if(tPE[i]!==e){ tPE[i]=e; tPN[i]=1; } else tPN[i]++; oZE+=(TASK_SZ[T*48]-oZE)/500; oWin.paid++; if(oC[T*48]===tNin)oWin.top++;
+  if(TASK_LAZYR)tResUp(T); const g=tRes[T*6]*TASK_F; tRes[T*6]-=g; tE[T*6]+=g; tN[T*12]++; tLastPaid[T*12]=tick; tSeen[T*48]=1; if(tNW[T*24]<65535)tNW[T*24]++; if(tGen[T*24]!==seenGen&&seen5Add(key)){ tGen[T*24]=seenGen; if(tBW[T*12]===0)tBW[T*12]=Math.floor((tick+estBase)/1000)+1; tSeenN++; oLog(key,gradeOf(key,T),oC[T*48]); if(TASK_BPROBE)bProbe(key,gradeOf(key,T)); if(oZ0Key===key){ tEv.zSum=(tEv.zSum||0)+oZ0W*oZ0V; tEv.zN=(tEv.zN|0)+oZ0W; if(oZ0V>255)tEv.z255=(tEv.z255|0)+oZ0W; { const zr=m>=5?ZNOISE[m]:1; if(oZ0V<0.5*zr)tEv.zLo=(tEv.zLo|0)+oZ0W; if(oZ0V<0.25*zr)tEv.zQ=(tEv.zQ|0)+oZ0W; if(oZ0V<0.125*zr)tEv.z8=(tEv.z8|0)+oZ0W; if(TASK_WPROBE)wProbe(kD,oZ0V<0.25*zr,oZ0W); } } if(_gl)tEv.glowNew=(tEv.glowNew|0)+1; } tGen[T*24]=seenGen; tEv.paid++; iPay[i]++; if(_gl)tEv.glowPaid=(tEv.glowPaid|0)+1;
+  if(tG!==null){ const c=sunCell(i), b=c*OWM, sA=oFLz>=0?oW:oF, so=oFLz>=0?oFLz:0; tG[c]=key; tGZ[c]=TASK_SZ[T*48]; if(OWM===WD)oCpy(oG,b,sA,so,WD); else for(let x=0;x<OWM;x++)oG[b+x]=sA[so+(x&(WD-1))]; if(tGE!==null)tGE[c]=e; tEv.gWrites=(tEv.gWrites|0)+1; }
   if(__taskOnPay!==null){ oFNeed(); __taskOnPay(i,T,kD); } tEv.income+=g; const P=TASK_SHUFFLE?taskShuffleTo(i):i; if(REPL_RANK)rPay(P,g); const x=pE[P]+g; if(x>SUN_STORE){ tEv.overflow+=x-SUN_STORE; pE[P]=SUN_STORE; } else pE[P]=x;
-  if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let n=0; for(let q=0;q<4;q++) if(tK[kD*4+q]>=0)n++; if(n){ const tx=TASK_TROPH*g/n; for(let q=0;q<4;q++){ const k=tK[kD*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k],tx); tRes[k]-=y; tEv.troph+=y; } } } }
+  if(TASK_TROPH>0&&!__mechOff.TASK_DRAIN){ let n=0; for(let q=0;q<4;q++) if(tK[kD*4+q]>=0)n++; if(n){ const tx=TASK_TROPH*g/n; for(let q=0;q<4;q++){ const k=tK[kD*4+q]; if(k<0)continue; if(TASK_LAZYR)tResUp(k); const y=Math.min(tRes[k*6],tx); tRes[k*6]-=y; tEv.troph+=y; } } } }
 // the open world in a snapshot: the input count, the ground's tables and the lifetime record
 // #446 (tested, removed): universes sending each other the functions their grounds hold (a random cell's function, written into a
 // random cell of each receiver; 5% of ticks). One pair of fields: 0.86 of the shipped field's functions, 0.76 of the deep ones,
@@ -11741,8 +11747,8 @@ function bytesStr(u){ const p=[]; for(let q=0;q<u.length;q+=8192)p.push(String.f
 // strings as before (the snapshot is byte-identical there).
 function oSave(world){ const s=bytes64, bin=(typeof __inst!=='undefined'&&__inst&&__inst.recBin===true);
   world.open={ze:oZE, w:[oWin.paid,oWin.top,tick-oWin.at], n:tNin, at:oOpenAt.slice(), g:s(new Uint8Array(oG.buffer)), sn:tSeenN};   /* #633: the lifetime COUNT; the record that rebuilds the set is bounded (#503), so a mature universe's count fell to the record's size at every reload */
-  if(tBW!==null){ let c=0; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T]>0&&tN[T]>=EST_SAVEMIN)c++; } const E=new Uint32Array(c*3); let q=0;   /* #601c: tracked functions paid at least EST_SAVEMIN times, plus any left pending from the last load (16 windows) */
-    for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T]>0&&tN[T]>=EST_SAVEMIN){ E[q++]=tKey[T]; E[q++]=tBW[T]; E[q++]=tNW[T]; } }
+  if(tBW!==null){ let c=0; for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T*12]>0&&tN[T*12]>=EST_SAVEMIN)c++; } const E=new Uint32Array(c*3); let q=0;   /* #601c: tracked functions paid at least EST_SAVEMIN times, plus any left pending from the last load (16 windows) */
+    for(let n=0;n<tSlotN;n++){ const T=tSlots[n]; if(tBW[T*12]>0&&tN[T*12]>=EST_SAVEMIN){ E[q++]=tKey[T]; E[q++]=tBW[T*12]; E[q++]=tNW[T*24]; } }
     let np=0; const wNow=Math.floor((tick+estBase)/1000); if(estPend!==null) for(let i=0;i<estPK.length;i++) if(estPB[i]>0&&wNow-(estPB[i]-1)<=16)np++;
     const A=new Uint32Array(E.length+np*3); A.set(E); if(np>0){ let q2=E.length; for(let i=0;i<estPK.length;i++) if(estPB[i]>0&&wNow-(estPB[i]-1)<=16){ A[q2++]=estPK[i]; A[q2++]=estPB[i]; A[q2++]=0; } } world.open.eb=tick+estBase; world.open.et=s(new Uint8Array(A.buffer)); }
   if(bin){ world.open.bin=oLogN; __inst.recOut={k:oLogK.slice(0,oLogN), z:oLogZ.slice(0,oLogN), m:oLogM.slice(0,oLogN)}; }
@@ -11774,8 +11780,8 @@ function copyStats(){ const B=[0.1,0.3,0.6,1.01], r=B.map(()=>({n:0,age:0,kid:0,
   for(let i=0;i<N;i++){ if(!palive[i])continue; all++; const o=iOut[i]; if(o<16)continue; const f=iRef[i]/o; let b=0; while(f>=B[b])b++; const x=r[b];
     x.n++; x.age+=tick-iT0[i]; x.kid+=iKid[i]; x.out+=o; x.pay+=iPay[i]; x.ref+=iRef[i]; x.triv+=iTriv[i]; }
   return {all, bins:r.map(x=>[x.n, x.age?+(1000*x.kid/x.age).toFixed(3):0, x.out?+(x.pay/x.out).toFixed(3):0, x.out?+(x.triv/x.out).toFixed(3):0, x.n?Math.round(x.age/x.n):0])}; }
-function taskStats(){ let tot=0; for(let T=0;T<TASK_NF;T++)tot+=tE[T]; let H=0, ms=0; const full=[];
-  for(let T=0;T<TASK_NF;T++){ const x=tE[T]; if(x>0){ const q=x/tot; H-=q*Math.log(q); ms+=q*TASK_SZ[T]; if(x>=tot*0.001)full.push([T,+x.toFixed(4)]); } }
+function taskStats(){ let tot=0; for(let T=0;T<TASK_NF;T++)tot+=tE[T*6]; let H=0, ms=0; const full=[];
+  for(let T=0;T<TASK_NF;T++){ const x=tE[T*6]; if(x>0){ const q=x/tot; H-=q*Math.log(q); ms+=q*TASK_SZ[T*48]; if(x>=tot*0.001)full.push([T,+x.toFixed(4)]); } }
   return {income:+tot.toFixed(4), expH:+Math.exp(H).toFixed(2), meanSz:+ms.toFixed(3), full, ev:Object.assign({},tEv)}; }
 if(TASKS_ON)WORLD_ENERGY_REGEN=0.4*TASK_SUN;   // #350: sunlight becomes a floor
 if(REPL_ON&&Array.isArray(genome.vmProgram))genome.vmProgram.unshift([4,2,4,1.0]);
@@ -15500,7 +15506,7 @@ function encodePopulation(fp,cut){   // reads arrays, draws nothing
   const world={};   // #369: world state that belongs to this universe's history rather than to any creature
   if(TASKS_ON&&TASK_IN===5&&TASK_OPEN){ /* #442: an open world's record is saved once, in world.open (keys, grades, inputs) */ }
   else if(TASKS_ON&&TASK_IN===5){ const parts=[]; for(let q=0;q<tSet5.length;q++){ const F=tSet5[q]; if(F)parts.push(String.fromCharCode(F&255,(F>>>8)&255,(F>>>16)&255,(F>>>24)&255)); } world.seen5=btoa(parts.join('')); }   // #392: the lifetime set
-  else if(TASKS_ON){ let b=''; for(let T=0;T<TASK_NF;T+=8){ let x=0; for(let k=0;k<8;k++) if(tSeen[T+k])x|=1<<k; b+=String.fromCharCode(x); } world.seen=btoa(b); }
+  else if(TASKS_ON){ let b=''; for(let T=0;T<TASK_NF;T+=8){ let x=0; for(let k=0;k<8;k++) if(tSeen[(T+k)*48])x|=1<<k; b+=String.fromCharCode(x); } world.seen=btoa(b); }
   if(tG!==null&&tGE===null){ const u=new Uint8Array(tG.buffer,tG.byteOffset,tG.byteLength); world.ground=btoa(bytesStr(u)); /* #500 */ } if(TASKS_ON&&TASK_OPEN)oSave(world);   // #399: what the ground holds (#398: it is memory, so a reload should not erase it)
   if(ASK_ON)world.ask=askSave();
   const all={v:1,fp,ticks:genome.totalTicks|0,W,H,DIMS,MEM:MEM_SIZE,rows,nk,genes,obj,world,run}; if(cut!==true)return JSON.stringify(all); for(const k of ok)delete tabs[k]; return popText(all);
@@ -15535,7 +15541,7 @@ function decodePopulation(s){ const cpl=[];   // replaces the founders with the 
   if(ASK_ON)askLoad(Wd.ask);   /* #701 */
   if(TASKS_ON&&TASK_IN===5&&typeof Wd.seen5==='string'){ try{ const b=atob(Wd.seen5); tSeenN=0; for(let q=0;q+3<b.length;q+=4){ const F=(b.charCodeAt(q)|(b.charCodeAt(q+1)<<8)|(b.charCodeAt(q+2)<<16)|(b.charCodeAt(q+3)<<24))>>>0; if(seen5Add(F))tSeenN++; } tSeenBoot=tSeenN; }catch(_){} }   // #392
   else if(TASKS_ON&&TASK_IN!==5&&typeof Wd.seen==='string'){ try{ const b=atob(Wd.seen); if(b.length===TASK_NF/8){ tSeenN=0;
-    for(let T=0;T<TASK_NF;T++){ tSeen[T]=(b.charCodeAt(T>>3)>>(T&7))&1; tSeenN+=tSeen[T]; } tSeenBoot=tSeenN; } }catch(_){} }
+    for(let T=0;T<TASK_NF;T++){ tSeen[T*48]=(b.charCodeAt(T>>3)>>(T&7))&1; tSeenN+=tSeen[T*48]; } tSeenBoot=tSeenN; } }catch(_){} }
   if(tG!==null&&tGE===null&&typeof Wd.ground==='string'){ try{ const b=atob(Wd.ground); if(b.length===tG.byteLength){ const u=new Uint8Array(tG.buffer,tG.byteOffset,tG.byteLength); for(let q=0;q<u.length;q++)u[q]=b.charCodeAt(q)&255; for(let c=0;c<tG.length;c++)tGZ[c]=tG[c]?taskSz5(tG[c]):0; } }catch(_){} } if(TASKS_ON&&TASK_OPEN){ if(tG!==null){ tG.fill(0); tGZ.fill(0); } oLoad(Wd.open); }   // #399: a snapshot of another size, or none, leaves the ground empty
   return N;
 }
