@@ -37653,3 +37653,17 @@ Tried and left out: sending a word's own operations straight to the word file, p
 | mean grade of a held skill | 19.7 / 19.0 / 21.7 | 18.6 / 17.2 / 18.8 | 16.6 / 16.6 / 17.5 | 16.5 / 18.0 / 17.0 | 16.6 / 16.5 / 16.6 |
 Level from leg 4 in number, and a little easier, not harder. (u1 was wiped between 8 and 12, #796, so its later readings are a younger world's.) **So at the size a device can hold this world goes on finding NEW skills and its organisms do not improve: novelty without end as far as read, complexity with one.** By MODES' measure (#745) complexity counts instructions that matter, and a fixed size caps it; growth there was growth in room. Any claim should say both halves.
 **Tried.** At a cut every circuit drops its oldest pieces, good or bad. Registered first, four unseen seeds of the model, all cut at one moment: dropping the 32-instruction runs that show least gives 0.86, 1.11, 1.28 and 1.20 of the grade an instruction of the better control, and 0.88-0.98 of the new skills. Needed 1.25 and 0.9 on three seeds; none had both. Closed, as #788 had guessed from one seed.
+
+## #901, 1 Jan 2027: WHAT AN ORGANISM CAN BE GROWS WITH THE ROOM IT IS GIVEN; THE FINDING OF NEW THINGS DOES NOT NEED ROOM (`lab/port/out-901/`; nothing in the engine)
+#900 left a ceiling: at its size an organism stops. Every world in a finite machine has one, so the question worth asking is whether the ceiling is the machine's or the world's. Registered first: the shipped engine's circuits alone, from two universes of #784 at leg 4, held at five sizes for ten legs (24 at the largest, which had to grow there), means of the last five.
+| size allowed | skills held, u0 / collective | their summed grade, thousands | mean grade | newly mastered a leg, thousands |
+|---|---|---|---|---|
+| 50,000 | 4,543 / 4,866 | 70 / 72 | 15.5 / 14.9 | 40 / 45 |
+| 100,000 | 10,085 / 8,571 | 162 / 134 | 16.1 / 15.6 | 38 / 40 |
+| 200,000 | 20,542 / 21,752 | 332 / 351 | 16.2 / 16.2 | 38 / 36 |
+| 400,000 (a phone) | 49,283 / 46,254 | 808 / 777 | 16.4 / 16.8 | 42 / 41 |
+| 800,000 | 102,636 / 106,714 | 1,670 / 1,763 | 16.3 / 16.5 | 48 / 47 |
+**The ceiling is the machine's.** Slope of skills held on size 1.13 in both universes, of their summed grade 1.15 and 1.18 (0.8 needed): twice the room, a little over twice the organism, through a factor of sixteen with no bend. A bigger device keeps its bigger organisms (#780).
+**Two things the table says against a grander reading.** (1) MORE, NOT HARDER: a skill at 800,000 is no harder than one at 100,000. Circuits are collections (#773) and a longer one is a longer collection; the slope says that the collecting does not wear out, not that anything deeper appears. (2) Novelty does not rest on size at all: a world of 50,000 masters as many new things a leg as one of 400,000. What sets that pace is how many copies are tried (#758, #763).
+**So the claim can say**: new skills without end as far as read, in organisms as rich as the memory they are given and no richer, each skill about as hard as the last.
+Limits: circuits alone, without the world of words; two universes of one field; one draw of the errors a leg; sizes up to 800,000; "newly mastered" counts asks, not kinds. A tick cost 42 ms at 50,000, 55 at 400,000 and 77 at 800,000, here.
