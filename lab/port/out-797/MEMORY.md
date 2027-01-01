@@ -8,3 +8,5 @@ The cause above is a smaller part than I said: it came from one universe 30 tick
 So what grows is mostly the number of different skills alive in a universe, as its kinds draw apart. An organism's length is held, and kinds were seen to level at 15-20 a universe by leg 8-16 (#778), so it should level too, **but that is an expectation and not a bound in the code**, unlike the forgotten skills. The forecast (under 3,400) stands as written and may fail.
 
 Leg 22 (5,813 ticks) ran beside #903's tests, a page check among them: its ticks are not to be compared. The cause of most of the growth was found there, dead cache entries (OEE #903), and removed on main; this field stays on #797's engine, so its peaks go on as they were.
+
+Ticks a leg, 8,149 at leg 8 and 6,243 at leg 28: one universe (u0) profiled under node at both, 249 and 284 ms a tick. +12 taskOpN, +11 oSzB (the grade), +9 oSlot, +5 taskRebuild5, +3 seen5Add: the creatures' programs make more words a tick and more of them have to be graded and kept. The circuits cost what they did. Nothing to mend.
