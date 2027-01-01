@@ -1,0 +1,3 @@
+L20-collective alive 1739 meanGen 152729.6
+L20-u0 alive 1601 meanGen 126474.9
+L20-u1 alive 1754 meanGen 123726.8
