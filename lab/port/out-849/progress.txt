@@ -1,2 +1,3 @@
 2027-01-01T04:40:37Z leg 1 started (worktree /home/user/w849 bbeb8541, engine cdee04388ada, pages 0c1577280c5b)
 2027-01-01T05:20:15Z HELD after leg 2 (restored 3/3, x 0): engine session shipping #797 (extinctionThresh clamp); restart from founders on it
+2027-01-01T05:41:56Z DROPPED after leg 2: superseded by out-850 (#797)
