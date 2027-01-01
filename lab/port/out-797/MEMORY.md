@@ -13,3 +13,8 @@ Ticks a leg, 8,149 at leg 8 and 6,243 at leg 28: one universe (u0) profiled unde
 
 Leg 32 was cut at about ten minutes by a container restart at 17:05 UTC; it was started again from the stored field (a page that lost its browser, #426), so leg 32 as read begins some ticks after leg 31 ended, and its lifetime ticks count both.
 Leg 32's file holds both runs, so its 10,842 ticks in legs.txt count the cut one too; the whole leg ran 7,757 (241,955 to 249,712), all three restored at its start.
+
+## The forecast FAILED at legs 38 and 39 (3,547 and 3,853 MB; written 20:20 UTC, 1 Jan 2027)
+Not a spike alone: the median after four minutes went 2,609 (leg 34), 2,584 (37), 2,666 (38), 2,809 (39). Looked for as written, on u1, the largest universe, 250 ticks after a load with this field's own engine, leg 28 against leg 36: 539 to 575 MB. What grew: the skills not to be asked for again (`askKnown`, both generations now standing at their full 21 MB), the pool the asks are drawn from (WebAssembly memory 25 to 34 MB; its limit is 75),
+the second generation of functions found (8 to 17, its limit). Circuits, their blocks and the rows of who does what did not. All of these have an end in the code, and two of the three are there. It is about 36 MB a universe, so it explains a hundred of the page's two hundred; the rest I take for garbage waiting longer behind a larger heap (#753), not shown. #903's 68 MB a universe are also in this engine and gone from main's.
+**What follows:** nothing is changed in the field. If a median after four minutes passes 3,100 in two legs running, it is looked for again in all three universes.
