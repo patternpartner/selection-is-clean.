@@ -47,3 +47,7 @@ LINE 1 tally L24->L28 per 10k own ticks: coll 230,861, u0 309,668, u1 259,614 (f
 LINE 5 (lines2) L28 vs L20: 9 / 11 / 9 lines >= 2.5%.
 LINE 2 at L28: in an earlier reading 41.1 / 53.6 / 49.3%; came back 51 / 61 / 56 (0.009-0.010%).
 2027-01-01T19:31:06Z CUTS L28->L32: new start ids in every universe (13, 14, 13). ni 16. Reading L32 (lines2 vs L24) running before leg 33.
+READING L32 (wrong 0): aMast coll 3,499,036 / u0 2,837,172 / u1 3,015,702; kindsNew 459,298 / 661,426 / 546,844; eighth 346,431 / 509,153 / 415,844; held 46,064 / 53,331 / 54,677; ni 16. dense: 176.2 / 179.2 / 176.0 per 1,000 instructions, grade per skill 16.41 / 15.99 / 16.24.
+LINE 1 tally L28->L32 per 10k own ticks: coll 249,257, u0 299,673, u1 228,177.
+LINE 5 (lines2) L32 vs L24: 8 / 12 / 11.
+LINE 2 at L32: in an earlier reading 19.2 / 50.7 / 50.4%; came back 84 / 60 / 75 (0.009-0.018%). The collective's share fell from 41% to 19% with its longest circuit at 318,204 (just under 4/5 of 400,000): a cut just before the save dropped most held kinds; its held per creature fell 56,642 -> 46,064.
