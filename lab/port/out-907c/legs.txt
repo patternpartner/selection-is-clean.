@@ -1,3 +1,4 @@
 leg 1 ticks 17906 peakMB 1212 floorMB 817 after2min 1158 restored u0:None u1:None collective:None end u0:1699:4931 u1:1760:9372 collective:1608:4910 threw 0
 leg 2 ticks 12480 peakMB 1403 floorMB 929 after2min 1327 restored u0:1754 u1:1642 collective:1639 end u0:1627:8164 u1:1799:15481 collective:1650:7862 threw 0
 leg 3 ticks 12327 peakMB 1373 floorMB 985 after2min 1339 restored u0:1623 u1:1620 collective:1750 end u0:1748:11594 u1:1736:21003 collective:1798:11352 threw 0
+leg 4 ticks 11111 peakMB 1370 floorMB 995 after2min 1347 restored u0:1641 u1:1586 collective:1640 end u0:1684:14855 u1:1665:26010 collective:1753:14419 threw 0
