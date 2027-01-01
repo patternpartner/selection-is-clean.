@@ -46,3 +46,4 @@ READING L28 (wrong 0): aMast coll 3,055,047 / u0 2,494,212 / u1 2,677,908; kinds
 LINE 1 tally L24->L28 per 10k own ticks: coll 230,861, u0 309,668, u1 259,614 (first interval 149,836 / 220,025 / 214,886).
 LINE 5 (lines2) L28 vs L20: 9 / 11 / 9 lines >= 2.5%.
 LINE 2 at L28: in an earlier reading 41.1 / 53.6 / 49.3%; came back 51 / 61 / 56 (0.009-0.010%).
+2027-01-01T19:31:06Z CUTS L28->L32: new start ids in every universe (13, 14, 13). ni 16. Reading L32 (lines2 vs L24) running before leg 33.
