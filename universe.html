@@ -73,6 +73,9 @@
   // pointers are scaled up to match. Unset or 0 is the old 1:1 buffer, exactly.
   // #407: ?knob=NAME:VALUE sets one engine knob for THIS universe only (the field's #arms). The worker sets it around the engine's boot.
   // #430: knob= may carry several, comma-separated (A:0,B:0): the field's #factorial hands each universe its own random set
+  /* #905: HOW MUCH ROOM A PAGE HAS. A phone's memory is not its page's: Chrome on Android is a 64-bit program only from 8 GB (and Android 10) up, below that a page has 4 GB of ADDRESSES at most, and an iPhone reports
+     nothing and closes a page sooner still. So a small touch screen counts as 2 GB, or as 4 where it reports 8 or more; anything else as what it says. ?mem=k says it by hand */
+  function devMem(){ try{ var q=(location.search||'').match(/[?&]mem=([0-9.]{1,4})/); if(q)return +q[1]; var gb=+navigator.deviceMemory||0, side=Math.min(screen.width|0,screen.height|0); if((navigator.maxTouchPoints|0)>0&&side>0&&side<=820)return gb>=8?4:2; return gb; }catch(_e){ return 0; } }
   var KNOBS = (function(){ try { var m=(location.search||'').match(/[?&]knob=([A-Z_0-9:,]{1,2000})/); if(!m) return null; var o={}, n=0;
     m[1].split(',').forEach(function(p){ var q=p.match(/^([A-Z_0-9]{1,32}):(\d{1,6})$/); if(q){ o[q[1]]=parseInt(q[2],10); n++; } }); return n?o:null; } catch(e){ return null; } })();
   var WORLD = (function(){ try { var m=(location.search||'').match(/[?&]world=(\d{1,5})/); return m?parseInt(m[1],10):0; } catch(e){ return 0; } })();
@@ -250,7 +253,7 @@
     var gBoot = (stored && stored.length > 10) ? stored : null, pop = rec ? rec.text : null;
     if (rec && typeof rec.g === 'string' && rec.g.length > 10 && rec.g !== gBoot){ gBoot = rec.g; genomeWrite(rec.g); }
     worker.postMessage({
-      type:'init', canvas:off, w:bufW(), h:bufH(), dpr:1, knobs:KNOBS, mem:+navigator.deviceMemory||0,   /* #780: how long a circuit may grow goes by what the device can hold */
+      type:'init', canvas:off, w:bufW(), h:bufH(), dpr:1, knobs:KNOBS, mem:devMem(),   /* #780: how long a circuit may grow goes by what the device can hold */
       genome: gBoot,
       mind: (storedMind && storedMind.length>10) ? storedMind : null,
       pop: (typeof pop === 'string' && pop.length > 10) ? pop : null,   // #368
