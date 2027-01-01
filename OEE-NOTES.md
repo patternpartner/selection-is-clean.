@@ -37643,3 +37643,13 @@ What is left of a page's tick is spread thin (`field-cpuprof.js` on `#784`'s fie
 `song-test.js` is new: a grown save runs twice, once with the kinds' song (#795) asked for every tick, and the two worlds must be one; every note must be playable and the same bars must give the same notes. All of that held. But only 25 of the first 125 askings were answered. A load begins with one kind, the lines are told apart within ten ticks, and the corners went on holding the kind that was no more until the next look a hundred ticks later. #765 had mended this for corners that were empty, not for corners held by a dead name. Now a dead name does not hold them: 50 of the first 60 askings are answered on two saves (L8-u0, L16-u1).
 Digests unchanged (83baa087, f5092ac7); page-check FIT, threw 0.
 Tried and left out: sending a word's own operations straight to the word file, past the program's general step (`TASK_DIRECT`). The same world, and no faster: 219, 222, 207 against 223, 218, 214 ms.
+
+## #900, 1 Jan 2027: AT ITS FIXED SIZE AN ORGANISM DOES NOT GET BETTER (reading, `lab/port/dense.js`), and choosing what it forgets does not change that (model, closed; `lab/port/out-900/`)
+(The engine session's numbers go on at #900; #800-#899 are the measuring session's.)
+**Read.** #780 said that an organism's NUMBER of skills stops rising at its size. I had left open that it might hold better ones. On #784's saves (three universes, legs 2, 4, 8, 12, 16; the pilot, one field), means over the living:
+| | leg 2 | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|---|
+| skills held per 1,000 instructions, u0 / u1 / collective | 154 / 175 / 160 | 180 / 175 / 179 | 178 / 178 / 172 | 173 / 184 / 174 | 171 / 178 / 174 |
+| mean grade of a held skill | 19.7 / 19.0 / 21.7 | 18.6 / 17.2 / 18.8 | 16.6 / 16.6 / 17.5 | 16.5 / 18.0 / 17.0 | 16.6 / 16.5 / 16.6 |
+Level from leg 4 in number, and a little easier, not harder. (u1 was wiped between 8 and 12, #796, so its later readings are a younger world's.) **So at the size a device can hold this world goes on finding NEW skills and its organisms do not improve: novelty without end as far as read, complexity with one.** By MODES' measure (#745) complexity counts instructions that matter, and a fixed size caps it; growth there was growth in room. Any claim should say both halves.
+**Tried.** At a cut every circuit drops its oldest pieces, good or bad. Registered first, four unseen seeds of the model, all cut at one moment: dropping the 32-instruction runs that show least gives 0.86, 1.11, 1.28 and 1.20 of the grade an instruction of the better control, and 0.88-0.98 of the new skills. Needed 1.25 and 0.9 on three seeds; none had both. Closed, as #788 had guessed from one seed.
