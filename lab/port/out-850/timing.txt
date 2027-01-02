@@ -73,3 +73,9 @@ L52-u0 353 s
 L52-u1 372 s
 readL2 L52 vs L44 64 s
 reading L52 total 1319 s
+read L56 35 s
+L56-collective 488 s
+L56-u0 245 s
+L56-u1 373 s
+readL2 L56 vs L48 60 s
+reading L56 total 1241 s

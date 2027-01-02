@@ -81,3 +81,7 @@ LINE 1 tally L48->L52 per 10k own ticks: coll 277,160, u0 298,118, u1 265,490.
 LINE 5 (lines2) L52 vs L44: 12 / 11 / 11.
 LINE 2 at L52: in an earlier reading 39.8 / 42.1 / 48.7%; came back 167 / 115 / 127 (0.023-0.026%).
 2027-01-02T06:29:39Z CUTS L52->L56: new start ids in every universe (16, 15, 13). ni 16. Reading L56 (lines2 vs L48) running before leg 57.
+READING L56 (wrong 0): aMast coll 5,992,454 / u0 4,633,065 / u1 4,806,284; kindsNew 675,491 / 348,104 / 524,317; eighth 514,591 / 266,413 / 396,715; held 59,566 / 38,352 / 52,873; ni 16. dense: 180.8 / 180.3 / 172.9 per 1,000 instructions, grade per skill 16.03 / 16.07 / 16.34.
+LINE 1 tally L52->L56 per 10k own ticks: coll 260,587, u0 248,033, u1 216,554 (u1's lowest since its first interval, 214,886; u0 read just after a cut, longest 336,535, held 48,651 -> 38,352).
+LINE 5 (lines2) L56 vs L48: 11 / 9 / 10.
+LINE 2 at L56: in an earlier reading 41.8 / 23.0 / 54.0%; came back 156 / 130 / 102 (0.019-0.037%).

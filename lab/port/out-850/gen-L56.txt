@@ -1,0 +1,3 @@
+L56-collective alive 1730 meanGen 303894.5
+L56-u0 alive 1622 meanGen 246477.9
+L56-u1 alive 1710 meanGen 242160.8
