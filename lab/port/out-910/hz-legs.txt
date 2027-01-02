@@ -1,2 +1,4 @@
 A leg 1 cores 0,1 ticks 16082 peakMB 1175 after2min 1151 restored u0:None u1:None collective:None end u0:1718:4605 u1:1607:8324 collective:1647:4582 threw 0
 B leg 1 cores 2,3 ticks 16011 peakMB 1227 after2min 1207 restored u0:None u1:None collective:None end u0:1635:4546 u1:1621:8326 collective:1720:4517 threw 0
+A leg 2 cores 2,3 ticks 13552 peakMB 1289 after2min 1265 restored u0:1626 u1:1692 collective:1609 end u0:1758:8381 u1:1732:14669 collective:1590:8348 threw 0
+B leg 2 cores 0,1 ticks 13176 peakMB 1452 after2min 1418 restored u0:1649 u1:1646 collective:1616 end u0:1679:8002 u1:1671:15054 collective:1689:7991 threw 0
