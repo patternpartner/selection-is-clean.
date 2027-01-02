@@ -19,3 +19,5 @@ Not a spike alone: the median after four minutes went 2,609 (leg 34), 2,584 (37)
 the second generation of functions found (8 to 17, its limit). Circuits, their blocks and the rows of who does what did not. All of these have an end in the code, and two of the three are there. It is about 36 MB a universe, so it explains a hundred of the page's two hundred; the rest I take for garbage waiting longer behind a larger heap (#753), not shown. #903's 68 MB a universe are also in this engine and gone from main's.
 **What follows:** nothing is changed in the field. If a median after four minutes passes 3,100 in two legs running, it is looked for again in all three universes.
 Legs 69 on: company for #910 only, no part of the claim.
+
+**Legs 69-88: #851** (the measuring session's registration, `out-850/CLAIM-851.md`, commit 3a7afb42, 11:09 UTC 2 Jan, before any reading of a leg past 68). Known for B from legs 21-40: lowest floor 1,975 MB (so 2,172 allowed), highest peak 3,853 MB (4,816 allowed). Leg 69 was run beside #910's run 4 and is part of it. The line above, "no part of the claim", meant #850.
