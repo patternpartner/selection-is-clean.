@@ -1,0 +1,17 @@
+# #851: the fixed-size day claim carried on to 32 hours, judged on legs no rule has seen (measuring session; REGISTERED 2 Jan 2027, before field A's leg 69 ran; proposed by the engine session 11:09 UTC, written here)
+
+**Why.** #850 (CLAIM.md, same fields) was refused at leg 68 on line 6 alone: the page's floor over the last third was 1.21x (A) and 1.28x (B) the first third's lowest, because the first third held the legs in which the world grew to its size (the floor climbed for about 18-20 legs in both fields, then lay flat). Novelty held (A 1.044, B 1.075 summed). This claim does not re-read legs 1-68 by a kinder rule. It carries BOTH fields on, unchanged (A: engine 7ce68f363cfe, worktree /home/user/w850 at cb5e742a, pages 0c1577280c5b, readers pinned in that worktree; B: the engine session's out-797 on the same engine), and judges only legs 69-88, which nobody has seen.
+
+**Known before writing, and used to set the lines** (so they are NOT evidence): the page comes level by about leg 20 in both fields; field A's legs 21-40 floor lowest 2,262 MB (leg 37), peak highest 3,896 MB (leg 38); A's first-third reading (legs 4-24 by own ticks, rule.py) of new kinds per 10,000 own ticks 236,903 / 242,542 / 259,705 (collective / u0 / u1); B's from its claimB.py.
+
+**Readings** at legs 72, 76, 80, 84, 88 from kept saves, as #850's (ask-kinds.js #776 reader with KEYS, lines2.js SHARE 3 against eight legs earlier, cuts.js, aMast, gen, dense.js), the same pinned readers. Every leg: fpx.js (3/3, x, m0, eT) and the legs.txt row (restored per universe).
+
+**The claim holds if, in both fields, in at least two universes of three and summed (and with the universe that gains most left out):**
+1. NOVELTY: new kinds (not in the union of all readings so far) per 10,000 own ticks over the intervals 68-72 ... 84-88, at least 0.8 of the same universe's FIRST third as read for #850 (A: rule.py's first third; B: claimB.py's). Reported per real hour beside.
+2. COMING ROUND AGAIN, worded for what it is for: of the kinds NEW since the last reading (not in it), at most 10% were in any reading before that one. Reported beside: the share held from the last reading.
+3. GRADE: counts of new kinds under a quarter (newV < 58.5) and under an eighth (< 29.25) of noise per 10,000 own ticks, legs 68-88 over the first third, each at least 0.95; mean beside.
+4. SELECTED: from the kept save at leg 84, #850's sel.sh (random parents and kind, three legs of 1,530 ticks, circuits alone): new kinds under a third of the shipped arm's.
+5. ECOLOGY: at least 3 lines of descent of 2.5% or more (lines2.js, against eight legs earlier) in 2 of 3 universes at each of the five readings.
+6. HEALTH: every reload whole (restored per universe; a spare boot counts as back and is logged), no extinction count rising, no universe under 1,000 at two legs running; the page: the LOWEST floor over legs 69-88 at most 1.1x the lowest over legs 21-40 (A: 2,262 MB, so at most 2,488), and the highest peak over legs 69-88 at most 1.25x the highest of legs 21-40 (A: 3,896, so at most 4,870). B's the same from its own legs 21-40.
+Guard (as #850's A): at least two reading intervals with new circuit starts in legs 68-88 per universe, else line 1 is not ruled.
+**Any of 1, 4 or 6 failing: refused at 32 hours. 2, 3 or 5 failing: reported as what bent.** Both halves are written up whatever the lines read: new kinds keep arriving (or not), and the organisms at their fixed size do not improve (dense.js: skills per 1,000 instructions ~175-182 and grade per skill ~16 throughout #850).

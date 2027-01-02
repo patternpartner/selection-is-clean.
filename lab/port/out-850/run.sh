@@ -7,7 +7,7 @@ cd /home/user/w850 || exit 1; [ "$(git rev-parse --short=8 HEAD)" = cb5e742a ] |
 unshare -n python3 lab/port/own-net.py env ENGINE=$E UNION=bits PORT=8971 PROFILE=$H/prof CHAIN=$H/x.chain.json HASH='#long' DEVMEM=4 JANK=1 HIST=1 SECS=${SECS:-1260} EVERY=60 OUT=$T/leg$L.jsonl timeout 1600 node lab/port/field-rate.js > $T/leg$L.log 2>&1 &
 bash lab/port/out-734/mem2.sh $T/mem$L.txt 1240 & wait
 rm -rf $H/fp; cp -a $H/prof $H/fp; rm -f $H/fp/Singleton*; echo "== leg $L $(PROFILE=$H/fp PORT=8971 timeout 300 unshare -n python3 lab/port/own-net.py node $O/fpx.js 2>&1 | tr '\n' ' ')" >> $O/fpcheck.txt; rm -rf $H/fp
-case " 4 8 12 16 20 24 28 32 36 40 44 48 52 56 60 64 68 " in *" $L "*) rm -rf $H/xprof; cp -a $H/prof $H/xprof; rm -f $H/xprof/Singleton*; PROFILE=$H/xprof PORT=8971 OUT=$H/saves/L$L unshare -n python3 lab/port/own-net.py node lab/port/out-681/extract.js > $T/x$L.log 2>&1; rm -rf $H/xprof;; esac
+case " 4 8 12 16 20 24 28 32 36 40 44 48 52 56 60 64 68 72 76 80 84 88 " in *" $L "*) rm -rf $H/xprof; cp -a $H/prof $H/xprof; rm -f $H/xprof/Singleton*; PROFILE=$H/xprof PORT=8971 OUT=$H/saves/L$L unshare -n python3 lab/port/own-net.py node lab/port/out-681/extract.js > $T/x$L.log 2>&1; rm -rf $H/xprof;; esac
 python3 - $T/leg$L.jsonl $T/mem$L.txt $L >> $O/legs.txt <<'P'
 import json,sys
 J=[json.loads(l) for l in open(sys.argv[1]) if l.startswith('{')]; K=[j['K'] for j in J if 'K' in j and j.get('U')==3]
