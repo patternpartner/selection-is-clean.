@@ -16,3 +16,5 @@ A leg 8 cores 2,3 ticks 10178 peakMB 1526 after2min 1521 restored u0:1785 u1:170
 B leg 8 cores 0,1 ticks 9445 peakMB 1686 after2min 1647 restored u0:1639 u1:1683 collective:1742 end u0:1744:24457 u1:1634:45348 collective:1690:24153 threw 0
 A leg 9 cores 0,1 ticks 10409 peakMB 1597 after2min 1595 restored u0:1692 u1:1710 collective:1657 end u0:1635:27708 u1:1797:52329 collective:1621:28098 threw 0
 B leg 9 cores 2,3 ticks 9541 peakMB 1611 after2min 1543 restored u0:1649 u1:1652 collective:1750 end u0:1727:27058 u1:1706:49700 collective:1743:26853 threw 0
+A leg 10 cores 2,3 ticks 9149 peakMB 1528 after2min 1497 restored u0:1619 u1:1665 collective:1716 end u0:1795:29871 u1:1792:56685 collective:1699:30660 threw 0
+B leg 10 cores 0,1 ticks 7274 peakMB 1611 after2min 1585 restored u0:1732 u1:1555 collective:1599 end u0:1714:28885 u1:1696:53613 collective:1689:28447 threw 0
