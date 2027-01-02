@@ -73,3 +73,4 @@ READING L48 (wrong 0): aMast coll 5,094,522 / u0 4,007,413 / u1 4,176,305; kinds
 LINE 1 tally L44->L48 per 10k own ticks: coll 273,660, u0 295,782, u1 305,985.
 LINE 5 (lines2) L48 vs L40: 13 / 13 / 12.
 LINE 2 at L48: in an earlier reading 38.9 / 26.4 / 51.6%; came back 140 / 100 / 13,055 (u1 1.98%: 12,951 of them in L40, a one-reading dip below 'in common' at L44, as u0 at L20 and u1 at L24). u0 read just after a cut (longest 318,746; held 41,725 -> 37,662), as the collective at L32.
+2027-01-02T04:20:26Z CONTAINER RESTART after leg 51's run (uptime 0 at 04:20): leg 51 had finished (final sample t 64260, incrCheck 0 missed) and its fpcheck (3/3, x 0); the restart came before the legs.txt row, which was written by hand from run.sh's own reader. Host after restart: Xeon @ 2.30GHz, 4 cores, kernel 6.18.44-fc-v5796 (same string as before); ticks a leg are watched against legs 45-51 (7,600-9,300) for a host change.
