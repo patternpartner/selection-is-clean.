@@ -85,3 +85,4 @@ READING L56 (wrong 0): aMast coll 5,992,454 / u0 4,633,065 / u1 4,806,284; kinds
 LINE 1 tally L52->L56 per 10k own ticks: coll 260,587, u0 248,033, u1 216,554 (u1's lowest since its first interval, 214,886; u0 read just after a cut, longest 336,535, held 48,651 -> 38,352).
 LINE 5 (lines2) L56 vs L48: 11 / 9 / 10.
 LINE 2 at L56: in an earlier reading 41.8 / 23.0 / 54.0%; came back 156 / 130 / 102 (0.019-0.037%).
+2027-01-02T08:16:12Z CUTS L56->L60: new start ids in every universe (17, 11, 12). ni 16. Reading L60 (lines2 vs L52) running before leg 61.
