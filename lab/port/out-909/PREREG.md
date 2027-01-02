@@ -15,3 +15,16 @@
 | 7 | every universe restored, nothing thrown, none under 1,000 alive at a leg's end | all |
 | 8 | kinds of creature of 2.5% or more | 0.80 pooled |
 **All hold: B ships where circuits are of 200,000 instructions or fewer (small and middling phones), the rest stays at 32. Any fails: 32 stays everywhere and the pace is closed.** Line 1 counts against B: what comes and goes between two readings is not counted, and B turns over faster.
+
+## Ruled 02:41 UTC, 02 Jan 2027: FAILS on 1 and 3. 32 stays everywhere and the pace is closed
+| line | | needed |
+|---|---|---|
+| 1 never-seen kinds | 0.754, above 1 in 2 of 6 (1.25 0.49 / 0.94 0.41 / 0.53 1.07) | 1.25, 5 of 6 |
+| 2 grade | 1.013 | 0.95 |
+| 3 kinds at one time | 0.631 | 0.85 |
+| 4 ticks | 0.930 | 0.85 |
+| 5 zQ | 0.914 | 0.85 |
+| 6 page | 0.957, highest 1,595 MB | 1.15, 2,000 |
+| 7 | whole | |
+| 8 kinds of creature | 0.900 | 0.80 |
+The design (one universe, circuits alone: 1.46) pointed the wrong way. Line 1 was written knowing it undercounts a faster turnover; line 3 is not explained by that.
