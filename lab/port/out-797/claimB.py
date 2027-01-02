@@ -4,7 +4,7 @@ O='lab/port/out-797/'; H='/home/user/h797/'; U=('u0','u1','collective'); S=[4,8,
 K={}; leg={}
 for l in open(O+'legs.txt'):
     m=re.match(r'leg (\d+) ticks (\d+) peakMB (\d+) floorMB (\d+) restored (.*?) end (.*?) threw (\d+)',l)
-    if m: L=int(m[1]); K[L]={x.split(':')[0]:int(x.split(':')[2]) for x in m[6].split()}; leg[L]=(int(m[3]),int(m[4]),m[5],m[6],int(m[7]))
+    if m and int(m[1])<=68: L=int(m[1]); K[L]={x.split(':')[0]:int(x.split(':')[2]) for x in m[6].split()}; leg[L]=(int(m[3]),int(m[4]),m[5],m[6],int(m[7]))
 cuts={}
 for l in open(O+'cuts.txt'): j=json.loads(l); cuts[j['f']]=(set(j['ids']),j['ni'])
 def near(t,u): return min(S,key=lambda L:abs(K[L][u]-t))
