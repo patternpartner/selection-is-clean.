@@ -1,0 +1,3 @@
+L48-collective alive 1667 meanGen 268193.8
+L48-u0 alive 1743 meanGen 215096.4
+L48-u1 alive 1609 meanGen 215810.2
