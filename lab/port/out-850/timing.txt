@@ -93,3 +93,7 @@ readL2 L64 vs L56 59 s
 reading L64 total 1046 s
 read L68 37 s
 L68-collective 362 s
+L68-u0 165 s
+L68-u1 418 s
+readL2 L68 vs L60 60 s
+reading L68 total 1084 s
