@@ -3,3 +3,4 @@ run 1 A leg 2 ticks 9370 peakMB 1678 after2min 1626 restored u0:1599 u1:1635 col
 run 2 B leg 1 ticks 8977 peakMB 1644 after2min 1635 restored u0:1726 u1:1731 collective:1719 end u0:1712:35393 u1:1733:67272 collective:1635:35845 threw 0
 run 2 B leg 2 ticks 9956 peakMB 1612 after2min 1555 restored u0:1752 u1:1693 collective:1680 end u0:1706:37800 u1:1651:72152 collective:1658:38482 threw 0
 run 3 B leg 1 ticks 8732 peakMB 1676 after2min 1656 restored u0:1710 u1:1652 collective:1596 end u0:1735:35500 u1:1609:67107 collective:1612:35432 threw 0
+run 3 B leg 2 ticks 9864 peakMB 1650 after2min 1626 restored u0:1735 u1:1739 collective:1654 end u0:1757:38212 u1:1718:71771 collective:1733:38019 threw 0
