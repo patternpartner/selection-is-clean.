@@ -37761,3 +37761,16 @@ Three universes from founders, organisms of a fixed size, one pinned engine. Fir
 **By the letter the claim is refused for this field on the memory line.** What the series shows: 1.63 GB in the median of legs 1-8, 1.88, 2.07, 2.04, 2.18, 2.14, 2.17, 2.18, and 2.19-2.33 in legs 65-69. The circuits were at their size by leg 4 and the page took twenty legs more to come level; it rose by a few per cent in the seventeen hours after. The line compared a page still filling with a full one. That is an explanation and not a pass.
 Per real hour line 1 is 0.64, 1.09 and 0.94: ticks grew dearer in u0.
 
+## #910's HORIZON, 2 Jan 2027: asks made from every kind alike, from founders, three and a half hours: IT STAYS (`out-910/HORIZON.md`, `hz-reading.txt`)
+Two phone fields from founders at the same time, ten legs, cores changed every leg; A the world before (`TASK_ASKEVEN` 0), B today's.
+| | B over A | needed |
+|---|---|---|
+| 1 kinds of skill at one time, legs 6, 8, 10 | **1.697** (above 1 in 15 readings of 15) | 0.95 |
+| 2 never seen before | **1.607** (14 of 15) | 0.90 |
+| 3 the largest kind's share | 0.096 against 0.230 | level or less |
+| 4 structured finds of words, legs 6-10 | 1.302 | 0.90 |
+| 5 page, highest of legs 8-10 | 1,647 MB against 1,595 (1.03) | 1.10 |
+| 6 whole at every load | both | |
+Beside: as hard (grade 0.991), ticks 0.930 (leg 10 alone 0.80). By the registration a gain is reported and not claimed: one pair, and fields of this size swing by half by themselves (#909). That it does no harm is what was asked and what is shown.
+**The lead narrows**: kinds at one time 2.30, 2.22, 2.07, 1.61, 1.48 at legs 2, 4, 6, 8, 10 (universes summed), because A went on growing (its collective from 32,000 to 144,000) while B stood between 161,000 and 187,000 a universe from leg 4 on. B gets there sooner and with no one kind on top; whether A catches up later is not known.
+
