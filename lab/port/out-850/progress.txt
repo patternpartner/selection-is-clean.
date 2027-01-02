@@ -63,3 +63,4 @@ READING L40 (wrong 0; pinned readers): aMast coll 4,237,294 / u0 3,385,083 / u1 
 LINE 1 tally L36->L40 per 10k own ticks: coll 267,678, u0 315,748, u1 265,236.
 LINE 5 (lines2) L40 vs L32: 12 / 13 / 10.
 LINE 2 at L40: in an earlier reading 50.5 / 58.5 / 58.0%; came back 77 / 63 / 70 (0.010-0.013%).
+2027-01-02T01:04:32Z CUTS L40->L44: new start ids in every universe (21, 16, 18). ni 16. Reading L44 (lines2 vs L36) running before leg 45.
