@@ -1,0 +1,4 @@
+localStorage selection_* keys: 3  snapshots: 3  fingerprint matches: 3
+collective  snap ticks 93156 genome ticks null match true x 0 m0 0.0473 eT 4
+u0          snap ticks 148392 genome ticks null match true x 0 m0 0.00466 eT 6
+u1          snap ticks 234649 genome ticks null match true x 0 m0 0.0711 eT 2

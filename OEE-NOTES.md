@@ -37747,3 +37747,17 @@ A save carries the whole history of its kinds (#755). Read for the first time as
 **What it says.** Above the level of single skills the world does not settle either: kinds split, hold a part of a universe for some hours, and die out, at a steady rate. **What it does not**: that later kinds are better than earlier ones, or that a kind goes because another beats it. Kinds also drift; that selection acts on their skills is #781, that a rare one recovers #752.
 **On the screen**: the field's line now says how many kinds have died out beside how many live ("44 kinds of organism, 146 died out"; kinds that once held a fortieth of their universe, which the engine has counted and saved since #752). Pages only.
 
+## #797, FIELD B READ FOR THE DAY CLAIM, 2 Jan 2027: 68 legs, 25 hours (`lab/port/out-797/claimB.py`, `claimB.txt`; the claim is the measuring session's, `out-850/CLAIM.md`, and it rules)
+Three universes from founders, organisms of a fixed size, one pinned engine. First third from each universe's first cut to leg 20 or 24, last from leg 44, by each universe's own ticks.
+| line | | asked | |
+|---|---|---|---|
+| 1 new kinds of skill per tick, last third over first | **1.075** summed (0.853, 1.107, 1.305); without the one that gained most 0.977 | 0.8 | holds |
+| 2 seen in an earlier reading | as worded 0.41-0.70, which counts what is HELD from the reading before; what came BACK is 0.05%, 0.02% and 1.5% | 10% | the wording fails, what it was for holds |
+| 3 new kinds under a quarter and an eighth of noise, per tick | 1.075 and 1.078 | 0.95 | holds |
+| 4 random parents and kinds, from leg 44, three legs | **0.136** (0.213, 0.055, 0.147) | under 0.333 | holds |
+| 5 lines of descent in eight legs | 6-9, 11-15, 12-13 in the last third | 3 | holds |
+| 6 whole at all 68 loads; no extinction; never under 1,000; threw 0; highest page 1.18 of the first third's | | 1.5 | holds |
+| 6 the page's floor, last third over first | **1.110** by medians, 1.28 by the lowest | 1.1 | **FAILS** |
+**By the letter the claim is refused for this field on the memory line.** What the series shows: 1.63 GB in the median of legs 1-8, 1.88, 2.07, 2.04, 2.18, 2.14, 2.17, 2.18, and 2.19-2.33 in legs 65-69. The circuits were at their size by leg 4 and the page took twenty legs more to come level; it rose by a few per cent in the seventeen hours after. The line compared a page still filling with a full one. That is an explanation and not a pass.
+Per real hour line 1 is 0.64, 1.09 and 0.94: ticks grew dearer in u0.
+
