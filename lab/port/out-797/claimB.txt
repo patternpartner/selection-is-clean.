@@ -1,0 +1,38 @@
+
+u0 early third to L24, late from L44; new kinds per 10k ticks (new starts): L8 239151(10) L12 272530(13) L16 295330(14) L20 288150(12) L24 274030(12) L28 264397(13) L32 267321(16) L36 307381(14) L40 271600(18) L44 265848(15) L48 254743(13) L52 187306(13) L56 236954(9) L60 208406(15) L64 255506(11) L68 252545(12)
+  1 late/early per tick 0.853  per hour 0.643
+  2 of kinds read: seen before 0.4812 (held from the last reading 0.4807, came back 0.0005)
+  3 under a quarter 0.853  under an eighth 0.849 (per tick, late/early)
+  A intervals with new starts: early 5 of 5, late 6 of 6; C inputs [16]
+
+u1 early third to L24, late from L44; new kinds per 10k ticks (new starts): L8 238058(12) L12 267249(13) L16 261108(14) L20 280209(15) L24 259351(14) L28 264717(15) L32 239926(16) L36 292108(14) L40 280740(18) L44 290282(15) L48 285539(17) L52 312465(14) L56 286488(20) L60 298992(18) L64 261130(20) L68 285490(16)
+  1 late/early per tick 1.107  per hour 1.089
+  2 of kinds read: seen before 0.4130 (held from the last reading 0.4128, came back 0.0002)
+  3 under a quarter 1.107  under an eighth 1.115 (per tick, late/early)
+  A intervals with new starts: early 5 of 5, late 6 of 6; C inputs [16]
+
+collective early third to L20, late from L44; new kinds per 10k ticks (new starts): L8 246043(9) L12 223080(9) L16 211091(8) L20 220429(9) L24 311207(13) L28 315786(0) L32 298149(14) L36 251767(14) L40 303660(13) L44 261553(0) L48 308211(16) L52 296853(15) L56 266904(16) L60 353389(0) L64 265605(11) L68 283290(16)
+  1 late/early per tick 1.305  per hour 0.941
+  2 of kinds read: seen before 0.7012 (held from the last reading 0.6862, came back 0.0150)
+  3 under a quarter 1.305  under an eighth 1.313 (per tick, late/early)
+  A intervals with new starts: early 4 of 4, late 5 of 6; C inputs [16]
+summed 1: 1.075  quarter 1.075  eighth 1.078
+without u0 1: 1.199  quarter 1.199  eighth 1.207
+without u1 1: 1.058  quarter 1.058  eighth 1.059
+without collective 1: 0.977  quarter 0.977  eighth 0.978
+
+4 SELECTED (from L44, three legs; new kinds no earlier reading up to L44 held)
+  u0 [128561, 27381] 0.213
+  u1 [138098, 7572] 0.055
+  collective [133552, 19664] 0.147
+  pooled 0.136 (0.333)
+
+5 LINES of 2.5% or more since the reading eight legs before
+  u0 L12:7 L20:11 L28:10 L36:11 L40:12 L44:12 L48:10 L52:7 L56:7 L60:6 L64:8 L68:9
+  u1 L12:11 L20:11 L28:12 L36:10 L40:14 L44:12 L48:11 L52:11 L56:12 L60:15 L64:13 L68:13
+  collective L12:8 L20:7 L28:12 L36:12 L40:12 L44:13 L48:12 L52:12 L56:12 L60:13 L64:12 L68:12
+
+6 page: floor median early 1968 late 2184 = 1.110 (1.1); lowest 1633 / 2089; highest early 3292 late 3896 = 1.183 (1.5)
+  legs 68 threw 0 under 1,000 at an end: [] not whole at a load: []
+
+guard I: extinctions 0 in all three stored genomes at leg 68 (fpx68.txt)

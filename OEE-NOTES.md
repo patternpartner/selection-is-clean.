@@ -37762,3 +37762,30 @@ Registered in `lab/port/out-850/CLAIM.md` (out-848's lines, the engine session's
 - Organisms at their fixed size: 175-183 skills per 1,000 instructions and 16.0-16.5 grade per skill from leg 4 to 68 (dense.js): new kinds without end as far as read, in organisms that do not improve.
 - The run took three starts: #848c (3addc9c94602) and #849 (#796) were stopped after two legs each when the engine session found two numbers that could wipe a healthy world (#796, #797).
 `#851` (CLAIM-851.md) carries both fields to leg 88 and judges only legs 69-88, with the floor against legs 21-40.
+
+## #797, FIELD B READ FOR THE DAY CLAIM, 2 Jan 2027: 68 legs, 25 hours (`lab/port/out-797/claimB.py`, `claimB.txt`; the claim is the measuring session's, `out-850/CLAIM.md`, and it rules)
+Three universes from founders, organisms of a fixed size, one pinned engine. First third from each universe's first cut to leg 20 or 24, last from leg 44, by each universe's own ticks.
+| line | | asked | |
+|---|---|---|---|
+| 1 new kinds of skill per tick, last third over first | **1.075** summed (0.853, 1.107, 1.305); without the one that gained most 0.977 | 0.8 | holds |
+| 2 seen in an earlier reading | as worded 0.41-0.70, which counts what is HELD from the reading before; what came BACK is 0.05%, 0.02% and 1.5% | 10% | the wording fails, what it was for holds |
+| 3 new kinds under a quarter and an eighth of noise, per tick | 1.075 and 1.078 | 0.95 | holds |
+| 4 random parents and kinds, from leg 44, three legs | **0.136** (0.213, 0.055, 0.147) | under 0.333 | holds |
+| 5 lines of descent in eight legs | 6-9, 11-15, 12-13 in the last third | 3 | holds |
+| 6 whole at all 68 loads; no extinction; never under 1,000; threw 0; highest page 1.18 of the first third's | | 1.5 | holds |
+| 6 the page's floor, last third over first | **1.110** by medians, 1.28 by the lowest | 1.1 | **FAILS** |
+**By the letter the claim is refused for this field on the memory line.** What the series shows: 1.63 GB in the median of legs 1-8, 1.88, 2.07, 2.04, 2.18, 2.14, 2.17, 2.18, and 2.19-2.33 in legs 65-69. The circuits were at their size by leg 4 and the page took twenty legs more to come level; it rose by a few per cent in the seventeen hours after. The line compared a page still filling with a full one. That is an explanation and not a pass.
+Per real hour line 1 is 0.64, 1.09 and 0.94: ticks grew dearer in u0.
+
+## #910's HORIZON, 2 Jan 2027: asks made from every kind alike, from founders, three and a half hours: IT STAYS (`out-910/HORIZON.md`, `hz-reading.txt`)
+Two phone fields from founders at the same time, ten legs, cores changed every leg; A the world before (`TASK_ASKEVEN` 0), B today's.
+| | B over A | needed |
+|---|---|---|
+| 1 kinds of skill at one time, legs 6, 8, 10 | **1.697** (above 1 in 15 readings of 15) | 0.95 |
+| 2 never seen before | **1.607** (14 of 15) | 0.90 |
+| 3 the largest kind's share | 0.096 against 0.230 | level or less |
+| 4 structured finds of words, legs 6-10 | 1.302 | 0.90 |
+| 5 page, highest of legs 8-10 | 1,647 MB against 1,595 (1.03) | 1.10 |
+| 6 whole at every load | both | |
+Beside: as hard (grade 0.991), ticks 0.930 (leg 10 alone 0.80). By the registration a gain is reported and not claimed: one pair, and fields of this size swing by half by themselves (#909). That it does no harm is what was asked and what is shown.
+**The lead narrows**: kinds at one time 2.30, 2.22, 2.07, 1.61, 1.48 at legs 2, 4, 6, 8, 10 (universes summed), because A went on growing (its collective from 32,000 to 144,000) while B stood between 161,000 and 187,000 a universe from leg 4 on. B gets there sooner and with no one kind on top; whether A catches up later is not known.
