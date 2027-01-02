@@ -18,3 +18,5 @@ Within a rung depth bends; a new rung lifts it; each rung takes longer than the 
 I thought the dead steps were the brake (9,600 in a program, 320 that matter) and had copies leave them out: seed 1, 6,000 generations, 440 steps as it was, 180 with one copy in fifty cleared, 86 with every copy cleared. Refuted: unread steps are what new answers are made from (one seed; #788 says the same of another model).
 
 Longer runs: not made. The rule asked for them before anything is built, but whichever way they came out nothing would be built: the reason is the table of sixteen inputs, not the slope. A run whose every outcome leads to one decision is not run.
+
+Unregistered, 1 Jan 2027, and not worth having run (the question was closed): seed 1, 6,000 generations, the cases drawn anew every 50 generations (RES=50): 178 steps that matter and the fifth rung just begun, against 394 and the rung nearly told. One seed.

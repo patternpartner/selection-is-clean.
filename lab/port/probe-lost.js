@@ -16,7 +16,7 @@ m._compile(code+`
 function seenHas(F){ const M=tSet5.length-1; let h=(Math.imul(F,2654435761)>>>0)&M; while(true){ const k=tSet5[h]; if(k===F)return true; if(k===0)return false; h=(h+1)&M; } }
 globalThis.__P=function(ticks){ const lost=new Map(); let ev=[0,0], evNew=[0,0], szSum=0, szN=0, paidSz=0, paidN=0;
   globalThis.__lostHook=(key,why,z)=>{ ev[why]++; if(seenHas(key))return; evNew[why]++; if(!lost.has(key)){ lost.set(key,tick); szSum+=z; szN++; } };
-  __taskOnPay=(i,T)=>{ paidSz+=TASK_SZ[T]; paidN++; };
+  __taskOnPay=(i,T)=>{ paidSz+=TASK_SZ[T*48]; paidN++; };
   const EVERY=+(process.env.EVERY||2000); let seen0=tSeenN, lost0=0;
   for(let t=1;t<=ticks;t++){ globalThis.__detMs+=5; try{ loop(); }catch(e){}
     if(t%EVERY===0){ let later=0; for(const [k] of lost) if(seenHas(k))later++; let al=0; for(let i=0;i<N;i++)if(palive[i])al++;

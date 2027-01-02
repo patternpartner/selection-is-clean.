@@ -126,7 +126,7 @@ const BRIDGE =
     'var ox=(in5&&typeof TASK_OPEN!=="undefined"&&TASK_OPEN)?oExport(from|0,cap|0):null;' +   // #495: only the records from index from
     '' +
     'if(ox){b=ox.k;}else if(in5){var pa=[];for(var n=0;n<tSet5.length;n++){var Fk=tSet5[n];if(Fk)pa.push(String.fromCharCode(Fk&255,(Fk>>>8)&255,(Fk>>>16)&255,(Fk>>>24)&255));}b=pa.join("");}else ' +
-    'for(var T=0;T<TASK_NF;T+=8){var x=0;for(var k=0;k<8;k++)if(tSeen[T+k])x|=1<<k;b+=String.fromCharCode(x);}' +
+    'for(var T=0;T<TASK_NF;T+=8){var x=0;for(var k=0;k<8;k++)if(tSeen[(T+k)*48])x|=1<<k;b+=String.fromCharCode(x);}' +
     'var chk={ground:(typeof TASK_GROUND!=="undefined")?+TASK_GROUND:null,cosmos:(typeof cosmosOn==="function")?+cosmosOn():null,motif:(typeof motifSelOn==="function")?+motifSelOn():null,' +
       'found:(typeof foundOn==="function")?+foundOn():null,prey:(typeof REPL_PREY!=="undefined")?+REPL_PREY:null,troph:(typeof TASK_TROPH!=="undefined")?TASK_TROPH:null,' +
       'mind:(typeof __mindLatch!=="undefined")?(__mindLatch===null?-1:(__mindLatch?1:0)):null,vari:(typeof TASK_VAR!=="undefined")?TASK_VAR:null};' +
@@ -244,11 +244,12 @@ const BRIDGE =
     // #369: fields 8 and 9 count over the UNIVERSE'S life (tSeen, carried by the population snapshot across reloads): functions it has
     // ever been paid for, and how many of those are new since the last row. Before #369 both were this session's, so a reload restarted
     // them and every function re-found after it read as new. A boot whose population was refused starts the count again, as before.
+    // #908: a function's numbers lie in one record of 48 bytes: tN[T*12], tE[T*6], tSeen[T*48], TASK_SZ[T*48]
     'var fns=0,nf=0,H=0,tot=0;if(on){if(!__inst.hN)__inst.hN=new Uint32Array(TASK_NF),__inst.hE=new Float64Array(TASK_NF);' +
-      'for(var T=0;T<TASK_NF;T++){if(tN[T]>0){fns++;if(__inst.hN[T]===0)nf++;}tot+=tE[T]-__inst.hE[T];}' +
+      'for(var T=0;T<TASK_NF;T++){if(tN[T*12]>0){fns++;if(__inst.hN[T]===0)nf++;}tot+=tE[T*6]-__inst.hE[T];}' +
       'if(typeof tSeenN!=="undefined"){if(__inst.hSeen===undefined)__inst.hSeen=tSeenBoot;fns=tSeenN;nf=tSeenN-__inst.hSeen;__inst.hSeen=tSeenN;}' +
-      'if(tot>0)for(var T2=0;T2<TASK_NF;T2++){var x=tE[T2]-__inst.hE[T2];if(x>0){var qq=x/tot;H-=qq*Math.log(qq);}}' +
-      '__inst.hN.set(tN);__inst.hE.set(tE);}' +
+      'if(tot>0)for(var T2=0;T2<TASK_NF;T2++){var x=tE[T2*6]-__inst.hE[T2];if(x>0){var qq=x/tot;H-=qq*Math.log(qq);}}' +
+      'for(var T3=0;T3<TASK_NF;T3++){__inst.hN[T3]=tN[T3*12];__inst.hE[T3]=tE[T3*6];}}' +
     'var r=function(v,d){return +(+v).toFixed(d);};var m=function(v){return ng?+(v/ng).toPrecision(4):null;};' +
     'return [genome.totalTicks|0,Math.round(Date.now()/60000),al,L["repl.birth"]|0,L["repl.prey"]|0,on?r(tEv.income,0):0,on?r(tEv.sun,0):0,on?tEv.paid:0,' +
       'fns,nf,r(Math.exp(H),1),pr,inp,al?Math.round(ag/al):0,+(+genome.deathThreshold).toPrecision(4),m(dt),+(+genome.lifespanBias).toPrecision(4),m(lb),+(+genome.metabolicCost).toPrecision(4),m(mc)];' +
@@ -264,15 +265,15 @@ const BRIDGE =
       'if(tRE[i]>=e-1&&tRT[i]>=0)r[tRT[i]]=(r[tRT[i]]|0)+1;' +
       'var pe=tPE[i];if((pe!==e&&pe!==e-1)||tLastE[i]!==pe)continue;var K=tLastK[i];if(K<0)continue;paid++;' +
       'var o=f[K];if(!o)o=f[K]={n:0,w:(typeof tLastW==="function"?tLastW(i):tLast[i]>>>0),x:0,rd:0,cur:0};o.n++;o.x+=px[i];if(tRE[i]===pe)o.rd++;if(pe===e)o.cur++;}' +
-    'var v=Object.keys(f).map(function(k){var o=f[k];return [+k,o.n,o.w,+(o.x/o.n/W).toFixed(3),(typeof TASK_SZ!=="undefined"?TASK_SZ:TASK_SZ4)[+k],+(o.rd/o.n).toFixed(2)];})' +
+    'var v=Object.keys(f).map(function(k){var o=f[k];return [+k,o.n,o.w,+(o.x/o.n/W).toFixed(3),TASK_SZ[+k*48],+(o.rd/o.n).toFixed(2)];})' +
       '.sort(function(a,b){return b[1]-a[1];}).slice(0,8);' +
-    'var h=Object.keys(r).map(function(k){return [+k,r[k],(typeof TASK_SZ!=="undefined"?TASK_SZ:TASK_SZ4)[+k]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,3);' +
+    'var h=Object.keys(r).map(function(k){return [+k,r[k],TASK_SZ[+k*48]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,3);' +
     'var k=null,b0=bar>=0?bar:(((genome.totalTicks|0)/50)|0)%2048;try{if(typeof askSong==="function"&&bars>0)k=askSong(b0,Math.min(8,bars));}catch(e2){}return {tick:tick,epoch:e,alive:alive,paid:paid,v:v,h:h,b:b0,k:k};}catch(err){return null;}};' +
   // A few numbers off the sim's own counters. The field is nine worlds behind worker
   // boundaries; without this the only way to know whether a relayed migrant LANDED was to
   // believe the relay's own bookkeeping, which counts sends, not arrivals. netStats and
   // __liveness are written by the engine on the receive side, so they are arrivals.
-  '__inst.api.stat=function(){try{return {fn:(typeof tSeenN!=="undefined")?tSeenN:0,nin:(typeof TASK_OPEN!=="undefined"&&TASK_OPEN)?tNin:0,ask:(typeof ASK_ON!=="undefined"&&ASK_ON&&tEv.aHeld>=0)?[tEv.aHeld,tEv.aUni||tEv.aDone||0,tEv.aNI|0,tEv.kBig|0]:null,tick:tick,N:N,gen:genome.generation,totalTicks:genome.totalTicks|0,bootT:__inst.bootT,' +
+  '__inst.api.stat=function(){try{return {fn:(typeof tSeenN!=="undefined")?tSeenN:0,nin:(typeof TASK_OPEN!=="undefined"&&TASK_OPEN)?tNin:0,ask:(typeof ASK_ON!=="undefined"&&ASK_ON&&tEv.aHeld>=0)?[tEv.aHeld,tEv.aUni||tEv.aDone||0,tEv.aNI|0,tEv.kBig|0,tEv.kDead|0]:null,tick:tick,N:N,gen:genome.generation,totalTicks:genome.totalTicks|0,bootT:__inst.bootT,' +
     'peers:(typeof countPeers==="function"?countPeers():-1),' +
     // #253: whether this universe's switchboard is on (#prune), and its settings - read, not drawn.
     'swb:(typeof switchboardOn==="function"&&switchboardOn())?mechState():null,' +

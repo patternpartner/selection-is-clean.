@@ -271,7 +271,7 @@
       try{ sessionStorage.setItem('fieldLoadedMsg','loaded '+_put+' universes'); }catch(_x){}
     }
   }catch(_x){}
-  var OPT = '(n=\\d+|pool=\\d+|nopool|bgpace=\\d+|layers=\\d+|deeppace=\\d+|turn=\\d+|foundcap=\\d+|world=\\d+|arms=[A-Z_0-9:/|]+|armoff=\\d+|nofound|clean|cleanart|hud|solo|reset|prune|collearn|nocollearn|glow|light|dilate(?:=\\d+)?|relativity|tourney|tourp=\\d+|tourv=\\d|factorial=\\d+|core|face|noface|mind|nomind|mind=\\d+|mindmode=learn|mindmode=frozen|mindmode=uniform|mindmode=draw|notasks)';
+  var OPT = '(n=\\d+|pool=\\d+|nopool|bgpace=\\d+|layers=\\d+|deeppace=\\d+|turn=\\d+|foundcap=\\d+|world=\\d+|mem=\\d+|arms=[A-Z_0-9:/|]+|armoff=\\d+|nofound|clean|cleanart|hud|solo|reset|prune|collearn|nocollearn|glow|light|dilate(?:=\\d+)?|relativity|tourney|tourp=\\d+|tourv=\\d|factorial=\\d+|core|face|noface|mind|nomind|mind=\\d+|mindmode=learn|mindmode=frozen|mindmode=uniform|mindmode=draw|notasks)';
   var isOptions = raw==='' || new RegExp('^'+OPT+'(,'+OPT+')*$').test(raw);
   if(isOptions && /(^|,)reset(,|$)/.test(raw)){
     // #170: every universe has its own slot now, so a reset that only cleared two keys would leave
@@ -381,7 +381,7 @@
   // minutes of actually looking at something that is nothing; it would matter if a cell were left
   // open for hours, and that is the case to watch.
   // #396: every universe gets a world of at least K thousand square pixels whatever its frame's size (universe.html). #world=0: off.
-  var WORLDQ = (function(){ var m=raw.match(/(?:^|,)world=(\d+)/); var v=m?parseInt(m[1],10):920; return v>0?('&world='+v):''; })();   // SHIPPED default 920 (PREREG-world.md: 8 of 8 pairs, median 1.71x by 25 minutes); #world=0 is the old 1:1 world
+  var WORLDQ = (function(){ var m=raw.match(/(?:^|,)world=(\d+)/); var v=m?parseInt(m[1],10):920; var k=raw.match(/(?:^|,)mem=(\d+)/); return (v>0?('&world='+v):'')+(k?('&mem='+k[1]):''); })();   /* #905: #mem=4 gives a phone the larger settings, #mem=2 a computer the small ones (universe.html, devMem) */ // SHIPPED default 920 (PREREG-world.md: 8 of 8 pairs, median 1.71x by 25 minutes); #world=0 is the old 1:1 world
   // #407: ARMS INSIDE ONE FIELD. #arms=TASK_GROUND:1/0 gives each universe ONE value of one engine knob, round robin over every
   // universe the field builds, so a single field is a balanced experiment: same machine, same minutes, 15 universes an arm. Unset: none.
   // Two spellings: #arms=NAME:v1/v2/v3 (one knob, several values) and #arms=A:1|B:0|C:0 (a different knob in each arm; a name the
@@ -929,12 +929,12 @@
       var fr=[]; for(var i=0;i<cells.length;i++)fr.push(cells[i].firstChild);
       var bl=document.querySelectorAll('#below .deep, #below .grown'); for(var j=0;j<bl.length;j++)fr.push(bl[j]);
       var ms=await Promise.all(fr.map(ask)), n=0, nl=0, seen=0, wrote=0, b0=0, b1=0, k0=0, k1=0;
-      var fn=0, lo=99, hi=0, an=0, ah=0, au=0, ai=0, kd=0;   // #752: kd, kinds of organism that hold a fortieth of their universe or more. #444: what the field has found and the inputs its universes hold; #741: its organisms: things one can do (mean over universes), different things done (summed, as the functions are), the most inputs one reads
-      for(var q=0;q<ms.length;q++){ var st=ms[q]; if(!st)continue; if(st.ask)kd+=+st.ask[3]||0; fn+=+st.fn||0; if(st.nin){ if(st.nin<lo)lo=st.nin; if(st.nin>hi)hi=st.nin; } if(st.ask){ an++; ah+=+st.ask[0]||0; au+=+st.ask[1]||0; if(st.ask[2]>ai)ai=st.ask[2]; } var m=(st.mind&&st.mind.mode!=='off')?st.mind:null; if(!m)continue; n++; if(m.mode==='learn')nl++; seen+=+m.seen||0; wrote+=+m.uses||0;
+      var fn=0, lo=99, hi=0, an=0, ah=0, au=0, ai=0, kd=0, kx=0;   // #911: kx, kinds that held as much once and have died out. #752: kd, kinds of organism that hold a fortieth of their universe or more. #444: what the field has found and the inputs its universes hold; #741: its organisms: things one can do (mean over universes), different things done (summed, as the functions are), the most inputs one reads
+      for(var q=0;q<ms.length;q++){ var st=ms[q]; if(!st)continue; if(st.ask){ kd+=+st.ask[3]||0; kx+=+st.ask[4]||0; } fn+=+st.fn||0; if(st.nin){ if(st.nin<lo)lo=st.nin; if(st.nin>hi)hi=st.nin; } if(st.ask){ an++; ah+=+st.ask[0]||0; au+=+st.ask[1]||0; if(st.ask[2]>ai)ai=st.ask[2]; } var m=(st.mind&&st.mind.mode!=='off')?st.mind:null; if(!m)continue; n++; if(m.mode==='learn')nl++; seen+=+m.seen||0; wrote+=+m.uses||0;
         if(m.born){ b0+=+m.born[0]||0; b1+=+m.born[1]||0; } if(m.kids){ k0+=+m.kids[0]||0; k1+=+m.kids[1]||0; } }
-      var found=fn?('<b>'+k(fn)+'</b> functions found'+(hi?' · inputs <b>'+(lo===hi?lo:lo+'\u2013'+hi)+'</b>':'')):''; if(an&&au>0)found+=(found?' · ':'')+'an organism does <b>'+k(Math.round(ah/an))+'</b> things, <b>'+k(au)+'</b> different in all, on up to <b>'+ai+'</b> inputs'+(kd?', in <b>'+kd+'</b> kinds':'');
+      var found=fn?('<b>'+k(fn)+'</b> functions found'+(hi?' · inputs <b>'+(lo===hi?lo:lo+'\u2013'+hi)+'</b>':'')):''; if(an&&au>0)found+=(found?' · ':'')+'an organism does <b>'+k(Math.round(ah/an))+'</b> things, <b>'+k(au)+'</b> different in all, on up to <b>'+ai+'</b> inputs'+(kd?', in <b>'+kd+'</b> kinds'+(kx?' (<b>'+k(kx)+'</b> more have died out)':''):'');
       if(el.className==='head'&&!(an&&au>0)){ el.innerHTML='<b>'+k(fn)+'</b> functions found'; el.style.display=fn?'block':'none'; return; }
-      if(el.className==='head'&&an&&au>0){ el.innerHTML='<b>'+k(fn)+'</b> functions found<br>each does <b>'+k(Math.round(ah/an))+'</b> things, together <b>'+k(au)+'</b><br><b>'+kd+'</b> kinds of organism'+(nl?', <b>'+nl+'</b> mind'+(nl===1?'':'s')+' learning':''); el.style.display='block'; return; }   /* #786: a drawn mind learns nothing and is not news */
+      if(el.className==='head'&&an&&au>0){ el.innerHTML='<b>'+k(fn)+'</b> functions found<br>each does <b>'+k(Math.round(ah/an))+'</b> things, together <b>'+k(au)+'</b><br><b>'+kd+'</b> kinds of organism'+(kx?', <b>'+k(kx)+'</b> died out':'')+(nl?', <b>'+nl+'</b> mind'+(nl===1?'':'s')+' learning':''); el.style.display='block'; return; }   /* #786: a drawn mind learns nothing and is not news */
       if(!n){ if(found){ el.innerHTML=found; el.style.display='block'; } else el.style.display='none'; return; }
       var sc=(b0>=50&&b1>=20&&k0>0)?(k1/b1)/(k0/b0):null;
       // #431: under TASKS a mind draws its writes and does not learn, and the line says so
