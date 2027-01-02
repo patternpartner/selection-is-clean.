@@ -1,6 +1,7 @@
 // #734: WHAT A SAVED UNIVERSE'S CIRCUITS MAKE IN COMMON, for worlds of any number of inputs, whole tables or windows (TASK_ASKWIN must be what the save was made with; #734's engines).  It is code run inside the circuits' section:
 //   [REF=dir/prefix] LEGS=1 TICKS=0 RELOAD=0 OUT=/tmp/x- PATCH=lab/port/ask-kinds.js [TASK_ASKWIN=12] node lab/port/ask-sim.js engine.html save.json     (one line of JSON on stdout; a grown save takes a minute or two)
 // Heads are the living; made in common: put out by 2.5% of them. A function counts ONCE, by its hardest table (whole, or its hardest window), inputs that are only gates taken off (ask-read.js's strip), under a quarter of a coin flip's grade for the inputs left.
+//  SHARE=.006: a function counts when that share of the living puts it out (ten heads), in place of .025 (#910)
 //  common   functions of grade above 2 made in common; core: different ones once gates are off and under a quarter of noise
 //  kinds    KINDS of those (ask-read.js's kind(): inputs renamed or turned over do not make another); kindsNew: not a splice: no input of the table only chooses between two things made in common already
 //  sum      the kinds' grades summed (kindsNew's), each as a share of a coin flip's for its inputs times 234: one scale for every width
@@ -12,7 +13,7 @@
 //  start    how many of the asks of a REFerence save (REF=, saves of version 3) or list file (REFL=, ask-lists.js, any save) for its region a creature does
 //  uHeld, uSkills, uKinds   held, skills and sKinds again, against the asks of EVERY list file in ULIST=a,b together, region by region: two arms scored on one list (#747; an arm's own lists may be longer)
 //  past     functions that need an input past the twelfth, and kindsNew among them; needs: how many functions need n inputs, n from 1
-{ const WIN=typeof ASK_WIN==='undefined'?0:ASK_WIN; const _save=askSave; askSave=function(){ const fs=require_('fs'), path=require_('path'), Zn=askZN, H=.025; const V=WIN>0&&askNI>WIN?WIN:Math.max(8,askNI), VW=Math.max(8,1<<(V-5)), M5=[0x55555555,0x33333333,0x0F0F0F0F,0x00FF00FF,0x0000FFFF];
+{ const WIN=typeof ASK_WIN==='undefined'?0:ASK_WIN; const _save=askSave; askSave=function(){ const fs=require_('fs'), path=require_('path'), Zn=askZN, H=+(process_.env.SHARE||.025); const V=WIN>0&&askNI>WIN?WIN:Math.max(8,askNI), VW=Math.max(8,1<<(V-5)), M5=[0x55555555,0x33333333,0x0F0F0F0F,0x00FF00FF,0x0000FFFF];
   // a table is kept at the least length that says it all (eight words or more), so a function of few inputs costs little however many are open
   const mm=w=>5+31-Math.clz32(w.length), shr=w=>{ let n=w.length; while(n>8){ const h=n>>1; let x=0; while(x<h&&w[x]===w[x+h])x++; if(x<h)break; n=h; } return n===w.length?w:w.slice(0,n); };
   const span=w=>{ let n=0; for(let v=0, m=mm(w);v<m;v++) if(turns(w,v))n++; return n; }, turns=(w,v)=>{ const L=w.length; if(v<5){ const K=M5[v], h=1<<v; for(let x=0;x<L;x++) if((((w[x]>>>h)^w[x])&K)!==0)return true; } else { const h=1<<(v-5); for(let y=0;y<L;y+=2*h)for(let x=y;x<y+h;x++) if(w[x]!==w[x+h])return true; } return false; };
