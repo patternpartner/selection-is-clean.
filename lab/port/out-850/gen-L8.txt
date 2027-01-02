@@ -1,0 +1,3 @@
+L8-collective alive 1762 meanGen 96435.7
+L8-u0 alive 1611 meanGen 80477.0
+L8-u1 alive 1638 meanGen 75802.3

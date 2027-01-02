@@ -1,0 +1,3 @@
+{"f":"L44-collective","alive":1632,"len":280801,"longest":352077,"held":49037,"grade":792695,"heldK":174.6,"gradeK":2823,"perSkill":16.17,"keep":400000,"errs":0}
+{"f":"L44-u0","alive":1608,"len":231185,"longest":330484,"held":41809,"grade":676115,"heldK":180.8,"gradeK":2925,"perSkill":16.17,"keep":400000,"errs":0}
+{"f":"L44-u1","alive":1772,"len":262364,"longest":332165,"held":45651,"grade":744686,"heldK":174,"gradeK":2838,"perSkill":16.31,"keep":400000,"errs":0}

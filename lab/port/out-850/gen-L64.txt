@@ -1,0 +1,3 @@
+L64-collective alive 1569 meanGen 342634.9
+L64-u0 alive 1669 meanGen 284714.2
+L64-u1 alive 1751 meanGen 272241.8

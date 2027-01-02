@@ -1,0 +1,3 @@
+{"f":"L56-collective","alive":1696,"len":329340,"longest":390318,"held":59560,"grade":954788,"heldK":180.8,"gradeK":2899,"perSkill":16.03,"keep":400000,"errs":0}
+{"f":"L56-u0","alive":1645,"len":212919,"longest":336535,"held":38399,"grade":617090,"heldK":180.3,"gradeK":2898,"perSkill":16.07,"keep":400000,"errs":0}
+{"f":"L56-u1","alive":1654,"len":306046,"longest":389797,"held":52912,"grade":864391,"heldK":172.9,"gradeK":2824,"perSkill":16.34,"keep":400000,"errs":0}

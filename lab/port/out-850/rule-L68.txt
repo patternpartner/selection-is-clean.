@@ -1,0 +1,12 @@
+collective | first third [8, 12, 16, 20, 24] cuts 5 | last third [52, 56, 60, 64, 68] cuts 5
+   LINE 1 new per 10k: 236903 -> 260179  ratio 1.098
+   LINE 3 under 1/4 noise per 10k 236903 -> 260179 (1.098), under 1/8 182157 -> 198520 (1.090), mean grade 20.7 -> 20.8
+u0 | first third [8, 12, 16, 20, 24] cuts 5 | last third [52, 56, 60, 64, 68] cuts 5
+   LINE 1 new per 10k: 251510 -> 226436  ratio 0.900
+   LINE 3 under 1/4 noise per 10k 251510 -> 226436 (0.900), under 1/8 190952 -> 172789 (0.905), mean grade 21.0 -> 20.8
+u1 | first third [8, 12, 16, 20, 24] cuts 5 | last third [48, 52, 56, 60, 64, 68] cuts 6
+   LINE 1 new per 10k: 266172 -> 258466  ratio 0.971
+   LINE 3 under 1/4 noise per 10k 266172 -> 258466 (0.971), under 1/8 203668 -> 195462 (0.960), mean grade 20.7 -> 21.1
+SUM LINE 1 0.987 | LINE 3 q 0.987 e 0.983
+SUM LINE 1 without the universe that gains most (collective): 0.937
+LINE 6 page: first-third legs 5-25 floor min 1759 peak max 3911 | last-third legs 48-68 floor min 2123 peak max 4079 | floor ratio 1.207 (<=1.1), peak ratio 1.043 (<=1.5)

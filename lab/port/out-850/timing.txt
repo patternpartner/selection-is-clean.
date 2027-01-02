@@ -1,0 +1,99 @@
+read L4 23 s
+L4-collective 125 s
+L4-u0 162 s
+L4-u1 239 s
+read L8 30 s
+L8-collective 211 s
+L8-u0 252 s
+L8-u1 274 s
+reading L8 total 804 s
+read L12 36 s
+L12-collective 360 s
+L12-u0 297 s
+L12-u1 401 s
+readL2 L12 vs L4 58 s
+reading L12 total 1193 s
+read L16 36 s
+L16-collective 459 s
+L16-u0 285 s
+L16-u1 477 s
+readL2 L16 vs L8 62 s
+reading L16 total 1361 s
+read L20 39 s
+L20-collective 465 s
+L20-u0 456 s
+L20-u1 450 s
+readL2 L20 vs L12 70 s
+reading L20 total 1527 s
+read L24 47 s
+L24-collective 494 s
+L24-u0 437 s
+L24-u1 477 s
+readL2 L24 vs L16 71 s
+reading L24 total 1573 s
+read L28 40 s
+L28-collective 380 s
+L28-u0 493 s
+L28-u1 397 s
+readL2 L28 vs L20 66 s
+reading L28 total 1420 s
+read L32 34 s
+L32-collective 312 s
+L32-u0 472 s
+L32-u1 414 s
+readL2 L32 vs L24 72 s
+reading L32 total 1357 s
+read L36 42 s
+L36-collective 594 s
+L36-u0 585 s
+L36-u1 348 s
+readL2 L36 vs L28 66 s
+reading L36 total 1685 s
+read L40 38 s
+L40-collective 461 s
+L40-u0 454 s
+L40-u1 407 s
+readL2 L40 vs L32 63 s
+reading L40 total 1465 s
+read L44 35 s
+L44-collective 476 s
+L44-u0 358 s
+L44-u1 385 s
+readL2 L44 vs L36 61 s
+reading L44 total 1357 s
+read L48 32 s
+L48-collective 451 s
+L48-u0 276 s
+L48-u1 486 s
+readL2 L48 vs L40 61 s
+reading L48 total 1347 s
+read L52 35 s
+L52-collective 454 s
+L52-u0 353 s
+L52-u1 372 s
+readL2 L52 vs L44 64 s
+reading L52 total 1319 s
+read L56 35 s
+L56-collective 488 s
+L56-u0 245 s
+L56-u1 373 s
+readL2 L56 vs L48 60 s
+reading L56 total 1241 s
+read L60 32 s
+L60-collective 362 s
+L60-u0 225 s
+L60-u1 347 s
+readL2 L60 vs L52 60 s
+reading L60 total 1067 s
+read L64 34 s
+L64-collective 436 s
+L64-u0 158 s
+L64-u1 316 s
+readL2 L64 vs L56 59 s
+reading L64 total 1046 s
+read L68 37 s
+L68-collective 362 s
+L68-u0 165 s
+L68-u1 418 s
+readL2 L68 vs L60 60 s
+reading L68 total 1084 s

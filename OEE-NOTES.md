@@ -37747,6 +37747,22 @@ A save carries the whole history of its kinds (#755). Read for the first time as
 **What it says.** Above the level of single skills the world does not settle either: kinds split, hold a part of a universe for some hours, and die out, at a steady rate. **What it does not**: that later kinds are better than earlier ones, or that a kind goes because another beats it. Kinds also drift; that selection acts on their skills is #781, that a rare one recovers #752.
 **On the screen**: the field's line now says how many kinds have died out beside how many live ("44 kinds of organism, 146 died out"; kinds that once held a fortieth of their universe, which the engine has counted and saved since #752). Pages only.
 
+
+
+## #850 (measuring session, 2 Jan 2027): the fixed-size day claim, REFUSED at leg 68 on the page floor; novelty held
+
+Registered in `lab/port/out-850/CLAIM.md` (out-848's lines, the engine session's attacks A-K), run on engine `7ce68f363cfe` (#797) from the pinned worktree `/home/user/w850`, field A here (four cores, 68 legs of 1,260 s, 25 hours) and field B the engine session's `out-797`. Ruled by `rule.py` (A) and `claimB.py` (B); every number in `out-850/progress.txt`.
+- First cut at or before leg 4 in every universe (every circuit holds a start; a start is made only by the cut or restored from a save). Four to six reading intervals with cuts in each third of each universe.
+- Line 1 (new kinds per 10,000 own ticks, last third over first): A collective 1.098, u0 0.900, u1 0.971, summed 0.987, 0.937 without the largest gainer; B 1.075 summed, 0.977 without. Holds.
+- Line 2 as worded fails in both: it counted kinds still held across an interval (20-70%); kinds that went and came back were 0.002-0.04% in A (one-reading dips to 2.5%).
+- Line 3 (counts under a quarter and an eighth of noise): A 0.987 / 0.983 summed but 0.937 without the largest gainer (bends); B 1.075 / 1.078.
+- Line 4 (random parents and kind, three legs from the save at the start of the last third): A 0.064, B 0.136. Selected.
+- Line 5: lines of descent of 2.5%+ at every reading, 5-15 (A), never under 6 (B).
+- Line 6: reloads 68/68 whole, no extinction, never under 1,000, peaks 1.04 / 1.18. FLOOR fails: A 2,123 / 1,759 MB = 1.207 by minima (1.076 by means), B 1.28 (1.110 by medians). The floor climbed for the first 18-20 legs while the world grew to its size, then lay flat.
+- Organisms at their fixed size: 175-183 skills per 1,000 instructions and 16.0-16.5 grade per skill from leg 4 to 68 (dense.js): new kinds without end as far as read, in organisms that do not improve.
+- The run took three starts: #848c (3addc9c94602) and #849 (#796) were stopped after two legs each when the engine session found two numbers that could wipe a healthy world (#796, #797).
+`#851` (CLAIM-851.md) carries both fields to leg 88 and judges only legs 69-88, with the floor against legs 21-40.
+
 ## #797, FIELD B READ FOR THE DAY CLAIM, 2 Jan 2027: 68 legs, 25 hours (`lab/port/out-797/claimB.py`, `claimB.txt`; the claim is the measuring session's, `out-850/CLAIM.md`, and it rules)
 Three universes from founders, organisms of a fixed size, one pinned engine. First third from each universe's first cut to leg 20 or 24, last from leg 44, by each universe's own ticks.
 | line | | asked | |
@@ -37773,4 +37789,3 @@ Two phone fields from founders at the same time, ten legs, cores changed every l
 | 6 whole at every load | both | |
 Beside: as hard (grade 0.991), ticks 0.930 (leg 10 alone 0.80). By the registration a gain is reported and not claimed: one pair, and fields of this size swing by half by themselves (#909). That it does no harm is what was asked and what is shown.
 **The lead narrows**: kinds at one time 2.30, 2.22, 2.07, 1.61, 1.48 at legs 2, 4, 6, 8, 10 (universes summed), because A went on growing (its collective from 32,000 to 144,000) while B stood between 161,000 and 187,000 a universe from leg 4 on. B gets there sooner and with no one kind on top; whether A catches up later is not known.
-

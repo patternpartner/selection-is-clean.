@@ -1,0 +1,3 @@
+{"f":"L32-collective","alive":1754,"len":261959,"longest":318204,"held":46145,"grade":757365,"heldK":176.2,"gradeK":2891,"perSkill":16.41,"keep":400000,"errs":0}
+{"f":"L32-u0","alive":1666,"len":297539,"longest":348136,"held":53312,"grade":852380,"heldK":179.2,"gradeK":2865,"perSkill":15.99,"keep":400000,"errs":0}
+{"f":"L32-u1","alive":1617,"len":310961,"longest":390365,"held":54737,"grade":888752,"heldK":176,"gradeK":2858,"perSkill":16.24,"keep":400000,"errs":0}

@@ -1,0 +1,3 @@
+{"f":"L36-collective","alive":1656,"len":329416,"longest":394206,"held":57722,"grade":940059,"heldK":175.2,"gradeK":2854,"perSkill":16.29,"keep":400000,"errs":0}
+{"f":"L36-u0","alive":1710,"len":325556,"longest":391334,"held":58894,"grade":935801,"heldK":180.9,"gradeK":2874,"perSkill":15.89,"keep":400000,"errs":0}
+{"f":"L36-u1","alive":1759,"len":275585,"longest":330505,"held":48055,"grade":782285,"heldK":174.4,"gradeK":2839,"perSkill":16.28,"keep":400000,"errs":0}

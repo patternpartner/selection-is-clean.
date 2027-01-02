@@ -1,0 +1,2 @@
+leg 1 ticks 19980 peakMB 1793 floorMB 1329 threw 0 lost None restored u0:None u1:None collective:None alive u0:1759 u1:1726 collective:1643 lifeticks u0:7075 u1:7491 collective:7305
+leg 2 ticks 15374 peakMB 2014 floorMB 1471 threw 0 lost None restored u0:1781 u1:1627 collective:1543 alive u0:1745 u1:1620 collective:1524 lifeticks u0:12620 u1:12875 collective:11963

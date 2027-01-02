@@ -1,0 +1,3 @@
+L36-collective alive 1696 meanGen 220913.6
+L36-u0 alive 1760 meanGen 176173.9
+L36-u1 alive 1565 meanGen 179718.9

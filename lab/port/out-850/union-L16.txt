@@ -1,0 +1,3 @@
+collective union 1212250 | L4-8 +290203 per 10k ticks 149836 (ticks 19368) ; L8-12 +376150 per 10k ticks 260311 (ticks 14450) ; L12-16 +370361 per 10k ticks 272304 (ticks 13601)
+u0 union 1111190 | L4-8 +330720 per 10k ticks 220025 (ticks 15031) ; L8-12 +286173 per 10k ticks 251802 (ticks 11365) ; L12-16 +265093 per 10k ticks 219085 (ticks 12100)
+u1 union 1350413 | L4-8 +310424 per 10k ticks 214886 (ticks 14446) ; L8-12 +343718 per 10k ticks 279332 (ticks 12305) ; L12-16 +367037 per 10k ticks 286703 (ticks 12802)
