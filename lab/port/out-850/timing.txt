@@ -97,3 +97,4 @@ L68-u0 165 s
 L68-u1 418 s
 readL2 L68 vs L60 60 s
 reading L68 total 1084 s
+read L72 34 s

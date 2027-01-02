@@ -1,0 +1,3 @@
+L72-collective alive 1717 meanGen 381201.9
+L72-u0 alive 1771 meanGen 320556.2
+L72-u1 alive 1748 meanGen 301624.8
