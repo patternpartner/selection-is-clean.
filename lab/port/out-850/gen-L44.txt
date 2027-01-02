@@ -1,0 +1,3 @@
+L44-collective alive 1669 meanGen 249662.4
+L44-u0 alive 1664 meanGen 200718.8
+L44-u1 alive 1509 meanGen 203574.4

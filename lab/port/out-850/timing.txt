@@ -55,3 +55,9 @@ L40-u0 454 s
 L40-u1 407 s
 readL2 L40 vs L32 63 s
 reading L40 total 1465 s
+read L44 35 s
+L44-collective 476 s
+L44-u0 358 s
+L44-u1 385 s
+readL2 L44 vs L36 61 s
+reading L44 total 1357 s
