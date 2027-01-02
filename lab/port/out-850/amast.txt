@@ -34,3 +34,6 @@ L44-u1 "aMast":3849134
 L48-collective "aMast":5094522
 L48-u0 "aMast":4007413
 L48-u1 "aMast":4176305
+L52-collective "aMast":5523620
+L52-u0 "aMast":4324395
+L52-u1 "aMast":4490893

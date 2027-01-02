@@ -1,0 +1,3 @@
+L52-collective alive 1733 meanGen 285537.9
+L52-u0 alive 1642 meanGen 229218.2
+L52-u1 alive 1714 meanGen 228527.2

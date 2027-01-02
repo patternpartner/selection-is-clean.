@@ -1,0 +1,3 @@
+{"f":"L52-collective","alive":1710,"len":306270,"longest":365757,"held":55278,"grade":882119,"heldK":180.5,"gradeK":2880,"perSkill":15.96,"keep":400000,"errs":0}
+{"f":"L52-u0","alive":1749,"len":271225,"longest":385697,"held":48936,"grade":791592,"heldK":180.4,"gradeK":2919,"perSkill":16.18,"keep":400000,"errs":0}
+{"f":"L52-u1","alive":1674,"len":255140,"longest":319449,"held":44459,"grade":719474,"heldK":174.3,"gradeK":2820,"perSkill":16.18,"keep":400000,"errs":0}
