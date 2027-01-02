@@ -24,3 +24,18 @@ What it is if it ships: a rule of mine about whom the world listens to. It makes
 - **Lines 4 and 5 are one piece of evidence**, not two: they move together.
 - Each run's largest share is printed, and whether a kind ever held half in an A run is said with the ruling: two runs an arm can be carried by one takeover.
 - Field A (circuits of 400,000, 48 legs): no kind above half after the first tenth, 8-12% from the middle on, as in field B.
+
+## Ruled 07:29 UTC, 02 Jan 2027: EVERY LINE HOLDS. It ships in the small phone world; larger organisms wait for large.sh
+| line | | needed | |
+|---|---|---|---|
+| 1 at one time | 1.368, above 1 in 12 of 12 | 1.15, 9 of 12 | holds |
+| 1b by ten heads or more | 1.197 (11 of 12 above 1) | 1.10 | holds |
+| 2 never seen | 1.217 (1.21 1.48 1.33 / 0.99 1.27 0.94); with the larger baseline 1.215 | 1.05 | holds |
+| 3 grade | 1.001 | 0.97 | holds |
+| 4 largest kind | 0.615 | 0.80 or less | holds |
+| 5 kinds of creature | 1.182 | 0.95 | holds |
+| 6 ticks | 0.998 | 0.90 | holds |
+| 7 zQ | 1.018 | 0.90 | holds |
+| 8 page | 0.977, highest 1,656 MB | 1.10, 2,000 | holds |
+| 9 whole | yes | | holds |
+No kind passed half of a universe in an A run (the most: 0.48, 0.37, 0.23 and 0.23, 0.20, 0.39), so no single takeover carries the ratio. The second pair's never-seen kinds alone are 1.09 (0.99, 1.27, 0.94). One lineage of fields, 42 minutes.
