@@ -80,3 +80,4 @@ READING L52 (wrong 0): aMast coll 5,523,620 / u0 4,324,395 / u1 4,490,893; kinds
 LINE 1 tally L48->L52 per 10k own ticks: coll 277,160, u0 298,118, u1 265,490.
 LINE 5 (lines2) L52 vs L44: 12 / 11 / 11.
 LINE 2 at L52: in an earlier reading 39.8 / 42.1 / 48.7%; came back 167 / 115 / 127 (0.023-0.026%).
+2027-01-02T06:29:39Z CUTS L52->L56: new start ids in every universe (16, 15, 13). ni 16. Reading L56 (lines2 vs L48) running before leg 57.
