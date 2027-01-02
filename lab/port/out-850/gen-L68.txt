@@ -1,0 +1,3 @@
+L68-collective alive 1660 meanGen 362449.7
+L68-u0 alive 1713 meanGen 300803.2
+L68-u1 alive 1668 meanGen 285405.0
