@@ -63,3 +63,7 @@ readL2 L44 vs L36 61 s
 reading L44 total 1357 s
 read L48 32 s
 L48-collective 451 s
+L48-u0 276 s
+L48-u1 486 s
+readL2 L48 vs L40 61 s
+reading L48 total 1347 s

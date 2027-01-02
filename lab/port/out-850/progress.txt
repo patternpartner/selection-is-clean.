@@ -69,3 +69,7 @@ LINE 1 tally L40->L44 per 10k own ticks: coll 303,114, u0 296,478, u1 276,450.
 LINE 5 (lines2) L44 vs L36: 13 / 13 / 11.
 LINE 2 at L44: in an earlier reading 40.4 / 42.9 / 45.0%; came back 116 / 93 / 103 (0.018-0.019%).
 2027-01-02T02:53:29Z CUTS L44->L48: new start ids in every universe (14, 16, 16). ni 16. DISK: 94% used (4.4 GB free); removed the withdrawn attempts' field dirs and worktrees (/home/user/n848, n849, w848, w849; their results are committed), now 8.0 GB free, enough for saves to leg 68 (~2.5 GB). Reading L48 (lines2 vs L40) running before leg 49.
+READING L48 (wrong 0): aMast coll 5,094,522 / u0 4,007,413 / u1 4,176,305; kindsNew 652,590 / 394,895 / 659,969; eighth 498,924 / 298,947 / 499,101; held 52,839 / 37,662 / 51,718; ni 16. dense: 178.7 / 179.5 / 174.0 per 1,000 instructions, grade per skill 15.94 / 16.25 / 16.36.
+LINE 1 tally L44->L48 per 10k own ticks: coll 273,660, u0 295,782, u1 305,985.
+LINE 5 (lines2) L48 vs L40: 13 / 13 / 12.
+LINE 2 at L48: in an earlier reading 38.9 / 26.4 / 51.6%; came back 140 / 100 / 13,055 (u1 1.98%: 12,951 of them in L40, a one-reading dip below 'in common' at L44, as u0 at L20 and u1 at L24). u0 read just after a cut (longest 318,746; held 41,725 -> 37,662), as the collective at L32.

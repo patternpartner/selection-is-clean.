@@ -1,0 +1,3 @@
+{"f":"L48-collective","alive":1632,"len":295471,"longest":375710,"held":52803,"grade":841649,"heldK":178.7,"gradeK":2849,"perSkill":15.94,"keep":400000,"errs":0}
+{"f":"L48-u0","alive":1693,"len":210182,"longest":318746,"held":37736,"grade":613097,"heldK":179.5,"gradeK":2917,"perSkill":16.25,"keep":400000,"errs":0}
+{"f":"L48-u1","alive":1757,"len":297210,"longest":378913,"held":51714,"grade":846201,"heldK":174,"gradeK":2847,"perSkill":16.36,"keep":400000,"errs":0}
