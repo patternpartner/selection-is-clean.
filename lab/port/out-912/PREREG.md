@@ -14,3 +14,4 @@
 - mean <= 0.40 and at least 5 of 6 under 0.5: **EARLIER WERE BETTER**: something is lost; finding what is the next design.
 - between: neither is better in general. Then, if LATE's share in LATE's world is above its share in EARLY's world by 0.20 or more in the mean and in all three: **EACH FITS ITS OWN TIME** (the world changes and they with it). Otherwise **ONLY DIFFERENT**: the turnover of kinds is not improvement of any kind seen here, and the claim must say so.
 Pay is shared by all who do a thing and kinds are favoured when rare, so shares tend to a balance and not to 0 or 1: 0.60 is a strong result here, and a balance of 0.5 is not proof of equality, only of none seen.
+The line on home worlds as coded in read.py: 0.20 or more in the mean AND 0.20 or more in each of the three.
